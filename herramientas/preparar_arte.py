@@ -240,11 +240,27 @@ def animales():
 
 
 # ------------------------------------------------------------- hojas sueltas (caen y se levantan)
+HOJAS_SOLAS = {33}   # hojas solas que la medida confunde con ramitos (la de cinco puntas)
+
+
 def hojas():
     """Hojas y ramitas sueltas: caen en el frente desenfocado y saltan del pasto al correr o caer."""
     piezas = [p for f in separar(alfa(F("vegetacion", "hojas.png")), min_alto=40, unir=7, dist_fila=120) for p in f]
+    tipos = {}
     for i, p in enumerate(piezas):   # margen para que el giro y el desenfoque no corten la hoja
         guardar_png(f"vegetacion/hojas/hoja_{i:02d}.png", np.pad(p, 30))
+        tipos[f"hoja_{i:02d}"] = "sola" if solidez(p) > 0.6 or i in HOJAS_SOLAS else "ramito"
+    guardar_json("vegetacion/hojas/hojas.json", {
+        "nota": "sola: cae rápido y se balancea un poco. ramito: cae más rápido y casi derecho.",
+        "tipos": tipos})
+
+
+def solidez(al):
+    """Cuánto llena la silueta su contorno: una hoja sola es maciza, un ramito tiene huecos."""
+    m = (al > 100).astype(np.uint8)
+    cont, _ = cv2.findContours(m, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    casco = cv2.convexHull(np.vstack(cont))
+    return float(m.sum()) / max(1.0, cv2.contourArea(casco))
 
 
 # ------------------------------------------------------------- personas (solo en la apertura)
