@@ -263,6 +263,61 @@ def solidez(al):
     return float(m.sum()) / max(1.0, cv2.contourArea(casco))
 
 
+# ------------------------------------------------------------- agua: salpicaduras y gotas
+def bandas(al, hueco=40):
+    """Franjas horizontales con contenido (cada fila de una hoja)."""
+    filas = np.nonzero(al.max(1) > 0)[0]
+    res, ini, prev = [], filas[0], filas[0]
+    for r in filas[1:]:
+        if r - prev > hueco:
+            res.append((ini, prev + 1))
+            ini = r
+        prev = r
+    return res + [(ini, prev + 1)]
+
+
+def columnas(al, hueco):
+    cols = np.nonzero(al.max(0) > 0)[0]
+    res, ini, prev = [], cols[0], cols[0]
+    for c in cols[1:]:
+        if c - prev > hueco:
+            res.append((ini, prev + 1))
+            ini = c
+        prev = c
+    return res + [(ini, prev + 1)]
+
+
+def agua():
+    """Salpicaduras vistas de perfil; la línea del agua de la hoja se borra (el agua la dibuja el juego)."""
+    al = alfa(F("efectos", "agua.png"))
+    (g0, g1), (c0, c1), (d0, d1) = bandas(al)
+    k = 0.59                                    # la salpicadura grande queda de ~90 px en pantalla
+    for nombre, (y0, y1), fps in (("grande", (g0, g1), 12), ("chica", (c0, c1), 14)):
+        franja = al[y0:y1].copy()
+        linea = max(range(franja.shape[0]), key=lambda r: (franja[r] > 0).sum())
+        franja[linea - 4:] = 0                  # sin la línea de base
+        cuadros = [franja[:, a:b] for a, b in columnas(al[y0:y1], 25)]
+        animacion(f"efectos/agua/{nombre}", cuadros, k, fps, False, [(c.shape[1] / 2, linea - 2) for c in cuadros])
+    for i, (a, b) in enumerate(columnas(al[d0:d1], 60)):
+        guardar_png(f"efectos/agua/gotas/gota_{i:02d}.png", np.pad(escalar(al[d0:d1, a:b], k), 6))
+
+
+def pecari():
+    caminar, correr, poses = separar(alfa(F("animales", "pecari.png")), min_alto=80, unir=9, dist_fila=150)
+    k = 70 * 2 / max(c.shape[0] for c in caminar)
+    animacion("animales/pecari/caminar", caminar, k, 9, True)
+    animacion("animales/pecari/correr", correr, k, 14, True)
+    for nombre, c in zip(("olfatear", "beber", "alerta", "grunir"), poses):
+        animacion(f"animales/pecari/{nombre}", [c], k, 1, False)
+    guardar_json("animales/pecari/animal.json", {"alto": 70, "hundir": 0.28, "velocidad_caminar": 70, "velocidad_correr": 460,
+                                                 "nota": "anda en grupo: cada uno con tamaño y ritmo al azar"})
+
+
+def arboles_trepar():
+    for i, a in enumerate(separar(alfa(F("vegetacion", "arboles_trepar.png")), min_alto=200, unir=15, dist_fila=150)[0]):
+        guardar_png(f"vegetacion/arboles/trepar_{i + 1}.png", np.pad(a, 20))
+
+
 # ------------------------------------------------------------- personas (solo en la apertura)
 # alto de pie en pantalla y nombre de cada pose quieta de la tercera fila (None = no se usa)
 PERSONAS = {
@@ -358,6 +413,9 @@ if __name__ == "__main__":
     nino(); print("niño")
     animales(); print("animales")
     hojas(); print("hojas")
+    agua(); print("agua")
+    pecari(); print("pecarí")
+    arboles_trepar(); print("árboles para trepar")
     nino_caer(); print("niño cae")
     personas(); print("personas")
     urutau(); print("urutau")
