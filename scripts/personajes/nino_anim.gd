@@ -42,7 +42,10 @@ func elegir(delta: float) -> void:
 		if nino.en_rama:
 			a.poner("mirar_abajo" if Input.is_action_pressed("bajar") else "agachado_rama", 0)
 		else:
-			a.poner("agachado_rama" if nino.sigilo() else "quieto", 0)
+			if nino.sigilo():
+				a.poner("agachado_rama", 0)
+			else:
+				a.poner("quieto")       # respira, se mueve apenas
 	elif nino.sigilo() or nino.en_rama:
 		a.poner("sigilo", -1, clampf(vx / Nino.SIGILO, 0.5, 1.3))
 	else:

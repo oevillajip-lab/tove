@@ -39,6 +39,7 @@ Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el arc
 
 - `python3 herramientas/preparar_arte.py`: toma las imágenes de `fuentes/` y genera los archivos del juego (separa hojas de animación y de plantas, escala, alinea).
 - `python3 herramientas/generar_terreno.py`: genera el terreno del mundo 1.
+- `python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones`: el niño viene de un modelo 3D (Tripo) animado en Mixamo. Cada FBX ("With Skin", 30 fps) se fotografía de costado en silueta negra, siempre con la misma cámara: mismo tamaño en todas las animaciones. Qué cuadros usar y el ancla (suelo, pies o manos) están en `animaciones.json`. Necesita `pip install bpy`.
 - `python3 herramientas/igualar_tamano.py personajes/nino`: mide la cabeza en cada animación y ajusta la escala, así el personaje mide siempre lo mismo (correr, saltar, colgarse). Correrlo cada vez que se agrega una hoja nueva.
 - `python3 herramientas/rellenar_huecos.py personajes/hombre_machete`: cierra las rendijas transparentes dentro de una silueta (el borde claro del machete sobre la pierna).
 

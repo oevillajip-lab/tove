@@ -1,9 +1,9 @@
 {
-	"fps": 1,
+	"fps": 30,
 	"bucle": false,
 	"ancla": [
-		84,
-		161
+		38,
+		168
 	],
-	"escala": 0.3929
+	"escala": 0.5792
 }

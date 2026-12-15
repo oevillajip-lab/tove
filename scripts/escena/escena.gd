@@ -50,7 +50,7 @@ func decorar() -> void:
 			continue
 		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.1)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
-		s.z_index = 3
+		s.z_index = 7   # las plantas delante del niño: entre arbustos nunca parece flotar
 		add_child(s)
 	for a in datos.get("arboles", []):
 		var arbol := Arbol.new()

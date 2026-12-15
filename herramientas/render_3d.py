@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Animaciones de Mixamo (FBX "With Skin") -> cuadros en silueta para el juego.
+
+Cada FBX trae el personaje ya moviéndose: acá solo se le saca una foto de
+costado por cuadro, negra y plana (sin luces), siempre con la misma cámara,
+así el personaje mide lo mismo en todas las animaciones.
+
+Uso (necesita bpy: pip install bpy):
+    python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones
+
+animaciones.json: {"<nombre>": {"fbx", "cuadros": [desde, hasta, paso] o [lista],
+                   "fps", "bucle", "ancla": "suelo" | "pies" | "manos"}}
+  suelo: el piso de la escena queda fijo (correr, quieto, caer).
+  pies:  cada cuadro se apoya por su punto más bajo (saltos: la altura la da el juego).
+  manos: el ancla es donde están las manos en el primer cuadro (colgarse, trepar).
+"""
+import json
+import os
+import shutil
+import sys
+
+import bpy
+import numpy as np
+from mathutils import Vector
+from PIL import Image
+
+PX_M = 240.0          # píxeles por metro en el dibujo
+LADO = 600            # tamaño del render (se recorta después)
+ALTO_JUEGO = 139.0    # alto del niño parado en el juego (px)
+ALTO_MODELO = 1.0     # alto del modelo parado, con el pelo (m)
+
+
+def escena(fbx):
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.fbx(filepath=fbx)
+    arm = [o for o in bpy.data.objects if o.type == "ARMATURE"][0]
+    sc = bpy.context.scene
+    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.display.shading.light = "FLAT"
+    sc.display.shading.color_type = "SINGLE"
+    sc.display.shading.single_color = (0, 0, 0)
+    sc.display.render_aa = "8"
+    sc.render.film_transparent = True
+    sc.render.resolution_x = sc.render.resolution_y = LADO
+    cam = bpy.data.cameras.new("c")
+    cam.type = "ORTHO"
+    cam.ortho_scale = LADO / PX_M
+    co = bpy.data.objects.new("cam", cam)
+    sc.collection.objects.link(co)
+    sc.camera = co
+    return arm, sc, co
+
+
+def hueso(arm, n):
+    return arm.matrix_world @ arm.pose.bones["mixamorig:" + n].head
+
+
+def adelante(arm, sc):
+    """Hacia dónde mira, por los pies (talón -> punta) en el primer cuadro."""
+    sc.frame_set(int(arm.animation_data.action.frame_range[0]))
+    v = Vector((0, 0, 0))
+    for lado in ("Left", "Right"):
+        v += hueso(arm, lado + "ToeBase") - hueso(arm, lado + "Foot")
+    v.z = 0
+    return v.normalized()
+
+
+def camara(co, frente):
+    # de costado, con el personaje mirando a la derecha de la pantalla
+    d = Vector((0, 0, 1)).cross(frente)        # hacia donde mira la cámara
+    co.location = Vector((0, 0, 0.6)) - d * 5
+    co.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
+    return frente
+
+
+def a_pantalla(p, derecha):
+    return (LADO / 2 + p.dot(derecha) * PX_M, LADO / 2 - (p.z - 0.6) * PX_M)
+
+
+FRENTE = []   # el personaje mira igual en todas: se mide una vez, en la primera (parado)
+
+
+def renderizar(nombre, cfg, origen, destino, tmp):
+    arm, sc, co = escena(os.path.join(origen, cfg["fbx"]))
+    if not FRENTE:
+        FRENTE.append(adelante(arm, sc))
+    derecha = camara(co, FRENTE[0])
+    f0, f1 = map(int, arm.animation_data.action.frame_range)
+    c = cfg.get("cuadros", [f0, f1, 1])
+    lista = c if len(c) != 3 or c[2] > c[1] else list(range(c[0], c[1] + 1, c[2]))
+    sc.frame_set(lista[0])
+    manos = (hueso(arm, "LeftHand") + hueso(arm, "RightHand")) / 2
+    imgs = []
+    for i, f in enumerate(lista):
+        sc.frame_set(f)
+        sc.render.filepath = os.path.join(tmp, f"{i:03d}.png")
+        bpy.ops.render.render(write_still=True)
+        imgs.append(np.array(Image.open(sc.render.filepath).convert("RGBA")))
+    pies_fin = hueso(arm, "Hips")
+    pies_fin.z = min(hueso(arm, l + t).z for l in ("Left", "Right") for t in ("Foot", "ToeBase"))
+    ancla = {"suelo": a_pantalla(Vector((0, 0, 0)), derecha),
+             "manos": a_pantalla(manos, derecha)}.get(cfg.get("ancla", "suelo"))
+    if cfg.get("ancla") == "pies":          # cada cuadro apoyado en su punto más bajo
+        base = ancla_y = a_pantalla(Vector((0, 0, 0)), derecha)[1]
+        for k, im in enumerate(imgs):
+            ys = np.nonzero(im[:, :, 3].max(axis=1) > 20)[0]
+            imgs[k] = np.roll(im, int(base - ys.max() - 1), axis=0)
+        ancla = (LADO / 2, ancla_y)
+    fin = a_pantalla(pies_fin, derecha)    # dónde quedan los pies al terminar (trepar)
+    guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]))
+
+
+def guardar(nombre, cfg, imgs, ancla, destino, fin):
+    alfa = np.max([im[:, :, 3] for im in imgs], axis=0)
+    ys, xs = np.nonzero(alfa > 10)
+    x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4)
+    x1, y1 = min(LADO, xs.max() + 5), min(LADO, ys.max() + 5)
+    carpeta = os.path.join(destino, nombre)
+    shutil.rmtree(carpeta, ignore_errors=True)
+    os.makedirs(carpeta)
+    for i, im in enumerate(imgs):
+        Image.fromarray(im[y0:y1, x0:x1]).save(os.path.join(carpeta, f"{i:02d}.png"))
+    datos = {"fps": cfg.get("fps", 30), "bucle": cfg.get("bucle", True),
+             "ancla": [round(ancla[0] - x0), round(ancla[1] - y0)],
+             "escala": round(ALTO_JUEGO / (ALTO_MODELO * PX_M), 4)}
+    if cfg.get("ancla") == "manos":
+        datos["fin"] = [round(fin[0]), round(fin[1])]
+    with open(os.path.join(carpeta, "anim.json"), "w") as f:
+        json.dump(datos, f, indent="\t")
+    print(f"## {nombre}: {len(imgs)} cuadros, {x1 - x0}x{y1 - y0}")
+
+
+def main():
+    lista, destino = sys.argv[-2], sys.argv[-1]
+    origen = os.path.dirname(lista)
+    tmp = "/tmp/render_3d"
+    os.makedirs(tmp, exist_ok=True)
+    for nombre, cfg in json.load(open(lista)).items():
+        renderizar(nombre, cfg, origen, destino, tmp)
+
+
+if __name__ == "__main__":
+    main()

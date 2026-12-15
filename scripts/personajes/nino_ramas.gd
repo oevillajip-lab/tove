@@ -6,7 +6,7 @@ extends Node
 ## al punto de la rama donde se agarra (agarrarse, colgado, subir_rama).
 
 const CABEZA := 95.0          # la rama tiene que estar entre la cabeza y las manos estiradas
-const SECUENCIA := [["agarrarse", 0.4], ["colgado", 0.55], ["subir_rama", 0.62]]
+const SECUENCIA := [["agarrarse", 0.2], ["colgado", 0.5], ["subir_rama", 1.17]]
 
 var nino: Nino
 var _paso := -1
@@ -90,14 +90,17 @@ func _process(delta: float) -> void:
 	var i := int(_t / dura * n)
 	if _paso == 0:
 		i = _desde + int(_t / dura * (n - _desde))
-	nino.animado.poner(nombre, mini(n - 1, i) if nombre != "colgado" else i % n)
+	if nombre == "colgado":      # se balancea a su ritmo
+		i = int(_t * nino.animado.fps(nombre)) % n
+	nino.animado.poner(nombre, mini(n - 1, i))
 
 
 ## arriba: termina parado sobre la rama; si no, se suelta y cae.
 func _terminar(arriba: bool) -> void:
 	_paso = -1
 	nino.animado.position.y = Nino.HUNDIR
-	nino.global_position = _punto + (Vector2(nino.mirando * 10.0, -2.0) if arriba else Vector2(0, 150))
+	var f := nino.animado.fin("subir_rama")
+	nino.global_position = _punto + (Vector2(f.x, -2.0) if arriba else Vector2(0, 150))
 	_colision(true)
 	nino.trepando = false
 	if not arriba:

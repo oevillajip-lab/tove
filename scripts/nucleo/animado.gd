@@ -81,6 +81,17 @@ func cantidad(nombre: String) -> int:
 	return sprite_frames.get_frame_count(nombre) if datos.has(nombre) else 0
 
 
+## Dónde quedan los pies al terminar (anim.json "fin"), en píxeles de pantalla.
+func fin(nombre: String) -> Vector2:
+	var f: Array = datos[nombre].get("fin", [0, 0])
+	var esc := float(datos[nombre].get("escala", 1.0)) * tam
+	return Vector2(float(f[0]) * esc * mirando, float(f[1]) * esc)
+
+
+func fps(nombre: String) -> float:
+	return float(datos[nombre].get("fps", 8)) if datos.has(nombre) else 8.0
+
+
 ## Altura de los pies respecto del ancla en un cuadro (en píxeles de pantalla).
 func pies_en(nombre: String, cuadro: int) -> float:
 	var tex := sprite_frames.get_frame_texture(nombre, cuadro)

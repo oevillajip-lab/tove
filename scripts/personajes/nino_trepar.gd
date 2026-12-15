@@ -11,7 +11,6 @@ const MIN_BORDE := 55.0        # más bajo que esto no se trepa: se pasa saltand
 const VENTANA := 28.0          # el borde, entre las manos estiradas (más este margen) y la rodilla
 const BAJAR_MIN := 150.0       # escalones más bajos se bajan caminando
 const BAJAR_MAX := 420.0       # más profundo que esto es un pozo: se cae
-const DURACION_CUADRO := 0.13
 
 var nino: Nino
 var _secuencia: Array = []
@@ -60,7 +59,8 @@ func _probar_subir(dir: float) -> bool:
 	if cuadros.is_empty():
 		cuadros = [nino.animado.cantidad("subir") - 1]
 	_empezar(esquina, dir, cuadros, func():
-		nino.global_position = esquina + Vector2(dir * 30, 0)
+		var f := nino.animado.fin("subir")    # termina parado arriba, donde quedan sus pies
+		nino.global_position = esquina + Vector2(f.x if absf(f.x) > 8.0 else dir * 30.0, -1.0)
 		nino.velocity = Vector2.ZERO)
 	return true
 
@@ -102,7 +102,7 @@ func _process(delta: float) -> void:
 	if _secuencia.is_empty():
 		return
 	_t += delta
-	if _t >= DURACION_CUADRO:
+	if _t >= 1.0 / nino.animado.fps("subir"):
 		_t = 0.0
 		_secuencia.pop_front()
 		if _secuencia.is_empty():

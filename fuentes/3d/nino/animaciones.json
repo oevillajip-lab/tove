@@ -1,0 +1,17 @@
+{
+	"quieto": {"fbx": "Standing_W_Briefcase_Idle.fbx", "cuadros": [1, 419, 4], "fps": 7.5},
+	"correr": {"fbx": "Running.fbx", "cuadros": [1, 20, 1], "fps": 30},
+	"sigilo": {"fbx": "Sneaking_Forward.fbx", "cuadros": [1, 51, 1], "fps": 30},
+	"trastabillar": {"fbx": "Sneaking_Forward.fbx", "cuadros": [1, 51, 3], "fps": 10, "bucle": false},
+	"agachado_rama": {"fbx": "Male_Crouch_Pose.fbx", "cuadros": [1], "bucle": false},
+	"mirar_abajo": {"fbx": "Male_Crouch_Pose.fbx", "cuadros": [1], "bucle": false},
+	"bajar_rama": {"fbx": "Male_Crouch_Pose.fbx", "cuadros": [1], "bucle": false},
+	"salto_quieto": {"fbx": "Jump.fbx", "cuadros": [3, 6, 9, 11, 14, 19], "fps": 10, "bucle": false, "ancla": "pies"},
+	"salto_corriendo": {"fbx": "Jump.fbx", "cuadros": [3, 6, 9, 11, 14, 19], "fps": 10, "bucle": false, "ancla": "pies"},
+	"aterrizar_fuerte": {"fbx": "Jump.fbx", "cuadros": [17, 19, 21, 23, 25, 27], "fps": 9, "bucle": false},
+	"caer": {"fbx": "Standing_Death_Backward_01.fbx", "cuadros": [1, 94, 2], "fps": 15, "bucle": false},
+	"colgado": {"fbx": "Hanging_Idle.fbx", "cuadros": [1, 71, 2], "fps": 15, "ancla": "manos"},
+	"agarrarse": {"fbx": "Hanging_Idle.fbx", "cuadros": [1, 3, 5, 7], "fps": 10, "bucle": false, "ancla": "manos"},
+	"subir": {"fbx": "Braced_Hang_To_Crouch.fbx", "cuadros": [1, 35, 1], "fps": 30, "bucle": false, "ancla": "manos"},
+	"subir_rama": {"fbx": "Braced_Hang_To_Crouch.fbx", "cuadros": [1, 35, 1], "fps": 30, "bucle": false, "ancla": "manos"}
+}

@@ -68,6 +68,7 @@ func _process(delta: float) -> void:
 
 
 # ---------- linterna ----------
+const LARGO_HAZ := 460.0
 func _linterna() -> void:
 	var m := CanvasItemMaterial.new()
 	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
@@ -102,14 +103,15 @@ func _alumbrar(_delta: float) -> void:
 	_mancha.visible = prendida
 	if not prendida:
 		return
+	# la luz sale de la linterna y va hacia adelante, casi horizontal (parado o agachado)
 	var punta := _punta(cfg)
-	var hacia := to_local(alumbra_a)
-	var eje := (hacia - punta).normalized()
-	var lado := Vector2(-eje.y, eje.x) * punta.distance_to(hacia) * 0.3
+	var eje := Vector2(animado.mirando, 0.08).normalized()
+	var hacia := punta + eje * LARGO_HAZ
+	var lado := Vector2(-eje.y, eje.x) * LARGO_HAZ * 0.22
 	var tiembla := 0.92 + 0.08 * sin(_t * 23.0) * sin(_t * 7.0)
 	_haz.polygon = PackedVector2Array([punta, hacia + lado, hacia - lado])
 	_haz.vertex_colors = PackedColorArray([Color(1, 0.96, 0.85, 0.5 * tiembla), Color(1, 0.96, 0.85, 0.0), Color(1, 0.96, 0.85, 0.0)])
-	_mancha.position = hacia
+	_mancha.position = punta + eje * LARGO_HAZ * 0.55
 
 
 ## La punta de la linterna en esta pose (medida en el dibujo, guardada en anim.json).
