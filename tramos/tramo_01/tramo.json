@@ -1,0 +1,24 @@
+{
+	"nombre": "El borde del monte",
+	"largo": 8000,
+	"tono_inicio": 0.0,
+	"tono_fin": 0.12,
+	"inicio": [220, 860],
+	"capas": {
+		"fondo_lejano": { "archivo": "fondo_lejano.svg", "paralaje": 0.15, "escala": 0.5 },
+		"fondo_medio": { "archivo": "fondo_medio.svg", "paralaje": 0.5, "escala": 0.75 },
+		"carril": { "archivo": "carril.svg" },
+		"primer_plano": { "archivo": "primer_plano.svg", "paralaje": 1.4, "escala": 0.4 }
+	},
+	"niebla": { "lejana": 0.35, "cercana": 0.22 },
+	"puntos_control": [[220, 860], [2600, 860], [5000, 860]],
+	"objetos": [
+		{ "tipo": "vela", "x": 4700, "y": 0 }
+	],
+	"eventos": [
+		{ "silueta": "urutau", "disparo_x": 900, "modo": "aparecer", "pos": [1560, 360], "escala": 1.6, "duracion": 6, "sonido": "urutau.ogg" },
+		{ "silueta": "persona", "disparo_x": 2900, "modo": "cruzar", "pos": [0, 690], "escala": 1.0, "duracion": 9, "direccion": -1 },
+		{ "silueta": "serpiente", "disparo_x": 4100, "modo": "cruzar", "pos": [0, 1000], "escala": 1.3, "duracion": 7, "direccion": 1 },
+		{ "silueta": "jasy_jatere", "disparo_x": 6300, "modo": "aparecer", "pos": [1450, 640], "escala": 1.1, "duracion": 3.5 }
+	]
+}
