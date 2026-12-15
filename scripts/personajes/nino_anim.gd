@@ -1,0 +1,56 @@
+class_name NinoAnim
+extends RefCounted
+## Elige la animación del niño según lo que está haciendo, y le da una estela
+## suave (bordes desenfocados en la dirección del movimiento) cuando se mueve rápido.
+
+const ESTELA := 0.011            # cuánto se estira el desenfoque por px/s de velocidad
+
+var nino: Nino
+var _salto := "salto_quieto"
+var _aire := false
+var _aterriza := 0.0
+
+
+func _init(n: Nino) -> void:
+	nino = n
+
+
+func elegir(delta: float) -> void:
+	var a := nino.animado
+	a.mirando = nino.mirando
+	var vx := absf(nino.velocity.x)
+	if not nino.is_on_floor():
+		if not _aire:
+			_aire = true
+			_salto = "salto_corriendo" if vx > 150.0 else "salto_quieto"
+		var vy := nino.velocity.y
+		a.poner(_salto, 1 if vy < -250.0 else (2 if vy < -80.0 else (3 if vy < 200.0 else 4)))
+		return
+	if _aire:
+		_aire = false
+		_aterriza = 0.12
+	if nino.golpe > 0.0:                                   # cayó de alto: se agacha y se levanta
+		var n := a.cantidad("aterrizar_fuerte")
+		a.poner("aterrizar_fuerte", mini(n - 1, int((0.7 - nino.golpe) / 0.7 * n)))
+	elif nino.lento > Nino.TRASTABILLA - 0.6 and vx > 30.0:  # primeros pasos torpes
+		var n := a.cantidad("trastabillar")
+		a.poner("trastabillar", mini(n - 1, int((Nino.TRASTABILLA - nino.lento) / 0.6 * n)))
+	elif _aterriza > 0.0:
+		_aterriza -= delta
+		a.poner(_salto, 5)
+	elif vx < 15.0:
+		if nino.en_rama:
+			a.poner("mirar_abajo" if Input.is_action_pressed("bajar") else "agachado_rama", 0)
+		else:
+			a.poner("agachado_rama" if nino.sigilo() else "quieto", 0)
+	elif nino.sigilo() or nino.en_rama:
+		a.poner("sigilo", -1, clampf(vx / Nino.SIGILO, 0.5, 1.3))
+	else:
+		a.poner("correr", -1, clampf(vx / Nino.CORRER, 0.55, 1.1))
+
+
+## Bordes desenfocados en la dirección del movimiento (más al correr, saltar o caer).
+func estela() -> void:
+	var v := nino.velocity * ESTELA if nino.activo and not nino.trepando else Vector2.ZERO
+	var m := nino.animado.material as ShaderMaterial
+	m.set_shader_parameter("estela", v / maxf(0.01, absf(nino.animado.scale.y)))

@@ -4,7 +4,6 @@ extends Node2D
 ## decorado del camino y la capa del frente. Cambiar el JSON cambia el mundo.
 ## Lo de atrás toma los colores de la hora (Paleta); camino y frente, siempre negros.
 
-const SHADER_SILUETA := preload("res://shaders/silueta.gdshader")
 const SHADER_FONDO := preload("res://shaders/fondo_hora.gdshader")
 const SHADER_NIEBLA := preload("res://shaders/niebla.gdshader")
 
@@ -13,6 +12,7 @@ var largo := 8000.0
 var terreno: Terreno
 var lejana: BaseLejana        # base 2: suelo lejano donde caminan los animales de fondo
 var luna: Luna
+var aguas: Array[Agua] = []
 var hora := 0.0
 var _fondos: Array[ShaderMaterial] = []
 var _arboles: Array[ShaderMaterial] = []
@@ -28,7 +28,14 @@ func cargar(ruta_json: String) -> void:
 	terreno = Terreno.new()
 	add_child(terreno)
 	terreno.armar(datos.get("terreno", ""), datos.get("pasto", {}), largo)
-	_frente(datos.get("frente", {}))
+	for a in datos.get("aguas", []):
+		var agua := Agua.new()
+		add_child(agua)
+		agua.armar(a)
+		aguas.append(agua)
+	var f := Frente.new()
+	add_child(f)
+	f.armar(datos.get("frente", {}))
 
 
 ## El decorado se apoya en el suelo, así que va después de que exista la física.
@@ -39,11 +46,23 @@ func decorar() -> void:
 			continue
 		var alto := float(d.get("alto", 80))
 		var viento := float(d.get("viento", 5.0 if "/plantas/" in String(d["pieza"]) else 0.0))
-		var s := _silueta(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
+		var s := Silueta.crear(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
 		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.06)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = 3
 		add_child(s)
+	for a in datos.get("arboles", []):
+		var arbol := Arbol.new()
+		add_child(arbol)
+		var y := float(a["y"]) if a.has("y") else terreno.altura_en(float(a["x"]))
+		arbol.armar(a, y)
+
+
+func agua_en(x: float) -> Agua:
+	for a in aguas:
+		if a.contiene(x):
+			return a
+	return null
 
 
 func _capa(c: Dictionary) -> void:
@@ -71,11 +90,15 @@ func _capa(c: Dictionary) -> void:
 			p.scroll_scale = Vector2(float(c.get("paralaje", 0.5)), 0.0)
 			var tex: Texture2D = Carga.textura(c["archivo"])
 			for i in int(c.get("repetir", 1)):
-				var s := _silueta(c["archivo"], tex.get_height(), Color(c.get("color", "#777777")), float(c.get("desenfoque", 0)))
+				var s := Silueta.crear(c["archivo"], tex.get_height(), Color(c.get("color", "#777777")), float(c.get("desenfoque", 0)))
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
+				var m: ShaderMaterial = s.material
+				m.set_shader_parameter("viento", float(c.get("viento", 5.0)))
+				m.set_shader_parameter("copa", 0.5)
+				m.set_shader_parameter("ondas_x", float(c.get("ondas", 7.0)))
 				p.add_child(s)
-				_arboles.append(s.material)
+				_arboles.append(m)
 			if c.has("base"):
 				lejana = BaseLejana.new()
 				p.add_child(lejana)
@@ -97,41 +120,6 @@ func _capa(c: Dictionary) -> void:
 			_nieblas.append(m)
 
 
-func _frente(f: Dictionary) -> void:
-	if f.is_empty():
-		return
-	var p := Parallax2D.new()
-	p.scroll_scale = Vector2(float(f.get("paralaje", 1.4)), 1.0)
-	p.z_index = 20
-	add_child(p)
-	for d in f.get("piezas", []):
-		var alto := float(d.get("alto", 500))
-		var s := _silueta(d["pieza"], alto, Color.BLACK, float(d.get("desenfoque", 6)), float(d.get("viento", 12)), float(d["x"]))
-		var arriba: bool = d.get("desde", "abajo") == "arriba"
-		(s.material as ShaderMaterial).set_shader_parameter("ancla_arriba", arriba)
-		s.position = Vector2(float(d["x"]), -60.0 if arriba else 1330.0)
-		s.offset = Vector2(-s.texture.get_width() / 2.0, 0.0 if arriba else -s.texture.get_height())
-		p.add_child(s)
-
-
-## Sprite que dibuja una imagen como silueta de un color, escalado a una altura.
-## viento: cuánto se mece la punta, en píxeles de pantalla (0 = quieto).
-func _silueta(ruta: String, alto: float, color: Color, desenfoque: float, viento := 0.0, fase := 0.0) -> Sprite2D:
-	var s := Sprite2D.new()
-	s.texture = Carga.textura(ruta)
-	s.centered = false
-	if s.texture:
-		s.scale = Vector2.ONE * alto / s.texture.get_height()
-	var m := ShaderMaterial.new()
-	m.shader = SHADER_SILUETA
-	m.set_shader_parameter("color", color)
-	m.set_shader_parameter("desenfoque", desenfoque / maxf(0.01, s.scale.x))
-	m.set_shader_parameter("viento", viento / maxf(0.01, s.scale.x))
-	m.set_shader_parameter("fase", fase * 0.013)
-	s.material = m
-	return s
-
-
 ## Se llama cada cuadro con la posición del niño y de la cámara.
 func actualizar(x_nino: float, camara_x: float) -> void:
 	hora = _hora_en(x_nino)
@@ -149,6 +137,8 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 		lejana.pintar(col["base"])
 	if luna:
 		luna.mostrar(col["luna"])
+	for a in aguas:
+		a.pintar(col["niebla"])
 
 
 ## "hora" en el JSON: puntos [x, hora]; entre ellos la luz cambia de a poco.
@@ -163,9 +153,3 @@ func _hora_en(x: float) -> float:
 			return lerpf(float(a[1]), float(b[1]), smoothstep(float(a[0]), float(b[0]), x))
 	return float(puntos[puntos.size() - 1][1])
 
-
-func en_sigilo(x: float) -> bool:
-	for z in datos.get("zonas_sigilo", []):
-		if x >= float(z[0]) and x <= float(z[1]):
-			return true
-	return false

@@ -1,0 +1,145 @@
+class_name Manada
+extends Node2D
+## Una manada (pecaríes) que llega a tomar agua y vigila. Si el niño hace ruido cerca,
+## lo persiguen; si lo alcanzan, avisa con "atrapo". Cuánto se acercan depende del ruido:
+##   corriendo ........ te oyen de lejos (900 px por cada unidad de ruido)
+##   sigilo ........... hasta 3 cuerpos de pecarí
+##   quieto ........... solo si te pasan al lado
+## Desde una rama, arriba de ellos, solo te notan con mucho ruido (un chapuzón).
+## Después de un rato tomando agua se van caminando hacia la izquierda (pasan por debajo).
+## cfg: {cantidad, crias, desde_x, bebedero: [x0, x1], se_van_tras: [min, max] segundos}
+
+signal atrapo(captores: Array)
+
+const ARRIBA := 140.0           # el niño más alto que esto sobre ellos: no lo alcanzan
+
+var nino: Nino
+var miembros: Array[Pecari] = []
+var cfg := {}
+var _alarma := -1.0
+var _t := 0.0
+var _arriba := 0.0
+var _se_van := INF            # cuándo se van (desde que llegan)
+var _terreno: Terreno
+var _agua: Agua
+
+
+func iniciar(datos: Dictionary, n: Nino, t: Terreno, a: Agua) -> void:
+	cfg = datos
+	nino = n
+	_terreno = t
+	_agua = a
+	var adultos: Array[Pecari] = []
+	for i in int(cfg.get("cantidad", 6)):
+		adultos.append(_nuevo(null, i))
+	for j in int(cfg.get("crias", 2)):
+		_nuevo(adultos[(j * 3) % adultos.size()], j)
+	adultos[mini(2, adultos.size() - 1)].sigue = false   # al menos uno nunca persigue
+
+
+func _nuevo(madre: Pecari, i: int) -> Pecari:
+	var p := Pecari.new()
+	add_child(p)
+	p.iniciar(madre != null, madre, _terreno, _agua)
+	var beb: Array = cfg.get("bebedero", [0, 0])
+	p.global_position = Vector2(float(cfg.get("desde_x", 0)) + i * 70.0 + randf_range(0, 40), float(beb[0]) * 0)
+	p.bebe_x = randf_range(float(beb[0]), float(beb[1]))
+	p.meta_x = p.bebe_x
+	miembros.append(p)
+	return p
+
+
+func _physics_process(delta: float) -> void:
+	_t += delta
+	if not nino.activo:
+		return
+	_irse()
+	if _alarma < 0.0:
+		if _lo_notan():
+			_alarma = _t
+		return
+	var arriba := _niño_arriba()
+	_arriba = _arriba + delta if arriba else 0.0
+	var captores := []
+	for p in miembros:
+		if p.es_cria() or _t < _alarma + p.reaccion:
+			continue
+		if not p.sigue:
+			p.estado = Pecari.Estado.ALERTA
+		elif arriba:
+			p.estado = Pecari.Estado.ESPERA        # se quedan abajo gruñendo
+		else:
+			p.perseguir(nino.global_position.x, delta)
+			if absf(p.global_position.x - nino.global_position.x) < 55.0:
+				captores.append(p)
+	if not captores.is_empty():
+		atrapo.emit(miembros.filter(func(p): return not p.es_cria()))
+	elif _arriba > 4.0 or _lejos() > 1800.0:
+		calmar()
+
+
+## Cuando todos tomaron agua un rato, se van por la izquierda; se borran fuera de la pantalla.
+func _irse() -> void:
+	if _se_van == INF and miembros.any(func(p): return p.estado == Pecari.Estado.BEBE):
+		var r: Array = cfg.get("se_van_tras", [14, 20])
+		_se_van = _t + randf_range(float(r[0]), float(r[1]))
+	if _t < _se_van or _alarma >= 0.0:
+		return
+	for p in miembros.duplicate():
+		if p.estado in [Pecari.Estado.BEBE, Pecari.Estado.LLEGA] and not p.es_cria():
+			p.estado = Pecari.Estado.SE_VA
+			p.meta_x = p.global_position.x - 4000.0
+		if p.global_position.x < nino.global_position.x - 2600.0:
+			miembros.erase(p)
+			p.queue_free()
+
+
+func _lo_notan() -> bool:
+	var r := nino.ruido()
+	var x := nino.global_position.x
+	for p in miembros:
+		if p.es_cria():
+			continue
+		var d := absf(p.global_position.x - x)
+		if _niño_arriba() and r < 2.5:
+			continue
+		var radio := 900.0 * r if r >= 0.9 else (3.0 * Pecari.CUERPO * p.tam if r > 0.0 else 1.1 * Pecari.CUERPO * p.tam)
+		if d < radio:
+			return true
+	return false
+
+
+func _niño_arriba() -> bool:
+	var y := 0.0
+	for p in miembros:
+		y = maxf(y, p.global_position.y)
+	return nino.global_position.y < y - ARRIBA
+
+
+func _lejos() -> float:
+	var d := INF
+	for p in miembros:
+		d = minf(d, absf(p.global_position.x - nino.global_position.x))
+	return d
+
+
+## Después de atraparlo: cada uno vuelve a su lugar para tomar agua.
+func reiniciar() -> void:
+	calmar()
+	_se_van = INF
+	for p in miembros:
+		if not p.es_cria():
+			p.global_position.x = p.bebe_x
+	for p in miembros:
+		if p.es_cria():
+			p.global_position.x = p.madre.bebe_x - 30.0
+
+
+## Vuelven a tomar agua como si nada.
+func calmar() -> void:
+	_alarma = -1.0
+	_arriba = 0.0
+	for p in miembros:
+		p.estado = Pecari.Estado.LLEGA
+		p.meta_x = p.bebe_x
+		p.animado.position.x = 0.0

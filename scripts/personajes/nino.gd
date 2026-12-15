@@ -1,41 +1,49 @@
 class_name Nino
 extends CharacterBody2D
-## El niño: movimiento, saltos y elección de animación.
-## Trepar y bajar bordes están en NinoTrepar. Las animaciones salen de
-## personajes/nino/animaciones/ (una carpeta por movimiento).
+## El niño: movimiento, salto corto y caídas. Las animaciones las elige NinoAnim;
+## trepar bordes, NinoTrepar; colgarse de ramas, NinoRamas.
+## Acciones: izquierda/derecha (correr), sigilo, saltar, bajar, tocar, apuntar.
 
 signal murio
+signal arranco(pos: Vector2)                    # empezó a correr: levanta hojitas
+signal aterrizo(pos: Vector2, fuerza: float)    # tocó el suelo: 0 suave, 1 medio
+signal piso_agua(pos: Vector2, fuerte: bool)    # cada paso dentro del agua
 
-const CAMINAR := 210.0
-const CORRER := 420.0
-const SIGILO := 105.0
-const TIEMPO_A_CORRER := 0.55   # segundos apretando para pasar de caminar a correr
-const ACELERACION := 2200.0
-const FRENADO := 3000.0
-const CONTROL_AIRE := 1300.0
-const SALTO := -960.0
-const GRAVEDAD := 2700.0
-const CAIDA_MAX := 1700.0
-const TIEMPO_COYOTE := 0.1
-const TIEMPO_BUFFER := 0.12
+const CORRER := 330.0
+const SIGILO := 110.0
+const EN_AGUA := 0.6             # el agua frena
+const ACELERACION := 1500.0      # suave, sin arranques bruscos
+const FRENADO := 1900.0
+const CONTROL_AIRE := 900.0
+const GRAVEDAD := 2160.0         # 20 % menos que la real: todo más liviano
+const SALTO := -360.0            # salto corto: ~20 % de su altura; lo más alto se trepa
+const CAIDA_MAX := 1400.0
+const CAIDA_MEDIA := 180.0       # desde acá aterriza fuerte y trastabilla
+const CAIDA_ALTA := 420.0        # desde acá el monte lo devuelve
+const TRASTABILLA := 1.3         # s con el arranque lento después de caer fuerte
 const LIMITE_CAIDA := 1700.0
-const HUNDIR := 12.0            # los pies quedan dentro del pasto
+const HUNDIR := 12.0             # los pies quedan dentro del pasto
+const CAPA_SUELO := 1
+const CAPA_RAMAS := 2
 
 var mirando := 1.0
 var activo := true
-var en_sigilo := false
-var trepando := false
+var guion := 0.0                 # dirección forzada (escenas sin control, como la entrada)
+var trepando := false            # NinoTrepar o NinoRamas tienen el control
+var en_agua := false
+var en_rama := false             # parado sobre una rama (se mueve agachado)
 var objeto_en_mano: Node2D = null
 var animado: Animado
+var golpe := 0.0                 # > 0: aterrizó fuerte (NinoAnim lo muestra)
+var lento := 0.0                 # > 0: trastabilla, arranca despacio
+var ruido_extra := 0.0           # un chapuzón se oye de lejos
 
-var _apretado := 0.0
-var _coyote := 0.0
-var _buffer := 0.0
-var _corto := true
-var _salto_anim := "salto_quieto"
-var _aterrizaje := 0.0
+var _alto_max := 0.0
 var _en_aire := false
+var _paso := 0.0
+var _anim: NinoAnim
 var _trepar: NinoTrepar
+var _ramas: NinoRamas
 
 
 func _ready() -> void:
@@ -46,88 +54,121 @@ func _ready() -> void:
 	col.shape = forma
 	col.position = Vector2(0, -64)
 	add_child(col)
+	collision_mask = CAPA_SUELO | CAPA_RAMAS
 	floor_snap_length = 14.0
 	floor_max_angle = deg_to_rad(50)
 	animado = Animado.new()
 	animado.cargar("res://personajes/nino/animaciones")
 	animado.position.y = HUNDIR
 	add_child(animado)
+	_anim = NinoAnim.new(self)
 	_trepar = NinoTrepar.new()
-	add_child(_trepar)
-	_trepar.iniciar(self)
+	_ramas = NinoRamas.new()
+	for m in [_trepar, _ramas]:
+		add_child(m)
+		m.iniciar(self)
+
+
+func eje() -> float:
+	if guion != 0.0:
+		return guion
+	return Input.get_axis("izquierda", "derecha") if activo else 0.0
+
+
+func sigilo() -> bool:
+	return activo and Input.is_action_pressed("sigilo")
 
 
 func _physics_process(delta: float) -> void:
+	golpe = maxf(0.0, golpe - delta)
+	lento = maxf(0.0, lento - delta)
+	ruido_extra = maxf(0.0, ruido_extra - delta * 2.0)
 	if trepando:
 		return
-	var eje := Input.get_axis("izquierda", "derecha") if activo else 0.0
-	_apretado = _apretado + delta if absf(eje) > 0.1 else 0.0
-	if absf(eje) > 0.1:
-		mirando = signf(eje)
-
-	if is_on_floor():
-		_coyote = TIEMPO_COYOTE
-	else:
-		_coyote -= delta
+	var e := eje() if golpe <= 0.0 else 0.0
+	if absf(e) > 0.1:
+		mirando = signf(e)
+	if not is_on_floor():
 		velocity.y = minf(velocity.y + GRAVEDAD * delta, CAIDA_MAX)
-
-	_buffer = TIEMPO_BUFFER if activo and Input.is_action_just_pressed("saltar") else _buffer - delta
-	if _buffer > 0.0 and _coyote > 0.0:
-		_saltar()
-	if not _corto and not Input.is_action_pressed("saltar") and velocity.y < 0.0:
-		velocity.y *= 0.5
-		_corto = true
-
-	var tope := SIGILO if en_sigilo else (CORRER if _apretado > TIEMPO_A_CORRER else CAMINAR)
+	if activo and Input.is_action_just_pressed("saltar") and golpe <= 0.0:
+		if not (_trepar.subir(mirando) or _ramas.agarrar()) and is_on_floor():
+			velocity.y = SALTO
+	if activo and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
+		_ramas.soltarse()
+	var tope := SIGILO if sigilo() or en_rama else CORRER
+	if en_agua:
+		tope *= EN_AGUA
+	if lento > 0.0:
+		tope *= lerpf(1.0, 0.45, lento / TRASTABILLA)
 	var acel := ACELERACION if is_on_floor() else CONTROL_AIRE
-	if absf(eje) < 0.1 and is_on_floor():
+	if absf(e) < 0.1 and is_on_floor():
 		acel = FRENADO
-	velocity.x = move_toward(velocity.x, eje * tope, acel * delta)
-
+	var antes := absf(velocity.x)
+	velocity.x = move_toward(velocity.x, e * tope, acel * delta)
+	if antes < 40.0 and absf(velocity.x) >= 40.0 and is_on_floor() and not sigilo():
+		arranco.emit(global_position)
 	move_and_slide()
-	if activo and _trepar.intentar(eje):
-		return
+	en_rama = false
+	for i in get_slide_collision_count():
+		var c := get_slide_collision(i).get_collider()
+		en_rama = en_rama or (c is Node and c.is_in_group("ramas"))
+	_caidas()
+	_pasos_en_agua(delta)
 	if global_position.y > LIMITE_CAIDA and activo:
 		morir()
 
 
-func _saltar() -> void:
-	velocity.y = SALTO
-	_buffer = 0.0
-	_coyote = 0.0
-	_corto = false
-	_salto_anim = "salto_corriendo" if absf(velocity.x) > 300.0 else "salto_quieto"
+## Mide desde dónde cae: suave, fuerte (trastabilla) o demasiado alto (lo devuelve).
+func _caidas() -> void:
+	if not is_on_floor():
+		if not _en_aire:
+			_en_aire = true
+			_alto_max = global_position.y
+		_alto_max = minf(_alto_max, global_position.y)
+		return
+	if not _en_aire:
+		return
+	_en_aire = false
+	var caida := global_position.y - _alto_max
+	if caida > CAIDA_ALTA:
+		morir()
+	elif caida > CAIDA_MEDIA:
+		golpe = 0.7
+		lento = TRASTABILLA
+		aterrizo.emit(global_position, 1.0)
+	else:
+		aterrizo.emit(global_position, 0.0)
+	if en_agua and caida > 60.0:
+		ruido_extra = 3.0
+		piso_agua.emit(global_position, true)
+
+
+func _pasos_en_agua(delta: float) -> void:
+	if not en_agua or absf(velocity.x) < 30.0 or not is_on_floor():
+		return
+	_paso += delta
+	var cada := 0.42 if sigilo() else 0.22
+	if _paso > cada:
+		_paso = 0.0
+		piso_agua.emit(global_position, not sigilo())
+
+
+## Cuánto ruido hace: los animales lo oyen desde más lejos cuanto más ruido.
+func ruido() -> float:
+	var r := 0.0
+	if absf(velocity.x) > 30.0:
+		r = 0.35 if sigilo() else 1.0
+		if en_agua and not sigilo():
+			r = 1.4
+	return maxf(r, ruido_extra)
 
 
 func _process(delta: float) -> void:
-	if not trepando:
-		_animar(delta)
+	if not trepando and (activo or guion != 0.0):
+		_anim.elegir(delta)
+	_anim.estela()
 	if objeto_en_mano:
 		objeto_en_mano.global_position = global_position + Vector2(26 * mirando, -70)
-
-
-func _animar(delta: float) -> void:
-	animado.mirando = mirando
-	var vx := absf(velocity.x)
-	if not is_on_floor():
-		_en_aire = true
-		var c := 1 if velocity.y < -500.0 else (2 if velocity.y < -150.0 else (3 if velocity.y < 250.0 else 4))
-		animado.poner(_salto_anim, c)
-		return
-	if _en_aire:
-		_en_aire = false
-		_aterrizaje = 0.12
-	if _aterrizaje > 0.0:
-		_aterrizaje -= delta
-		animado.poner(_salto_anim, 5)
-	elif vx < 15.0:
-		animado.poner("quieto", 0)
-	elif en_sigilo:
-		animado.poner("sigilo", -1, vx / SIGILO)
-	elif vx > (CAMINAR + CORRER) / 2.0:
-		animado.poner("correr", -1, vx / CORRER)
-	else:
-		animado.poner("caminar", -1, vx / CAMINAR)
 
 
 func morir() -> void:
@@ -137,8 +178,18 @@ func morir() -> void:
 	murio.emit()
 
 
+## Lo alcanzaron: cae al suelo (si corría) o se queda parado; los captores hacen el resto.
+func atrapado(cae: bool) -> void:
+	activo = false
+	velocity = Vector2.ZERO
+	animado.poner("caer" if cae else "quieto", -1 if cae else 0)
+
+
 func reaparecer(pos: Vector2) -> void:
 	global_position = pos
 	velocity = Vector2.ZERO
 	trepando = false
+	golpe = 0.0
+	lento = 0.0
+	_en_aire = false
 	activo = true

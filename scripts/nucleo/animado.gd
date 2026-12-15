@@ -8,9 +8,19 @@ const SHADER := preload("res://shaders/silueta.gdshader")
 
 var datos := {}        # animación -> anim.json
 var mirando := 1.0
+var tam := 1.0         # para que animales iguales tengan distinto tamaño
+
+
+static var _cache := {}       # carpeta -> [SpriteFrames, datos]: varios animales iguales comparten cuadros
 
 
 func cargar(carpeta: String, color := Color.BLACK, desenfoque := 0.0) -> void:
+	if _cache.has(carpeta):
+		sprite_frames = _cache[carpeta][0]
+		datos = _cache[carpeta][1]
+		centered = false
+		_material(color, desenfoque)
+		return
 	sprite_frames = SpriteFrames.new()
 	sprite_frames.remove_animation("default")
 	centered = false
@@ -27,6 +37,11 @@ func cargar(carpeta: String, color := Color.BLACK, desenfoque := 0.0) -> void:
 		for i in cuadros.size():
 			sprite_frames.add_frame(nombre, load(cuadros[i]), float(duraciones[i]) if i < duraciones.size() else 1.0)
 		datos[nombre] = cfg
+	_cache[carpeta] = [sprite_frames, datos]
+	_material(color, desenfoque)
+
+
+func _material(color: Color, desenfoque: float) -> void:
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
 	m.set_shader_parameter("color", color)
@@ -53,7 +68,7 @@ func poner(nombre: String, cuadro := -1, velocidad := 1.0) -> void:
 		var a: Array = cfg.get("ancla", [0, 0])
 		offset = -Vector2(a[0], a[1])
 	var esc := float(datos[nombre].get("escala", 1.0))
-	scale = Vector2(esc * mirando, esc)
+	scale = Vector2(esc * mirando, esc) * tam
 	speed_scale = velocidad
 	if cuadro >= 0:
 		stop()

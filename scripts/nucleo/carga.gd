@@ -15,6 +15,8 @@ static func texto(ruta: String) -> String:
 
 
 static func json(ruta: String) -> Dictionary:
+	if not FileAccess.file_exists(ruta):
+		return {}
 	var d = JSON.parse_string(texto(ruta))
 	return d if d is Dictionary else {}
 

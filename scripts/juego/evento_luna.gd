@@ -26,10 +26,10 @@ func iniciar(datos: Dictionary, esc: Escena) -> void:
 	var punta: Array = Carga.json(String(cfg.get("arbol", "res://vegetacion/frente/arbol_seco.png")).get_basename() + ".json").get("punta", [0, 0])
 	arbol.centered = false
 	arbol.offset = -Vector2(punta[0], punta[1])
-	arbol.material = _silueta(float(cfg.get("desenfoque", 3.0)))
+	arbol.material = _silueta(float(cfg.get("desenfoque", 5.0)))   # del frente: desenfocado, no es un obstáculo
 	add_child(arbol)
 	animado = Animado.new()
-	animado.cargar("res://animales/" + String(cfg.get("animal", "urutau")), Color.BLACK, 2.0)
+	animado.cargar("res://animales/" + String(cfg.get("animal", "urutau")), Color.BLACK, 3.5)
 	add_child(animado)
 	animado.poner(String(cfg.get("quieto", "posado")))
 

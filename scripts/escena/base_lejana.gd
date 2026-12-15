@@ -25,6 +25,8 @@ func armar(cfg: Dictionary, ancho: float, pasto_cfg: Dictionary) -> void:
 	_mat_matas = ShaderMaterial.new()
 	_mat_matas.shader = SHADER_SILUETA
 	_mat_matas.set_shader_parameter("desenfoque", 1.5)
+	_mat_matas.set_shader_parameter("viento", 4.0)           # las matas lejanas también se mecen
+	_mat_matas.set_shader_parameter("ondas_x", 1.0)
 	_matas(cfg.get("matas", {}), ancho)
 	animales = Node2D.new()
 	add_child(animales)

@@ -1,0 +1,138 @@
+class_name Apertura
+extends Node
+## La apertura: la escena está quieta, el niño entra corriendo y se frena jadeando.
+## Al rato aparecen los hombres por la izquierda; uno llama y salen a buscarlo.
+## - Si corrés a tiempo, los dejás atrás: se frenan y buscan.
+## - Si te quedás quieto (o vas hacia ellos), te rodean de pie.
+## - Si corrés pero ya los tenés encima, tropezás y te rodean en el suelo.
+## cfg: {entrada_x, parada_x, aparecen_tras, retirada_x, personas: [nombres]}
+
+signal atrapo(captores: Array, cae: bool)
+
+const VELOCIDAD := 300.0      # un poco menos que el niño corriendo: se puede escapar
+const CERCA_CORRIENDO := 120.0
+const CERCA_QUIETO := 170.0
+
+var cfg := {}
+var nino: Nino
+var mundo: Node2D
+var terreno: Terreno
+var personas: Array[Persona] = []
+var _t := 0.0
+var _fase := "entra"
+var _parado := 0.0
+var _buscando := 0.0         # cuánto llevan buscando sin verlo
+
+
+## Para probar otras partes del mundo sin pasar por la apertura.
+func saltear() -> void:
+	_fase = "fin"
+	nino.guion = 0.0
+	nino.activo = true
+
+
+func activa() -> bool:
+	return _fase != "fin"
+
+
+func retirada() -> float:
+	return float(cfg.get("retirada_x", 2500))
+
+
+func iniciar(datos: Dictionary, n: Nino, m: Node2D, t: Terreno) -> void:
+	cfg = datos
+	nino = n
+	mundo = m
+	terreno = t
+	comenzar()
+
+
+func comenzar() -> void:
+	for p in personas:
+		p.queue_free()
+	personas.clear()
+	_t = 0.0
+	_buscando = 0.0
+	_fase = "entra"
+	nino.reaparecer(Vector2(float(cfg.get("entrada_x", 300)) - 500.0, nino.global_position.y))
+	nino.activo = false
+	nino.guion = 1.0
+
+
+func _physics_process(delta: float) -> void:
+	_t += delta
+	match _fase:
+		"entra":
+			if nino.global_position.x >= float(cfg.get("parada_x", 700)):
+				nino.guion = 0.0
+				nino.activo = true
+				_fase = "espera"
+				_parado = _t
+		"espera":
+			if _t - _parado > float(cfg.get("aparecen_tras", 2.5)):
+				_aparecen()
+				_fase = "buscan"
+		"buscan":
+			_buscar(delta)
+
+
+func _aparecen() -> void:
+	var cam := mundo.get_viewport().get_camera_2d()
+	var borde := cam.get_screen_center_position().x - mundo.get_viewport_rect().size.x / 2.0 - 160.0
+	var i := 0
+	for n in cfg.get("personas", ["hombre_machete", "hombre_linterna", "hombre_viejo"]):
+		var p := Persona.new()
+		mundo.add_child(p)
+		p.iniciar(n)
+		p.global_position = Vector2(borde - i * 110.0, nino.global_position.y)
+		p.set_meta("t0", _t + i * 0.7)
+		personas.append(p)
+		i += 1
+
+
+func _buscar(delta: float) -> void:
+	var x := nino.global_position.x
+	var cerca := INF
+	if x > retirada() or (not personas.is_empty() and x - personas[0].global_position.x > 1500.0):
+		_buscando += delta
+		if _buscando > 4.0:   # lo perdieron: se van
+			for p in personas:
+				p.queue_free()
+			personas.clear()
+			_fase = "fin"
+			return
+	for p in personas:
+		var e := _t - float(p.get_meta("t0"))
+		if e < 0.0:
+			continue
+		var y := terreno.altura_en(p.global_position.x, p.global_position.y - 150.0)
+		if not is_nan(y):
+			p.global_position.y = y
+		if _buscando > 0.0:
+			p.pose({"hombre_machete": "buscar", "hombre_viejo": "senalar"}.get(p.nombre, "quieto"))
+			continue
+		if e < 0.8:
+			p.ir(p.global_position.x + 60.0, 70.0, "caminar")
+		elif e < 1.3 and p.nombre == "hombre_machete":
+			p.pose("llamar")
+		else:
+			p.ir(x - 40.0, VELOCIDAD, "correr")
+		cerca = minf(cerca, absf(x - p.global_position.x))
+	var corre := absf(nino.velocity.x) > 200.0
+	if (corre and cerca < CERCA_CORRIENDO) or (not corre and cerca < CERCA_QUIETO):
+		_fase = "atrapado"
+		_poses(corre)
+		atrapo.emit(personas.duplicate(), corre)
+
+
+## Cómo quedan al rodearlo: si cayó, se agachan; si está de pie, se inclinan.
+func _poses(cae: bool) -> void:
+	for p in personas:
+		match p.nombre:
+			"hombre_machete":
+				p.poses_rodeo = [[0.4, "inclinarse"], [1.0, "cuclillas"]] if cae else [[0.6, "inclinarse"]]
+			"hombre_linterna":
+				p.poses_rodeo = [[0.5, "agachado"]] if cae else []
+				p.alumbra_a = nino.global_position + (Vector2(20, -10) if cae else Vector2(0, -80))
+			"hombre_viejo":
+				p.poses_rodeo = [[0.5, "inclinarse"], [1.1, "arrodillado"]] if cae else [[0.6, "inclinarse"]]

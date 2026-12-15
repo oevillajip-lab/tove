@@ -1,6 +1,7 @@
+class_name Juego
 extends Node2D
-## Escena principal: arma el mundo, el niño, la cámara, los eventos,
-## el postproceso y los controles. Cada parte vive en su propio script.
+## Escena principal: arma el mundo, el niño, la cámara, los eventos, los efectos,
+## el postproceso y los gestos. Cada parte vive en su propio script.
 
 const ESCENA_INICIAL := "res://escenas/mundo_01/escena.json"
 const SHADER_POST := preload("res://shaders/postproceso.gdshader")
@@ -9,10 +10,16 @@ var escena: Escena
 var nino: Nino
 var camara: Camara
 var eventos: Eventos
+var efectos: Efectos
+var gestos: Gestos
+var apertura: Apertura
+var manadas: Array[Manada] = []
 var post: ShaderMaterial
 var objetos: Array[Objeto] = []
 var punto_control := Vector2.ZERO
 var _oscuridad := 0.0
+var _lavado := 0.0
+var _capturado := false
 var _prueba := {}
 
 
@@ -22,24 +29,24 @@ func _ready() -> void:
 	escena = Escena.new()
 	add_child(escena)
 	escena.cargar(ESCENA_INICIAL)
-
 	var ini: Array = escena.datos.get("inicio", [220, 880])
 	punto_control = Vector2(ini[0], ini[1])
 	nino = Nino.new()
-	nino.z_index = 5
+	nino.z_index = 6
 	nino.position = Vector2(float(_prueba.get("x", ini[0])), float(ini[1]) - 40.0)
 	add_child(nino)
 	nino.murio.connect(_al_morir)
-
+	efectos = Efectos.new()
+	add_child(efectos)
+	nino.arranco.connect(func(p): if not nino.en_agua: efectos.hojitas(p, 4, 0.7, -nino.mirando * 90.0))
+	nino.aterrizo.connect(func(p, f): if not nino.en_agua: efectos.hojitas(p, 3 if f < 0.5 else 9, 0.6 + f * 0.6))
+	nino.piso_agua.connect(_piso_agua)
 	camara = Camara.new()
 	add_child(camara)
 	camara.seguir(nino, escena.largo)
-
-	var capa_eventos := _capa(1)
 	eventos = Eventos.new()
 	add_child(eventos)
-	eventos.iniciar(escena.datos.get("eventos", []), self, capa_eventos)
-
+	eventos.iniciar(escena.datos.get("eventos", []), self, _capa(1))
 	var r := ColorRect.new()
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -47,8 +54,8 @@ func _ready() -> void:
 	post.shader = SHADER_POST
 	r.material = post
 	_capa(5).add_child(r)
-	if DisplayServer.is_touchscreen_available() or _prueba.has("tactil"):
-		_capa(10).add_child(ControlesTactiles.new())
+	gestos = Gestos.new()
+	_capa(10).add_child(gestos)
 	_despues_de_la_fisica()
 
 
@@ -59,7 +66,7 @@ func _capa(n: int) -> CanvasLayer:
 	return c
 
 
-## Lo que necesita el suelo ya armado (decorado, objetos, ubicar al niño).
+## Lo que necesita el suelo ya armado (decorado, árboles, objetos).
 func _despues_de_la_fisica() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
@@ -77,7 +84,8 @@ func _despues_de_la_fisica() -> void:
 func _acciones() -> void:
 	var mapa := {
 		"izquierda": [KEY_LEFT, KEY_A], "derecha": [KEY_RIGHT, KEY_D],
-		"saltar": [KEY_SPACE, KEY_UP, KEY_W], "agarrar": [KEY_E, KEY_SHIFT],
+		"saltar": [KEY_SPACE, KEY_UP, KEY_W], "bajar": [KEY_DOWN, KEY_S],
+		"sigilo": [KEY_SHIFT], "tocar": [KEY_E], "apuntar": [KEY_Q],
 	}
 	for accion in mapa:
 		if not InputMap.has_action(accion):
@@ -90,21 +98,35 @@ func _acciones() -> void:
 
 func _process(_delta: float) -> void:
 	var x := nino.global_position.x
-	nino.en_sigilo = escena.en_sigilo(x)
+	nino.en_agua = escena.agua_en(x) != null
+	gestos.con_objeto = nino.objeto_en_mano != null
 	escena.actualizar(x, camara.get_screen_center_position().x)
 	eventos.revisar(x, nino, escena)
 	post.set_shader_parameter("oscuridad", _oscuridad)
+	post.set_shader_parameter("lavado", _lavado)
 	_puntos_de_control()
-	if Input.is_action_just_pressed("agarrar"):
+	if nino.activo and Input.is_action_just_pressed("tocar"):
 		_agarrar_o_soltar()
+	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
+		var o := nino.objeto_en_mano
+		nino.objeto_en_mano = null
+		o.lanzar(Vector2(nino.mirando * 620.0, -520.0), escena.terreno)
 	if not _prueba.is_empty():
 		Prueba.paso(self, _prueba)
+
+
+func _piso_agua(p: Vector2, fuerte: bool) -> void:
+	var a := escena.agua_en(p.x)
+	if a == null:
+		return
+	efectos.salpicar(Vector2(p.x, a.superficie), "grande" if nino.ruido_extra > 2.0 else "chica", 1.0 if fuerte else 0.5)
+	a.onda(p.x, 1.4 if nino.ruido_extra > 2.0 else (0.8 if fuerte else 0.5))
 
 
 func _puntos_de_control() -> void:
 	for p in escena.datos.get("puntos_control", []):
 		var v := Vector2(p[0], p[1])
-		if nino.global_position.x >= v.x and v.x > punto_control.x and nino.is_on_floor():
+		if nino.global_position.x >= v.x and v.x > punto_control.x and nino.is_on_floor() and nino.activo:
 			punto_control = v
 
 
@@ -120,11 +142,54 @@ func _agarrar_o_soltar() -> void:
 			return
 
 
+# ---------- lo alcanzan: los hombres o los animales ----------
+func registrar_apertura(a: Apertura) -> void:
+	apertura = a
+	if _prueba.has("x"):
+		a.saltear()
+		nino.reaparecer(Vector2(float(_prueba["x"]), nino.global_position.y - 200.0))
+	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false))
+
+
+func registrar_manada(m: Manada) -> void:
+	manadas.append(m)
+	m.atrapo.connect(func(captores): _capturar(captores, true, 42.0, true))
+
+
+func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool) -> void:
+	if _capturado:
+		return
+	_capturado = true
+	var c := Captura.new()
+	add_child(c)
+	c.iniciar(nino, captores, cae, ancho, efectos, escena.agua_en(nino.global_position.x), alboroto)
+	c.termino.connect(_devolver)
+
+
+## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.
+func _devolver() -> void:
+	var t := create_tween()
+	t.tween_property(self, "_lavado", 1.0, 1.0)
+	t.tween_interval(0.4)
+	t.tween_callback(_reaparecer)
+	t.tween_property(self, "_lavado", 0.0, 0.8)
+
+
+func _reaparecer() -> void:
+	_capturado = false
+	for m in manadas:
+		m.reiniciar()
+	if apertura and apertura.activa() and punto_control.x < apertura.retirada():
+		apertura.comenzar()
+	else:
+		nino.reaparecer(punto_control + Vector2(0, -40))
+	camara.global_position = nino.global_position
+
+
+## Cae de muy alto o a un pozo: golpe seco y oscuro.
 func _al_morir() -> void:
 	var t := create_tween()
 	t.tween_property(self, "_oscuridad", 1.0, 0.6)
 	t.tween_interval(0.3)
-	t.tween_callback(func():
-		nino.reaparecer(punto_control + Vector2(0, -40))
-		camara.global_position = punto_control)
+	t.tween_callback(_reaparecer)
 	t.tween_property(self, "_oscuridad", 0.0, 0.8)

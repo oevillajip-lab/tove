@@ -1,27 +1,31 @@
 {
-	"nombre": "Claro del monte (de la siesta a la noche)",
-	"largo": 8000,
+	"nombre": "Mundo 1: de la siesta a la noche",
+	"largo": 12800,
 	"hora": [
 		[
 			0,
 			0.0
 		],
 		[
-			1200,
+			2500,
 			0.05
 		],
 		[
-			3800,
-			0.6
+			5200,
+			0.45
 		],
 		[
-			5000,
+			7300,
+			0.7
+		],
+		[
+			9300,
 			1.0
 		]
 	],
 	"inicio": [
-		220,
-		880
+		700,
+		900
 	],
 	"capas": [
 		{
@@ -92,79 +96,135 @@
 	"terreno": "res://escenas/mundo_01/terreno.svg",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
-		"alto": 100
+		"alto": 100,
+		"sin": [
+			[
+				5640,
+				6670
+			]
+		]
 	},
 	"decorado": [
 		{
-			"pieza": "res://vegetacion/suelo/tronco_caido.png",
-			"x": 1812,
-			"alto": 62,
-			"hundir": 0.12
-		},
-		{
-			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
-			"x": 900,
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 300,
 			"alto": 95
 		},
 		{
-			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
-			"x": 1450,
-			"alto": 45
-		},
-		{
-			"pieza": "res://vegetacion/suelo/raiz_grande.png",
-			"x": 2480,
-			"alto": 55
-		},
-		{
-			"pieza": "res://vegetacion/plantas/tacuara.png",
-			"x": 3150,
-			"alto": 170
-		},
-		{
-			"pieza": "res://vegetacion/suelo/piedras.png",
-			"x": 3900,
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 869,
 			"alto": 40
 		},
 		{
+			"pieza": "res://vegetacion/plantas/margaritas.png",
+			"x": 1369,
+			"alto": 65
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_corazon.png",
+			"x": 1869,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 2793,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 3060,
+			"alto": 55
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 3622,
+			"alto": 80
+		},
+		{
 			"pieza": "res://vegetacion/plantas/costilla_adan.png",
-			"x": 4300,
-			"alto": 100
+			"x": 4124,
+			"alto": 120
 		},
 		{
 			"pieza": "res://vegetacion/suelo/tocon.png",
-			"x": 5300,
+			"x": 4586,
 			"alto": 70
 		},
 		{
+			"pieza": "res://vegetacion/suelo/piedras.png",
+			"x": 4914,
+			"alto": 35
+		},
+		{
+			"pieza": "res://vegetacion/plantas/planta_espigas.png",
+			"x": 5243,
+			"alto": 120
+		},
+		{
 			"pieza": "res://vegetacion/plantas/helecho_2.png",
-			"x": 5900,
+			"x": 7688,
+			"alto": 65
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 8120,
 			"alto": 80
 		},
 		{
-			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
-			"x": 6800,
-			"alto": 190
+			"pieza": "res://vegetacion/plantas/helecho_1.png",
+			"x": 8690,
+			"alto": 95
 		},
 		{
-			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
-			"x": 6960,
-			"alto": 210
+			"pieza": "res://vegetacion/suelo/tocon.png",
+			"x": 9227,
+			"alto": 35
 		},
 		{
-			"pieza": "res://vegetacion/plantas/juncos.png",
-			"x": 7100,
-			"alto": 200
-		},
-		{
-			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
-			"x": 7260,
-			"alto": 190
-		},
-		{
-			"pieza": "res://vegetacion/plantas/bromelia_2.png",
-			"x": 7650,
+			"pieza": "res://vegetacion/plantas/planta_espigas.png",
+			"x": 9822,
 			"alto": 80
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_corazon.png",
+			"x": 10145,
+			"alto": 48
+		},
+		{
+			"pieza": "res://vegetacion/suelo/ramas.png",
+			"x": 10581,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_2.png",
+			"x": 10851,
+			"alto": 48
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
+			"x": 11133,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/planta_espigas.png",
+			"x": 11693,
+			"alto": 65
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 11971,
+			"alto": 48
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 12538,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/suelo/tronco_caido.png",
+			"x": 5300,
+			"alto": 66,
+			"hundir": 0.1
 		}
 	],
 	"frente": {
@@ -172,187 +232,257 @@
 		"piezas": [
 			{
 				"pieza": "res://vegetacion/frente/arbusto.png",
-				"x": 1500,
-				"alto": 720,
+				"x": 1100,
+				"alto": 465,
 				"desde": "abajo",
-				"desenfoque": 11
+				"desenfoque": 13
 			},
 			{
 				"pieza": "res://vegetacion/frente/hojas_colgando.png",
-				"x": 2700,
+				"x": 2161,
 				"alto": 420,
 				"desde": "arriba",
-				"desenfoque": 12
-			},
-			{
-				"pieza": "res://vegetacion/frente/tronco_1.png",
-				"x": 3500,
-				"alto": 1600,
-				"desde": "abajo",
-				"desenfoque": 14,
-				"viento": 0
+				"desenfoque": 10
 			},
 			{
 				"pieza": "res://vegetacion/frente/mata_pasto.png",
-				"x": 4400,
-				"alto": 520,
+				"x": 3328,
+				"alto": 480,
 				"desde": "abajo",
-				"desenfoque": 11
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"x": 4670,
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"viento": 0
 			},
 			{
 				"pieza": "res://vegetacion/frente/helecho.png",
-				"x": 5300,
-				"alto": 560,
+				"x": 5946,
+				"alto": 500,
 				"desde": "abajo",
-				"desenfoque": 11
-			},
-			{
-				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
-				"x": 6300,
-				"alto": 1500,
-				"desde": "abajo",
-				"desenfoque": 14,
-				"viento": 0
+				"desenfoque": 13
 			},
 			{
 				"pieza": "res://vegetacion/frente/lianas.png",
-				"x": 7100,
-				"alto": 520,
+				"x": 7001,
+				"alto": 480,
 				"desde": "arriba",
-				"desenfoque": 12
+				"desenfoque": 10
 			},
 			{
 				"pieza": "res://vegetacion/frente/hojas_grandes.png",
-				"x": 7900,
-				"alto": 600,
+				"x": 7854,
+				"alto": 390,
 				"desde": "abajo",
-				"desenfoque": 11
-			},
-			{
-				"pieza": "res://vegetacion/frente/tacuara.png",
-				"x": 8500,
-				"alto": 650,
-				"desde": "abajo",
-				"desenfoque": 11
-			},
-			{
-				"pieza": "res://vegetacion/frente/tronco_2.png",
-				"x": 10600,
-				"alto": 1600,
-				"desde": "abajo",
-				"desenfoque": 14,
-				"viento": 0
-			},
-			{
-				"pieza": "res://vegetacion/frente/matorral.png",
-				"x": 11400,
-				"alto": 480,
-				"desde": "abajo",
-				"desenfoque": 11
+				"desenfoque": 13
 			},
 			{
 				"pieza": "res://vegetacion/frente/rama.png",
-				"x": 12100,
-				"alto": 500,
+				"x": 8814,
+				"alto": 460,
 				"desde": "arriba",
-				"desenfoque": 12
+				"desenfoque": 10
+			},
+			{
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 9729,
+				"alto": 330,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 10909,
+				"alto": 560,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 11961,
+				"alto": 620,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 12865,
+				"alto": 420,
+				"desde": "arriba",
+				"desenfoque": 10
+			},
+			{
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 13678,
+				"alto": 360,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 14699,
+				"alto": 375,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
+				"x": 15916,
+				"alto": 1500,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"viento": 0
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"x": 17114,
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"viento": 0
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"x": 17987,
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"viento": 0
 			}
 		]
 	},
-	"zonas_sigilo": [
-		[
-			6720,
-			7380
-		]
-	],
 	"puntos_control": [
 		[
-			220,
-			880
+			300,
+			900
 		],
 		[
-			2400,
-			960
+			2500,
+			902
 		],
 		[
-			4200,
-			945
+			4400,
+			908
 		],
 		[
-			5500,
-			905
+			5200,
+			910
+		],
+		[
+			6750,
+			910
+		],
+		[
+			7350,
+			665
+		],
+		[
+			9800,
+			900
+		],
+		[
+			11350,
+			902
 		]
 	],
 	"objetos": [
 		{
 			"tipo": "vela",
-			"x": 3400
+			"x": 3700
 		}
 	],
 	"eventos": [
 		{
+			"tipo": "apertura",
+			"disparo_x": 0,
+			"entrada_x": 700,
+			"parada_x": 900,
+			"aparecen_tras": 2.5,
+			"retirada_x": 2500,
+			"personas": [
+				"hombre_machete",
+				"hombre_linterna",
+				"hombre_viejo"
+			]
+		},
+		{
 			"tipo": "animal",
 			"animal": "venado",
-			"disparo_x": 1000,
+			"disparo_x": 1200,
 			"capa": "lejos",
 			"direccion": -1
 		},
 		{
 			"tipo": "animal",
 			"animal": "tapir",
-			"disparo_x": 5800,
+			"disparo_x": 3000,
+			"capa": "lejos",
+			"direccion": 1
+		},
+		{
+			"tipo": "animal",
+			"animal": "tapir",
+			"disparo_x": 4700,
 			"capa": "frente",
 			"direccion": 1
 		},
 		{
-			"tipo": "silueta",
-			"ruta": "res://mitos/jasy_jatere/silueta.svg",
-			"disparo_x": 6400,
-			"modo": "aparecer",
-			"pos": [
-				1450,
-				600
+			"tipo": "manada",
+			"animal": "pecari",
+			"disparo_x": 4800,
+			"cantidad": 6,
+			"crias": 2,
+			"desde_x": 7000,
+			"bebedero": [
+				6260,
+				6580
 			],
-			"escala": 1.1,
-			"duracion": 3.5
+			"se_van_tras": [
+				14,
+				22
+			]
 		},
 		{
 			"tipo": "animal",
 			"animal": "aguara_guasu",
-			"disparo_x": 5400,
-			"capa": "carril",
-			"direccion": -1,
-			"x": 6300
-		},
-		{
-			"tipo": "animal",
-			"animal": "jaguar",
-			"disparo_x": 3700,
-			"capa": "carril",
-			"modo": "persecucion",
-			"x": 2950
+			"disparo_x": 8800,
+			"capa": "lejos",
+			"direccion": -1
 		},
 		{
 			"tipo": "luna",
-			"disparo_x": 4300,
-			"encuentro_x": 5700,
+			"disparo_x": 9500,
+			"encuentro_x": 10400,
 			"animal": "urutau",
 			"arbol": "res://vegetacion/frente/arbol_seco.png",
 			"bajo_luna": 60
+		}
+	],
+	"aguas": [
+		{
+			"x0": 5650,
+			"x1": 6668,
+			"y": 925
+		}
+	],
+	"arboles": [
+		{
+			"pieza": "trepar_1",
+			"x": 1700,
+			"alto": 476,
+			"espejo": false
 		},
 		{
-			"tipo": "animal",
-			"animal": "tapir",
-			"disparo_x": 2600,
-			"capa": "lejos",
-			"direccion": 1
-		},
-		{
-			"tipo": "animal",
-			"animal": "aguara_guasu",
-			"disparo_x": 4800,
-			"capa": "lejos",
-			"direccion": -1
+			"pieza": "trepar_2",
+			"x": 5800,
+			"alto": 620,
+			"espejo": true,
+			"y": 940,
+			"hundir": 113
 		}
 	]
 }

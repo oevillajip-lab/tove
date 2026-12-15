@@ -1,0 +1,120 @@
+class_name NinoRamas
+extends Node
+## Colgarse de ramas y subir a ellas; bajarse de una rama.
+## Las ramas son plataformas de un solo sentido (capa Nino.CAPA_RAMAS, grupo "ramas"):
+## se atraviesan desde abajo y se camina encima. Las animaciones están ancladas
+## al punto de la rama donde se agarra (agarrarse, colgado, subir_rama).
+
+const ALCANCE := Vector2(110.0, 250.0)   # la rama, entre estas alturas sobre los pies
+const ALTO_IDEAL := 188.0                 # a esta altura la animación arranca desde el suelo
+const SECUENCIA := [["agarrarse", 0.4], ["colgado", 0.55], ["subir_rama", 0.62]]
+
+var nino: Nino
+var _paso := -1
+var _t := 0.0
+var _punto := Vector2.ZERO
+var _desde := 0
+var _soltando := 0.0          # se está descolgando de la rama
+var _atravesar := 0.0         # ignora las ramas un momento (para no volver a pararse)
+
+
+func iniciar(n: Nino) -> void:
+	nino = n
+
+
+## Deslizar arriba: si hay una rama arriba al alcance, se agarra y sube.
+func agarrar() -> bool:
+	if nino.en_rama or not nino.animado.tiene("agarrarse"):
+		return false
+	var p := nino.global_position
+	for dx in [0.0, nino.mirando * 45.0, -nino.mirando * 30.0]:
+		var hit := _rayo(Vector2(p.x + dx, p.y - ALCANCE.x), Vector2(p.x + dx, p.y - ALCANCE.y))
+		if not hit.is_empty():
+			_punto = hit.position
+			# si la rama está más alta o más baja que lo ideal, se salta el impulso desde el suelo
+			_desde = 0 if absf(p.y - _punto.y - ALTO_IDEAL) < 40.0 else 2
+			_empezar()
+			return true
+	return false
+
+
+## Deslizar abajo estando en una rama (o colgado): se suelta y cae.
+func soltarse() -> void:
+	if _paso == 1:
+		_terminar(false)
+	elif nino.en_rama and _soltando <= 0.0:   # se agacha, se cuelga y se suelta: cae poco, sin ruido
+		nino.animado.poner("bajar_rama", 0)
+		nino.trepando = true
+		nino.velocity = Vector2.ZERO
+		_soltando = 0.35
+
+
+func _empezar() -> void:
+	_paso = 0
+	_t = 0.0
+	nino.trepando = true
+	nino.velocity = Vector2.ZERO
+	nino.global_position = _punto
+	nino.animado.position.y = 0.0
+	nino.animado.mirando = nino.mirando
+	_colision(false)
+
+
+func _process(delta: float) -> void:
+	if _soltando > 0.0:
+		_soltando -= delta
+		if _soltando <= 0.0:
+			nino.collision_mask = Nino.CAPA_SUELO
+			nino.global_position.y += 150.0          # colgado de la rama, y se suelta
+			nino.trepando = false
+			_atravesar = 0.4
+	if _atravesar > 0.0:
+		_atravesar -= delta
+		if _atravesar <= 0.0:
+			nino.collision_mask = Nino.CAPA_SUELO | Nino.CAPA_RAMAS
+	if _paso < 0:
+		return
+	_t += delta
+	var nombre: String = SECUENCIA[_paso][0]
+	var dura: float = SECUENCIA[_paso][1]
+	if _paso == 1 and Input.is_action_pressed("bajar"):
+		_terminar(false)
+		return
+	if _t >= dura:
+		_t = 0.0
+		_paso += 1
+		if _paso >= SECUENCIA.size():
+			_terminar(true)
+			return
+		nombre = SECUENCIA[_paso][0]
+		dura = SECUENCIA[_paso][1]
+	var n := nino.animado.cantidad(nombre)
+	var i := int(_t / dura * n)
+	if _paso == 0:
+		i = _desde + int(_t / dura * (n - _desde))
+	nino.animado.poner(nombre, mini(n - 1, i) if nombre != "colgado" else i % n)
+
+
+## arriba: termina parado sobre la rama; si no, se suelta y cae.
+func _terminar(arriba: bool) -> void:
+	_paso = -1
+	nino.animado.position.y = Nino.HUNDIR
+	nino.global_position = _punto + (Vector2(nino.mirando * 10.0, -2.0) if arriba else Vector2(0, 150))
+	_colision(true)
+	nino.trepando = false
+	if not arriba:
+		nino.collision_mask = Nino.CAPA_SUELO
+		_atravesar = 0.4
+
+
+func _colision(activa: bool) -> void:
+	for c in nino.get_children():
+		if c is CollisionShape2D:
+			c.set_deferred("disabled", not activa)
+
+
+func _rayo(desde: Vector2, hasta: Vector2) -> Dictionary:
+	var q := PhysicsRayQueryParameters2D.create(desde, hasta)
+	q.collision_mask = Nino.CAPA_RAMAS
+	q.hit_from_inside = true
+	return nino.get_world_2d().direct_space_state.intersect_ray(q)

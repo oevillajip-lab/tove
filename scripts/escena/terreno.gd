@@ -4,8 +4,8 @@ extends Node2D
 ## con paredes irregulares, más el borde de pasto que sigue el terreno y se mece.
 
 const PENDIENTE_MAX := 1.2   # más empinado que esto no lleva pasto (paredes)
-const RUGOSIDAD := 14.0      # cuánto se deforman las paredes (px)
-const PASO_RUGOSO := 16.0
+const RUGOSIDAD := 20.0      # cuánto se deforman las paredes (px)
+const PASO_RUGOSO := 9.0
 
 var cuerpo: StaticBody2D
 
@@ -24,10 +24,10 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float) -> void:
 		relleno.z_index = 4
 		add_child(relleno)
 		if p["pasto"] and not pasto.is_empty():
-			for tramo in _tramos_de_arriba(p["puntos"]):
+			for tramo in _sin_pasto(_tramos_de_arriba(p["puntos"]), pasto.get("sin", [])):
 				var l := Pasto.linea(tramo, pasto)
 				if l:
-					l.z_index = 7
+					l.z_index = 8   # el pasto, delante del niño, los animales y el agua
 					add_child(l)
 
 
@@ -77,8 +77,9 @@ func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2Array]:
 	return res
 
 
-## Paredes y bordes de abismo irregulares: solo el dibujo, la colisión sigue recta.
-## Cerca del borde de arriba la irregularidad se achica para que el niño no flote.
+## Paredes y bordes de abismo irregulares y porosos: solo el dibujo, la colisión sigue recta.
+## Un desvío que deambula, más muescas sueltas; cerca del borde de arriba se achica
+## para que el niño no parezca flotar.
 func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	var res := PackedVector2Array()
@@ -97,9 +98,28 @@ func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 		var n := int(d.length() / PASO_RUGOSO)
 		for k in range(1, n):
 			var p := a.lerp(b, float(k) / n)
-			var fuerza := RUGOSIDAD * clampf((p.y - arriba) / 70.0, 0.15, 1.0)
-			desvio = clampf(desvio * 0.5 + rng.randf_range(-1.0, 0.6) * fuerza, -fuerza * 1.5, fuerza * 0.6)
-			res.append(p + Vector2(afuera * desvio, 0))
+			var fuerza := RUGOSIDAD * clampf((p.y - arriba) / 60.0, 0.2, 1.0)
+			desvio = clampf(desvio * 0.7 + rng.randf_range(-1.0, 0.7) * fuerza * 0.6, -fuerza * 1.6, fuerza * 0.7)
+			var muesca := -rng.randf_range(4.0, 12.0) if rng.randf() < 0.12 else 0.0   # poros y muescas
+			res.append(p + Vector2(afuera * (desvio + muesca), 0))
+	return res
+
+
+## Corta los tramos donde no va pasto (el fondo de un charco, por ejemplo).
+func _sin_pasto(tramos: Array[PackedVector2Array], rangos: Array) -> Array[PackedVector2Array]:
+	var res: Array[PackedVector2Array] = []
+	for t in tramos:
+		var actual := PackedVector2Array()
+		for v in t:
+			var fuera := rangos.any(func(r): return v.x > float(r[0]) and v.x < float(r[1]))
+			if fuera:
+				if actual.size() > 1:
+					res.append(actual)
+				actual = PackedVector2Array()
+			else:
+				actual.append(v)
+		if actual.size() > 1:
+			res.append(actual)
 	return res
 
 

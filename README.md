@@ -47,3 +47,35 @@ Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el arc
 - Cada mundo dice en su `escena.json` cómo avanza la hora: `"hora": [[x, hora], ...]`.
 - **Base 2** (`scripts/escena/base_lejana.gd`): suelo lejano con pasto cruzado y matas que se arman solas a partir de las plantas; ahí caminan los animales con `"capa": "lejos"`.
 - **Evento `luna`** (`scripts/juego/evento_luna.gd`): un árbol seco del frente con algo posado (el urutau) que queda delante de la luna cuando el niño pasa por `encuentro_x`, y ahí hace su animación una vez.
+
+## Controles (sin botones, como en Limbo)
+
+| Gesto | Qué hace |
+|---|---|
+| Deslizar a un lado y mantener | Correr hacia ese lado |
+| Otro dedo apoyado mientras corrés | Sigilo |
+| Un dedo quieto apoyado | Agacharse (sin objeto) / apuntar (con objeto: al soltar, lanza) |
+| Con objeto: deslizar dos veces y mantener | Sigilo |
+| Deslizar arriba | Saltar; trepar un borde o agarrarse de una rama si hay |
+| Deslizar abajo y mantener | Bajar un borde o bajarse de una rama (sin ruido) |
+| Tocar | Agarrar o soltar |
+
+Teclado (para probar): flechas/AD correr, Espacio/W saltar, S bajar, Shift sigilo, E tocar, Q apuntar.
+Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de un dedo.
+
+## Reglas del niño
+
+- Salto corto (~20 % de su altura) y gravedad un 20 % menor: todo más suave. Lo más alto se trepa.
+- Caídas: hasta 180 px normal; 180–420 aterriza fuerte y trastabilla; más alto, el monte lo devuelve.
+- Ruido: quieto 0, sigilo 0,35, corriendo 1, corriendo en el agua 1,4, chapuzón 3.
+
+## Partes nuevas
+
+- `scripts/juego/gestos.gd`: gestos → acciones (las mismas que el teclado).
+- `scripts/personajes/nino_anim.gd`, `nino_ramas.gd`: animaciones y ramas (plataformas de un solo sentido).
+- `scripts/juego/apertura.gd` + `scripts/personajes/persona.gd`: los hombres de la apertura.
+- `scripts/animales/manada.gd` + `pecari.gd`: la manada del charco (cada uno distinto, crías, algunos no siguen).
+- `scripts/juego/captura.gd`: cuando te alcanzan (rodean, alboroto de agua u hojas, lavado a gris).
+- `scripts/escena/agua.gd` + `shaders/agua.gdshader`: charcos con reflejo y ondas.
+- `scripts/objetos/arbol.gd`: árboles para trepar (ramas sacadas de la imagen por `herramientas/preparar_arte.py`).
+- `scripts/efectos/`: hojitas, gotas y salpicaduras; hojas que caen en el frente; todo sale de una bolsa sin repetir.

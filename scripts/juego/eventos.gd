@@ -4,11 +4,11 @@ extends Node
 ## llega a su punto. Cada evento ocurre una sola vez.
 
 var pendientes: Array = []
-var juego: Node2D
+var juego: Juego
 var capa_pantalla: CanvasLayer
 
 
-func iniciar(lista: Array, j: Node2D, capa: CanvasLayer) -> void:
+func iniciar(lista: Array, j: Juego, capa: CanvasLayer) -> void:
 	pendientes = lista.duplicate(true)
 	juego = j
 	capa_pantalla = capa
@@ -24,6 +24,17 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var s := EventoSilueta.new()
 				capa_pantalla.add_child(s)
 				s.iniciar(e, juego.get_viewport_rect().size.x)
+			"apertura":
+				var a := Apertura.new()
+				juego.add_child(a)
+				a.iniciar(e, nino, juego, escena.terreno)
+				juego.registrar_apertura(a)
+			"manada":
+				var m := Manada.new()
+				juego.add_child(m)
+				var beb: Array = e.get("bebedero", [0, 0])
+				m.iniciar(e, nino, escena.terreno, escena.agua_en((float(beb[0]) + float(beb[1])) / 2.0))
+				juego.registrar_manada(m)
 			"luna":
 				var l := EventoLuna.new()
 				juego.add_child(l)

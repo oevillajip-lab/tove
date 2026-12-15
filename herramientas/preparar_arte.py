@@ -314,8 +314,52 @@ def pecari():
 
 
 def arboles_trepar():
+    """Árboles para trepar: la imagen y sus ramas (borde de arriba, para pararse o colgarse)."""
     for i, a in enumerate(separar(alfa(F("vegetacion", "arboles_trepar.png")), min_alto=200, unir=15, dist_fila=150)[0]):
-        guardar_png(f"vegetacion/arboles/trepar_{i + 1}.png", np.pad(a, 20))
+        a = np.pad(a, 20)
+        guardar_png(f"vegetacion/arboles/trepar_{i + 1}.png", a)
+        guardar_json(f"vegetacion/arboles/trepar_{i + 1}.json", {"ramas": ramas(a), "nota": "borde de arriba de cada rama, en px de la imagen"})
+
+
+def ramas(al):
+    """Busca ramas casi horizontales a los costados del tronco: tramos finos de silueta
+    que siguen de columna en columna. Devuelve polilíneas [[x, y], ...] del borde de arriba."""
+    h, w = al.shape
+    m = al > 110
+    lleno = m[int(h * 0.3):int(h * 0.8)].mean(0)    # el tronco: las columnas más llenas de arriba a abajo
+    t0 = t1 = int(np.argmax(lleno))
+    while t0 > 0 and lleno[t0 - 1] > 0.5:
+        t0 -= 1
+    while t1 < w - 1 and lleno[t1 + 1] > 0.5:
+        t1 += 1
+    grosor_max = h * 0.06
+    tramos = []
+    for lado in (range(t0 - 6, 0, -1), range(t1 + 6, w)):
+        abiertos = []
+        for x in lado:
+            col = m[int(h * 0.25):int(h * 0.78), x]   # más abajo son raíces
+            runs, y = [], 0
+            while y < len(col):
+                if col[y]:
+                    y0 = y
+                    while y < len(col) and col[y]:
+                        y += 1
+                    if 5 <= y - y0 <= grosor_max:
+                        runs.append(y0 + int(h * 0.25))
+                y += 1
+            nuevos = []
+            for ytop in runs:
+                previo = next((t for t in abiertos if abs(t[-1][1] - ytop) < 7), None)
+                if previo is not None:
+                    previo.append([x, ytop])
+                    nuevos.append(previo)
+                    abiertos.remove(previo)
+                else:
+                    nuevos.append([[x, ytop]])
+            tramos += [t for t in abiertos if len(t) > w * 0.1]
+            abiertos = nuevos
+        tramos += [t for t in abiertos if len(t) > w * 0.1]
+    return [sorted(t)[::8] + [sorted(t)[-1]] for t in tramos]
 
 
 # ------------------------------------------------------------- personas (solo en la apertura)

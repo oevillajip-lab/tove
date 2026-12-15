@@ -1,7 +1,7 @@
 class_name Prueba
 extends RefCounted
 ## Herramienta de prueba: saca capturas automáticas sin intervención.
-## Uso: godot --path . -- --captura=/tmp/a.png --x=3000 [--derecha] [--saltar=40] [--cuadros=120] [--tactil]
+## Uso: godot --path . -- --captura=/tmp/a.png --x=3000 [--derecha] [--sigilo] [--saltar=40] [--bajar=60] [--cuadros=120]
 
 static var _cuadros := 0
 
@@ -14,13 +14,41 @@ static func leer_argumentos() -> Dictionary:
 	return res if res.has("captura") else {}
 
 
+static func _toque(i: int, p: Vector2, apretado: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = i
+	e.position = p
+	e.pressed = apretado
+	Input.parse_input_event(e)
+
+
+static func _arrastre(i: int, p: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = i
+	e.position = p
+	Input.parse_input_event(e)
+
+
 static func paso(juego: Node, args: Dictionary) -> void:
 	_cuadros += 1
-	if args.has("derecha"):
+	var hasta := int(args.get("hasta", "999999"))
+	if args.has("derecha") and _cuadros > int(args.get("desde", "0")) and _cuadros < hasta:
 		Input.action_press("derecha")
+	if _cuadros == hasta:
+		Input.action_release("derecha")
+	if args.has("sigilo"):
+		Input.action_press("sigilo")
+	if args.has("dedo"):   # un dedo que toca, desliza a la derecha y se queda
+		var t0 := int(args["dedo"])
+		if _cuadros == t0:
+			_toque(0, Vector2(500, 700), true)
+		elif _cuadros > t0 and _cuadros <= t0 + 10:
+			_arrastre(0, Vector2(500 + (_cuadros - t0) * 12, 700))
+	if args.has("bajar") and _cuadros >= int(args["bajar"]):
+		Input.action_press("bajar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]):
 		Input.action_press("saltar")
-	if args.has("saltar") and _cuadros == int(args["saltar"]) + 12:
+	if args.has("saltar") and _cuadros == int(args["saltar"]) + 1:
 		Input.action_release("saltar")
 	if _cuadros == int(args.get("cuadros", "90")):
 		var img := juego.get_viewport().get_texture().get_image()

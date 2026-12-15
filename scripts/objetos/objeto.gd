@@ -4,6 +4,8 @@ extends Node2D
 ## La vela además da una luz cálida que titila.
 
 var tipo := ""
+var terreno: Terreno
+var _vel := Vector2.ZERO        # al lanzarlo vuela hasta tocar el suelo
 var _brillo: Sprite2D
 var _t := 0.0
 
@@ -33,7 +35,20 @@ func configurar(t: String) -> void:
 		add_child(_brillo)
 
 
+## Lo lanza hacia donde mira el niño.
+func lanzar(v: Vector2, t: Terreno) -> void:
+	_vel = v
+	terreno = t
+
+
 func _process(delta: float) -> void:
+	if _vel != Vector2.ZERO:
+		_vel.y += 1800.0 * delta
+		position += _vel * delta
+		var y := terreno.altura_en(position.x, position.y - 60.0)
+		if not is_nan(y) and position.y >= y and _vel.y > 0.0:
+			position.y = y
+			_vel = Vector2.ZERO
 	if _brillo:
 		_t += delta
 		var f := 2.1 + sin(_t * 9.0) * 0.06 + sin(_t * 23.0) * 0.04

@@ -3,26 +3,33 @@
 
 El perfil es una lista de puntos (x, y) del borde de arriba del suelo.
 None marca un pozo (corte en el suelo). Cambiar el perfil y volver a correr.
+Mundo 1 (de la siesta a la noche), según el dibujo:
+inicio largo · pozo 1 · loma con tronco chico · pozo 2 · llano con tronco caído ·
+charco con árbol · pared · loma con roca · noche (urutau) · pozo 3 · fin
 """
 import os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LARGO, FONDO = 8000, 1500
+LARGO, FONDO = 12800, 1500
 
 PERFIL = [
-    (0, 880), (500, 880),                      # 1. huida: arranca arriba
-    (1300, 975), (1650, 975), (2050, 950), (2100, 950),   # bajada
-    None,                                      # pozo
-    (2300, 960), (2560, 960),
-    (2600, 1005), (3600, 1005),                # 2. caída y silencio: escalón abajo
-    (4100, 945), (4450, 945),                  # 3. claro: subida suave
-    (4452, 700), (5000, 700),                  # pared para trepar (245 px)
-    (5002, 905), (5400, 905), (6200, 905),     # bajada por el borde (205 px)
-    (6750, 965), (7350, 965),                  # 4. mata alta (sigilo)
-    (7800, 890), (8000, 880),                  # 5. hacia la tarde
+    (0, 900), (600, 902), (1200, 896), (1800, 903), (2350, 900),           # 1. inicio largo (apertura)
+    None,                                                                   # pozo 1 (80 px)
+    (2430, 902), (2650, 900), (3000, 845), (3300, 790), (3600, 805),        # 2. loma
+    (3950, 880), (4180, 905), (4280, 905),
+    None,                                                                   # pozo 2 (80 px)
+    (4360, 908), (5000, 910), (5620, 910),                                  # 3. llano con el tronco caído
+    (5680, 940), (6620, 940), (6690, 910),                                  # 4. charco (fondo 940, agua 925)
+    (7240, 910),
+    (7244, 665), (7700, 660), (8000, 610), (8300, 575), (8600, 590),        # 5. pared y loma con la roca
+    (9000, 700), (9400, 860), (9700, 900),
+    (10300, 895), (10900, 903), (11200, 900),                               # 6. noche (urutau)
+    None,                                                                   # pozo 3 (85 px)
+    (11285, 902), (12000, 900), (12800, 900),                               # 7. fin
 ]
-OBSTACULOS = [  # polígonos extra con colisión: tronco caído
-    [(1730, 979), (1745, 945), (1810, 938), (1880, 944), (1895, 979)],
+OBSTACULOS = [  # polígonos extra con colisión
+    [(4150, 908), (4168, 862), (4215, 852), (4262, 860), (4275, 908)],     # tronco chico en el borde (se trepa)
+    [(8230, 585), (8245, 490), (8300, 450), (8400, 445), (8470, 470), (8500, 520), (8505, 585)],   # la roca
 ]
 
 
@@ -46,7 +53,7 @@ for t in tramos():
     cuerpo.append(f'<polygon data-colision="1" fill="#000" points="{poly(t + [(t[-1][0], FONDO), (t[0][0], FONDO)])}"/>')
 for o in OBSTACULOS:
     cuerpo.append(f'<polygon data-colision="1" data-pasto="0" fill="#000" points="{poly(o)}"/>')
-cuerpo.append(f'<polygon data-colision="1" data-pasto="0" fill="#000" points="{poly([(7950, 0), (8100, 0), (8100, FONDO), (7950, FONDO)])}"/>')
+cuerpo.append(f'<polygon data-colision="1" data-pasto="0" fill="#000" points="{poly([(12750, 0), (12900, 0), (12900, FONDO), (12750, FONDO)])}"/>')
 
 ruta = os.path.join(RAIZ, "escenas/mundo_01/terreno.svg")
 with open(ruta, "w", encoding="utf-8") as f:
