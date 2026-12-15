@@ -6,64 +6,36 @@ Juego desarrollado por Ozz.
 
 ## Cómo se prueba
 
-- **Android:** cada cambio subido a `main` genera un APK. Está en la pestaña **Releases** del repositorio (la última "Prueba N").
-- **Web:** la versión web de prueba se publica aparte, en el repositorio público de pruebas.
+- **Android:** cada cambio subido a `main` genera un APK en la pestaña **Releases** (la última "Prueba N").
+- Controles en teclado: flechas o A/D para moverse (manteniendo, corre), espacio/W para saltar, E para agarrar o soltar.
 
-Controles en teclado: flechas o A/D para moverse, espacio/W para saltar, E para agarrar o soltar.
-
-## Estructura
+## Dónde está cada cosa
 
 ```
-tramos/tramo_01/        un tramo del recorrido
-  tramo.json            largo, tonos, puntos de control, objetos y eventos
-  fondo_lejano.svg      capa del fondo, se mueve muy poco
-  fondo_medio.svg       árboles intermedios
-  carril.svg            el suelo donde camina el niño (con colisiones)
-  primer_plano.svg      árboles y pasto por delante del niño
-siluetas/               siluetas que aparecen en primer plano (eventos)
-objetos/                objetos que el niño puede agarrar
-personajes/nino/        piezas del niño y su nino.json
-sonidos/                sonidos .ogg (opcional, por nombre)
-scripts/  shaders/      código
-herramientas/           generador del arte provisorio
+personajes/nino/animaciones/<movimiento>/   cuadros 00.png, 01.png… + anim.json
+personajes/persona_lamento/                 silueta
+animales/<animal>/                          animal.json + caminar/, correr/ (cuadros)
+mitos/<mito>/                               silueta y, más adelante, animaciones
+escenas/mundo_01/                           escena.json, fondo_total.jpg, arboles.png, terreno.svg
+vegetacion/plantas/  suelo/  frente/  pasto/   piezas sueltas, se reutilizan en cualquier mundo
+objetos/                                    objetos que se pueden agarrar
+sonidos/                                    sonidos .ogg
+fuentes/                                    arte original de Gemini (no entra al juego)
+scripts/  shaders/                          código
+herramientas/                               scripts para preparar arte y terreno
 ```
 
-## Cómo cambiar el arte
+## Cómo cambiar algo
 
-Todo se carga desde los archivos al iniciar el juego. Para cambiar algo, se reemplaza el archivo por otro con el mismo nombre.
+Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el archivo por otro con el mismo nombre.
 
-**Medidas de las capas** (alto siempre 1080 px). El ancho depende del largo del tramo y del paralaje:
+- **Siluetas** (plantas, árboles, frente, animales, el niño): PNG con fondo transparente. El color no importa: el juego usa solo la forma y le pone el color y el desenfoque de su capa.
+- **Fondo total:** imagen en grises. El tono de la hora (siesta cálida → tarde → noche) lo pone el juego.
+- **Animaciones:** una carpeta por movimiento con los cuadros numerados y un `anim.json` (velocidad, si se repite, punto de apoyo).
+- **Un mundo:** `escenas/<mundo>/escena.json` define capas, terreno, decorado, frente, zonas de sigilo, puntos de control, objetos y eventos (animales y siluetas que aparecen).
+- **Terreno:** `terreno.svg`, polígonos con `data-colision="1"`. Se genera con `herramientas/generar_terreno.py`.
 
-`ancho = 2600 + (largo − 2600) × paralaje`
+## Herramientas
 
-| Capa | Paralaje | Ancho para un tramo de 8000 px |
-| --- | --- | --- |
-| fondo_lejano | 0.15 | 3500 px |
-| fondo_medio | 0.5 | 5400 px |
-| carril | 1 | 8000 px |
-| primer_plano | 1.4 | 10200 px |
-
-**Reglas para `carril.svg`:**
-
-- Lo que el niño pisa son polígonos con `data-colision="1"`, por ejemplo: `<polygon data-colision="1" points="0,900 500,880 500,1120 0,1120" fill="#000"/>`
-- Coordenadas absolutas, sin `transform`.
-- Todo lo demás del SVG es decoración.
-
-**Colores:** las siluetas en negro puro. Los fondos en grises. El juego pasa todo a grises, salvo los colores con saturación (el dorado del bastón, la llama de la vela): esos se mantienen como acento.
-
-**Eventos de primer plano** (`tramo.json` → `eventos`):
-
-| Campo | Qué hace |
-| --- | --- |
-| `silueta` | nombre del archivo en `siluetas/` sin `.svg` |
-| `disparo_x` | posición del niño que lo dispara |
-| `modo` | `aparecer` (se ve y se va) o `cruzar` (atraviesa la pantalla) |
-| `pos` | posición en pantalla, tomando 1920×1080 como referencia |
-| `escala`, `duracion`, `direccion` | tamaño, segundos, 1 = hacia la derecha, -1 = hacia la izquierda |
-| `sonido` | archivo en `sonidos/` (opcional) |
-
-**Tono del juego:** `tono_inicio` y `tono_fin` van de 0 (negro siniestro) a 1 (todo blanco, final del juego).
-
-## Arte provisorio
-
-`python3 herramientas/generar_arte.py` vuelve a generar el arte de prueba. Ojo: pisa los SVG de `tramos/tramo_01`, `siluetas`, `objetos` y `personajes/nino`.
+- `python3 herramientas/preparar_arte.py`: toma las imágenes de `fuentes/` y genera los archivos del juego (separa hojas de animación y de plantas, escala, alinea).
+- `python3 herramientas/generar_terreno.py`: genera el terreno del mundo 1.

@@ -1,0 +1,263 @@
+{
+	"nombre": "Claro del monte (siesta)",
+	"largo": 8000,
+	"hora": [
+		0.0,
+		0.3
+	],
+	"inicio": [
+		220,
+		880
+	],
+	"capas": [
+		{
+			"tipo": "fondo_total",
+			"archivo": "res://escenas/mundo_01/fondo_total.jpg",
+			"paralaje": 0.15
+		},
+		{
+			"tipo": "niebla",
+			"fuerza": 0.3,
+			"velocidad": 0.1
+		},
+		{
+			"tipo": "silueta",
+			"archivo": "res://escenas/mundo_01/arboles.png",
+			"paralaje": 0.45,
+			"y": 300,
+			"color": "#77726b",
+			"desenfoque": 2.0,
+			"repetir": 2
+		},
+		{
+			"tipo": "niebla",
+			"fuerza": 0.2,
+			"velocidad": 0.3
+		}
+	],
+	"terreno": "res://escenas/mundo_01/terreno.svg",
+	"pasto": {
+		"archivo": "res://vegetacion/pasto/tira.png",
+		"alto": 100
+	},
+	"decorado": [
+		{
+			"pieza": "res://vegetacion/suelo/tronco_caido.png",
+			"x": 1812,
+			"alto": 62,
+			"hundir": 0.12
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
+			"x": 900,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 1450,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/suelo/raiz_grande.png",
+			"x": 2480,
+			"alto": 55
+		},
+		{
+			"pieza": "res://vegetacion/plantas/tacuara.png",
+			"x": 3150,
+			"alto": 170
+		},
+		{
+			"pieza": "res://vegetacion/suelo/piedras.png",
+			"x": 3900,
+			"alto": 40
+		},
+		{
+			"pieza": "res://vegetacion/plantas/costilla_adan.png",
+			"x": 4300,
+			"alto": 100
+		},
+		{
+			"pieza": "res://vegetacion/suelo/tocon.png",
+			"x": 5300,
+			"alto": 70
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_2.png",
+			"x": 5900,
+			"alto": 80
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 6800,
+			"alto": 190
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 6960,
+			"alto": 210
+		},
+		{
+			"pieza": "res://vegetacion/plantas/juncos.png",
+			"x": 7100,
+			"alto": 200
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 7260,
+			"alto": 190
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia_2.png",
+			"x": 7650,
+			"alto": 80
+		}
+	],
+	"frente": {
+		"paralaje": 1.4,
+		"piezas": [
+			{
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 1500,
+				"alto": 720,
+				"desde": "abajo",
+				"desenfoque": 7
+			},
+			{
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 2700,
+				"alto": 420,
+				"desde": "arriba",
+				"desenfoque": 8
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"x": 4300,
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 9
+			},
+			{
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 5600,
+				"alto": 480,
+				"desde": "abajo",
+				"desenfoque": 7
+			},
+			{
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 7000,
+				"alto": 520,
+				"desde": "arriba",
+				"desenfoque": 8
+			},
+			{
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 8300,
+				"alto": 560,
+				"desde": "abajo",
+				"desenfoque": 7
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
+				"x": 9800,
+				"alto": 1500,
+				"desde": "abajo",
+				"desenfoque": 9
+			},
+			{
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 11000,
+				"alto": 650,
+				"desde": "abajo",
+				"desenfoque": 7
+			}
+		]
+	},
+	"zonas_sigilo": [
+		[
+			6720,
+			7380
+		]
+	],
+	"puntos_control": [
+		[
+			220,
+			880
+		],
+		[
+			2400,
+			960
+		],
+		[
+			4200,
+			945
+		],
+		[
+			5500,
+			905
+		]
+	],
+	"objetos": [
+		{
+			"tipo": "vela",
+			"x": 3400
+		}
+	],
+	"eventos": [
+		{
+			"tipo": "silueta",
+			"ruta": "res://animales/urutau/silueta.svg",
+			"disparo_x": 2700,
+			"modo": "aparecer",
+			"pos": [
+				1560,
+				360
+			],
+			"escala": 1.6,
+			"duracion": 6
+		},
+		{
+			"tipo": "animal",
+			"animal": "venado",
+			"disparo_x": 1000,
+			"capa": "atras",
+			"direccion": -1
+		},
+		{
+			"tipo": "animal",
+			"animal": "tapir",
+			"disparo_x": 5800,
+			"capa": "frente",
+			"direccion": 1
+		},
+		{
+			"tipo": "silueta",
+			"ruta": "res://mitos/jasy_jatere/silueta.svg",
+			"disparo_x": 6400,
+			"modo": "aparecer",
+			"pos": [
+				1450,
+				600
+			],
+			"escala": 1.1,
+			"duracion": 3.5
+		},
+		{
+			"tipo": "animal",
+			"animal": "aguara_guasu",
+			"disparo_x": 5400,
+			"capa": "carril",
+			"direccion": -1,
+			"x": 6300
+		},
+		{
+			"tipo": "animal",
+			"animal": "jaguar",
+			"disparo_x": 3700,
+			"capa": "carril",
+			"modo": "persecucion",
+			"x": 2950
+		}
+	]
+}

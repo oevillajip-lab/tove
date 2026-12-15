@@ -1,0 +1,68 @@
+class_name Animado
+extends AnimatedSprite2D
+## Silueta animada que carga sus animaciones de carpetas:
+##   <carpeta>/<animación>/00.png, 01.png, ... + anim.json (fps, bucle, ancla, escala)
+## Sirve para el niño, los animales y cualquier personaje.
+
+const SHADER := preload("res://shaders/silueta.gdshader")
+
+var datos := {}        # animación -> anim.json
+var mirando := 1.0
+
+
+func cargar(carpeta: String, color := Color.BLACK, desenfoque := 0.0) -> void:
+	sprite_frames = SpriteFrames.new()
+	sprite_frames.remove_animation("default")
+	centered = false
+	for nombre in Carga.carpetas(carpeta):
+		var dir := carpeta.path_join(nombre)
+		var cuadros := Carga.archivos(dir, ".png")
+		if cuadros.is_empty():
+			continue
+		var cfg := Carga.json(dir.path_join("anim.json"))
+		sprite_frames.add_animation(nombre)
+		sprite_frames.set_animation_loop(nombre, bool(cfg.get("bucle", true)))
+		sprite_frames.set_animation_speed(nombre, float(cfg.get("fps", 8)))
+		for c in cuadros:
+			sprite_frames.add_frame(nombre, load(c))
+		datos[nombre] = cfg
+	var m := ShaderMaterial.new()
+	m.shader = SHADER
+	m.set_shader_parameter("color", color)
+	m.set_shader_parameter("desenfoque", desenfoque)
+	material = m
+
+
+func tiene(nombre: String) -> bool:
+	return datos.has(nombre)
+
+
+## Reproduce una animación; con `cuadro` >= 0 la deja quieta en ese cuadro.
+func poner(nombre: String, cuadro := -1, velocidad := 1.0) -> void:
+	if not datos.has(nombre):
+		return
+	if animation != nombre:
+		animation = nombre
+		var cfg: Dictionary = datos[nombre]
+		var a: Array = cfg.get("ancla", [0, 0])
+		offset = -Vector2(a[0], a[1])
+	var esc := float(datos[nombre].get("escala", 1.0))
+	scale = Vector2(esc * mirando, esc)
+	speed_scale = velocidad
+	if cuadro >= 0:
+		stop()
+		frame = cuadro
+	elif not is_playing():
+		play(nombre)
+
+
+func cantidad(nombre: String) -> int:
+	return sprite_frames.get_frame_count(nombre) if datos.has(nombre) else 0
+
+
+## Altura de los pies respecto del ancla en un cuadro (en píxeles de pantalla).
+func pies_en(nombre: String, cuadro: int) -> float:
+	var tex := sprite_frames.get_frame_texture(nombre, cuadro)
+	var y := tex.get_image().get_used_rect().end.y
+	var a: Array = datos[nombre].get("ancla", [0, 0])
+	return (y - float(a[1])) * float(datos[nombre].get("escala", 1.0))

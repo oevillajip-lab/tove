@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Convierte el arte original de Gemini (carpeta fuentes/) en los archivos que usa el juego.
+
+Cada imagen generada (hojas de animación, hojas de plantas, fondos) se separa,
+se escala y se guarda en su carpeta final. Volver a correrlo regenera todo.
+
+Uso:  python3 herramientas/preparar_arte.py
+Requiere: pip install pillow numpy opencv-python-headless
+"""
+import json
+import os
+import numpy as np
+import cv2
+from PIL import Image
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+F = lambda *p: os.path.join(RAIZ, "fuentes", *p)
+ALTO_NINO = 280          # el niño de pie mide 280 px en los archivos (140 en pantalla)
+
+
+# ------------------------------------------------------------- utilidades
+def alfa(ruta):
+    """Alfa de una imagen: la transparencia si la tiene, o lo oscuro si es sobre blanco."""
+    im = np.asarray(Image.open(ruta).convert("LA")).astype(np.float32)
+    lum, a = im[..., 0], im[..., 1]
+    if a.min() < 10:
+        al = a * (lum < 100)
+    else:
+        al = np.clip((255 - lum) * 1.2, 0, 255)
+    al[al < 40] = 0
+    return al
+
+
+def separar(al, min_alto=100, unir=9, dist_fila=150):
+    """Separa una hoja en piezas. Devuelve filas de piezas (y, x, recorte) ordenadas."""
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate((al > 0).astype(np.uint8), np.ones((unir, unir), np.uint8)))
+    piezas = []
+    for i in range(1, n):
+        x, y, w, h, _ = st[i]
+        if h < min_alto:
+            continue
+        piezas.append((y + h, x, (al * (lab == i))[y:y + h, x:x + w]))
+    piezas.sort(key=lambda p: p[0])
+    filas, actual = [], [piezas[0]]
+    for p in piezas[1:]:
+        if p[0] - actual[-1][0] > dist_fila:
+            filas.append(actual)
+            actual = [p]
+        else:
+            actual.append(p)
+    filas.append(actual)
+    return [[p[2] for p in sorted(f, key=lambda p: p[1])] for f in filas]
+
+
+def guardar_png(ruta, al):
+    """Guarda una silueta: negro con transparencia."""
+    ruta = os.path.join(RAIZ, ruta)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    img = np.zeros(al.shape + (2,), np.uint8)
+    img[..., 1] = np.clip(al, 0, 255).astype(np.uint8)
+    Image.fromarray(img, "LA").save(ruta)
+
+
+def guardar_json(ruta, datos):
+    ruta = os.path.join(RAIZ, ruta)
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump(datos, f, ensure_ascii=False, indent="\t")
+
+
+def escalar(al, k):
+    return cv2.resize(al, (max(1, round(al.shape[1] * k)), max(1, round(al.shape[0] * k))), interpolation=cv2.INTER_AREA)
+
+
+def rellenar_huecos(al, max_frac=0.02):
+    m = (al > 40).astype(np.uint8)
+    inv = 1 - m
+    n, lab, st, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
+    h, w = m.shape
+    for j in range(1, n):
+        x, y, ww, hh, area = st[j]
+        if x > 0 and y > 0 and x + ww < w and y + hh < h and area < w * h * max_frac:
+            al[lab == j] = 255
+    return al
+
+
+def centro_cuerpo(al):
+    sup = al[: al.shape[0] // 2]
+    return float((sup.sum(0) * np.arange(sup.shape[1])).sum() / max(1.0, sup.sum()))
+
+
+def animacion(carpeta, cuadros, k, fps, bucle, anclas=None):
+    """Guarda los cuadros de una animación en un lienzo común con el ancla en el mismo punto.
+    anclas: (x, y) por cuadro en píxeles de la fuente; por defecto, centro del cuerpo y pies."""
+    if anclas is None:  # recortar al contenido para que el ancla quede en los pies
+        cuadros = [c[np.ix_(c.max(1) > 0, c.max(0) > 0)] for c in cuadros]
+    esc = [escalar(c, k) for c in cuadros]
+    if anclas is None:
+        anclas = [(centro_cuerpo(e), e.shape[0]) for e in esc]
+    else:
+        anclas = [(ax * k, ay * k) for ax, ay in anclas]
+    izq = max(a[0] for a in anclas) + 4
+    der = max(e.shape[1] - a[0] for e, a in zip(esc, anclas)) + 4
+    arr = max(a[1] for a in anclas) + 4
+    aba = max(e.shape[0] - a[1] for e, a in zip(esc, anclas)) + 4
+    W, H = int(izq + der), int(arr + aba)
+    for i, (e, a) in enumerate(zip(esc, anclas)):
+        lienzo = np.zeros((H, W), np.float32)
+        x0, y0 = int(round(izq - a[0])), int(round(arr - a[1]))
+        lienzo[y0:y0 + e.shape[0], x0:x0 + e.shape[1]] = e
+        guardar_png(f"{carpeta}/{i:02d}.png", lienzo)
+    guardar_json(f"{carpeta}/anim.json", {"fps": fps, "bucle": bucle, "ancla": [int(izq), int(arr)], "escala": 0.5})
+
+
+# ------------------------------------------------------------- escena: fondo total y árboles
+def fondo_total():
+    imgs = [np.asarray(Image.open(F("escenas", f"fondo_total_{i}.jpg")).convert("L")).astype(np.float32) for i in (1, 2, 3)]
+    ref = imgs[0]
+    imgs = [imgs[0]] + [(x - x.mean()) / x.std() * ref.std() + ref.mean() for x in imgs[1:]]
+    out, s = imgs[0], 600
+    for im in imgs[1:]:
+        w = np.linspace(0, 1, s)[None, :]
+        out = np.concatenate([out[:, :-s], out[:, -s:] * (1 - w) + im[:, :s] * w, im[:, s:]], 1)
+    im = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8))
+    im = im.resize((round(im.width * 1080 / im.height), 1080), Image.LANCZOS)
+    ruta = os.path.join(RAIZ, "escenas/mundo_01/fondo_total.jpg")
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    im.save(ruta, quality=90)
+
+
+def arboles():
+    a1, a2 = alfa(F("escenas", "arboles_1.png")), alfa(F("escenas", "arboles_2.png"))
+    union = np.zeros((a1.shape[0], a1.shape[1] + a2.shape[1] - 150), np.float32)
+    union[:, :a1.shape[1]] = a1
+    union[:, a1.shape[1] - 150:] = np.maximum(union[:, a1.shape[1] - 150:], a2)
+    ys = np.where(union.max(1) > 0)[0]
+    union = union[ys.min():ys.max() + 1]
+    guardar_png("escenas/mundo_01/arboles.png", escalar(union, 780 / union.shape[0]))
+
+
+# ------------------------------------------------------------- vegetación
+NOMBRES_PLANTAS = ["helecho_arbol", "flores_umbela", "bromelia", "pasto_penacho", "planta_espigas", "palmito",
+                   "enredadera", "hojas_corazon", "arbusto_espinoso", "orquideas", "juncos", "hojas_grandes",
+                   "margaritas", "helecho_redondo", "cardo", "helecho_bajo", "pasto_1", "pasto_2", "pasto_3",
+                   "helecho_1", "helecho_2", "costilla_adan", "hojas_elefante", "arbusto", "tacuara", "hierbas",
+                   "ave_paraiso", "bromelia_2"]
+NOMBRES_SUELO = ["raiz_grande", "raiz_chica", "tronco_caido", "tocon_roto", "tronco_hueco",
+                 "ramas", "piedras", "roca_plana", "lianas", "tocon"]
+NOMBRES_FRENTE = ["tronco_1", "tronco_2", "tronco_inclinado", "rama", "lianas", "hojas_colgando",
+                  "arbusto", "mata_pasto", "helecho", "hojas_grandes", "tacuara", "matorral"]
+
+
+def vegetacion():
+    plantas = []
+    for hoja in ("plantas_1.png", "plantas_2.png"):
+        for fila in separar(alfa(F("vegetacion", hoja)), min_alto=120, unir=45, dist_fila=300):
+            plantas += fila
+    for nombre, p in zip(NOMBRES_PLANTAS, plantas):
+        guardar_png(f"vegetacion/plantas/{nombre}.png", p)
+    suelo = [p for f in separar(alfa(F("vegetacion", "suelo.png")), min_alto=60, unir=35, dist_fila=300) for p in f]
+    for nombre, p in zip(NOMBRES_SUELO, suelo):
+        guardar_png(f"vegetacion/suelo/{nombre}.png", rellenar_huecos(p))
+    frente = []
+    for hoja in ("frente_1.png", "frente_2.png"):
+        for fila in separar(alfa(F("vegetacion", hoja)), min_alto=200, unir=25, dist_fila=300):
+            frente += fila
+    for nombre, p in zip(NOMBRES_FRENTE, frente):  # margen para que el desenfoque no se corte
+        guardar_png(f"vegetacion/frente/{nombre}.png", np.pad(p, 40))
+    tira = alfa(F("vegetacion", "pasto_tira.png"))
+    ys = np.where(tira.max(1) > 0)[0]
+    tira = tira[ys.min():]
+    base = int(np.argmax([(r > 128).mean() > 0.97 for r in tira]))
+    guardar_png("vegetacion/pasto/tira.png", tira)
+    guardar_json("vegetacion/pasto/tira.json", {"base": base, "nota": "fila de la imagen donde empieza la parte sólida del suelo"})
+
+
+# ------------------------------------------------------------- niño
+def nino():
+    neutro = separar(alfa(F("personajes", "nino_neutro.png")), min_alto=500)[0][0]
+    k_base = ALTO_NINO / neutro.shape[0]
+    animacion("personajes/nino/animaciones/quieto", [neutro], k_base, 1, True)
+    caminar = separar(alfa(F("personajes", "nino_caminar.png")), min_alto=300)[0]
+    animacion("personajes/nino/animaciones/caminar", caminar, ALTO_NINO / max(c.shape[0] for c in caminar), 9, True)
+    correr = separar(alfa(F("personajes", "nino_correr.png")), min_alto=200)[0]
+    alto = lambda c: np.ptp(np.where(c.max(1) > 0)[0]) + 1
+    # alturas de referencia (proporción del niño de pie), medidas sobre las hojas de Gemini
+    animacion("personajes/nino/animaciones/correr", correr, ALTO_NINO * 0.86 / max(alto(c) for c in correr), 14, True)
+    sigilo = separar(alfa(F("personajes", "nino_sigilo.png")), min_alto=200)[0]
+    animacion("personajes/nino/animaciones/sigilo", sigilo, ALTO_NINO * 0.84 / max(alto(c) for c in sigilo), 6, True)
+    saltos = separar(alfa(F("personajes", "nino_saltos.png")), min_alto=200, unir=15, dist_fila=250)
+    k_salto = ALTO_NINO * 0.68 / alto(saltos[0][0])     # agachado antes de saltar
+    animacion("personajes/nino/animaciones/salto_quieto", saltos[0], k_salto, 10, False)
+    animacion("personajes/nino/animaciones/salto_corriendo", saltos[1], k_salto, 10, False)
+
+    # trepar: el niño en negro, la pared en gris; el ancla es la esquina de la pared
+    def trepar(ruta):
+        im = np.asarray(Image.open(ruta).convert("LA")).astype(np.float32)
+        lum, a = im[..., 0], im[..., 1]
+        opaco = a > 128 if a.min() < 10 else np.ones_like(lum, bool)
+        nino_m = ((lum < 60) & opaco).astype(np.float32) * 255
+        pared = ((lum > 90) & (lum < 170) & opaco).astype(np.uint8)
+        n, lab, st, _ = cv2.connectedComponentsWithStats(pared)
+        paredes = sorted([st[i] for i in range(1, n) if st[i][3] > 300 and st[i][2] > 80], key=lambda s: s[0])
+        cuadros, anclas, prev = [], [], 0
+        for x, y, w, h, _ in paredes:
+            cuadros.append(nino_m[:, prev:x + w])
+            anclas.append((x - prev, y))
+            prev = x + w + 3
+        return cuadros, anclas, paredes
+    sub, anc, paredes = trepar(F("personajes", "nino_subir.png"))
+    k_sub = ALTO_NINO / (np.ptp(np.where(sub[0].max(1) > 0)[0]) + 1)
+    animacion("personajes/nino/animaciones/subir", sub[2:], k_sub, 8, False, anc[2:])
+    baj, anc_b, paredes_b = trepar(F("personajes", "nino_bajar.png"))
+    animacion("personajes/nino/animaciones/aterrizar", [baj[-1]], ALTO_NINO * 0.68 / alto(baj[-1]), 1, False)
+
+
+# ------------------------------------------------------------- animales
+ANIMALES = {"tapir": 105, "jaguar": 85, "venado": 135, "aguara_guasu": 105}
+VELOCIDAD = {"tapir": [70, 0], "jaguar": [90, 520], "venado": [85, 0], "aguara_guasu": [100, 0]}
+
+
+def animales():
+    filas = separar(alfa(F("animales", "animales_1.png")), min_alto=100, unir=9, dist_fila=150)
+    anchos = {}
+    for nombre, cuadros in zip(ANIMALES, filas):
+        k = ANIMALES[nombre] * 2 / max(c.shape[0] for c in cuadros)
+        anchos[nombre] = (k, np.median([c.shape[1] for c in cuadros]))
+        animacion(f"animales/{nombre}/caminar", cuadros, k, 8, True)
+        guardar_json(f"animales/{nombre}/animal.json", {
+            "alto": ANIMALES[nombre], "hundir": 0.28,
+            "velocidad_caminar": VELOCIDAD[nombre][0], "velocidad_correr": VELOCIDAD[nombre][1]})
+    correr = separar(alfa(F("animales", "jaguar_correr.png")), min_alto=80)[0]
+    k_w, ancho_w = anchos["jaguar"]
+    k = k_w * ancho_w * 1.1 / float(np.median([c.shape[1] for c in correr]))
+    animacion("animales/jaguar/correr", correr, k, 14, True)
+
+
+if __name__ == "__main__":
+    fondo_total(); print("fondo total")
+    arboles(); print("árboles")
+    vegetacion(); print("vegetación")
+    nino(); print("niño")
+    animales(); print("animales")

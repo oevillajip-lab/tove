@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="8000" height="1500" viewBox="0 0 8000 1500">
+<!-- Polígonos con data-colision="1": suelo pisable. data-pasto="0": sin borde de pasto. Coordenadas absolutas. -->
+<polygon data-colision="1" fill="#000" points="0,880 500,880 1300,975 1650,975 2050,950 2100,950 2100,1500 0,1500"/>
+<polygon data-colision="1" fill="#000" points="2300,960 2560,960 2600,1005 3600,1005 4100,945 4450,945 4452,700 5000,700 5002,905 5400,905 6200,905 6750,965 7350,965 7800,890 8000,880 8000,1500 2300,1500"/>
+<polygon data-colision="1" data-pasto="0" fill="#000" points="1730,979 1745,945 1810,938 1880,944 1895,979"/>
+<polygon data-colision="1" data-pasto="0" fill="#000" points="7950,0 8100,0 8100,1500 7950,1500"/>
+</svg>
