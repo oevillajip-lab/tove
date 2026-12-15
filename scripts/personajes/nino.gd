@@ -114,7 +114,7 @@ func _physics_process(delta: float) -> void:
 		en_rama = en_rama or (c is Node and c.is_in_group("ramas"))
 	_caidas()
 	_pasos_en_agua(delta)
-	if global_position.y > LIMITE_CAIDA and activo:
+	if global_position.y > LIMITE_CAIDA and (activo or guion != 0.0):
 		morir()
 
 
@@ -172,9 +172,10 @@ func _process(delta: float) -> void:
 
 
 func morir() -> void:
-	if not activo:
+	if not activo and guion == 0.0:
 		return
 	activo = false
+	guion = 0.0
 	murio.emit()
 
 

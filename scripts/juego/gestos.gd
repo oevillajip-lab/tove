@@ -18,7 +18,7 @@ const PISTA_TRAS := 8.0
 
 var con_objeto := false
 var _dedos := {}              # índice -> {ini, pos, t, rol, dir}
-var _pulsos: Array[String] = []
+var _pulsos := {}              # acción -> segundos que le quedan apretada (saltar, tocar)
 var _ultimo_desliz := {"t": -9.0, "dir": 0}
 var _quieto_t := 0.0
 var _pista := -1.0            # tiempo de la pista (-1 = no mostrada, -2 = ya mostrada)
@@ -60,7 +60,7 @@ func _deslizar(i: int, d: Dictionary) -> void:
 		d.rol = "mover"
 		d.ini = d.pos - Vector2(dir * UMBRAL, 0)   # para poder darse vuelta sin levantar el dedo
 	elif d.rol == "" and v.y < -UMBRAL * 1.3 and absf(v.y) > absf(v.x):
-		_pulsos.append("saltar")
+		_pulsar("saltar")
 		d.rol = "usado"
 	elif d.rol == "" and v.y > UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_poner(i, "bajar")
@@ -84,7 +84,7 @@ func _soltar(i: int) -> void:
 			Input.action_release(d.rol)   # soltar "apuntar" es lanzar
 		"":
 			if d.t < QUIETO and d.pos.distance_to(d.ini) < 20.0:
-				_pulsos.append("tocar")
+				_pulsar("tocar")
 
 
 func _soltar_eje(dir: int) -> void:
@@ -99,17 +99,23 @@ func _alguno(rol: String) -> bool:
 	return false
 
 
+## Un gesto corto aprieta la acción un instante (lo justo para que la física lo vea).
+func _pulsar(accion: String) -> void:
+	Input.action_press(accion)
+	_pulsos[accion] = 0.08
+
+
 func _process(delta: float) -> void:
-	for a in _pulsos:   # los pulsos duran un cuadro
-		Input.action_release(a)
-	_pulsos.clear()
+	for a in _pulsos.keys():
+		_pulsos[a] -= delta
+		if _pulsos[a] <= 0.0:
+			Input.action_release(a)
+			_pulsos.erase(a)
 	for i in _dedos:
 		var d: Dictionary = _dedos[i]
 		d.t += delta
 		if d.rol == "" and d.t > QUIETO and d.pos.distance_to(d.ini) < 20.0:
 			_poner(i, "apuntar" if con_objeto else "sigilo")   # quieto: agacharse o apuntar
-	for a in _pulsos:
-		Input.action_press(a)
 	_pista_paso(delta)
 
 

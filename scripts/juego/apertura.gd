@@ -54,7 +54,9 @@ func comenzar() -> void:
 	_t = 0.0
 	_buscando = 0.0
 	_fase = "entra"
-	nino.reaparecer(Vector2(float(cfg.get("entrada_x", 300)) - 500.0, nino.global_position.y))
+	var x := float(cfg.get("entrada_x", 300)) - 500.0
+	var y := terreno.altura_en(x)                       # siempre sobre el suelo, nunca donde cayó
+	nino.reaparecer(Vector2(x, (y if not is_nan(y) else 900.0) - 4.0))
 	nino.activo = false
 	nino.guion = 1.0
 

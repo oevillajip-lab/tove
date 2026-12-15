@@ -44,6 +44,14 @@ static func paso(juego: Node, args: Dictionary) -> void:
 			_toque(0, Vector2(500, 700), true)
 		elif _cuadros > t0 and _cuadros <= t0 + 10:
 			_arrastre(0, Vector2(500 + (_cuadros - t0) * 12, 700))
+	if args.has("arriba"):   # un dedo que desliza hacia arriba (saltar)
+		var t1 := int(args["arriba"])
+		if _cuadros == t1:
+			_toque(1, Vector2(1400, 700), true)
+		elif _cuadros > t1 and _cuadros <= t1 + 4:
+			_arrastre(1, Vector2(1400, 700 - (_cuadros - t1) * 30))
+		elif _cuadros == t1 + 5:
+			_toque(1, Vector2(1400, 580), false)
 	if args.has("bajar") and _cuadros >= int(args["bajar"]):
 		Input.action_press("bajar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]):

@@ -20,6 +20,7 @@ var punto_control := Vector2.ZERO
 var _oscuridad := 0.0
 var _lavado := 0.0
 var _capturado := false
+var _volviendo := false       # ya está volviendo al último punto: no apilar otra vuelta
 var _prueba := {}
 
 
@@ -147,7 +148,7 @@ func registrar_apertura(a: Apertura) -> void:
 	apertura = a
 	if _prueba.has("x"):
 		a.saltear()
-		nino.reaparecer(Vector2(float(_prueba["x"]), nino.global_position.y - 200.0))
+		nino.reaparecer(Vector2(float(_prueba["x"]), nino.global_position.y - 30.0))
 	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false))
 
 
@@ -157,7 +158,7 @@ func registrar_manada(m: Manada) -> void:
 
 
 func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool) -> void:
-	if _capturado:
+	if _capturado or _volviendo:
 		return
 	_capturado = true
 	var c := Captura.new()
@@ -168,6 +169,7 @@ func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool) -> void
 
 ## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.
 func _devolver() -> void:
+	_volviendo = true
 	var t := create_tween()
 	t.tween_property(self, "_lavado", 1.0, 1.0)
 	t.tween_interval(0.4)
@@ -177,17 +179,21 @@ func _devolver() -> void:
 
 func _reaparecer() -> void:
 	_capturado = false
+	_volviendo = false
 	for m in manadas:
 		m.reiniciar()
 	if apertura and apertura.activa() and punto_control.x < apertura.retirada():
 		apertura.comenzar()
 	else:
 		nino.reaparecer(punto_control + Vector2(0, -40))
-	camara.global_position = nino.global_position
+	camara.global_position = camara._destino()      # la cámara salta con él, sin quedarse mirando el pozo
 
 
 ## Cae de muy alto o a un pozo: golpe seco y oscuro.
 func _al_morir() -> void:
+	if _volviendo:
+		return
+	_volviendo = true
 	var t := create_tween()
 	t.tween_property(self, "_oscuridad", 1.0, 0.6)
 	t.tween_interval(0.3)

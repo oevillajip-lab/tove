@@ -12,7 +12,8 @@ func armar(cfg: Dictionary, base_y: float) -> void:
 	var tex: Texture2D = Carga.textura(ruta + ".png")
 	var k := float(cfg.get("alto", 500)) / tex.get_height()
 	var espejo := bool(cfg.get("espejo", false))
-	position = Vector2(float(cfg["x"]), base_y + float(cfg.get("hundir", 0)))
+	# la imagen tiene margen abajo y las raíces se abren: se hunde un poco para que no flote
+	position = Vector2(float(cfg["x"]), base_y + float(cfg.get("hundir", float(cfg.get("alto", 500)) * 0.07)))
 	z_index = 3
 	var s := Sprite2D.new()
 	s.texture = tex
