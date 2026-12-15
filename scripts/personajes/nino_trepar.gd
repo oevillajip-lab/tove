@@ -1,13 +1,14 @@
 class_name NinoTrepar
 extends Node
 ## Trepar bordes altos y bajar escalones altos, como en Limbo.
-## - Subir (deslizar arriba): si delante hay un borde más alto que el salto, al alcance de las manos.
+## - Subir: no hay un salto especial. El niño salta siempre igual y, si en ese
+##   salto sus manos llegan al borde que tiene delante, se agarra y sube.
 ## - Bajar (deslizar abajo y mantener): en el borde de un escalón de entre 150 y 420 px.
 ## Usa la animación "subir" (cuadros: agarrado, colgado, tirando, rodilla, arriba),
 ## alineada a la esquina del borde. Bajar es la misma secuencia al revés.
 
-const ALCANCE_MIN := 26.0      # el borde tiene que estar entre estas alturas sobre los pies
-const ALCANCE_MAX := 270.0
+const MIN_BORDE := 55.0        # más bajo que esto no se trepa: se pasa saltando
+const VENTANA := 28.0          # el borde, entre las manos estiradas (más este margen) y la rodilla
 const BAJAR_MIN := 150.0       # escalones más bajos se bajan caminando
 const BAJAR_MAX := 420.0       # más profundo que esto es un pozo: se cae
 const DURACION_CUADRO := 0.13
@@ -23,8 +24,8 @@ func iniciar(n: Nino) -> void:
 	nino = n
 
 
-## Deslizar arriba: trepa si hay un borde al alcance. Devuelve true si empezó.
-func subir(dir: float) -> bool:
+## En el aire: si las manos llegan al borde de delante, se agarra y sube. true si empezó.
+func agarrar(dir: float) -> bool:
 	return nino.animado.tiene("subir") and _probar_subir(dir)
 
 
@@ -35,17 +36,30 @@ func bajar(dir: float) -> bool:
 
 func _probar_subir(dir: float) -> bool:
 	var p := nino.global_position
-	var frente := p.x + dir * 50.0
-	var borde := _rayo(Vector2(frente, p.y - ALCANCE_MAX), Vector2(frente, p.y - ALCANCE_MIN))
+	var manos := p.y - Nino.MANOS
+	var frente := p.x + dir * 40.0
+	var borde := _rayo(Vector2(frente, manos - VENTANA), Vector2(frente, p.y - MIN_BORDE))
 	if borde.is_empty() or borde.normal.y > -0.7:
 		return false
-	var cara := _rayo(Vector2(p.x, borde.position.y + 6), Vector2(p.x + dir * 100, borde.position.y + 6))
+	var cara := _rayo(Vector2(p.x, borde.position.y + 6), Vector2(p.x + dir * 70, borde.position.y + 6))
 	if cara.is_empty() or absf(cara.normal.x) < 0.7:
 		return false   # una loma no es un borde: se sube caminando
 	var esquina := Vector2(cara.position.x, borde.position.y)
+	var suelo := _rayo(p + Vector2(0, -4), p + Vector2(0, 600))
+	var abajo: float = suelo.position.y if not suelo.is_empty() else p.y
+	if abajo - esquina.y < MIN_BORDE:
+		return false
 	if not _rayo(esquina + Vector2(dir * 24, -4), esquina + Vector2(dir * 24, -150)).is_empty():
 		return false   # no hay lugar arriba
-	_empezar(esquina, dir, [0, 1, 2, 3, 4], func():
+	# colgado no puede tener los pies bajo tierra: empieza en el primer cuadro que entra
+	var cuadros := []
+	for i in nino.animado.cantidad("subir"):
+		if cuadros.is_empty() and esquina.y + nino.animado.pies_en("subir", i) > abajo + 4.0:
+			continue
+		cuadros.append(i)
+	if cuadros.is_empty():
+		cuadros = [nino.animado.cantidad("subir") - 1]
+	_empezar(esquina, dir, cuadros, func():
 		nino.global_position = esquina + Vector2(dir * 30, 0)
 		nino.velocity = Vector2.ZERO)
 	return true

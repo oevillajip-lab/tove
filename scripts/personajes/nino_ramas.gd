@@ -5,8 +5,7 @@ extends Node
 ## se atraviesan desde abajo y se camina encima. Las animaciones están ancladas
 ## al punto de la rama donde se agarra (agarrarse, colgado, subir_rama).
 
-const ALCANCE := Vector2(110.0, 250.0)   # la rama, entre estas alturas sobre los pies
-const ALTO_IDEAL := 188.0                 # a esta altura la animación arranca desde el suelo
+const CABEZA := 95.0          # la rama tiene que estar entre la cabeza y las manos estiradas
 const SECUENCIA := [["agarrarse", 0.4], ["colgado", 0.55], ["subir_rama", 0.62]]
 
 var nino: Nino
@@ -22,17 +21,16 @@ func iniciar(n: Nino) -> void:
 	nino = n
 
 
-## Deslizar arriba: si hay una rama arriba al alcance, se agarra y sube.
+## En el aire: si las manos llegan a una rama, se agarra y sube. Mismo salto de siempre.
 func agarrar() -> bool:
-	if nino.en_rama or not nino.animado.tiene("agarrarse"):
+	if not nino.animado.tiene("agarrarse"):
 		return false
 	var p := nino.global_position
-	for dx in [0.0, nino.mirando * 45.0, -nino.mirando * 30.0]:
-		var hit := _rayo(Vector2(p.x + dx, p.y - ALCANCE.x), Vector2(p.x + dx, p.y - ALCANCE.y))
-		if not hit.is_empty():
+	for dx in [0.0, nino.mirando * 30.0, -nino.mirando * 20.0]:
+		var hit := _rayo(Vector2(p.x + dx, p.y - CABEZA), Vector2(p.x + dx, p.y - Nino.MANOS - 12.0))
+		if not hit.is_empty() and hit.position.y < p.y - CABEZA + 2.0:
 			_punto = hit.position
-			# si la rama está más alta o más baja que lo ideal, se salta el impulso desde el suelo
-			_desde = 0 if absf(p.y - _punto.y - ALTO_IDEAL) < 40.0 else 2
+			_desde = 2      # ya está en el aire: arranca con los brazos arriba
 			_empezar()
 			return true
 	return false

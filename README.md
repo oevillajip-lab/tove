@@ -39,6 +39,8 @@ Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el arc
 
 - `python3 herramientas/preparar_arte.py`: toma las imágenes de `fuentes/` y genera los archivos del juego (separa hojas de animación y de plantas, escala, alinea).
 - `python3 herramientas/generar_terreno.py`: genera el terreno del mundo 1.
+- `python3 herramientas/igualar_tamano.py personajes/nino`: mide la cabeza en cada animación y ajusta la escala, así el personaje mide siempre lo mismo (correr, saltar, colgarse). Correrlo cada vez que se agrega una hoja nueva.
+- `python3 herramientas/rellenar_huecos.py personajes/hombre_machete`: cierra las rendijas transparentes dentro de una silueta (el borde claro del machete sobre la pierna).
 
 ## Luz y colores (estilo)
 
@@ -56,7 +58,7 @@ Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el arc
 | Otro dedo apoyado mientras corrés | Sigilo |
 | Un dedo quieto apoyado | Agacharse (sin objeto) / apuntar (con objeto: al soltar, lanza) |
 | Con objeto: deslizar dos veces y mantener | Sigilo |
-| Deslizar arriba | Saltar; trepar un borde o agarrarse de una rama si hay |
+| Deslizar arriba | Saltar (siempre igual); si en el salto las manos llegan a un borde o una rama, se agarra y sube |
 | Deslizar abajo y mantener | Bajar un borde o bajarse de una rama (sin ruido) |
 | Tocar | Agarrar o soltar |
 
@@ -65,7 +67,11 @@ Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de 
 
 ## Reglas del niño
 
-- Salto corto (~20 % de su altura) y gravedad un 20 % menor: todo más suave. Lo más alto se trepa.
+- Un solo salto: un tercio de su altura, con gravedad un 20 % menor. No hay salto especial para trepar: se trepa solo lo que las manos alcanzan en ese salto (bordes y ramas hasta ~200 px sobre los pies).
+- Nunca queda parado sostenido por un dedo: si se detiene con el pie fuera del borde, da un pasito atrás.
+- Chocar corriendo algo bajo (un tronco) lo hace trastabillar.
+- Sin pistas en pantalla: los controles se descubren jugando.
+- Nada flota: las plantas se apoyan en lo más bajo del suelo debajo de ellas.
 - Caídas: hasta 180 px normal; 180–420 aterriza fuerte y trastabilla; más alto, el monte lo devuelve.
 - Ruido: quieto 0, sigilo 0,35, corriendo 1, corriendo en el agua 1,4, chapuzón 3.
 

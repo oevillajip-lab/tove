@@ -81,7 +81,9 @@ func _matas(cfg: Dictionary, ancho: float) -> void:
 			s.centered = false
 			s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 			var px := x + rng.randf_range(-50, 50)
-			s.position = Vector2(px, altura_en(px) + 16.0)
+			var w := s.texture.get_width() * s.scale.x * 0.4
+			var y := maxf(altura_en(px), maxf(altura_en(px - w), altura_en(px + w)))   # lo más bajo: no flota
+			s.position = Vector2(px, y + 10.0 + h * 0.08)
 			s.material = _mat_matas
 			add_child(s)
 		x += rng.randf_range(float(sep[0]), float(sep[1]))

@@ -41,13 +41,14 @@ func cargar(ruta_json: String) -> void:
 ## El decorado se apoya en el suelo, así que va después de que exista la física.
 func decorar() -> void:
 	for d in datos.get("decorado", []):
-		var y := terreno.altura_en(float(d["x"]))
-		if is_nan(y):
-			continue
 		var alto := float(d.get("alto", 80))
 		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))
 		var s := Silueta.crear(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
-		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.06)))
+		var ancho := s.texture.get_width() * s.scale.x
+		var y := _apoyo(float(d["x"]), ancho)
+		if is_nan(y):
+			continue
+		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.1)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = 3
 		add_child(s)
@@ -56,6 +57,18 @@ func decorar() -> void:
 		add_child(arbol)
 		var y := float(a["y"]) if a.has("y") else terreno.altura_en(float(a["x"]))
 		arbol.armar(a, y)
+
+
+## Dónde apoyar algo de este ancho: en lo más bajo del suelo debajo de él,
+## así en una loma no queda un lado en el aire. NAN si cae en un pozo.
+func _apoyo(x: float, ancho: float) -> float:
+	var y := -INF
+	for f in [-0.38, -0.2, 0.0, 0.2, 0.38]:
+		var h := terreno.altura_en(x + ancho * f)
+		if is_nan(h):
+			return NAN
+		y = maxf(y, h)
+	return y
 
 
 func agua_en(x: float) -> Agua:

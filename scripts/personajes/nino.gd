@@ -16,7 +16,8 @@ const ACELERACION := 1500.0      # suave, sin arranques bruscos
 const FRENADO := 1900.0
 const CONTROL_AIRE := 900.0
 const GRAVEDAD := 2160.0         # 20 % menos que la real: todo más liviano
-const SALTO := -360.0            # salto corto: ~20 % de su altura; lo más alto se trepa
+const SALTO := -465.0            # siempre el mismo: un tercio de su altura (~50 px)
+const MANOS := 150.0             # de los pies a las manos estiradas: lo que alcanza a agarrar
 const CAIDA_MAX := 1400.0
 const CAIDA_MEDIA := 180.0       # desde acá aterriza fuerte y trastabilla
 const CAIDA_ALTA := 420.0        # desde acá el monte lo devuelve
@@ -42,10 +43,12 @@ var ruido_extra := 0.0           # un chapuzón se oye de lejos
 
 var _coyote := 0.0
 var _buffer := 0.0
+var _saltando := false          # saltó él: si las manos llegan a un borde o rama, se agarra
 var _anim: NinoAnim
 var _suelo: NinoSuelo
 var _trepar: NinoTrepar
 var _ramas: NinoRamas
+var _bordes: NinoBordes
 
 
 func _ready() -> void:
@@ -65,6 +68,7 @@ func _ready() -> void:
 	add_child(animado)
 	_anim = NinoAnim.new(self)
 	_suelo = NinoSuelo.new(self)
+	_bordes = NinoBordes.new(self)
 	_trepar = NinoTrepar.new()
 	_ramas = NinoRamas.new()
 	for m in [_trepar, _ramas]:
@@ -95,13 +99,16 @@ func _physics_process(delta: float) -> void:
 		velocity.y = minf(velocity.y + GRAVEDAD * delta, CAIDA_MAX)
 	_coyote = COYOTE if is_on_floor() else _coyote - delta
 	_buffer = BUFFER if activo and Input.is_action_just_pressed("saltar") else _buffer - delta
-	if _buffer > 0.0 and golpe <= 0.0:
-		if _trepar.subir(mirando) or _ramas.agarrar():
-			_buffer = 0.0
-		elif _coyote > 0.0:
-			velocity.y = SALTO
-			_buffer = 0.0
-			_coyote = 0.0
+	if _buffer > 0.0 and golpe <= 0.0 and _coyote > 0.0:
+		velocity.y = SALTO
+		_buffer = 0.0
+		_coyote = 0.0
+		_saltando = true
+	elif is_on_floor() and velocity.y >= 0.0:
+		_saltando = false
+	if _saltando and (_ramas.agarrar() or _trepar.agarrar(mirando)):
+		_saltando = false
+		return
 	if activo and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
 		_ramas.soltarse()
 	var tope := SIGILO if sigilo() or en_rama else CORRER
@@ -116,7 +123,9 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, e * tope, acel * delta)
 	if antes < 40.0 and absf(velocity.x) >= 40.0 and is_on_floor() and not sigilo():
 		arranco.emit(global_position)
+	var rapido := absf(velocity.x) > CORRER * 0.75
 	move_and_slide()
+	_bordes.revisar(e, rapido, delta)
 	en_rama = false
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i).get_collider()
@@ -167,4 +176,5 @@ func reaparecer(pos: Vector2) -> void:
 	golpe = 0.0
 	lento = 0.0
 	_suelo.en_aire = false
+	_saltando = false
 	activo = true

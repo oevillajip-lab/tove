@@ -44,8 +44,8 @@ static func paso(juego: Node, args: Dictionary) -> void:
 			_toque(0, Vector2(500, 700), true)
 		elif _cuadros > t0 and _cuadros <= t0 + 10:
 			_arrastre(0, Vector2(500 + (_cuadros - t0) * 12, 700))
-	if args.has("arriba"):   # un dedo que desliza hacia arriba (saltar)
-		var t1 := int(args["arriba"])
+	for t in String(args.get("arriba", "")).split(",", false):   # un dedo que desliza hacia arriba (saltar)
+		var t1 := int(t)
 		if _cuadros == t1:
 			_toque(1, Vector2(1400, 700), true)
 		elif _cuadros > t1 and _cuadros <= t1 + 4:
@@ -58,6 +58,11 @@ static func paso(juego: Node, args: Dictionary) -> void:
 		Input.action_press("saltar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]) + 1:
 		Input.action_release("saltar")
+	var n0: Node2D = juego.get("nino")
+	if args.has("registro") and _cuadros % int(args["registro"]) == 0:
+		print(_cuadros, " ", n0.global_position.round(), " ", n0.get("animado").animation, " ", n0.get("animado").frame, " esc ", snappedf(n0.get("animado").scale.y, 0.01))
+	if str(_cuadros) in String(args.get("fotos", "")).split(",", false):
+		juego.get_viewport().get_texture().get_image().save_png(args["captura"].replace(".png", "_%d.png" % _cuadros))
 	if _cuadros == int(args.get("cuadros", "90")):
 		var img := juego.get_viewport().get_texture().get_image()
 		img.save_png(args["captura"])

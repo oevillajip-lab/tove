@@ -42,13 +42,13 @@ func _profundidad(largo: float) -> void:
 	tex.fill_to = Vector2(0, 1)
 	var r := TextureRect.new()
 	r.texture = tex
-	r.position = Vector2(-200, 990)
-	r.size = Vector2(largo + 400, 150)
+	r.position = Vector2(-200, 925)
+	r.size = Vector2(largo + 400, 110)
 	r.z_index = 3
 	add_child(r)
 	var fondo := ColorRect.new()
 	fondo.color = Color.BLACK
-	fondo.position = Vector2(-200, 1138)
+	fondo.position = Vector2(-200, 1033)
 	fondo.size = Vector2(largo + 400, 800)
 	fondo.z_index = 3
 	add_child(fondo)
@@ -94,13 +94,26 @@ func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 		var afuera := -1.0 if Geometry2D.is_point_in_polygon(medio + Vector2(6, 0), puntos) else 1.0
 		var arriba := minf(a.y, b.y)
 		rng.seed = int(a.x * 13.0 + a.y * 7.0)
-		var desvio := 0.0
+		# ondas lentas de distinto largo: tierra que se desmorona, nunca dientes parejos
+		var f1 := rng.randf_range(0.018, 0.03)
+		var f2 := rng.randf_range(0.05, 0.08)
+		var f3 := rng.randf_range(0.11, 0.17)
+		var fase := rng.randf() * TAU
+		var poro := 0
+		var hondo := 0.0
 		var n := int(d.length() / PASO_RUGOSO)
 		for k in range(1, n):
 			var p := a.lerp(b, float(k) / n)
 			var fuerza := RUGOSIDAD * clampf((p.y - arriba) / 60.0, 0.2, 1.0)
-			desvio = clampf(desvio * 0.7 + rng.randf_range(-1.0, 0.7) * fuerza * 0.6, -fuerza * 1.6, fuerza * 0.7)
-			var muesca := -rng.randf_range(4.0, 12.0) if rng.randf() < 0.12 else 0.0   # poros y muescas
+			var y := p.y + fase * 40.0
+			var desvio := fuerza * (0.55 * sin(y * f1) + 0.3 * sin(y * f2 + 1.7) + 0.15 * sin(y * f3 + 4.1)) - fuerza * 0.35
+			if poro == 0 and rng.randf() < 0.08:   # un poro: hueco redondeado de 3 pasos
+				poro = 3
+				hondo = rng.randf_range(5.0, 11.0)
+			var muesca := 0.0
+			if poro > 0:
+				muesca = -hondo * (0.6 if poro != 2 else 1.0)
+				poro -= 1
 			res.append(p + Vector2(afuera * (desvio + muesca), 0))
 	return res
 

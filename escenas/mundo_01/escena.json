@@ -141,11 +141,6 @@
 			"alto": 120
 		},
 		{
-			"pieza": "res://vegetacion/suelo/tocon.png",
-			"x": 4586,
-			"alto": 70
-		},
-		{
 			"pieza": "res://vegetacion/suelo/piedras.png",
 			"x": 4914,
 			"alto": 35
@@ -169,11 +164,6 @@
 			"pieza": "res://vegetacion/plantas/helecho_1.png",
 			"x": 8690,
 			"alto": 95
-		},
-		{
-			"pieza": "res://vegetacion/suelo/tocon.png",
-			"x": 9227,
-			"alto": 35
 		},
 		{
 			"pieza": "res://vegetacion/plantas/planta_espigas.png",

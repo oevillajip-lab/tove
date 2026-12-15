@@ -34,7 +34,7 @@ func _ready() -> void:
 	punto_control = Vector2(ini[0], ini[1])
 	nino = Nino.new()
 	nino.z_index = 6
-	nino.position = Vector2(float(_prueba.get("x", ini[0])), float(ini[1]) - 40.0)
+	nino.position = Vector2(float(_prueba.get("x", ini[0])), float(_prueba.get("y", float(ini[1]) - 40.0)))
 	add_child(nino)
 	nino.murio.connect(_al_morir)
 	efectos = Efectos.new()
@@ -99,10 +99,12 @@ func _acciones() -> void:
 
 func _process(_delta: float) -> void:
 	var x := nino.global_position.x
-	nino.en_agua = escena.agua_en(x) != null
+	var agua := escena.agua_en(x)   # solo si los pies tocan el agua (no desde una rama)
+	nino.en_agua = agua != null and nino.global_position.y > agua.superficie - 6.0
 	gestos.con_objeto = nino.objeto_en_mano != null
 	escena.actualizar(x, camara.get_screen_center_position().x)
-	eventos.revisar(x, nino, escena)
+	if not _prueba.has("sin_eventos"):
+		eventos.revisar(x, nino, escena)
 	post.set_shader_parameter("oscuridad", _oscuridad)
 	post.set_shader_parameter("lavado", _lavado)
 	_puntos_de_control()
