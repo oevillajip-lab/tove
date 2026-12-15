@@ -1,29 +1,34 @@
 class_name Terreno
 extends Node2D
 ## El suelo de una escena: colisiones y relleno negro desde un SVG,
-## más el borde de pasto que sigue la forma del terreno y se mece.
+## con paredes irregulares, más el borde de pasto que sigue el terreno y se mece.
 
-const SHADER_PASTO := preload("res://shaders/pasto_viento.gdshader")
 const PENDIENTE_MAX := 1.2   # más empinado que esto no lleva pasto (paredes)
-const PASO_PASTO := 24.0     # cada cuánto un vértice del pasto (para que se mezca suave)
+const RUGOSIDAD := 14.0      # cuánto se deforman las paredes (px)
+const PASO_RUGOSO := 16.0
+
+var cuerpo: StaticBody2D
 
 
 func armar(ruta_svg: String, pasto: Dictionary, largo: float) -> void:
 	_profundidad(largo)
-	var cuerpo := StaticBody2D.new()
+	cuerpo = StaticBody2D.new()
 	add_child(cuerpo)
 	for p in Svg.poligonos(ruta_svg):
 		var col := CollisionPolygon2D.new()
 		col.polygon = p["puntos"]
 		cuerpo.add_child(col)
 		var relleno := Polygon2D.new()
-		relleno.polygon = p["puntos"]
+		relleno.polygon = _rugoso(p["puntos"])
 		relleno.color = Color.BLACK
 		relleno.z_index = 4
 		add_child(relleno)
 		if p["pasto"] and not pasto.is_empty():
 			for tramo in _tramos_de_arriba(p["puntos"]):
-				_borde_pasto(tramo, pasto)
+				var l := Pasto.linea(tramo, pasto)
+				if l:
+					l.z_index = 7
+					add_child(l)
 
 
 ## Oscuridad que sube desde abajo: los pozos se ven profundos, no huecos.
@@ -72,36 +77,37 @@ func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2Array]:
 	return res
 
 
-func _borde_pasto(tramo: PackedVector2Array, cfg: Dictionary) -> void:
-	var tex: Texture2D = Carga.textura(cfg["archivo"])
-	if tex == null:
-		return
-	var info := Carga.json(String(cfg["archivo"]).get_basename() + ".json")
-	var base_uv := float(info.get("base", tex.get_height() * 0.74)) / tex.get_height()
-	var alto := float(cfg.get("alto", 100))
-	var linea := Line2D.new()
-	linea.texture = tex
-	linea.texture_mode = Line2D.LINE_TEXTURE_TILE
-	linea.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-	linea.width = alto
-	linea.z_index = 7
-	var subir := Vector2(0, -(base_uv - 0.5) * alto)
-	for i in tramo.size() - 1:
-		var a := tramo[i]
-		var b := tramo[i + 1]
-		var n := maxi(1, int(a.distance_to(b) / PASO_PASTO))
-		for k in n:
-			linea.add_point(a.lerp(b, float(k) / n) + subir)
-	linea.add_point(tramo[tramo.size() - 1] + subir)
-	var m := ShaderMaterial.new()
-	m.shader = SHADER_PASTO
-	m.set_shader_parameter("base_uv", base_uv)
-	linea.material = m
-	add_child(linea)
+## Paredes y bordes de abismo irregulares: solo el dibujo, la colisión sigue recta.
+## Cerca del borde de arriba la irregularidad se achica para que el niño no flote.
+func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
+	var rng := RandomNumberGenerator.new()
+	var res := PackedVector2Array()
+	for i in puntos.size():
+		var a := puntos[i]
+		var b := puntos[(i + 1) % puntos.size()]
+		res.append(a)
+		var d := b - a
+		if d.length() < 30.0 or (absf(d.x) >= 1.0 and absf(d.y / d.x) <= PENDIENTE_MAX):
+			continue
+		var medio := (a + b) / 2.0
+		var afuera := -1.0 if Geometry2D.is_point_in_polygon(medio + Vector2(6, 0), puntos) else 1.0
+		var arriba := minf(a.y, b.y)
+		rng.seed = int(a.x * 13.0 + a.y * 7.0)
+		var desvio := 0.0
+		var n := int(d.length() / PASO_RUGOSO)
+		for k in range(1, n):
+			var p := a.lerp(b, float(k) / n)
+			var fuerza := RUGOSIDAD * clampf((p.y - arriba) / 70.0, 0.15, 1.0)
+			desvio = clampf(desvio * 0.5 + rng.randf_range(-1.0, 0.6) * fuerza, -fuerza * 1.5, fuerza * 0.6)
+			res.append(p + Vector2(afuera * desvio, 0))
+	return res
 
 
 ## Altura del suelo en x (busca hacia abajo con un rayo). NAN si no hay suelo.
 func altura_en(x: float, desde := -500.0) -> float:
 	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, 3000))
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
+	while hit and hit.collider != cuerpo:   # solo el suelo, no el niño ni animales
+		q.exclude = q.exclude + [hit.rid]
+		hit = get_world_2d().direct_space_state.intersect_ray(q)
 	return hit.position.y if hit else NAN

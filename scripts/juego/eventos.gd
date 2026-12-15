@@ -14,7 +14,7 @@ func iniciar(lista: Array, j: Node2D, capa: CanvasLayer) -> void:
 	capa_pantalla = capa
 
 
-func revisar(x_nino: float, nino: Nino, terreno: Terreno) -> void:
+func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 	for e in pendientes.duplicate():
 		if x_nino < float(e.get("disparo_x", 0)):
 			continue
@@ -26,5 +26,11 @@ func revisar(x_nino: float, nino: Nino, terreno: Terreno) -> void:
 				s.iniciar(e, juego.get_viewport_rect().size.x)
 			"animal":
 				var a := Animal.new()
-				juego.add_child(a)
-				a.iniciar(e, nino, terreno)
+				if e.get("capa", "") == "lejos" and escena.lejana:
+					# detrás del suelo lejano: el pasto y la loma le tapan las patas
+					var capa := escena.lejana.get_parent()
+					capa.add_child(a)
+					capa.move_child(a, escena.lejana.get_index())
+				else:
+					juego.add_child(a)
+				a.iniciar(e, nino, escena)

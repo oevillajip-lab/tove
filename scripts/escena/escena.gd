@@ -10,6 +10,7 @@ const SHADER_NIEBLA := preload("res://shaders/niebla.gdshader")
 var datos := {}
 var largo := 8000.0
 var terreno: Terreno
+var lejana: BaseLejana        # suelo lejano donde caminan los animales de fondo
 var _fondos: Array[CanvasItem] = []
 var _nieblas: Array[ColorRect] = []
 var _z := -40
@@ -33,7 +34,8 @@ func decorar() -> void:
 		if is_nan(y):
 			continue
 		var alto := float(d.get("alto", 80))
-		var s := _silueta(d["pieza"], alto, Color.BLACK, 0.0)
+		var viento := float(d.get("viento", 5.0 if "/plantas/" in String(d["pieza"]) else 0.0))
+		var s := _silueta(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
 		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.06)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = 3
@@ -53,6 +55,7 @@ func _capa(c: Dictionary) -> void:
 			m.shader = SHADER_FONDO
 			for s in n.get_children():
 				s.material = m
+			n.position.y = float(c.get("y", 0))
 			_fondos.append(n)
 			p.add_child(n)
 		"silueta":
@@ -63,6 +66,10 @@ func _capa(c: Dictionary) -> void:
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
 				p.add_child(s)
+			if c.has("base"):
+				lejana = BaseLejana.new()
+				p.add_child(lejana)
+				lejana.armar(c["base"], largo * p.scroll_scale.x + 3000.0, datos.get("pasto", {}))
 		"niebla":
 			p.scroll_scale = Vector2.ZERO
 			var r := ColorRect.new()
@@ -86,15 +93,17 @@ func _frente(f: Dictionary) -> void:
 	add_child(p)
 	for d in f.get("piezas", []):
 		var alto := float(d.get("alto", 500))
-		var s := _silueta(d["pieza"], alto, Color.BLACK, float(d.get("desenfoque", 6)))
+		var s := _silueta(d["pieza"], alto, Color.BLACK, float(d.get("desenfoque", 6)), float(d.get("viento", 12)), float(d["x"]))
 		var arriba: bool = d.get("desde", "abajo") == "arriba"
+		(s.material as ShaderMaterial).set_shader_parameter("ancla_arriba", arriba)
 		s.position = Vector2(float(d["x"]), -60.0 if arriba else 1330.0)
 		s.offset = Vector2(-s.texture.get_width() / 2.0, 0.0 if arriba else -s.texture.get_height())
 		p.add_child(s)
 
 
 ## Sprite que dibuja una imagen como silueta de un color, escalado a una altura.
-func _silueta(ruta: String, alto: float, color: Color, desenfoque: float) -> Sprite2D:
+## viento: cuánto se mece la punta, en píxeles de pantalla (0 = quieto).
+func _silueta(ruta: String, alto: float, color: Color, desenfoque: float, viento := 0.0, fase := 0.0) -> Sprite2D:
 	var s := Sprite2D.new()
 	s.texture = Carga.textura(ruta)
 	s.centered = false
@@ -104,6 +113,8 @@ func _silueta(ruta: String, alto: float, color: Color, desenfoque: float) -> Spr
 	m.shader = SHADER_SILUETA
 	m.set_shader_parameter("color", color)
 	m.set_shader_parameter("desenfoque", desenfoque / maxf(0.01, s.scale.x))
+	m.set_shader_parameter("viento", viento / maxf(0.01, s.scale.x))
+	m.set_shader_parameter("fase", fase * 0.013)
 	s.material = m
 	return s
 

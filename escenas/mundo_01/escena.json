@@ -13,7 +13,8 @@
 		{
 			"tipo": "fondo_total",
 			"archivo": "res://escenas/mundo_01/fondo_total.jpg",
-			"paralaje": 0.15
+			"paralaje": 0.15,
+			"y": -200
 		},
 		{
 			"tipo": "niebla",
@@ -24,10 +25,16 @@
 			"tipo": "silueta",
 			"archivo": "res://escenas/mundo_01/arboles.png",
 			"paralaje": 0.45,
-			"y": 300,
+			"y": -10,
 			"color": "#77726b",
 			"desenfoque": 2.0,
-			"repetir": 2
+			"repetir": 2,
+			"base": {
+				"y": 745,
+				"ondulacion": 14,
+				"color": "#5d5953",
+				"pasto_alto": 44
+			}
 		},
 		{
 			"tipo": "niebla",
@@ -135,7 +142,8 @@
 				"x": 4300,
 				"alto": 1600,
 				"desde": "abajo",
-				"desenfoque": 9
+				"desenfoque": 9,
+				"viento": 0
 			},
 			{
 				"pieza": "res://vegetacion/frente/matorral.png",
@@ -163,7 +171,8 @@
 				"x": 9800,
 				"alto": 1500,
 				"desde": "abajo",
-				"desenfoque": 9
+				"desenfoque": 9,
+				"viento": 0
 			},
 			{
 				"pieza": "res://vegetacion/frente/tacuara.png",
@@ -221,8 +230,9 @@
 			"tipo": "animal",
 			"animal": "venado",
 			"disparo_x": 1000,
-			"capa": "atras",
-			"direccion": -1
+			"capa": "lejos",
+			"direccion": -1,
+			"escala": 0.5
 		},
 		{
 			"tipo": "animal",

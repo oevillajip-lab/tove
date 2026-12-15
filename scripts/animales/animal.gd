@@ -1,8 +1,8 @@
 class_name Animal
 extends Node2D
 ## Un animal que aparece de a uno. Su arte y datos están en animales/<nombre>/.
-## capa: "carril" (el mismo suelo del niño), "atras" (detrás del camino, gris)
-##       o "frente" (enorme y desenfocado, delante de todo).
+## capa: "carril" (el mismo suelo del niño), "lejos" (chico y gris, sobre la base
+##       lejana de la capa de árboles) o "frente" (enorme y desenfocado, delante de todo).
 ## modo: "cruzar" (pasa y se va) o "persecucion" (corre tras el niño y luego se rinde).
 
 enum Estado { CRUZA, PERSIGUE, FRENA, VUELVE }
@@ -14,6 +14,7 @@ var datos := {}
 var estado := Estado.CRUZA
 var nino: Nino
 var terreno: Terreno
+var lejana: BaseLejana
 var animado: Animado
 
 var _alto := 80.0
@@ -22,20 +23,22 @@ var _t := 0.0
 var _visto := false
 
 
-func iniciar(cfg: Dictionary, n: Nino, t: Terreno) -> void:
+## Con capa "lejos" el animal tiene que estar ya dentro de la capa de la base lejana.
+func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	nombre = cfg.get("animal", "")
 	capa = cfg.get("capa", "carril")
 	direccion = float(cfg.get("direccion", 1))
 	nino = n
-	terreno = t
+	terreno = esc.terreno
+	lejana = esc.lejana
 	datos = Carga.json("res://animales/%s/animal.json" % nombre)
 	_alto = float(datos.get("alto", 80))
 	var color := Color.BLACK
 	var desenfoque := 0.0
 	var escala := 1.0
 	match capa:
-		"atras":
-			color = Color("#3d3a36"); desenfoque = 1.5; escala = 0.8; z_index = -22
+		"lejos":
+			color = lejana.color; desenfoque = 1.0; escala = float(cfg.get("escala", 0.5))
 		"frente":
 			desenfoque = 14.0; escala = 4.0; z_index = 25
 		_:
@@ -47,13 +50,17 @@ func iniciar(cfg: Dictionary, n: Nino, t: Terreno) -> void:
 	if cfg.get("modo", "cruzar") == "persecucion":
 		estado = Estado.PERSIGUE
 	_sx = -direccion * 1300.0
-	global_position.x = float(cfg.get("x", _x_fuera_de_pantalla()))
+	var margen := 1050.0 if capa == "lejos" else 1400.0   # justo fuera de la pantalla
+	position.x = float(cfg.get("x", _centro_pantalla() - direccion * margen))
+	if capa == "lejos":
+		_mover(0.0)
 
 
-func _x_fuera_de_pantalla() -> float:
+## Centro de la pantalla en las coordenadas del padre (la capa lejana tiene las suyas).
+func _centro_pantalla() -> float:
 	var cam := get_viewport().get_camera_2d()
-	var centro := cam.get_screen_center_position().x if cam else nino.global_position.x
-	return centro - direccion * 1400.0
+	var centro := cam.get_screen_center_position() if cam else nino.global_position
+	return (get_parent() as Node2D).to_local(centro).x
 
 
 func _physics_process(delta: float) -> void:
@@ -91,13 +98,17 @@ func _mover(paso: float) -> void:
 			_sx += direccion * paso * 3.0
 			global_position = cam.get_screen_center_position() + Vector2(_sx, 540.0 + _alto * scale.y * 0.25)
 		return
+	if capa == "lejos":
+		position.x += direccion * paso * scale.x
+		position.y = lejana.altura_en(position.x) + float(datos.get("hundir", 0.28)) * _alto * scale.y
+		return
 	var nx := global_position.x + direccion * paso
 	var y := terreno.altura_en(nx, global_position.y - 130.0 if global_position.y > 0 else -500.0)
 	if is_nan(y) or (global_position.y > 0 and y < global_position.y - 60.0):
 		return   # pared: no puede pasar
 	global_position.x = nx
 	var hundir := float(datos.get("hundir", 0.28)) * _alto
-	global_position.y = y + hundir - (25.0 if capa == "atras" else 0.0)
+	global_position.y = y + hundir
 
 
 func _atrapo() -> bool:
@@ -109,7 +120,7 @@ func _quitar_si_se_fue() -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
-	var dx := _sx if capa == "frente" else global_position.x - cam.get_screen_center_position().x
+	var dx := _sx if capa == "frente" else position.x - _centro_pantalla()
 	var lejos := absf(dx) > 1500.0
 	if not lejos:
 		_visto = true

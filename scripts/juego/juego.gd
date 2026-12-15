@@ -92,7 +92,7 @@ func _process(_delta: float) -> void:
 	var x := nino.global_position.x
 	nino.en_sigilo = escena.en_sigilo(x)
 	escena.actualizar(x, camara.get_screen_center_position().x)
-	eventos.revisar(x, nino, escena.terreno)
+	eventos.revisar(x, nino, escena)
 	post.set_shader_parameter("oscuridad", _oscuridad)
 	_puntos_de_control()
 	if Input.is_action_just_pressed("agarrar"):

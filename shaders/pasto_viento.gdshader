@@ -16,5 +16,7 @@ void vertex() {
 }
 
 void fragment() {
-	COLOR = vec4(color.rgb, texture(TEXTURE, UV).a * color.a);
+	// el borde de arriba de la tira no se repite con el de abajo (evita una línea fina)
+	float corte = smoothstep(0.0, 0.03, UV.y) * smoothstep(1.0, 0.97, UV.y);
+	COLOR = vec4(color.rgb, texture(TEXTURE, UV).a * color.a * corte);
 }
