@@ -248,6 +248,24 @@ PERSONAS = {
 }
 
 
+AGACHADOS = [   # hombres_agachados.png: una fila por persona, alto en pantalla de la primera pose
+    ("hombre_machete", 185, ["inclinarse", "cuclillas", "arrodillado"]),
+    ("hombre_viejo", 172, ["inclinarse", "agachado", "arrodillado"]),
+]
+
+
+def nino_caer():
+    """Tropieza y cae boca abajo. Ancla en el pie de atrás: el cuerpo avanza al caer."""
+    caer = separar(alfa(F("personajes", "nino_caer.png")), min_alto=60)[0]
+    k = ALTO_NINO * 0.86 / caer[0].shape[0]
+
+    def pie_atras(c):
+        abajo = c[int(c.shape[0] * 0.8):]
+        return float(np.nonzero(abajo.max(0) > 0)[0][0]), c.shape[0]
+
+    animacion("personajes/nino/animaciones/caer", caer, k, 9, False, [pie_atras(c) for c in caer])
+
+
 def personas():
     for nombre, (alto, poses) in PERSONAS.items():
         caminar, correr, quietos = separar(alfa(F("personajes", nombre + ".png")), min_alto=100, unir=9, dist_fila=150)
@@ -257,6 +275,11 @@ def personas():
         for pose, c in zip(poses, quietos):
             if pose:
                 animacion(f"personajes/{nombre}/{pose}", [c], k, 1, False)
+    filas = separar(alfa(F("personajes", "hombres_agachados.png")), min_alto=60, unir=9, dist_fila=150)
+    for (nombre, alto, poses), fila in zip(AGACHADOS, filas):
+        k = alto * 2 / fila[0].shape[0]
+        for pose, c in zip(poses, fila):
+            animacion(f"personajes/{nombre}/{pose}", [c], k, 1, False)
 
 
 # ------------------------------------------------------------- urutau y su árbol seco
@@ -310,6 +333,7 @@ if __name__ == "__main__":
     vegetacion(); print("vegetación")
     nino(); print("niño")
     animales(); print("animales")
+    nino_caer(); print("niño cae")
     personas(); print("personas")
     urutau(); print("urutau")
     arbol_seco(); print("árbol seco")
