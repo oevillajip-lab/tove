@@ -239,6 +239,14 @@ def animales():
     animacion("animales/jaguar/correr", correr, k, 14, True)
 
 
+# ------------------------------------------------------------- hojas sueltas (caen y se levantan)
+def hojas():
+    """Hojas y ramitas sueltas: caen en el frente desenfocado y saltan del pasto al correr o caer."""
+    piezas = [p for f in separar(alfa(F("vegetacion", "hojas.png")), min_alto=40, unir=7, dist_fila=120) for p in f]
+    for i, p in enumerate(piezas):   # margen para que el giro y el desenfoque no corten la hoja
+        guardar_png(f"vegetacion/hojas/hoja_{i:02d}.png", np.pad(p, 30))
+
+
 # ------------------------------------------------------------- personas (solo en la apertura)
 # alto de pie en pantalla y nombre de cada pose quieta de la tercera fila (None = no se usa)
 PERSONAS = {
@@ -333,6 +341,7 @@ if __name__ == "__main__":
     vegetacion(); print("vegetación")
     nino(); print("niño")
     animales(); print("animales")
+    hojas(); print("hojas")
     nino_caer(); print("niño cae")
     personas(); print("personas")
     urutau(); print("urutau")
