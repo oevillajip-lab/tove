@@ -8,6 +8,7 @@ extends Node
 ## alineada a la esquina del borde. Bajar es la misma secuencia al revés.
 
 const MIN_BORDE := 55.0        # más bajo que esto no se trepa: se pasa saltando
+const PEGADO := 4.0           # px que el dibujo se mete contra la pared al colgarse
 const VENTANA := 28.0          # el borde, entre las manos estiradas (más este margen) y la rodilla
 const BAJAR_MIN := 150.0       # escalones más bajos se bajan caminando
 const BAJAR_MAX := 420.0       # más profundo que esto es un pozo: se cae
@@ -40,9 +41,9 @@ func _probar_subir(dir: float) -> bool:
 	var borde := _rayo(Vector2(frente, manos - VENTANA), Vector2(frente, p.y - MIN_BORDE))
 	if borde.is_empty() or borde.normal.y > -0.7:
 		return false
-	var cara := _rayo(Vector2(p.x, borde.position.y + 6), Vector2(p.x + dir * 70, borde.position.y + 6))
-	if cara.is_empty() or absf(cara.normal.x) < 0.7:
-		return false   # una loma no es un borde: se sube caminando
+	var cara := _rayo(Vector2(p.x, borde.position.y + 10), Vector2(p.x + dir * 70, borde.position.y + 10))
+	if cara.is_empty() or absf(cara.normal.x) < 0.5:
+		return false   # una loma suave no es un borde: se sube caminando
 	var esquina := Vector2(cara.position.x, borde.position.y)
 	var suelo := _rayo(p + Vector2(0, -4), p + Vector2(0, 600))
 	var abajo: float = suelo.position.y if not suelo.is_empty() else p.y
@@ -91,7 +92,7 @@ func _empezar(esquina: Vector2, mirar: float, cuadros: Array, al_terminar: Calla
 	_al_terminar = al_terminar
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
-	nino.global_position = esquina
+	nino.global_position = esquina + Vector2(mirar * PEGADO, 2.0)   # las manos sobre el borde, el cuerpo contra la pared
 	nino.animado.mirando = mirar
 	nino.animado.position.y = 0.0
 	_colision(false)
@@ -133,3 +134,13 @@ func _rayo(desde: Vector2, hasta: Vector2) -> Dictionary:
 	q.exclude = [nino.get_rid()]
 	q.collision_mask = Nino.CAPA_SUELO   # las ramas no son bordes
 	return nino.get_world_2d().direct_space_state.intersect_ray(q)
+
+
+## Lo atraparon a mitad de camino: deja todo como está, sin terminar de subir.
+func abortar() -> void:
+	if _secuencia.is_empty():
+		return
+	_secuencia.clear()
+	nino.animado.position.y = Nino.HUNDIR
+	_colision(true)
+	nino.trepando = false

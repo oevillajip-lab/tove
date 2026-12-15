@@ -15,7 +15,7 @@ static func sacar() -> Dictionary:
 		var tipos: Dictionary = Carga.json(CARPETA + "/hojas.json").get("tipos", {})
 		var lista := []
 		for ruta in Carga.archivos(CARPETA, ".png"):
-			lista.append({"tex": Carga.textura(ruta), "tipo": tipos.get(ruta.get_file().get_basename(), "sola")})
+			lista.append({"tex": Carga.textura(ruta), "ruta": ruta, "tipo": tipos.get(ruta.get_file().get_basename(), "sola")})
 		_bolsa = Bolsa.new(lista)
 	var h: Dictionary = _bolsa.sacar()
-	return {"tex": h.tex, "caida": CAIDA[h.tipo], "espejo": randf() < 0.5}
+	return {"tex": h.tex, "ruta": h.ruta, "caida": CAIDA[h.tipo], "espejo": randf() < 0.5}

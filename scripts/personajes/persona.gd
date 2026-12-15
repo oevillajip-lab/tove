@@ -14,8 +14,7 @@ var _vel := 0.0
 var _anim := "quieto"
 var _llego := -1.0
 var _t := 0.0
-var _haz: Polygon2D
-var _mancha: Sprite2D
+var _luz: Linterna
 
 
 func iniciar(n: String) -> void:
@@ -68,50 +67,29 @@ func _process(delta: float) -> void:
 
 
 # ---------- linterna ----------
-const LARGO_HAZ := 460.0
 func _linterna() -> void:
-	var m := CanvasItemMaterial.new()
-	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	_haz = Polygon2D.new()
-	_haz.material = m
-	_haz.z_index = -1
-	_haz.z_as_relative = true
-	add_child(_haz)
-	var g := Gradient.new()
-	g.set_color(0, Color(1, 0.96, 0.85, 0.55))
-	g.set_color(1, Color(1, 0.96, 0.85, 0.0))
-	var tex := GradientTexture2D.new()
-	tex.gradient = g
-	tex.fill = GradientTexture2D.FILL_RADIAL
-	tex.fill_from = Vector2(0.5, 0.5)
-	tex.fill_to = Vector2(1.0, 0.5)
-	_mancha = Sprite2D.new()
-	_mancha.texture = tex
-	_mancha.material = m
-	_mancha.scale = Vector2(2.6, 1.2)
-	add_child(_mancha)
-	_haz.visible = false
-	_mancha.visible = false
+	_luz = Linterna.new()
+	add_child(_luz)
 
 
-func _alumbrar(_delta: float) -> void:
-	if _haz == null:
+func _alumbrar(delta: float) -> void:
+	if _luz == null:
 		return
 	var cfg: Dictionary = animado.datos.get(animado.animation, {})
 	var prendida := alumbra_a != Vector2.INF and _llego >= 0.0 and _t - _llego > 0.3 and cfg.has("punta")
-	_haz.visible = prendida
-	_mancha.visible = prendida
 	if not prendida:
+		_luz.apagar()
 		return
-	# la luz sale de la linterna y va hacia adelante, casi horizontal (parado o agachado)
-	var punta := _punta(cfg)
+	# parado apunta al niño (girando la muñeca, no más de 40°); agachado, derecho
+	var punta := to_global(_punta(cfg))
 	var eje := Vector2(animado.mirando, 0.08).normalized()
-	var hacia := punta + eje * LARGO_HAZ
-	var lado := Vector2(-eje.y, eje.x) * LARGO_HAZ * 0.22
-	var tiembla := 0.92 + 0.08 * sin(_t * 23.0) * sin(_t * 7.0)
-	_haz.polygon = PackedVector2Array([punta, hacia + lado, hacia - lado])
-	_haz.vertex_colors = PackedColorArray([Color(1, 0.96, 0.85, 0.5 * tiembla), Color(1, 0.96, 0.85, 0.0), Color(1, 0.96, 0.85, 0.0)])
-	_mancha.position = punta + eje * LARGO_HAZ * 0.55
+	var agachado := "agach" in String(animado.animation) or "cucl" in String(animado.animation)
+	var nino: Node2D = get_tree().get_first_node_in_group("nino")
+	if nino and not agachado:
+		var al_nino := (nino.global_position + Vector2(0, -60) - punta).normalized()
+		if al_nino.x * animado.mirando > 0.0:
+			eje = eje.rotated(clampf(eje.angle_to(al_nino), -0.7, 0.7))
+	_luz.encender(punta, eje, delta)
 
 
 ## La punta de la linterna en esta pose (medida en el dibujo, guardada en anim.json).

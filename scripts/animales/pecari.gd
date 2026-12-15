@@ -25,6 +25,11 @@ var _t := 0.0
 var _prox := 2.0
 var _vel := 0.0
 var _rodeo := 0.0              # lugar alrededor del niño cuando lo rodean
+var _mordida := -1.0           # tiempo desde que llegó a morder (-1 = todavía no)
+var _vy := 0.0                 # saltando un pozo
+var _en_aire := false
+const SALTO := -560.0
+const GRAVEDAD := 2000.0
 
 
 func iniciar(es_cria: bool, m: Pecari, t: Terreno, a: Agua) -> void:
@@ -66,16 +71,12 @@ func _physics_process(delta: float) -> void:
 			_vel = 0.0
 			animado.poner("grunir" if int(_t * 1.5 + tam * 7.0) % 3 == 0 else "alerta")
 		Estado.RODEA:
-			if absf(global_position.x - _rodeo) > 8.0:
+			if absf(global_position.x - _rodeo) > 8.0 and _mordida < 0.0:
 				_ir(_rodeo, 220.0, "caminar")
 				_al_suelo()
 				return
 			_vel = 0.0
-			_prox -= delta
-			if _prox <= 0.0:   # cabeza gacha, alboroto
-				_prox = randf_range(0.1, 0.25)
-				animado.poner(["beber", "olfatear", "grunir"].pick_random())
-			animado.position.x = randf_range(-5, 5)
+			_morder(delta)
 	if madre and estado != Estado.RODEA:      # la cría va pegada a la madre
 		var lugar := madre.global_position.x - madre.mirando * 34.0 * madre.tam
 		var rapido := madre._vel > 200.0
@@ -86,19 +87,56 @@ func _physics_process(delta: float) -> void:
 
 
 ## Persigue al niño hasta x; se frena si el niño quedó arriba (trepó).
+## Corre a los saltitos (galope) y salta los pozos que encuentra.
 func perseguir(x: float, delta: float) -> void:
 	estado = Estado.PERSIGUE
 	var en_agua := agua != null and agua.contiene(global_position.x)
 	_vel = velocidad * ritmo * (0.75 if en_agua else 1.0)
 	mirando = signf(x - global_position.x)
+	if not _en_aire and _pozo_adelante():
+		_en_aire = true
+		_vy = SALTO
 	global_position.x += mirando * minf(_vel * delta, absf(x - global_position.x))
 	animado.mirando = mirando
 	animado.poner("correr", -1, ritmo)
+	if not _en_aire and not en_agua:   # galope: cada tranco un saltito
+		animado.position.y = -absf(sin(_t * 7.5 * ritmo)) * 7.0 * tam
 
 
-func rodear(x: float, _mira: float) -> void:
+func _pozo_adelante() -> bool:
+	var x := global_position.x + mirando * (CUERPO * 0.6 * tam + 20.0)
+	var y := terreno.altura_en(x, global_position.y - 120.0)
+	return is_nan(y) or y - global_position.y > 70.0
+
+
+## Llegó al niño: una mordida hacia abajo (sacude la cabeza) y se queda quieto.
+func _morder(delta: float) -> void:
+	if _mordida < 0.0:
+		_mordida = 0.0
+		mirando = signf(_rodeo_mira) if _rodeo_mira != 0.0 else mirando
+		animado.mirando = mirando
+	_mordida += delta
+	var t := _mordida - reaccion * 0.5      # cada uno a su tiempo
+	animado.position.y = 0.0
+	if t < 0.0:
+		animado.poner("alerta")
+	elif t < 0.45:
+		animado.poner("beber", 0)
+		var golpe := sin(t / 0.45 * PI)
+		animado.position = Vector2(mirando * 8.0 * golpe, 6.0 * golpe)
+	else:
+		animado.position = Vector2.ZERO
+		animado.poner("alerta", 0)
+
+
+var _rodeo_mira := 0.0
+
+
+func rodear(x: float, mira: float) -> void:
 	estado = Estado.RODEA
 	_rodeo = x
+	_rodeo_mira = mira
+	_mordida = -1.0
 
 
 func _ir(x: float, vel: float, anim: String) -> void:
@@ -115,5 +153,16 @@ func _ir(x: float, vel: float, anim: String) -> void:
 
 func _al_suelo() -> void:
 	var y := terreno.altura_en(global_position.x, global_position.y - 120.0)
-	if not is_nan(y):
-		global_position.y = y + (2.0 if agua and agua.contiene(global_position.x) else 10.0) * tam
+	var suelo := NAN if is_nan(y) else y + (2.0 if agua and agua.contiene(global_position.x) else 10.0) * tam
+	var dt := get_physics_process_delta_time()
+	if _en_aire or is_nan(suelo) or suelo - global_position.y > 12.0:   # en el aire: cae
+		_en_aire = true
+		_vy += GRAVEDAD * dt
+		global_position.y += _vy * dt
+		animado.position.y = 0.0
+		if not is_nan(suelo) and global_position.y >= suelo and _vy > 0.0:
+			global_position.y = suelo
+			_en_aire = false
+			_vy = 0.0
+	else:
+		global_position.y = suelo

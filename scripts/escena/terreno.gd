@@ -104,10 +104,13 @@ func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 		var n := int(d.length() / PASO_RUGOSO)
 		for k in range(1, n):
 			var p := a.lerp(b, float(k) / n)
-			var fuerza := RUGOSIDAD * clampf((p.y - arriba) / 60.0, 0.2, 1.0)
+			var hondo_borde := p.y - arriba
+			var fuerza := RUGOSIDAD * clampf(hondo_borde / 110.0, 0.25, 1.0)
 			var y := p.y + fase * 40.0
-			var desvio := fuerza * (0.55 * sin(y * f1) + 0.3 * sin(y * f2 + 1.7) + 0.15 * sin(y * f3 + 4.1)) - fuerza * 0.35
-			if poro == 0 and rng.randf() < 0.08:   # un poro: hueco redondeado de 3 pasos
+			var desvio := fuerza * (0.55 * sin(y * f1) + 0.3 * sin(y * f2 + 1.7) + 0.15 * sin(y * f3 + 4.1))
+			if hondo_borde < 150.0:   # donde el niño se cuelga, la pared casi no se mete: la toca
+				desvio = maxf(desvio, -3.0)
+			if poro == 0 and hondo_borde > 150.0 and rng.randf() < 0.08:   # un poro: hueco redondeado de 3 pasos
 				poro = 3
 				hondo = rng.randf_range(5.0, 11.0)
 			var muesca := 0.0

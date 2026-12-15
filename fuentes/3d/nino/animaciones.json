@@ -13,5 +13,8 @@
 	"colgado": {"fbx": "Hanging_Idle.fbx", "cuadros": [1, 71, 2], "fps": 15, "ancla": "manos"},
 	"agarrarse": {"fbx": "Hanging_Idle.fbx", "cuadros": [1, 3, 5, 7], "fps": 10, "bucle": false, "ancla": "manos"},
 	"subir": {"fbx": "Braced_Hang_To_Crouch.fbx", "cuadros": [1, 35, 1], "fps": 30, "bucle": false, "ancla": "manos"},
-	"subir_rama": {"fbx": "Braced_Hang_To_Crouch.fbx", "cuadros": [1, 35, 1], "fps": 30, "bucle": false, "ancla": "manos"}
+	"subir_rama": {"fbx": "Braced_Hang_To_Crouch.fbx", "cuadros": [1, 35, 1], "fps": 30, "bucle": false, "ancla": "manos"},
+	"agarrar": {"fbx": "Picking_Up.fbx", "cuadros": [20, 165, 3], "fps": 30, "bucle": false, "momento": 15},
+	"soltar": {"fbx": "Dropping.fbx", "cuadros": [1, 45, 2], "fps": 30, "bucle": false, "momento": 6},
+	"lanzar": {"fbx": "Throw_Object.fbx", "cuadros": [52, 100, 2], "fps": 30, "bucle": false, "momento": 10}
 }

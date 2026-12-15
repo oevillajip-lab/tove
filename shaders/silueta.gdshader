@@ -15,6 +15,11 @@ uniform float fase = 0.0;
 uniform float copa = 1.0;
 uniform float ondas_x = 0.0;
 uniform vec2 estela = vec2(0.0);
+uniform float sacudida = 0.0;     // un golpe (el niño se cuelga de la rama): la copa se sacude y se calma
+uniform float luz = 0.0;           // una linterna lo alumbra: se ilumina el borde del lado de la luz
+uniform vec2 luz_dir = vec2(1.0, 0.0);   // hacia dónde está la luz (en la imagen)
+uniform vec4 luz_color : source_color = vec4(1.0, 0.93, 0.75, 1.0);
+global uniform float rafaga;      // viento de todo el mundo: 0 calma, 1 ráfaga fuerte (Viento)
 
 float alfa(sampler2D t, vec2 uv) {
 	return texture(t, uv).a;
@@ -26,7 +31,9 @@ void fragment() {
 		float lejos = ancla_arriba ? uv.y : 1.0 - uv.y;
 		float peso = clamp((lejos - (1.0 - copa)) / max(copa, 0.01), 0.0, 1.0);
 		float f = fase + uv.x * ondas_x * 6.2832;
-		float onda = 0.75 * sin(TIME * 1.1 + f) + 0.25 * sin(TIME * 2.7 + f * 1.9);
+		float onda = 0.75 * sin(TIME * (1.1 + rafaga * 0.6) + f) + 0.25 * sin(TIME * 2.7 + f * 1.9);
+		onda = onda * (1.0 + rafaga * 1.6) + rafaga * 0.8;      // la ráfaga empuja hacia un lado
+		onda += sacudida * sin(TIME * 13.0) * 2.5;
 		uv.x -= onda * peso * peso * viento * TEXTURE_PIXEL_SIZE.x;
 	}
 	float a = alfa(TEXTURE, uv);
@@ -49,5 +56,14 @@ void fragment() {
 		}
 		a = min(a, suma / 5.5) * 0.35 + suma / 5.5 * 0.65;
 	}
-	COLOR = vec4(color.rgb, a * color.a * COLOR.a);
+	vec3 col = color.rgb;
+	if (luz > 0.01) {   // borde iluminado: donde un poco más hacia la luz ya no hay figura
+		float afuera = 0.0;
+		for (int i = 1; i <= 3; i++) {
+			afuera += 1.0 - alfa(TEXTURE, uv + luz_dir * TEXTURE_PIXEL_SIZE * float(i) * 3.5);
+		}
+		float borde = clamp(afuera / 3.0, 0.0, 1.0) * a;
+		col = mix(col, luz_color.rgb, borde * luz);
+	}
+	COLOR = vec4(col, a * color.a * COLOR.a);
 }

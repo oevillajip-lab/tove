@@ -6,6 +6,9 @@ extends Node2D
 
 const SHADER := preload("res://shaders/silueta.gdshader")
 
+var _mat: ShaderMaterial
+var _sacudida := 0.0
+
 
 func armar(cfg: Dictionary, base_y: float) -> void:
 	var ruta := "res://vegetacion/arboles/%s" % cfg.get("pieza", "trepar_1")
@@ -28,6 +31,7 @@ func armar(cfg: Dictionary, base_y: float) -> void:
 	m.set_shader_parameter("fase", float(cfg["x"]) * 0.01)
 	s.material = m
 	add_child(s)
+	_mat = m
 	_ramas(Carga.json(ruta + ".json").get("ramas", []), tex.get_size(), k, espejo)
 
 
@@ -55,3 +59,17 @@ func _ramas(ramas: Array, tam: Vector2, k: float, espejo: bool) -> void:
 func _punto(p: Array, tam: Vector2, k: float, espejo: bool) -> Vector2:
 	var x := float(p[0]) - tam.x / 2.0
 	return Vector2(-x if espejo else x, float(p[1]) - tam.y) * k
+
+
+## Alguien se colgó o cayó en una rama: la copa se sacude, se calma sola y caen unas hojas.
+func sacudir(punto: Vector2, fuerza := 1.0) -> void:
+	_sacudida = maxf(_sacudida, fuerza)
+	var ef := get_tree().get_first_node_in_group("efectos")
+	if ef:
+		ef.hojitas(punto + Vector2(0, -30), int(3 + fuerza * 3), 0.5, 0.0)
+
+
+func _process(delta: float) -> void:
+	if _sacudida > 0.0:
+		_sacudida = maxf(0.0, _sacudida - delta * 0.9)
+		_mat.set_shader_parameter("sacudida", _sacudida * _sacudida)

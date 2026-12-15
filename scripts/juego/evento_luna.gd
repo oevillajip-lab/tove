@@ -13,6 +13,7 @@ var animado: Animado
 var _paralaje := 1.35     # frente (1.4) menos luna (0.05)
 var _encuentro := 0.0
 var _hecho := false
+static var ya_paso := false   # el urutau canta una sola vez en todo el juego
 
 
 func iniciar(datos: Dictionary, esc: Escena) -> void:
@@ -32,6 +33,7 @@ func iniciar(datos: Dictionary, esc: Escena) -> void:
 	animado.cargar("res://animales/" + String(cfg.get("animal", "urutau")), Color.BLACK, 3.5)
 	add_child(animado)
 	animado.poner(String(cfg.get("quieto", "posado")))
+	_hecho = ya_paso
 
 
 func _silueta(desenfoque: float) -> ShaderMaterial:
@@ -48,8 +50,10 @@ func _process(_delta: float) -> void:
 	var c := cam.get_screen_center_position().x
 	var luna := escena.luna.global_position
 	global_position = Vector2(luna.x + (_encuentro - c) * _paralaje, luna.y + float(cfg.get("bajo_luna", 60)))
-	if not _hecho and absf(global_position.x - luna.x) < 30.0:
+	# canta cuando se acerca a la luna (antes de tapar el disco), así se ve entero
+	if not _hecho and global_position.x - luna.x < float(cfg.get("canta_antes", 260)):
 		_hecho = true
-		animado.poner(String(cfg.get("accion", "cantar")))
+		ya_paso = true
+		animado.poner(String(cfg.get("accion", "cantar")), -1, 0.75)
 	if c - _encuentro > 3000.0:
 		queue_free()

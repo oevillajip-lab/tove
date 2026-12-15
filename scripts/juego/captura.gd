@@ -36,7 +36,7 @@ func iniciar(n: Nino, captores: Array, cae: bool, ancho: float, fx: Efectos, a: 
 
 func _process(delta: float) -> void:
 	_t += delta
-	if alboroto and _t > 0.5 and _t < DURA - 0.4:
+	if alboroto and _t > 0.4 and _t < 1.2:   # el alboroto es corto: muerden y se quedan quietos
 		_chispa -= delta
 		if _chispa <= 0.0:
 			_chispa = 0.09

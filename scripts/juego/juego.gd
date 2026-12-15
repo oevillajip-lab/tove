@@ -33,11 +33,14 @@ func _ready() -> void:
 	var ini: Array = escena.datos.get("inicio", [220, 880])
 	punto_control = Vector2(ini[0], ini[1])
 	nino = Nino.new()
+	nino.add_to_group("nino")
 	nino.z_index = 6
 	nino.position = Vector2(float(_prueba.get("x", ini[0])), float(_prueba.get("y", float(ini[1]) - 40.0)))
 	add_child(nino)
 	nino.murio.connect(_al_morir)
+	add_child(Viento.new())
 	efectos = Efectos.new()
+	efectos.add_to_group("efectos")
 	add_child(efectos)
 	nino.arranco.connect(func(p): if not nino.en_agua: efectos.hojitas(p, 4, 0.7, -nino.mirando * 90.0))
 	nino.aterrizo.connect(func(p, f): if not nino.en_agua: efectos.hojitas(p, 3 if f < 0.5 else 9, 0.6 + f * 0.6))
@@ -112,8 +115,9 @@ func _process(_delta: float) -> void:
 		_agarrar_o_soltar()
 	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
 		var o := nino.objeto_en_mano
-		nino.objeto_en_mano = null
-		o.lanzar(Vector2(nino.mirando * 620.0, -520.0), escena.terreno)
+		nino.manos.hacer("lanzar", func():
+			nino.objeto_en_mano = null
+			o.lanzar(Vector2(nino.mirando * 620.0, -520.0), escena.terreno))
 	if not _prueba.is_empty():
 		Prueba.paso(self, _prueba)
 
@@ -134,14 +138,18 @@ func _puntos_de_control() -> void:
 
 
 func _agarrar_o_soltar() -> void:
-	if nino.objeto_en_mano:
+	if nino.objeto_en_mano:   # se agacha y lo deja en el suelo
 		var o := nino.objeto_en_mano
-		nino.objeto_en_mano = null
-		o.global_position = nino.global_position + Vector2(nino.mirando * 30.0, 0)
+		nino.manos.hacer("soltar", func():
+			nino.objeto_en_mano = null
+			var x := nino.global_position.x + nino.mirando * 30.0
+			o.global_position = Vector2(x, escena.terreno.altura_en(x)))
 		return
 	for o in objetos:
 		if o.global_position.distance_to(nino.global_position) < 110.0:
-			nino.objeto_en_mano = o
+			if o.global_position.x != nino.global_position.x:   # se pone de frente al objeto
+				nino.mirando = signf(o.global_position.x - nino.global_position.x)
+			nino.manos.hacer("agarrar", func(): nino.objeto_en_mano = o)
 			return
 
 

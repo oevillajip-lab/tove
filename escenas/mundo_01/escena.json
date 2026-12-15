@@ -83,7 +83,8 @@
 					],
 					"semilla": 7
 				}
-			}
+			},
+			"viento": 18
 		},
 		{
 			"tipo": "niebla_baja",
@@ -262,7 +263,7 @@
 				"alto": 1600,
 				"desde": "abajo",
 				"desenfoque": 16,
-				"viento": 0
+				"viento": 4
 			},
 			{
 				"pieza": "res://vegetacion/frente/helecho.png",
@@ -340,7 +341,7 @@
 				"alto": 1500,
 				"desde": "abajo",
 				"desenfoque": 16,
-				"viento": 0
+				"viento": 4
 			},
 			{
 				"pieza": "res://vegetacion/frente/tronco_2.png",
@@ -348,7 +349,7 @@
 				"alto": 1600,
 				"desde": "abajo",
 				"desenfoque": 16,
-				"viento": 0
+				"viento": 4
 			},
 			{
 				"pieza": "res://vegetacion/frente/tronco_1.png",
@@ -356,7 +357,7 @@
 				"alto": 1600,
 				"desde": "abajo",
 				"desenfoque": 16,
-				"viento": 0
+				"viento": 4
 			}
 		]
 	},
@@ -397,7 +398,7 @@
 	"objetos": [
 		{
 			"tipo": "vela",
-			"x": 3700
+			"x": 3250
 		}
 	],
 	"eventos": [

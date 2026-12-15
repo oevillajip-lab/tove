@@ -29,7 +29,7 @@ PERFIL = [
 ]
 OBSTACULOS = [  # polígonos extra con colisión
     [(4150, 908), (4160, 878), (4200, 870), (4250, 872), (4268, 908)],     # tronco chico en el borde (se salta; chocarlo corriendo hace trastabillar)
-    [(8226, 600), (8232, 460), (8252, 455), (8330, 447), (8400, 446), (8470, 470), (8500, 520), (8506, 600)],   # la roca (130 px: se trepa saltando)
+    [(8222, 604), (8226, 560), (8230, 500), (8233, 462), (8240, 451), (8256, 445), (8290, 451), (8318, 441), (8350, 447), (8385, 438), (8418, 446), (8446, 443), (8461, 452), (8467, 470), (8471, 530), (8476, 604)],   # la roca: pared de los dos lados (130 px: se trepa de ida y de vuelta)
 ]
 
 

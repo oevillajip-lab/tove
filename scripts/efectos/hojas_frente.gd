@@ -10,7 +10,7 @@ var _hojas: Array = []        # [sprite, velocidad, fase, caida]
 
 
 func _process(delta: float) -> void:
-	_proxima -= delta
+	_proxima -= delta * (1.0 + Viento.ahora * 4.0)   # en la ráfaga caen más
 	if _proxima <= 0.0:
 		_proxima = randf_range(4.5, 8.0)
 		_caer()
@@ -34,13 +34,15 @@ func _caer() -> void:
 		return
 	var h := Hojas.sacar()
 	var s := Sprite2D.new()
-	s.texture = h.tex
+	# ya desenfocada de antemano (vegetacion/hojas_borrosas): pegada a la cámara, nunca nítida
+	s.texture = Carga.textura(String(h.ruta).replace("/hojas/", "/hojas_borrosas/"))
 	s.flip_h = h.espejo
-	var alto := randf_range(110.0, 220.0)
-	s.scale = Vector2.ONE * alto / h.tex.get_height()
+	var alto := randf_range(260.0, 420.0)
+	s.scale = Vector2.ONE * alto / s.texture.get_height()
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
-	m.set_shader_parameter("desenfoque", randf_range(7.0, 12.0) / s.scale.x)
+	m.set_shader_parameter("desenfoque", randf_range(3.0, 6.0) / s.scale.x)
+	m.set_shader_parameter("color", Color(0, 0, 0, 0.92))
 	s.material = m
 	# en coordenadas de la capa del frente: arriba de la pantalla, en algún lugar a lo ancho
 	var vista := get_viewport_rect().size

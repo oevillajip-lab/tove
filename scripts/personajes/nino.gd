@@ -40,6 +40,8 @@ var animado: Animado
 var golpe := 0.0                 # > 0: aterrizó fuerte (NinoAnim lo muestra)
 var lento := 0.0                 # > 0: trastabilla, arranca despacio
 var ruido_extra := 0.0           # un chapuzón se oye de lejos
+var luz := 0.0                   # una linterna lo alumbra (lo pone Persona cada cuadro)
+var luz_desde := Vector2.ZERO    # de dónde viene esa luz
 
 var _coyote := 0.0
 var _buffer := 0.0
@@ -49,17 +51,19 @@ var _suelo: NinoSuelo
 var _trepar: NinoTrepar
 var _ramas: NinoRamas
 var _bordes: NinoBordes
+var manos: NinoManos
 
 
 func _ready() -> void:
 	var forma := CapsuleShape2D.new()
-	forma.radius = 20
+	forma.radius = 13              # angosto: el cuerpo toca paredes y troncos
 	forma.height = 128
 	var col := CollisionShape2D.new()
 	col.shape = forma
 	col.position = Vector2(0, -64)
 	add_child(col)
 	collision_mask = CAPA_SUELO | CAPA_RAMAS
+
 	floor_snap_length = 14.0
 	floor_max_angle = deg_to_rad(50)
 	animado = Animado.new()
@@ -71,7 +75,8 @@ func _ready() -> void:
 	_bordes = NinoBordes.new(self)
 	_trepar = NinoTrepar.new()
 	_ramas = NinoRamas.new()
-	for m in [_trepar, _ramas]:
+	manos = NinoManos.new()
+	for m in [_trepar, _ramas, manos]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -150,8 +155,9 @@ func _process(delta: float) -> void:
 	if not trepando and (activo or guion != 0.0):
 		_anim.elegir(delta)
 	_anim.estela()
+	_alumbrado()
 	if objeto_en_mano:
-		objeto_en_mano.global_position = global_position + Vector2(26 * mirando, -70)
+		objeto_en_mano.global_position = global_position + animado.mano()   # va en la mano, cuadro a cuadro
 
 
 func morir() -> void:
@@ -164,6 +170,9 @@ func morir() -> void:
 
 ## Lo alcanzaron: cae al suelo (si corría) o se queda parado; los captores hacen el resto.
 func atrapado(cae: bool) -> void:
+	_trepar.abortar()
+	_ramas.abortar()
+	manos.abortar()
 	activo = false
 	velocity = Vector2.ZERO
 	animado.poner("caer" if cae else "quieto", -1 if cae else 0)
@@ -178,3 +187,13 @@ func reaparecer(pos: Vector2) -> void:
 	_suelo.en_aire = false
 	_saltando = false
 	activo = true
+
+
+## El borde del lado de la linterna se ilumina un poco (la luz lo toca, no lo atraviesa).
+func _alumbrado() -> void:
+	var m := animado.material as ShaderMaterial
+	m.set_shader_parameter("luz", luz)
+	if luz > 0.0:
+		var d := (luz_desde - (global_position + Vector2(0, -70))).normalized()
+		m.set_shader_parameter("luz_dir", Vector2(d.x * signf(animado.scale.x), d.y))
+	luz = 0.0

@@ -15,6 +15,7 @@ var _punto := Vector2.ZERO
 var _desde := 0
 var _soltando := 0.0          # se está descolgando de la rama
 var _atravesar := 0.0         # ignora las ramas un momento (para no volver a pararse)
+var _vaiven := 0.0            # tiempo desde que se colgó (la rama rebota)
 
 
 func iniciar(n: Nino) -> void:
@@ -31,6 +32,9 @@ func agarrar() -> bool:
 		if not hit.is_empty() and hit.position.y < p.y - CABEZA + 2.0:
 			_punto = hit.position
 			_desde = 2      # ya está en el aire: arranca con los brazos arriba
+			var arbol: Node = hit.collider.get_parent() if hit.collider else null
+			if arbol and arbol.has_method("sacudir"):
+				arbol.sacudir(_punto, 1.0)   # la rama recibe el peso
 			_empezar()
 			return true
 	return false
@@ -54,6 +58,7 @@ func _empezar() -> void:
 	nino.velocity = Vector2.ZERO
 	nino.global_position = _punto
 	nino.animado.position.y = 0.0
+	_vaiven = 0.0
 	nino.animado.mirando = nino.mirando
 	_colision(false)
 
@@ -73,6 +78,9 @@ func _process(delta: float) -> void:
 	if _paso < 0:
 		return
 	_t += delta
+	_vaiven += delta
+	# la rama cede con el peso: baja un poco, rebota y se calma
+	nino.animado.position.y = 5.0 * sin(_vaiven * 9.0) * exp(-_vaiven * 2.2) + 3.0 * (1.0 - exp(-_vaiven * 6.0))
 	var nombre: String = SECUENCIA[_paso][0]
 	var dura: float = SECUENCIA[_paso][1]
 	if _paso == 1 and Input.is_action_pressed("bajar"):
@@ -119,3 +127,10 @@ func _rayo(desde: Vector2, hasta: Vector2) -> Dictionary:
 	q.collision_mask = Nino.CAPA_RAMAS
 	q.hit_from_inside = true
 	return nino.get_world_2d().direct_space_state.intersect_ray(q)
+
+
+## Lo atraparon colgado: se suelta.
+func abortar() -> void:
+	if _paso >= 0:
+		_terminar(false)
+	_soltando = 0.0

@@ -9,7 +9,7 @@ Uso (necesita bpy: pip install bpy):
     python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones
 
 animaciones.json: {"<nombre>": {"fbx", "cuadros": [desde, hasta, paso] o [lista],
-                   "fps", "bucle", "ancla": "suelo" | "pies" | "manos"}}
+                   "fps", "bucle", "ancla": "suelo" | "pies" | "manos", "momento"}}
   suelo: el piso de la escena queda fijo (correr, quieto, caer).
   pies:  cada cuadro se apoya por su punto más bajo (saltos: la altura la da el juego).
   manos: el ancla es donde están las manos en el primer cuadro (colgarse, trepar).
@@ -90,9 +90,10 @@ def renderizar(nombre, cfg, origen, destino, tmp):
     lista = c if len(c) != 3 or c[2] > c[1] else list(range(c[0], c[1] + 1, c[2]))
     sc.frame_set(lista[0])
     manos = (hueso(arm, "LeftHand") + hueso(arm, "RightHand")) / 2
-    imgs = []
+    imgs, mano = [], []
     for i, f in enumerate(lista):
         sc.frame_set(f)
+        mano.append(a_pantalla(hueso(arm, "RightHand"), derecha))   # la mano del lado de la cámara
         sc.render.filepath = os.path.join(tmp, f"{i:03d}.png")
         bpy.ops.render.render(write_still=True)
         imgs.append(np.array(Image.open(sc.render.filepath).convert("RGBA")))
@@ -104,13 +105,16 @@ def renderizar(nombre, cfg, origen, destino, tmp):
         base = ancla_y = a_pantalla(Vector((0, 0, 0)), derecha)[1]
         for k, im in enumerate(imgs):
             ys = np.nonzero(im[:, :, 3].max(axis=1) > 20)[0]
-            imgs[k] = np.roll(im, int(base - ys.max() - 1), axis=0)
+            corre = int(base - ys.max() - 1)
+            imgs[k] = np.roll(im, corre, axis=0)
+            mano[k] = (mano[k][0], mano[k][1] + corre)
         ancla = (LADO / 2, ancla_y)
     fin = a_pantalla(pies_fin, derecha)    # dónde quedan los pies al terminar (trepar)
-    guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]))
+    manos = [[round(m[0] - ancla[0]), round(m[1] - ancla[1])] for m in mano]
+    guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]), manos)
 
 
-def guardar(nombre, cfg, imgs, ancla, destino, fin):
+def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
     alfa = np.max([im[:, :, 3] for im in imgs], axis=0)
     ys, xs = np.nonzero(alfa > 10)
     x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4)
@@ -123,6 +127,9 @@ def guardar(nombre, cfg, imgs, ancla, destino, fin):
     datos = {"fps": cfg.get("fps", 30), "bucle": cfg.get("bucle", True),
              "ancla": [round(ancla[0] - x0), round(ancla[1] - y0)],
              "escala": round(ALTO_JUEGO / (ALTO_MODELO * PX_M), 4)}
+    if "momento" in cfg:
+        datos["momento"] = cfg["momento"]   # el cuadro en que agarra, suelta o lanza
+    datos["mano"] = manos          # dónde está la mano en cada cuadro (para llevar objetos)
     if cfg.get("ancla") == "manos":
         datos["fin"] = [round(fin[0]), round(fin[1])]
     with open(os.path.join(carpeta, "anim.json"), "w") as f:

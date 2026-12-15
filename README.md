@@ -72,6 +72,12 @@ Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de 
 - Nunca queda parado sostenido por un dedo: si se detiene con el pie fuera del borde, da un pasito atrás.
 - Chocar corriendo algo bajo (un tronco) lo hace trastabillar.
 - Sin pistas en pantalla: los controles se descubren jugando.
+- Agarrar, soltar y lanzar tienen su gesto (se agacha, lo deja, lo tira); el objeto va en la mano cuadro a cuadro.
+- Viento (`scripts/efectos/viento.gd`): casi siempre calmo, cada tanto una ráfaga mueve todo más fuerte (valor global de shader "rafaga") y suena.
+- Al colgarse de una rama, la rama cede y la copa se sacude.
+- La linterna apunta al niño (parado) o derecho (agachado); si lo alcanza, le ilumina el borde.
+- Los pecaríes galopan con saltitos, saltan los pozos y, al alcanzarte, muerden una vez y se quedan quietos.
+- El urutau canta una sola vez en todo el juego.
 - Nada flota: las plantas se apoyan en lo más bajo del suelo debajo de ellas.
 - Caídas: hasta 180 px normal; 180–420 aterriza fuerte y trastabilla; más alto, el monte lo devuelve.
 - Ruido: quieto 0, sigilo 0,35, corriendo 1, corriendo en el agua 1,4, chapuzón 3.

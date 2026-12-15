@@ -88,6 +88,17 @@ func fin(nombre: String) -> Vector2:
 	return Vector2(float(f[0]) * esc * mirando, float(f[1]) * esc)
 
 
+## Dónde está la mano en el cuadro actual (anim.json "mano"), respecto del nodo.
+func mano() -> Vector2:
+	var cfg: Dictionary = datos.get(animation, {})
+	var lista: Array = cfg.get("mano", [])
+	if lista.is_empty():
+		return position + Vector2(26 * mirando, -70)
+	var m: Array = lista[mini(frame, lista.size() - 1)]
+	var esc := float(cfg.get("escala", 1.0)) * tam
+	return position + Vector2(float(m[0]) * esc * mirando, float(m[1]) * esc)
+
+
 func fps(nombre: String) -> float:
 	return float(datos[nombre].get("fps", 8)) if datos.has(nombre) else 8.0
 

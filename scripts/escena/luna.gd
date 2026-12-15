@@ -13,7 +13,7 @@ func armar(cfg: Dictionary) -> void:
 	radio = float(cfg.get("radio", radio))
 	position = Vector2(float(cfg.get("x", 1300)), float(cfg.get("y", 230)))
 	_rect = ColorRect.new()
-	_rect.size = Vector2.ONE * radio * 6.0
+	_rect.size = Vector2.ONE * radio * 10.0
 	_rect.position = -_rect.size / 2.0
 	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()

@@ -29,13 +29,25 @@ static func _arrastre(i: int, p: Vector2) -> void:
 	Input.parse_input_event(e)
 
 
+static func _accion(nombre: String, apretada: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = nombre
+	e.pressed = apretada
+	Input.parse_input_event(e)
+
+
 static func paso(juego: Node, args: Dictionary) -> void:
 	_cuadros += 1
 	var hasta := int(args.get("hasta", "999999"))
 	if args.has("derecha") and _cuadros > int(args.get("desde", "0")) and _cuadros < hasta:
 		Input.action_press("derecha")
+	if args.has("izquierda") and _cuadros > int(args.get("izq_desde", args.get("desde", "0"))) and _cuadros < int(args.get("izq_hasta", str(hasta))):
+		Input.action_press("izquierda")
+	if args.has("izq_hasta") and _cuadros == int(args["izq_hasta"]):
+		Input.action_release("izquierda")
 	if _cuadros == hasta:
 		Input.action_release("derecha")
+		Input.action_release("izquierda")
 	if args.has("sigilo"):
 		Input.action_press("sigilo")
 	if args.has("dedo"):   # un dedo que toca, desliza a la derecha y se queda
@@ -52,6 +64,16 @@ static func paso(juego: Node, args: Dictionary) -> void:
 			_arrastre(1, Vector2(1400, 700 - (_cuadros - t1) * 30))
 		elif _cuadros == t1 + 5:
 			_toque(1, Vector2(1400, 580), false)
+	for t in String(args.get("tocar", "")).split(",", false):
+		if _cuadros == int(t):
+			_accion("tocar", true)
+		elif _cuadros == int(t) + 3:
+			_accion("tocar", false)
+	if args.has("lanzar"):
+		if _cuadros == int(args["lanzar"]):
+			_accion("apuntar", true)
+		elif _cuadros == int(args["lanzar"]) + 20:
+			_accion("apuntar", false)
 	if args.has("bajar") and _cuadros >= int(args["bajar"]):
 		Input.action_press("bajar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]):
@@ -59,6 +81,14 @@ static func paso(juego: Node, args: Dictionary) -> void:
 	if args.has("saltar") and _cuadros == int(args["saltar"]) + 1:
 		Input.action_release("saltar")
 	var n0: Node2D = juego.get("nino")
+	if args.has("linterna") and _cuadros == 5:   # un hombre con linterna a la izquierda del niño
+		var p := Persona.new()
+		juego.add_child(p)
+		p.iniciar("hombre_linterna")
+		var x := n0.global_position.x - float(args["linterna"])
+		p.global_position = Vector2(x - 60.0, n0.global_position.y)
+		p.ir(x, 120.0, "caminar")
+		p.alumbra_a = n0.global_position
 	if args.has("registro") and _cuadros % int(args["registro"]) == 0:
 		print(_cuadros, " ", n0.global_position.round(), " ", n0.get("animado").animation, " ", n0.get("animado").frame, " esc ", snappedf(n0.get("animado").scale.y, 0.01))
 	if str(_cuadros) in String(args.get("fotos", "")).split(",", false):
