@@ -239,6 +239,26 @@ def animales():
     animacion("animales/jaguar/correr", correr, k, 14, True)
 
 
+# ------------------------------------------------------------- personas (solo en la apertura)
+# alto de pie en pantalla y nombre de cada pose quieta de la tercera fila (None = no se usa)
+PERSONAS = {
+    "hombre_machete": (200, ["quieto", "buscar", "llamar"]),
+    "hombre_linterna": (190, ["quieto", None, "agachado"]),
+    "hombre_viejo": (180, ["quieto", "senalar", "llamar"]),
+}
+
+
+def personas():
+    for nombre, (alto, poses) in PERSONAS.items():
+        caminar, correr, quietos = separar(alfa(F("personajes", nombre + ".png")), min_alto=100, unir=9, dist_fila=150)
+        k = alto * 2 / max(c.shape[0] for c in caminar)   # la hoja tiene una sola escala
+        animacion(f"personajes/{nombre}/caminar", caminar, k, 9, True)
+        animacion(f"personajes/{nombre}/correr", correr, k, 13, True)
+        for pose, c in zip(poses, quietos):
+            if pose:
+                animacion(f"personajes/{nombre}/{pose}", [c], k, 1, False)
+
+
 # ------------------------------------------------------------- urutau y su árbol seco
 ALTO_URUTAU = 230   # en pantalla, posado (va en la capa del frente)
 
@@ -290,5 +310,6 @@ if __name__ == "__main__":
     vegetacion(); print("vegetación")
     nino(); print("niño")
     animales(); print("animales")
+    personas(); print("personas")
     urutau(); print("urutau")
     arbol_seco(); print("árbol seco")
