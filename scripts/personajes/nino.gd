@@ -22,6 +22,8 @@ const CAIDA_MEDIA := 180.0       # desde acá aterriza fuerte y trastabilla
 const CAIDA_ALTA := 420.0        # desde acá el monte lo devuelve
 const TRASTABILLA := 1.3         # s con el arranque lento después de caer fuerte
 const LIMITE_CAIDA := 1700.0
+const COYOTE := 0.12             # todavía puede saltar un instante después de dejar el borde
+const BUFFER := 0.15             # un salto pedido justo antes de tocar el suelo igual sale
 const HUNDIR := 12.0             # los pies quedan dentro del pasto
 const CAPA_SUELO := 1
 const CAPA_RAMAS := 2
@@ -38,10 +40,10 @@ var golpe := 0.0                 # > 0: aterrizó fuerte (NinoAnim lo muestra)
 var lento := 0.0                 # > 0: trastabilla, arranca despacio
 var ruido_extra := 0.0           # un chapuzón se oye de lejos
 
-var _alto_max := 0.0
-var _en_aire := false
-var _paso := 0.0
+var _coyote := 0.0
+var _buffer := 0.0
 var _anim: NinoAnim
+var _suelo: NinoSuelo
 var _trepar: NinoTrepar
 var _ramas: NinoRamas
 
@@ -62,6 +64,7 @@ func _ready() -> void:
 	animado.position.y = HUNDIR
 	add_child(animado)
 	_anim = NinoAnim.new(self)
+	_suelo = NinoSuelo.new(self)
 	_trepar = NinoTrepar.new()
 	_ramas = NinoRamas.new()
 	for m in [_trepar, _ramas]:
@@ -90,9 +93,15 @@ func _physics_process(delta: float) -> void:
 		mirando = signf(e)
 	if not is_on_floor():
 		velocity.y = minf(velocity.y + GRAVEDAD * delta, CAIDA_MAX)
-	if activo and Input.is_action_just_pressed("saltar") and golpe <= 0.0:
-		if not (_trepar.subir(mirando) or _ramas.agarrar()) and is_on_floor():
+	_coyote = COYOTE if is_on_floor() else _coyote - delta
+	_buffer = BUFFER if activo and Input.is_action_just_pressed("saltar") else _buffer - delta
+	if _buffer > 0.0 and golpe <= 0.0:
+		if _trepar.subir(mirando) or _ramas.agarrar():
+			_buffer = 0.0
+		elif _coyote > 0.0:
 			velocity.y = SALTO
+			_buffer = 0.0
+			_coyote = 0.0
 	if activo and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
 		_ramas.soltarse()
 	var tope := SIGILO if sigilo() or en_rama else CORRER
@@ -112,45 +121,10 @@ func _physics_process(delta: float) -> void:
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i).get_collider()
 		en_rama = en_rama or (c is Node and c.is_in_group("ramas"))
-	_caidas()
-	_pasos_en_agua(delta)
+	_suelo.caidas()
+	_suelo.pasos_en_agua(delta)
 	if global_position.y > LIMITE_CAIDA and (activo or guion != 0.0):
 		morir()
-
-
-## Mide desde dónde cae: suave, fuerte (trastabilla) o demasiado alto (lo devuelve).
-func _caidas() -> void:
-	if not is_on_floor():
-		if not _en_aire:
-			_en_aire = true
-			_alto_max = global_position.y
-		_alto_max = minf(_alto_max, global_position.y)
-		return
-	if not _en_aire:
-		return
-	_en_aire = false
-	var caida := global_position.y - _alto_max
-	if caida > CAIDA_ALTA:
-		morir()
-	elif caida > CAIDA_MEDIA:
-		golpe = 0.7
-		lento = TRASTABILLA
-		aterrizo.emit(global_position, 1.0)
-	else:
-		aterrizo.emit(global_position, 0.0)
-	if en_agua and caida > 60.0:
-		ruido_extra = 3.0
-		piso_agua.emit(global_position, true)
-
-
-func _pasos_en_agua(delta: float) -> void:
-	if not en_agua or absf(velocity.x) < 30.0 or not is_on_floor():
-		return
-	_paso += delta
-	var cada := 0.42 if sigilo() else 0.22
-	if _paso > cada:
-		_paso = 0.0
-		piso_agua.emit(global_position, not sigilo())
 
 
 ## Cuánto ruido hace: los animales lo oyen desde más lejos cuanto más ruido.
@@ -192,5 +166,5 @@ func reaparecer(pos: Vector2) -> void:
 	trepando = false
 	golpe = 0.0
 	lento = 0.0
-	_en_aire = false
+	_suelo.en_aire = false
 	activo = true

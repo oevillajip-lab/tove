@@ -7,7 +7,10 @@ uniform vec4 cielo_abajo : source_color = vec4(0.9, 0.87, 0.79, 1.0);
 uniform vec4 monte : source_color = vec4(0.64, 0.61, 0.56, 1.0);
 
 void fragment() {
-	float l = dot(texture(TEXTURE, UV).rgb, vec3(0.299, 0.587, 0.114));
+	// el monte lejano también se mece apenas: más arriba (copas), nada abajo
+	vec2 uv = UV;
+	uv.x += sin(TIME * 0.9 + UV.x * 60.0 + UV.y * 9.0) * 0.0005 * (1.0 - UV.y);
+	float l = dot(texture(TEXTURE, uv).rgb, vec3(0.299, 0.587, 0.114));
 	vec3 cielo = mix(cielo_arriba.rgb, cielo_abajo.rgb, clamp(SCREEN_UV.y / 0.65, 0.0, 1.0));
 	float forma = clamp((0.8 - l) / 0.36, 0.0, 1.0);
 	COLOR = vec4(mix(cielo, monte.rgb, forma * 0.85), 1.0);

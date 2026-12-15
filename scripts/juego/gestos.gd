@@ -32,9 +32,8 @@ func _ready() -> void:
 func _input(e: InputEvent) -> void:
 	if e is InputEventScreenTouch:
 		if e.pressed:
-			_dedos[e.index] = {"ini": e.position, "pos": e.position, "t": 0.0, "rol": "", "dir": 0}
-			if _alguno("mover"):
-				_poner(e.index, "sigilo")   # segundo dedo mientras corre
+			# cada dedo decide por lo que hace: desliza arriba = salta, se queda apoyado = sigilo
+			_dedos[e.index] = {"ini": e.position, "pos": e.position, "t": 0.0, "rol": "", "dir": 0, "y_ref": e.position.y}
 		elif _dedos.has(e.index):
 			_soltar(e.index)
 		_quieto_t = 0.0
@@ -47,6 +46,11 @@ func _input(e: InputEvent) -> void:
 
 func _deslizar(i: int, d: Dictionary) -> void:
 	var v: Vector2 = d.pos - d.ini
+	if d.rol == "mover":   # el mismo dedo que corre puede saltar con un tirón hacia arriba
+		d.y_ref = maxf(d.y_ref, d.pos.y)
+		if d.y_ref - d.pos.y > UMBRAL * 1.3:
+			_pulsar("saltar")
+			d.y_ref = d.pos.y
 	if d.rol in ["", "mover"] and absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
 		var dir := int(signf(v.x))
 		if d.rol == "" and con_objeto and _ultimo_desliz.dir == dir \
@@ -59,6 +63,7 @@ func _deslizar(i: int, d: Dictionary) -> void:
 			d.dir = dir
 		d.rol = "mover"
 		d.ini = d.pos - Vector2(dir * UMBRAL, 0)   # para poder darse vuelta sin levantar el dedo
+		d.y_ref = d.pos.y
 	elif d.rol == "" and v.y < -UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_pulsar("saltar")
 		d.rol = "usado"
@@ -115,7 +120,8 @@ func _process(delta: float) -> void:
 		var d: Dictionary = _dedos[i]
 		d.t += delta
 		if d.rol == "" and d.t > QUIETO and d.pos.distance_to(d.ini) < 20.0:
-			_poner(i, "apuntar" if con_objeto else "sigilo")   # quieto: agacharse o apuntar
+			# apoyado sin moverse: sigilo (o agacharse); con objeto y sin correr, apuntar
+			_poner(i, "apuntar" if con_objeto and not _alguno("mover") else "sigilo")
 	_pista_paso(delta)
 
 

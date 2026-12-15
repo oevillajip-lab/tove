@@ -182,7 +182,7 @@ func _reaparecer() -> void:
 	_volviendo = false
 	for m in manadas:
 		m.reiniciar()
-	if apertura and apertura.activa() and punto_control.x < apertura.retirada():
+	if apertura and punto_control.x < apertura.retirada():   # cerca del inicio: vuelven los perseguidores
 		apertura.comenzar()
 	else:
 		nino.reaparecer(punto_control + Vector2(0, -40))

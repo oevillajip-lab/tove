@@ -45,7 +45,7 @@ func decorar() -> void:
 		if is_nan(y):
 			continue
 		var alto := float(d.get("alto", 80))
-		var viento := float(d.get("viento", 5.0 if "/plantas/" in String(d["pieza"]) else 0.0))
+		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))
 		var s := Silueta.crear(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
 		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.06)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
@@ -94,7 +94,7 @@ func _capa(c: Dictionary) -> void:
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
 				var m: ShaderMaterial = s.material
-				m.set_shader_parameter("viento", float(c.get("viento", 5.0)))
+				m.set_shader_parameter("viento", float(c.get("viento", 10.0)))
 				m.set_shader_parameter("copa", 0.5)
 				m.set_shader_parameter("ondas_x", float(c.get("ondas", 7.0)))
 				p.add_child(s)

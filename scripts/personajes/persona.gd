@@ -96,12 +96,13 @@ func _linterna() -> void:
 func _alumbrar(_delta: float) -> void:
 	if _haz == null:
 		return
-	var prendida := alumbra_a != Vector2.INF and _llego >= 0.0 and _t - _llego > 0.3
+	var cfg: Dictionary = animado.datos.get(animado.animation, {})
+	var prendida := alumbra_a != Vector2.INF and _llego >= 0.0 and _t - _llego > 0.3 and cfg.has("punta")
 	_haz.visible = prendida
 	_mancha.visible = prendida
 	if not prendida:
 		return
-	var punta := Vector2(animado.mirando * 70.0, -150.0 if animado.animation != "agachado" else -60.0)
+	var punta := _punta(cfg)
 	var hacia := to_local(alumbra_a)
 	var eje := (hacia - punta).normalized()
 	var lado := Vector2(-eje.y, eje.x) * punta.distance_to(hacia) * 0.3
@@ -109,3 +110,11 @@ func _alumbrar(_delta: float) -> void:
 	_haz.polygon = PackedVector2Array([punta, hacia + lado, hacia - lado])
 	_haz.vertex_colors = PackedColorArray([Color(1, 0.96, 0.85, 0.5 * tiembla), Color(1, 0.96, 0.85, 0.0), Color(1, 0.96, 0.85, 0.0)])
 	_mancha.position = hacia
+
+
+## La punta de la linterna en esta pose (medida en el dibujo, guardada en anim.json).
+func _punta(cfg: Dictionary) -> Vector2:
+	var p: Array = cfg["punta"]
+	var a: Array = cfg.get("ancla", [0, 0])
+	var esc := float(cfg.get("escala", 1.0)) * animado.tam
+	return animado.position + Vector2((float(p[0]) - float(a[0])) * esc * animado.mirando, (float(p[1]) - float(a[1])) * esc)

@@ -14,7 +14,7 @@ func armar(cfg: Dictionary, base_y: float) -> void:
 	var espejo := bool(cfg.get("espejo", false))
 	# la imagen tiene margen abajo y las raíces se abren: se hunde un poco para que no flote
 	position = Vector2(float(cfg["x"]), base_y + float(cfg.get("hundir", float(cfg.get("alto", 500)) * 0.07)))
-	z_index = 3
+	z_index = 2   # detrás de las plantas del camino: queda medio escondido entre arbustos
 	var s := Sprite2D.new()
 	s.texture = tex
 	s.centered = false

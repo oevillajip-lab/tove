@@ -121,11 +121,6 @@
 			"alto": 65
 		},
 		{
-			"pieza": "res://vegetacion/plantas/hojas_corazon.png",
-			"x": 1869,
-			"alto": 120
-		},
-		{
 			"pieza": "res://vegetacion/plantas/bromelia.png",
 			"x": 2793,
 			"alto": 120
@@ -225,6 +220,26 @@
 			"x": 5300,
 			"alto": 66,
 			"hundir": 0.1
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
+			"x": 1600,
+			"alto": 150
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_2.png",
+			"x": 1670,
+			"alto": 175
+		},
+		{
+			"pieza": "res://vegetacion/plantas/arbusto.png",
+			"x": 1745,
+			"alto": 140
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_arbol.png",
+			"x": 1810,
+			"alto": 165
 		}
 	],
 	"frente": {

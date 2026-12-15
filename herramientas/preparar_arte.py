@@ -377,6 +377,21 @@ AGACHADOS = [   # hombres_agachados.png: una fila por persona, alto en pantalla 
 ]
 
 
+def punta_linterna(carpeta):
+    """La linterna es lo que más sobresale hacia adelante (mira a la derecha) a la altura
+    de la mano: guarda ese punto en anim.json como "punta" para que el haz salga de ahí."""
+    al = np.asarray(Image.open(os.path.join(RAIZ, carpeta, "00.png")).convert("LA"))[..., 1]
+    h = al.shape[0]
+    zona = al[int(h * 0.25):] > 100
+    xs = np.nonzero(zona.max(0))[0]
+    x = int(xs[-1])
+    ys = np.nonzero(zona[:, max(0, x - 3):x + 1].max(1))[0]
+    ruta = os.path.join(RAIZ, carpeta, "anim.json")
+    datos = json.load(open(ruta))
+    datos["punta"] = [x - 2, int(ys.mean()) + int(h * 0.25)]
+    guardar_json(f"{carpeta}/anim.json", datos)
+
+
 def nino_caer():
     """Tropieza y cae boca abajo. Ancla en el pie de atrás: el cuerpo avanza al caer."""
     caer = separar(alfa(F("personajes", "nino_caer.png")), min_alto=60)[0]
@@ -439,6 +454,8 @@ def personas():
         for pose, c in zip(poses, quietos):
             if pose:
                 animacion(f"personajes/{nombre}/{pose}", [c], k, 1, False)
+    for pose in ("quieto", "agachado"):   # de dónde sale la luz: la punta de la linterna
+        punta_linterna(f"personajes/hombre_linterna/{pose}")
     filas = separar(alfa(F("personajes", "hombres_agachados.png")), min_alto=60, unir=9, dist_fila=150)
     for (nombre, alto, poses), fila in zip(AGACHADOS, filas):
         k = alto * 2 / fila[0].shape[0]
