@@ -345,6 +345,47 @@ def nino_caer():
     animacion("personajes/nino/animaciones/caer", caer, k, 9, False, [pie_atras(c) for c in caer])
 
 
+# nino_ramas.png: cada animación es una lista de piezas (x, y de la hoja) y la rama guía gris de su fila.
+# El ancla de todos los cuadros es el punto de la rama donde se agarra o se apoya.
+RAMAS = {
+    "agarrarse": (46, [(307, 168), (947, 79), (1621, 64), (2283, 64)], 10, False),
+    "colgado": (462, [(313, 479), (975, 479), (1553, 479), (2283, 479)], 5, True),
+    "subir_rama": (910, [(251, 927), (767, 852), (1291, 828), (1805, 786), (2341, 753)], 8, False),
+    "agachado_rama": (1357, [(767, 1185)], 1, False),
+    "mirar_abajo": (1357, [(1292, 1209)], 1, False),
+    "bajar_rama": (1357, [(1798, 1233)], 1, False),
+}
+
+
+def nino_ramas():
+    al = alfa(F("personajes", "nino_ramas.png"))   # la rama guía es gris: alfa() la deja afuera
+    n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate((al > 0).astype(np.uint8), np.ones((9, 9), np.uint8)))
+    k = ALTO_NINO * 1.25 / 328                     # colgado con los brazos arriba mide 1,25 veces su altura
+
+    def pieza(x, y):
+        i = int(lab[y + 40, x + 40]) or next(j for j in range(1, n) if abs(st[j][0] - x) < 3 and abs(st[j][1] - y) < 3)
+        x0, y0, w, h, _ = st[i]
+        return (al * (lab == i))[y0:y0 + h, x0:x0 + w], x0, y0
+
+    for nombre, (barra, piezas, fps, bucle) in RAMAS.items():
+        cuadros, anclas = [], []
+        for x, y in piezas:
+            c, x0, y0 = pieza(x, y)
+            cerca = c[max(0, barra - y0 - 20):max(0, barra - y0 + 20)]   # manos o pies sobre la rama
+            cols = np.nonzero(cerca.max(0) > 0)[0] if cerca.size else []
+            ax = float(np.mean(cols)) if len(cols) else centro_cuerpo(c)
+            cuadros.append(c)
+            anclas.append((ax, barra - y0))
+        animacion(f"personajes/nino/animaciones/{nombre}", cuadros, k, fps, bucle, anclas)
+
+
+def nino_aterrizar_fuerte():
+    fuerte, trastabillar = separar(alfa(F("personajes", "nino_aterrizar_fuerte.png")), min_alto=100, unir=9, dist_fila=150)
+    k = ALTO_NINO / trastabillar[4].shape[0]       # el quinto de la segunda fila está de pie
+    animacion("personajes/nino/animaciones/aterrizar_fuerte", fuerte, k, 7, False)
+    animacion("personajes/nino/animaciones/trastabillar", trastabillar, k, 10, False)
+
+
 def personas():
     for nombre, (alto, poses) in PERSONAS.items():
         caminar, correr, quietos = separar(alfa(F("personajes", nombre + ".png")), min_alto=100, unir=9, dist_fila=150)
@@ -417,6 +458,8 @@ if __name__ == "__main__":
     pecari(); print("pecarí")
     arboles_trepar(); print("árboles para trepar")
     nino_caer(); print("niño cae")
+    nino_ramas(); print("niño en ramas")
+    nino_aterrizar_fuerte(); print("niño aterriza fuerte")
     personas(); print("personas")
     urutau(); print("urutau")
     arbol_seco(); print("árbol seco")
