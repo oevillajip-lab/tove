@@ -2,6 +2,7 @@ class_name Escena
 extends Node2D
 ## Arma un mundo a partir de su escena.json: capas de fondo, terreno,
 ## decorado del camino y la capa del frente. Cambiar el JSON cambia el mundo.
+## Lo de atrás toma los colores de la hora (Paleta); camino y frente, siempre negros.
 
 const SHADER_SILUETA := preload("res://shaders/silueta.gdshader")
 const SHADER_FONDO := preload("res://shaders/fondo_hora.gdshader")
@@ -10,9 +11,12 @@ const SHADER_NIEBLA := preload("res://shaders/niebla.gdshader")
 var datos := {}
 var largo := 8000.0
 var terreno: Terreno
-var lejana: BaseLejana        # suelo lejano donde caminan los animales de fondo
-var _fondos: Array[CanvasItem] = []
-var _nieblas: Array[ColorRect] = []
+var lejana: BaseLejana        # base 2: suelo lejano donde caminan los animales de fondo
+var luna: Luna
+var hora := 0.0
+var _fondos: Array[ShaderMaterial] = []
+var _arboles: Array[ShaderMaterial] = []
+var _nieblas: Array[ShaderMaterial] = []
 var _z := -40
 
 
@@ -56,8 +60,13 @@ func _capa(c: Dictionary) -> void:
 			for s in n.get_children():
 				s.material = m
 			n.position.y = float(c.get("y", 0))
-			_fondos.append(n)
+			_fondos.append(m)
 			p.add_child(n)
+		"luna":
+			p.scroll_scale = Vector2(float(c.get("paralaje", 0.05)), 0.0)
+			luna = Luna.new()
+			luna.armar(c)
+			p.add_child(luna)
 		"silueta":
 			p.scroll_scale = Vector2(float(c.get("paralaje", 0.5)), 0.0)
 			var tex: Texture2D = Carga.textura(c["archivo"])
@@ -66,11 +75,12 @@ func _capa(c: Dictionary) -> void:
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
 				p.add_child(s)
+				_arboles.append(s.material)
 			if c.has("base"):
 				lejana = BaseLejana.new()
 				p.add_child(lejana)
 				lejana.armar(c["base"], largo * p.scroll_scale.x + 3000.0, datos.get("pasto", {}))
-		"niebla":
+		"niebla", "niebla_baja":
 			p.scroll_scale = Vector2.ZERO
 			var r := ColorRect.new()
 			r.size = Vector2(4000, 1080)
@@ -79,9 +89,12 @@ func _capa(c: Dictionary) -> void:
 			m.shader = SHADER_NIEBLA
 			m.set_shader_parameter("fuerza", float(c.get("fuerza", 0.3)))
 			m.set_shader_parameter("velocidad", float(c.get("velocidad", 0.2)))
+			if c["tipo"] == "niebla_baja":   # franja pegada al suelo, entre la base 2 y el camino
+				m.set_shader_parameter("banda", float(c.get("ancho", 60)) / 1080.0)
+				m.set_shader_parameter("centro", float(c.get("y", 800)) / 1080.0)
 			r.material = m
 			p.add_child(r)
-			_nieblas.append(r)
+			_nieblas.append(m)
 
 
 func _frente(f: Dictionary) -> void:
@@ -121,14 +134,34 @@ func _silueta(ruta: String, alto: float, color: Color, desenfoque: float, viento
 
 ## Se llama cada cuadro con la posición del niño y de la cámara.
 func actualizar(x_nino: float, camara_x: float) -> void:
-	var t := clampf(x_nino / largo, 0.0, 1.0)
-	var h: Array = datos.get("hora", [0.0, 0.0])
-	var hora := lerpf(float(h[0]), float(h[1]), t)
-	for n in _fondos:
-		for s in n.get_children():
-			(s.material as ShaderMaterial).set_shader_parameter("hora", hora)
-	for r in _nieblas:
-		(r.material as ShaderMaterial).set_shader_parameter("desplazamiento", camara_x / 1920.0)
+	hora = _hora_en(x_nino)
+	var col := Paleta.en(hora)
+	for m in _fondos:
+		m.set_shader_parameter("cielo_arriba", col["cielo_arriba"])
+		m.set_shader_parameter("cielo_abajo", col["cielo_abajo"])
+		m.set_shader_parameter("monte", col["monte"])
+	for m in _arboles:
+		m.set_shader_parameter("color", col["arboles"])
+	for m in _nieblas:
+		m.set_shader_parameter("color_niebla", col["niebla"])
+		m.set_shader_parameter("desplazamiento", camara_x / 1920.0)
+	if lejana:
+		lejana.pintar(col["base"])
+	if luna:
+		luna.mostrar(col["luna"])
+
+
+## "hora" en el JSON: puntos [x, hora]; entre ellos la luz cambia de a poco.
+func _hora_en(x: float) -> float:
+	var puntos: Array = datos.get("hora", [[0, 0.0]])
+	if x <= float(puntos[0][0]):
+		return float(puntos[0][1])
+	for i in puntos.size() - 1:
+		var a: Array = puntos[i]
+		var b: Array = puntos[i + 1]
+		if x <= float(b[0]):
+			return lerpf(float(a[1]), float(b[1]), smoothstep(float(a[0]), float(b[0]), x))
+	return float(puntos[puntos.size() - 1][1])
 
 
 func en_sigilo(x: float) -> bool:

@@ -39,3 +39,11 @@ Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el arc
 
 - `python3 herramientas/preparar_arte.py`: toma las imágenes de `fuentes/` y genera los archivos del juego (separa hojas de animación y de plantas, escala, alinea).
 - `python3 herramientas/generar_terreno.py`: genera el terreno del mundo 1.
+
+## Luz y colores (estilo)
+
+- **Siempre negros:** la base 1 (el camino), el niño, el decorado del camino y todas las capas del frente.
+- **Cambia con la hora:** todo lo de atrás (cielo, monte, árboles, base 2, animales lejanos, niebla). Los colores salen de `escenas/paleta.json` (siesta cálida y clara → tarde gris → noche azul con luna).
+- Cada mundo dice en su `escena.json` cómo avanza la hora: `"hora": [[x, hora], ...]`.
+- **Base 2** (`scripts/escena/base_lejana.gd`): suelo lejano con pasto cruzado y matas que se arman solas a partir de las plantas; ahí caminan los animales con `"capa": "lejos"`.
+- **Evento `luna`** (`scripts/juego/evento_luna.gd`): un árbol seco del frente con algo posado (el urutau) que queda delante de la luna cuando el niño pasa por `encuentro_x`, y ahí hace su animación una vez.

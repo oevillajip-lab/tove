@@ -1,10 +1,13 @@
 shader_type canvas_item;
 // Niebla que se desplaza lentamente. "fuerza" = opacidad máxima.
+// Con "banda" > 0 es niebla baja: una franja pegada al suelo, centrada en "centro" (0 a 1).
 
 uniform float fuerza = 0.3;
 uniform float velocidad = 0.2;
 uniform float desplazamiento = 0.0;
 uniform vec3 color_niebla : source_color = vec3(0.82, 0.8, 0.76);
+uniform float banda = 0.0;
+uniform float centro = 0.5;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float ruido(vec2 p) {
@@ -22,5 +25,11 @@ void fragment() {
 	vec2 uv = UV * vec2(4000.0 / 1080.0, 1.0);
 	vec2 p = uv * 1.6 + vec2(desplazamiento * velocidad * 3.0 + TIME * velocidad * 0.08, TIME * 0.01);
 	float altura = smoothstep(0.15, 0.95, UV.y);
-	COLOR = vec4(color_niebla, fuerza * smoothstep(0.35, 0.85, fbm(p)) * (0.45 + 0.55 * altura));
+	float forma = 0.45 + 0.55 * altura;
+	float nubes = smoothstep(0.35, 0.85, fbm(p));
+	if (banda > 0.0) {
+		forma = exp(-pow((UV.y - centro) / banda, 2.0));
+		nubes = 0.35 + 0.65 * fbm(p * vec2(1.0, 3.0));
+	}
+	COLOR = vec4(color_niebla, fuerza * nubes * forma);
 }

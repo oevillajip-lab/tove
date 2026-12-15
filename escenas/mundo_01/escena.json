@@ -1,9 +1,23 @@
 {
-	"nombre": "Claro del monte (siesta)",
+	"nombre": "Claro del monte (de la siesta a la noche)",
 	"largo": 8000,
 	"hora": [
-		0.0,
-		0.3
+		[
+			0,
+			0.0
+		],
+		[
+			1200,
+			0.05
+		],
+		[
+			3800,
+			0.6
+		],
+		[
+			5000,
+			1.0
+		]
 	],
 	"inicio": [
 		220,
@@ -17,8 +31,15 @@
 			"y": -200
 		},
 		{
+			"tipo": "luna",
+			"x": 1450,
+			"y": 230,
+			"radio": 80,
+			"paralaje": 0.05
+		},
+		{
 			"tipo": "niebla",
-			"fuerza": 0.3,
+			"fuerza": 0.25,
 			"velocidad": 0.1
 		},
 		{
@@ -26,20 +47,46 @@
 			"archivo": "res://escenas/mundo_01/arboles.png",
 			"paralaje": 0.45,
 			"y": -10,
-			"color": "#77726b",
 			"desenfoque": 2.0,
 			"repetir": 2,
 			"base": {
 				"y": 745,
 				"ondulacion": 14,
-				"color": "#5d5953",
-				"pasto_alto": 44
+				"pasto": [
+					128,
+					96,
+					72
+				],
+				"matas": {
+					"carpetas": [
+						"res://vegetacion/plantas",
+						"res://vegetacion/frente"
+					],
+					"sin": [
+						"tronco",
+						"colgando",
+						"lianas",
+						"rama",
+						"arbol_seco"
+					],
+					"separacion": [
+						40,
+						140
+					],
+					"alto": [
+						36,
+						190
+					],
+					"semilla": 7
+				}
 			}
 		},
 		{
-			"tipo": "niebla",
-			"fuerza": 0.2,
-			"velocidad": 0.3
+			"tipo": "niebla_baja",
+			"y": 805,
+			"ancho": 55,
+			"fuerza": 0.5,
+			"velocidad": 0.25
 		}
 	],
 	"terreno": "res://escenas/mundo_01/terreno.svg",
@@ -128,58 +175,87 @@
 				"x": 1500,
 				"alto": 720,
 				"desde": "abajo",
-				"desenfoque": 7
+				"desenfoque": 11
 			},
 			{
 				"pieza": "res://vegetacion/frente/hojas_colgando.png",
 				"x": 2700,
 				"alto": 420,
 				"desde": "arriba",
-				"desenfoque": 8
+				"desenfoque": 12
 			},
 			{
 				"pieza": "res://vegetacion/frente/tronco_1.png",
-				"x": 4300,
+				"x": 3500,
 				"alto": 1600,
 				"desde": "abajo",
-				"desenfoque": 9,
+				"desenfoque": 14,
+				"viento": 0
+			},
+			{
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 4400,
+				"alto": 520,
+				"desde": "abajo",
+				"desenfoque": 11
+			},
+			{
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 5300,
+				"alto": 560,
+				"desde": "abajo",
+				"desenfoque": 11
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
+				"x": 6300,
+				"alto": 1500,
+				"desde": "abajo",
+				"desenfoque": 14,
+				"viento": 0
+			},
+			{
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 7100,
+				"alto": 520,
+				"desde": "arriba",
+				"desenfoque": 12
+			},
+			{
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 7900,
+				"alto": 600,
+				"desde": "abajo",
+				"desenfoque": 11
+			},
+			{
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 8500,
+				"alto": 650,
+				"desde": "abajo",
+				"desenfoque": 11
+			},
+			{
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"x": 10600,
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 14,
 				"viento": 0
 			},
 			{
 				"pieza": "res://vegetacion/frente/matorral.png",
-				"x": 5600,
+				"x": 11400,
 				"alto": 480,
 				"desde": "abajo",
-				"desenfoque": 7
+				"desenfoque": 11
 			},
 			{
-				"pieza": "res://vegetacion/frente/lianas.png",
-				"x": 7000,
-				"alto": 520,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 12100,
+				"alto": 500,
 				"desde": "arriba",
-				"desenfoque": 8
-			},
-			{
-				"pieza": "res://vegetacion/frente/helecho.png",
-				"x": 8300,
-				"alto": 560,
-				"desde": "abajo",
-				"desenfoque": 7
-			},
-			{
-				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
-				"x": 9800,
-				"alto": 1500,
-				"desde": "abajo",
-				"desenfoque": 9,
-				"viento": 0
-			},
-			{
-				"pieza": "res://vegetacion/frente/tacuara.png",
-				"x": 11000,
-				"alto": 650,
-				"desde": "abajo",
-				"desenfoque": 7
+				"desenfoque": 12
 			}
 		]
 	},
@@ -215,24 +291,11 @@
 	],
 	"eventos": [
 		{
-			"tipo": "silueta",
-			"ruta": "res://animales/urutau/silueta.svg",
-			"disparo_x": 2700,
-			"modo": "aparecer",
-			"pos": [
-				1560,
-				360
-			],
-			"escala": 1.6,
-			"duracion": 6
-		},
-		{
 			"tipo": "animal",
 			"animal": "venado",
 			"disparo_x": 1000,
 			"capa": "lejos",
-			"direccion": -1,
-			"escala": 0.5
+			"direccion": -1
 		},
 		{
 			"tipo": "animal",
@@ -268,6 +331,28 @@
 			"capa": "carril",
 			"modo": "persecucion",
 			"x": 2950
+		},
+		{
+			"tipo": "luna",
+			"disparo_x": 4300,
+			"encuentro_x": 5700,
+			"animal": "urutau",
+			"arbol": "res://vegetacion/frente/arbol_seco.png",
+			"bajo_luna": 60
+		},
+		{
+			"tipo": "animal",
+			"animal": "tapir",
+			"disparo_x": 2600,
+			"capa": "lejos",
+			"direccion": 1
+		},
+		{
+			"tipo": "animal",
+			"animal": "aguara_guasu",
+			"disparo_x": 4800,
+			"capa": "lejos",
+			"direccion": -1
 		}
 	]
 }

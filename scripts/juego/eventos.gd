@@ -1,6 +1,6 @@
 class_name Eventos
 extends Node
-## Dispara los eventos de la escena (siluetas y animales) cuando el niño
+## Dispara los eventos de la escena (siluetas, animales, algo frente a la luna) cuando el niño
 ## llega a su punto. Cada evento ocurre una sola vez.
 
 var pendientes: Array = []
@@ -24,13 +24,14 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var s := EventoSilueta.new()
 				capa_pantalla.add_child(s)
 				s.iniciar(e, juego.get_viewport_rect().size.x)
+			"luna":
+				var l := EventoLuna.new()
+				juego.add_child(l)
+				l.iniciar(e, escena)
 			"animal":
 				var a := Animal.new()
 				if e.get("capa", "") == "lejos" and escena.lejana:
-					# detrás del suelo lejano: el pasto y la loma le tapan las patas
-					var capa := escena.lejana.get_parent()
-					capa.add_child(a)
-					capa.move_child(a, escena.lejana.get_index())
+					escena.lejana.animales.add_child(a)   # entre las matas y el pasto de la base 2
 				else:
 					juego.add_child(a)
 				a.iniciar(e, nino, escena)

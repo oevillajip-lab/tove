@@ -1,21 +1,14 @@
 shader_type canvas_item;
-// Fondo total: toma la imagen en grises y le da la luz de la hora.
-// hora: 0 = siesta cálida, 0.5 = tarde gris, 1 = noche.
+// Fondo total: la imagen en grises se usa como forma. Lo claro es cielo (degradé
+// de arriba hacia abajo de la pantalla) y lo oscuro es monte, con los colores de la hora.
 
-uniform float hora : hint_range(0.0, 1.0) = 0.0;
-
-const vec3 LUZ_SIESTA = vec3(1.0, 0.95, 0.86);
-const vec3 SOMBRA_SIESTA = vec3(0.42, 0.38, 0.32);
-const vec3 LUZ_TARDE = vec3(0.88, 0.88, 0.87);
-const vec3 SOMBRA_TARDE = vec3(0.33, 0.34, 0.36);
-const vec3 LUZ_NOCHE = vec3(0.30, 0.34, 0.42);
-const vec3 SOMBRA_NOCHE = vec3(0.03, 0.04, 0.06);
+uniform vec4 cielo_arriba : source_color = vec4(0.79, 0.76, 0.69, 1.0);
+uniform vec4 cielo_abajo : source_color = vec4(0.9, 0.87, 0.79, 1.0);
+uniform vec4 monte : source_color = vec4(0.64, 0.61, 0.56, 1.0);
 
 void fragment() {
 	float l = dot(texture(TEXTURE, UV).rgb, vec3(0.299, 0.587, 0.114));
-	float t1 = clamp(hora * 2.0, 0.0, 1.0);
-	float t2 = clamp(hora * 2.0 - 1.0, 0.0, 1.0);
-	vec3 luz = mix(mix(LUZ_SIESTA, LUZ_TARDE, t1), LUZ_NOCHE, t2);
-	vec3 sombra = mix(mix(SOMBRA_SIESTA, SOMBRA_TARDE, t1), SOMBRA_NOCHE, t2);
-	COLOR = vec4(mix(sombra, luz, l), 1.0);
+	vec3 cielo = mix(cielo_arriba.rgb, cielo_abajo.rgb, clamp(SCREEN_UV.y / 0.65, 0.0, 1.0));
+	float forma = clamp((0.8 - l) / 0.36, 0.0, 1.0);
+	COLOR = vec4(mix(cielo, monte.rgb, forma * 0.85), 1.0);
 }

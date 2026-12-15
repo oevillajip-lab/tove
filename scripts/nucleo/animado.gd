@@ -1,7 +1,7 @@
 class_name Animado
 extends AnimatedSprite2D
 ## Silueta animada que carga sus animaciones de carpetas:
-##   <carpeta>/<animación>/00.png, 01.png, ... + anim.json (fps, bucle, ancla, escala)
+##   <carpeta>/<animación>/00.png, 01.png, ... + anim.json (fps, bucle, ancla, escala, duraciones)
 ## Sirve para el niño, los animales y cualquier personaje.
 
 const SHADER := preload("res://shaders/silueta.gdshader")
@@ -23,14 +23,20 @@ func cargar(carpeta: String, color := Color.BLACK, desenfoque := 0.0) -> void:
 		sprite_frames.add_animation(nombre)
 		sprite_frames.set_animation_loop(nombre, bool(cfg.get("bucle", true)))
 		sprite_frames.set_animation_speed(nombre, float(cfg.get("fps", 8)))
-		for c in cuadros:
-			sprite_frames.add_frame(nombre, load(c))
+		var duraciones: Array = cfg.get("duraciones", [])   # para sostener un gesto
+		for i in cuadros.size():
+			sprite_frames.add_frame(nombre, load(cuadros[i]), float(duraciones[i]) if i < duraciones.size() else 1.0)
 		datos[nombre] = cfg
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
 	m.set_shader_parameter("color", color)
 	m.set_shader_parameter("desenfoque", desenfoque)
 	material = m
+
+
+## Cambia el color de la silueta (los animales lejanos siguen la luz de la hora).
+func pintar(color: Color) -> void:
+	(material as ShaderMaterial).set_shader_parameter("color", color)
 
 
 func tiene(nombre: String) -> bool:

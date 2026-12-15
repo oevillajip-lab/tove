@@ -38,7 +38,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	var escala := 1.0
 	match capa:
 		"lejos":
-			color = lejana.color; desenfoque = 1.0; escala = float(cfg.get("escala", 0.5))
+			color = lejana.color; desenfoque = 1.0; escala = float(cfg.get("escala", 0.9))
 		"frente":
 			desenfoque = 14.0; escala = 4.0; z_index = 25
 		_:
@@ -100,7 +100,7 @@ func _mover(paso: float) -> void:
 		return
 	if capa == "lejos":
 		position.x += direccion * paso * scale.x
-		position.y = lejana.altura_en(position.x) + float(datos.get("hundir", 0.28)) * _alto * scale.y
+		position.y = lejana.altura_en(position.x) + 6.0   # el pasto alto de la base 2 ya tapa las patas
 		return
 	var nx := global_position.x + direccion * paso
 	var y := terreno.altura_en(nx, global_position.y - 130.0 if global_position.y > 0 else -500.0)

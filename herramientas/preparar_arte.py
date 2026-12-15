@@ -89,9 +89,10 @@ def centro_cuerpo(al):
     return float((sup.sum(0) * np.arange(sup.shape[1])).sum() / max(1.0, sup.sum()))
 
 
-def animacion(carpeta, cuadros, k, fps, bucle, anclas=None):
+def animacion(carpeta, cuadros, k, fps, bucle, anclas=None, duraciones=None):
     """Guarda los cuadros de una animación en un lienzo común con el ancla en el mismo punto.
-    anclas: (x, y) por cuadro en píxeles de la fuente; por defecto, centro del cuerpo y pies."""
+    anclas: (x, y) por cuadro en píxeles de la fuente; por defecto, centro del cuerpo y pies.
+    duraciones: cuánto dura cada cuadro (1 = normal); sirve para sostener un gesto."""
     if anclas is None:  # recortar al contenido para que el ancla quede en los pies
         cuadros = [c[np.ix_(c.max(1) > 0, c.max(0) > 0)] for c in cuadros]
     esc = [escalar(c, k) for c in cuadros]
@@ -109,7 +110,10 @@ def animacion(carpeta, cuadros, k, fps, bucle, anclas=None):
         x0, y0 = int(round(izq - a[0])), int(round(arr - a[1]))
         lienzo[y0:y0 + e.shape[0], x0:x0 + e.shape[1]] = e
         guardar_png(f"{carpeta}/{i:02d}.png", lienzo)
-    guardar_json(f"{carpeta}/anim.json", {"fps": fps, "bucle": bucle, "ancla": [int(izq), int(arr)], "escala": 0.5})
+    datos = {"fps": fps, "bucle": bucle, "ancla": [int(izq), int(arr)], "escala": 0.5}
+    if duraciones:
+        datos["duraciones"] = duraciones
+    guardar_json(f"{carpeta}/anim.json", datos)
 
 
 # ------------------------------------------------------------- escena: fondo total y árboles
@@ -235,9 +239,56 @@ def animales():
     animacion("animales/jaguar/correr", correr, k, 14, True)
 
 
+# ------------------------------------------------------------- urutau y su árbol seco
+ALTO_URUTAU = 230   # en pantalla, posado (va en la capa del frente)
+
+
+def urutau():
+    canta = separar(alfa(F("animales", "urutau_canta.png")), min_alto=100, unir=9)[0]
+    h0 = canta[0].shape[0]
+    pie = int(h0 * 0.54)   # donde se agarra de la rama, medido desde arriba del cuadro quieto
+
+    def ancla(c):  # x: centro del cuerpo (mitad de abajo, no lo mueve el pico); y: las patas
+        abajo = c[c.shape[0] // 2:]
+        x = float((abajo.sum(0) * np.arange(c.shape[1])).sum() / max(1.0, abajo.sum()))
+        return x, c.shape[0] - (h0 - pie)
+
+    k = ALTO_URUTAU * 2 / h0
+    animacion("animales/urutau/posado", canta[:1], k, 1, False, [ancla(canta[0])])
+    orden = [1, 2, 3, 4, 5, 6, 7, 0]
+    animacion("animales/urutau/cantar", [canta[i] for i in orden], k, 12, False,
+              [ancla(canta[i]) for i in orden], [1, 1, 1, 14, 1.4, 1.4, 1.8, 1])
+    guardar_json("animales/urutau/animal.json", {"alto": ALTO_URUTAU, "hundir": 0, "velocidad_caminar": 0, "velocidad_correr": 0})
+
+
+def arbol_seco():
+    """Tronco fino y alto con ramas quebradas, para que algo se pose arriba (capa del frente)."""
+    t = alfa(F("vegetacion", "frente_1.png"))
+    tronco = [p for f in separar(t, min_alto=200, unir=25, dist_fila=300) for p in f][NOMBRES_FRENTE.index("tronco_2")]
+    tronco = tronco[int(tronco.shape[0] * 0.05):int(tronco.shape[0] * 0.8)]
+    alto = 980
+    tronco = cv2.resize(tronco, (int(tronco.shape[1] * alto / tronco.shape[0] * 0.30), alto), interpolation=cv2.INTER_AREA)
+    rng = np.random.default_rng(4)   # punta astillada, nunca un corte recto
+    punta = [(0, 0)] + [(x, int(abs(np.sin(x * 0.2)) * 22 + rng.integers(0, 16))) for x in range(0, tronco.shape[1] + 1, 8)]
+    cv2.fillPoly(tronco, [np.array(punta + [(tronco.shape[1], 0)], np.int32)], 0)
+    m = 160
+    lienzo = np.zeros((alto + m, tronco.shape[1] + 2 * m), np.float32)
+    lienzo[m:, m:m + tronco.shape[1]] = tronco
+    cols = np.nonzero(tronco[40] > 128)[0]
+    cx = m + (cols[0] + cols[-1]) // 2
+    for y0, dx, dy, g in ((80, -110, -120, 12), (120, 90, -80, 10), (400, 150, -150, 16), (450, -100, -60, 10)):
+        p = [(cx, m + y0), (cx + dx // 2, m + y0 + dy // 2 - 12), (cx + dx, m + y0 + dy)]
+        for i in range(2):
+            cv2.line(lienzo, p[i], p[i + 1], 255, max(3, g - 6 * i), cv2.LINE_AA)
+    guardar_png("vegetacion/frente/arbol_seco.png", lienzo)
+    guardar_json("vegetacion/frente/arbol_seco.json", {"punta": [int(cx), m + 24]})
+
+
 if __name__ == "__main__":
     fondo_total(); print("fondo total")
     arboles(); print("árboles")
     vegetacion(); print("vegetación")
     nino(); print("niño")
     animales(); print("animales")
+    urutau(); print("urutau")
+    arbol_seco(); print("árbol seco")

@@ -1,0 +1,35 @@
+{
+	"nota": "Colores de todo lo que está detrás del camino según la hora (0 siesta, 1 noche). El camino, el niño y el frente siempre son negros.",
+	"paradas": [
+		{
+			"hora": 0.0,
+			"cielo_arriba": "#c9c1b0",
+			"cielo_abajo": "#e6ddc9",
+			"monte": "#a39b8e",
+			"arboles": "#77716a",
+			"base": "#5b5750",
+			"niebla": "#e3ddcf",
+			"luna": 0.0
+		},
+		{
+			"hora": 0.5,
+			"cielo_arriba": "#6e7078",
+			"cielo_abajo": "#9fa0a2",
+			"monte": "#6d6f76",
+			"arboles": "#4a4d55",
+			"base": "#34373f",
+			"niebla": "#a6a9b0",
+			"luna": 0.0
+		},
+		{
+			"hora": 1.0,
+			"cielo_arriba": "#0e1628",
+			"cielo_abajo": "#30405c",
+			"monte": "#222e46",
+			"arboles": "#182236",
+			"base": "#0e1523",
+			"niebla": "#60708c",
+			"luna": 1.0
+		}
+	]
+}
