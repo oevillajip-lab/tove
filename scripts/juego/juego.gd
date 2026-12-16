@@ -16,7 +16,6 @@ var apertura: Apertura
 var manadas: Array[Manada] = []
 var jaguar: EventoJaguar
 var ambiente: Ambiente
-var busqueda: Busqueda
 var post: ShaderMaterial
 var objetos: Array[Objeto] = []
 var punto_control := Vector2.ZERO
@@ -95,11 +94,6 @@ func _despues_de_la_fisica() -> void:
 		obj.position = Vector2(x, escena.terreno.altura_en(x))
 		add_child(obj)
 		objetos.append(obj)
-	if not _prueba.has("sin_eventos"):
-		busqueda = Busqueda.new()
-		add_child(busqueda)
-		busqueda.iniciar(self)
-		busqueda.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false, _empezar_de_nuevo))
 
 
 func _acciones() -> void:

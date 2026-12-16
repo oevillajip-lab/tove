@@ -10,8 +10,7 @@ extends Node
 signal atrapo(captores: Array, cae: bool)
 
 const VELOCIDAD := 270.0      # menos que el niño corriendo: corriendo bien, se los deja atrás
-const CERCA_CORRIENDO := 120.0
-const CERCA_QUIETO := 170.0
+const CERCA := 100.0          # a medio cuerpo: te quedás sin control y te rodean
 
 var cfg := {}
 var nino: Nino
@@ -38,6 +37,11 @@ func activa() -> bool:
 
 func retirada() -> float:
 	return float(cfg.get("retirada_x", 2500))
+
+
+## Hasta dónde llega su tierra: nunca pasan de acá (el primer barranco).
+func _limite() -> float:
+	return retirada() - 170.0
 
 
 func iniciar(datos: Dictionary, n: Nino, m: Node2D, t: Terreno) -> void:
@@ -78,6 +82,12 @@ func _physics_process(delta: float) -> void:
 				_fase = "buscan"
 		"buscan":
 			_buscar(delta)
+		"fin":   # se fueron; si el niño vuelve a pisar su tierra, aparecen otra vez
+			if nino.activo and not nino.congelado and nino.global_position.x < _limite() - 60.0 and nino.is_on_floor():
+				_dijo.clear()
+				_buscando = 0.0
+				_aparecen()
+				_fase = "buscan"
 
 
 func _aparecen() -> void:
@@ -128,7 +138,7 @@ func _buscar(delta: float) -> void:
 		if e < 0.0:
 			continue
 		if p.get_meta("se_va", false):
-			if x < float(p.get_meta("x_niño", x)) - 300.0:   # volvió hacia ellos: lo persiguen otra vez
+			if p.llega_a(x) and absf(x - p.global_position.x) < VISTA:   # volvió a su lado: lo persiguen otra vez
 				p.set_meta("se_va", false)
 				_buscando = 0.0
 			else:   # se vuelven caminando; desaparecen fuera de la pantalla
@@ -149,7 +159,7 @@ func _buscar(delta: float) -> void:
 				p.ir(jefe.global_position.x - signf(x - jefe.global_position.x) * 75.0 * i, VELOCIDAD, "correr")
 				trabados += 1
 			else:
-				p.ir(x - 40.0, VELOCIDAD, "correr")
+				p.ir(minf(x - 40.0, _limite()), VELOCIDAD, "correr")
 				if p.bloqueado:
 					trabados += 1
 		var d := absf(x - p.global_position.x)
@@ -159,8 +169,7 @@ func _buscar(delta: float) -> void:
 	_retirarse(delta, trabados)
 	if cerca < 450.0:
 		_decir("hombres_encuentran", -12.0)
-	var corre := absf(nino.velocity.x) > 200.0
-	if (corre and cerca < CERCA_CORRIENDO) or (not corre and cerca < CERCA_QUIETO):
+	if cerca < CERCA:
 		_fase = "atrapado"
 		_poses(false)
 		atrapo.emit(personas.duplicate(), false)   # no lo golpean: se queda sin control y lo rodean de pie
@@ -179,8 +188,8 @@ func _retirarse(delta: float, trabados: int) -> void:
 		_buscando = 0.0
 	if _buscando > 0.3:
 		_decir("hombres_se_quedan", -14.0)
-	if _buscando > ESPERAN * 0.6:
-		_decir("hombres_se_pierde", -15.0)   # "¿cómo se va a perder de nosotros aquí?"
+	if _buscando > ESPERAN * 0.6:   # se dan vuelta: "ahí ya no entramos" (si está grabada) o la de siempre
+		_decir("hombres_no_entran" if ResourceLoader.exists("res://sonidos/hombres_no_entran.ogg") else "hombres_se_pierde", -15.0)
 	if _buscando > ESPERAN:
 		for p in personas:
 			if not p.get_meta("se_va", false):
