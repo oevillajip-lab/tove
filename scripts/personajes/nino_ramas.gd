@@ -103,6 +103,13 @@ func _process(delta: float) -> void:
 	nino.animado.poner(nombre, mini(n - 1, i))
 
 
+## Dónde están los pies: colgado de la rama, cuelgan bastante más abajo que las manos.
+func pies_y() -> float:
+	if _paso in [0, 1]:   # agarrándose o colgado
+		return _punto.y + Nino.MANOS
+	return nino.global_position.y
+
+
 ## arriba: termina parado sobre la rama; si no, se suelta y cae.
 func _terminar(arriba: bool) -> void:
 	_paso = -1

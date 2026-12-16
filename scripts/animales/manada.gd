@@ -159,7 +159,7 @@ func _niño_arriba() -> bool:
 	var y := 0.0
 	for p in miembros:
 		y = maxf(y, p.global_position.y)
-	return nino.global_position.y < y - ARRIBA
+	return nino.pies_y() < y - ARRIBA   # colgado bajo de una rama: los pies están a su alcance
 
 
 func _lejos() -> float:

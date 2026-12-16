@@ -220,6 +220,11 @@ func morir() -> void:
 
 
 ## Lo alcanzaron: cae al suelo (si corría) o se queda parado; los captores hacen el resto.
+## La altura de los pies (colgado de una rama, cuelgan abajo de las manos).
+func pies_y() -> float:
+	return _ramas.pies_y()
+
+
 func atrapado(cae: bool) -> void:
 	_trepar.abortar()
 	_ramas.abortar()
@@ -231,6 +236,7 @@ func atrapado(cae: bool) -> void:
 
 
 func reaparecer(pos: Vector2) -> void:
+	animado.visible = true
 	_trepar.abortar()
 	_ramas.abortar()
 	_liana.abortar()

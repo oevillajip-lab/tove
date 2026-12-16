@@ -71,6 +71,8 @@ func _physics_process(delta: float) -> void:
 			var deja := lerpf(520.0, SALTO + 25.0, avance)
 			var gap := nx - jaguar.position.x
 			_vel = clampf(maxf(nino.velocity.x, 0.0) + (gap - deja) * 2.5, 120.0, 560.0)
+			if nino.velocity.x < 150.0:   # si se frena o vuelve, va directo a agarrarlo
+				_vel = 540.0
 			_avanzar(_vel * delta)
 			jaguar.mirando = 1.0
 			if _br.is_empty():
@@ -90,12 +92,14 @@ func _physics_process(delta: float) -> void:
 		"salta":   # un salto largo en arco: le cae encima y se queda echado sobre él
 			var f := minf(1.0, _t / 0.5)
 			jaguar.position.x = lerpf(_salto_desde, _salto_hasta, f)
-			jaguar.poner("saltar", mini(5, int(f * 5.99)))
+			jaguar.poner("saltar", mini(4, int(f * 4.99)))   # en el aire, estirado; se echa recién al tocar
 			if f > 0.7 and nino.activo:
 				nino.atrapado(true)
 			if f >= 1.0:
 				_estado = "mira"
 				_t = 0.0
+				jaguar.poner("saltar", 5)   # cae encima y queda echado
+				nino.animado.visible = false   # queda tapado debajo del jaguar
 		"mira":
 			jaguar.poner("saltar", 5)   # echado encima, no se mueve más
 			jaguar.z_index = 9          # delante del pasto y del niño: se ve que lo tiene
@@ -122,7 +126,7 @@ func _physics_process(delta: float) -> void:
 				jaguar.visible = false
 				_estado = "listo"
 	if jaguar.visible:
-		var y := _suelo(jaguar.position.x) + (-2.0 if _estado == "mira" else 8.0)
+		var y := _suelo(jaguar.position.x) + (-2.0 if _estado in ["mira", "salta"] else 8.0)   # aterriza a la misma altura en que queda
 		if _estado == "salta":
 			y -= sin(minf(1.0, _t / 0.5) * PI) * 80.0
 		if _estado == "entra":   # el arco del salto sobre el barranco
