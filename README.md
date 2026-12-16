@@ -106,4 +106,6 @@ Abrí `escenas/mundo_01/mundo.tscn`. Ahí está el mundo 1 visible:
 - **Arboles**: arrastralos; el punto del nodo es la base del tronco. En el Inspector: `alto`, `espejo`, `ramas`.
 - **Plantas**: plantas, rocas y troncos; el punto es la base (bajalo para hundirlo). `alto`, `ancho`, `viento`, y `Z Index` (7 = delante del niño).
 - **Lianas**: el punto naranja es de donde cuelga; `largo` hasta dónde llega.
+- **Eventos**: cada uno es una línea roja con su nombre (jaguar, tala, manada...): el niño la pasa y empieza. Arrastrala. Sus marcas naranjas son los lugares que usa (dónde espera el Jasy, el árbol que cae y su pared, el árbol del urutau, el bebedero...): arrastralas. El resto de los valores, en `ajustes` en el Inspector.
+- **Puntos**: azules = puntos de control (donde reaparecés); verde = inicio; violeta = **Prueba**: marcá `activo` y al apretar F5 arrancás ahí (desmarcalo antes de subir); amarillas = luz (desde ahí la hora va llegando a `valor`: 0 siesta, 1 noche).
 Guardá (Ctrl+S) y F5: el juego usa lo que ves.

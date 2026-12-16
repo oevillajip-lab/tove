@@ -33,6 +33,9 @@ func cargar(ruta_json: String) -> void:
 		datos["decorado"] = _piezas("Plantas")
 		datos["arboles"] = _piezas("Arboles")
 		datos["lianas"] = _piezas("Lianas")
+		if _mundo.has_node("Eventos"):
+			datos["eventos"] = _piezas("Eventos")
+		_puntos()
 	largo = float(datos.get("largo", 8000))
 	for capa in datos.get("capas", []):
 		_capa(capa)
@@ -84,6 +87,33 @@ func _piezas(grupo: String) -> Array:
 			if p.has_method("datos"):
 				res.append(p.datos())
 	return res
+
+
+var prueba_inicio = null   # Vector2 si en el editor hay un punto de Prueba activo
+
+
+## Puntos de control, inicio, prueba y cambios de luz puestos en el editor.
+func _puntos() -> void:
+	if not _mundo.has_node("Puntos"):
+		return
+	var control := []
+	var luz := []
+	for p in _mundo.get_node("Puntos").get_children():
+		if not p is PiezaPunto:
+			continue
+		match p.clase:
+			"Control": control.append([p.position.x, p.position.y])
+			"Inicio": datos["inicio"] = [p.position.x, p.position.y]
+			"Prueba":
+				if p.activo:
+					prueba_inicio = p.position
+			"Luz": luz.append([p.position.x, p.valor])
+	if not control.is_empty():
+		control.sort_custom(func(a, b): return a[0] < b[0])
+		datos["puntos_control"] = control
+	if not luz.is_empty():
+		luz.sort_custom(func(a, b): return a[0] < b[0])
+		datos["hora"] = luz
 
 
 func _exit_tree() -> void:

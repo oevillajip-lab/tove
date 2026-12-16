@@ -31,8 +31,15 @@
 [ext_resource type="Texture2D" path="res://vegetacion/plantas/pasto_2.png" id="28_j0s0q"]
 [ext_resource type="Texture2D" path="res://vegetacion/frente/tronco_2.png" id="29_d4fyk"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="30_hwlem"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_evento.gd" id="32_3dmb1"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_marca.gd" id="33_rqquw"]
+[ext_resource type="Texture2D" path="res://personajes/jasy_jatere/frente/00.png" id="34_svirw"]
+[ext_resource type="Texture2D" path="res://vegetacion/frente/arbol_seco.png" id="35_63yiy"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/gigante.png" id="36_dtp26"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="37_xkax3"]
 
 [node name="Mundo" type="Node2D" unique_id=841176809]
+script = ExtResource("0_mundo")
 
 [node name="Suelo" type="Node2D" parent="." unique_id=283945590]
 
@@ -895,3 +902,308 @@ alto = 1750.0
 position = Vector2(18420, -700)
 script = ExtResource("30_hwlem")
 largo = 1530.0
+
+[node name="Eventos" type="Node2D" parent="." unique_id=2021343]
+
+[node name="apertura_0" type="Node2D" parent="Eventos" unique_id=503827029]
+script = ExtResource("32_3dmb1")
+tipo = "apertura"
+ajustes = {
+"aparecen_tras": 2.5,
+"personas": ["hombre_machete", "hombre_linterna", "hombre_viejo"]
+}
+
+[node name="entrada_x" type="Node2D" parent="Eventos/apertura_0" unique_id=861615245]
+position = Vector2(700, 901)
+script = ExtResource("33_rqquw")
+clave = "entrada_x"
+
+[node name="parada_x" type="Node2D" parent="Eventos/apertura_0" unique_id=806897788]
+position = Vector2(900, 899)
+script = ExtResource("33_rqquw")
+clave = "parada_x"
+
+[node name="retirada_x" type="Node2D" parent="Eventos/apertura_0" unique_id=1505475861]
+position = Vector2(2500, 901.36365)
+script = ExtResource("33_rqquw")
+clave = "retirada_x"
+
+[node name="animal_1200" type="Node2D" parent="Eventos" unique_id=959953757]
+position = Vector2(1200, 0)
+script = ExtResource("32_3dmb1")
+tipo = "animal"
+ajustes = {
+"animal": "venado",
+"capa": "lejos",
+"direccion": -1.0
+}
+
+[node name="animal_3000" type="Node2D" parent="Eventos" unique_id=617122681]
+position = Vector2(3000, 0)
+script = ExtResource("32_3dmb1")
+tipo = "animal"
+ajustes = {
+"animal": "tapir",
+"capa": "lejos",
+"direccion": 1.0
+}
+
+[node name="animal_4700" type="Node2D" parent="Eventos" unique_id=1263124134]
+position = Vector2(4700, 0)
+script = ExtResource("32_3dmb1")
+tipo = "animal"
+ajustes = {
+"animal": "tapir",
+"capa": "frente",
+"direccion": 1.0
+}
+
+[node name="manada_4800" type="Node2D" parent="Eventos" unique_id=1601543752]
+position = Vector2(4800, 0)
+script = ExtResource("32_3dmb1")
+tipo = "manada"
+ajustes = {
+"animal": "pecari",
+"bebedero": [6260.0, 6580.0],
+"cantidad": 6.0,
+"comedero": [4480.0, 4820.0],
+"crias": 2.0,
+"se_van_tras": [16.0, 24.0]
+}
+
+[node name="desde_x" type="Node2D" parent="Eventos/manada_4800" unique_id=1621859127]
+position = Vector2(2200, 909.9999)
+script = ExtResource("33_rqquw")
+clave = "desde_x"
+
+[node name="bebedero_0" type="Node2D" parent="Eventos/manada_4800" unique_id=244970009]
+position = Vector2(1460, 940)
+script = ExtResource("33_rqquw")
+clave = "bebedero.0"
+
+[node name="bebedero_1" type="Node2D" parent="Eventos/manada_4800" unique_id=1129099979]
+position = Vector2(1780, 940)
+script = ExtResource("33_rqquw")
+clave = "bebedero.1"
+
+[node name="comedero_0" type="Node2D" parent="Eventos/manada_4800" unique_id=1175102461]
+position = Vector2(-320, 908.3749)
+script = ExtResource("33_rqquw")
+clave = "comedero.0"
+
+[node name="comedero_1" type="Node2D" parent="Eventos/manada_4800" unique_id=476816690]
+position = Vector2(20, 909.4374)
+script = ExtResource("33_rqquw")
+clave = "comedero.1"
+
+[node name="animal_8800" type="Node2D" parent="Eventos" unique_id=71380237]
+position = Vector2(8800, 0)
+script = ExtResource("32_3dmb1")
+tipo = "animal"
+ajustes = {
+"animal": "aguara_guasu",
+"capa": "lejos",
+"direccion": -1.0
+}
+
+[node name="animal_12500" type="Node2D" parent="Eventos" unique_id=895185458]
+position = Vector2(12500, 0)
+script = ExtResource("32_3dmb1")
+tipo = "animal"
+ajustes = {
+"animal": "venado",
+"capa": "lejos",
+"direccion": 1.0
+}
+
+[node name="caza_9300" type="Node2D" parent="Eventos" unique_id=1851157361]
+position = Vector2(9300, 0)
+script = ExtResource("32_3dmb1")
+tipo = "caza"
+ajustes = {
+"capa": "lejos",
+"cazador": "jaguar",
+"presa": "venado"
+}
+
+[node name="tala_9800" type="Node2D" parent="Eventos" unique_id=1535857241]
+position = Vector2(9800, 0)
+script = ExtResource("32_3dmb1")
+tipo = "tala"
+ajustes = {
+"alto": 430.0,
+"pieza": "res://vegetacion/fondo/arbol_talado.png",
+"x": 11900.0
+}
+
+[node name="jaguar_19350" type="Node2D" parent="Eventos" unique_id=377970757]
+position = Vector2(19350, 0)
+script = ExtResource("32_3dmb1")
+tipo = "jaguar"
+
+[node name="jasy_x" type="Node2D" parent="Eventos/jaguar_19350" unique_id=1719753086]
+position = Vector2(2000, 900.183)
+script = ExtResource("33_rqquw")
+clave = "jasy_x"
+vista = ExtResource("34_svirw")
+vista_alto = 118.0
+
+[node name="animal_16000" type="Node2D" parent="Eventos" unique_id=587042637]
+position = Vector2(16000, 0)
+script = ExtResource("32_3dmb1")
+tipo = "animal"
+ajustes = {
+"animal": "tapir",
+"capa": "lejos",
+"direccion": -1.0
+}
+
+[node name="luna_21900" type="Node2D" parent="Eventos" unique_id=1960176723]
+position = Vector2(21900, 0)
+script = ExtResource("32_3dmb1")
+tipo = "luna"
+ajustes = {
+"animal": "urutau",
+"arbol": "res://vegetacion/frente/arbol_seco.png",
+"encuentro_x": 23400.0,
+"luna_dx": 300.0,
+"luna_dy": -330.0,
+"tam": 1.25
+}
+
+[node name="arbol_x" type="Node2D" parent="Eventos/luna_21900" unique_id=415118411]
+position = Vector2(2450, 599.75)
+script = ExtResource("33_rqquw")
+clave = "arbol_x"
+vista = ExtResource("35_63yiy")
+vista_alto = 650.0
+
+[node name="arbol_cae_19500" type="Node2D" parent="Eventos" unique_id=122837342]
+position = Vector2(19500, 0)
+script = ExtResource("32_3dmb1")
+tipo = "arbol_cae"
+ajustes = {
+"alto": 2000.0,
+"pieza": "gigante"
+}
+
+[node name="x" type="Node2D" parent="Eventos/arbol_cae_19500" unique_id=1855261177]
+position = Vector2(2520, 900.04553)
+script = ExtResource("33_rqquw")
+clave = "x"
+vista = ExtResource("36_dtp26")
+vista_alto = 2000.0
+
+[node name="pared" type="Node2D" parent="Eventos/arbol_cae_19500" unique_id=245192076]
+position = Vector2(3384, 600)
+script = ExtResource("33_rqquw")
+clave = "pared"
+
+[node name="Puntos" type="Node2D" parent="." unique_id=1392667765]
+
+[node name="Control_300" type="Node2D" parent="Puntos" unique_id=2136682648]
+position = Vector2(300, 900)
+script = ExtResource("37_xkax3")
+
+[node name="Control_2500" type="Node2D" parent="Puntos" unique_id=1673735199]
+position = Vector2(2500, 902)
+script = ExtResource("37_xkax3")
+
+[node name="Control_4400" type="Node2D" parent="Puntos" unique_id=59641457]
+position = Vector2(4400, 908)
+script = ExtResource("37_xkax3")
+
+[node name="Control_5200" type="Node2D" parent="Puntos" unique_id=2082939447]
+position = Vector2(5200, 910)
+script = ExtResource("37_xkax3")
+
+[node name="Control_6750" type="Node2D" parent="Puntos" unique_id=1697860303]
+position = Vector2(6750, 910)
+script = ExtResource("37_xkax3")
+
+[node name="Control_7350" type="Node2D" parent="Puntos" unique_id=1412135148]
+position = Vector2(7350, 722)
+script = ExtResource("37_xkax3")
+
+[node name="Control_9800" type="Node2D" parent="Puntos" unique_id=780234614]
+position = Vector2(9800, 900)
+script = ExtResource("37_xkax3")
+
+[node name="Control_11350" type="Node2D" parent="Puntos" unique_id=526924802]
+position = Vector2(11350, 902)
+script = ExtResource("37_xkax3")
+
+[node name="Control_12100" type="Node2D" parent="Puntos" unique_id=164626003]
+position = Vector2(12100, 900)
+script = ExtResource("37_xkax3")
+
+[node name="Control_13000" type="Node2D" parent="Puntos" unique_id=2090030318]
+position = Vector2(13000, 880)
+script = ExtResource("37_xkax3")
+
+[node name="Control_14450" type="Node2D" parent="Puntos" unique_id=1367751507]
+position = Vector2(14450, 700)
+script = ExtResource("37_xkax3")
+
+[node name="Control_15600" type="Node2D" parent="Puntos" unique_id=1898118019]
+position = Vector2(15600, 716)
+script = ExtResource("37_xkax3")
+
+[node name="Control_16650" type="Node2D" parent="Puntos" unique_id=422155591]
+position = Vector2(16650, 885)
+script = ExtResource("37_xkax3")
+
+[node name="Control_17750" type="Node2D" parent="Puntos" unique_id=797699857]
+position = Vector2(17750, 890)
+script = ExtResource("37_xkax3")
+
+[node name="Control_19000" type="Node2D" parent="Puntos" unique_id=254823099]
+position = Vector2(19000, 900)
+script = ExtResource("37_xkax3")
+
+[node name="Control_21800" type="Node2D" parent="Puntos" unique_id=1521032839]
+position = Vector2(21800, 900)
+script = ExtResource("37_xkax3")
+
+[node name="Control_23100" type="Node2D" parent="Puntos" unique_id=1849502066]
+position = Vector2(23100, 596)
+script = ExtResource("37_xkax3")
+
+[node name="Inicio_700" type="Node2D" parent="Puntos" unique_id=94266542]
+position = Vector2(700, 900)
+script = ExtResource("37_xkax3")
+clase = "Inicio"
+
+[node name="Prueba_18000" type="Node2D" parent="Puntos" unique_id=1573794845]
+position = Vector2(18000, 890)
+script = ExtResource("37_xkax3")
+clase = "Prueba"
+
+[node name="Luz_0" type="Node2D" parent="Puntos" unique_id=1758416910]
+position = Vector2(0, 300)
+script = ExtResource("37_xkax3")
+clase = "Luz"
+
+[node name="Luz_21500" type="Node2D" parent="Puntos" unique_id=184136635]
+position = Vector2(21500, 300)
+script = ExtResource("37_xkax3")
+clase = "Luz"
+valor = 0.04
+
+[node name="Luz_22600" type="Node2D" parent="Puntos" unique_id=1777695047]
+position = Vector2(22600, 300)
+script = ExtResource("37_xkax3")
+clase = "Luz"
+valor = 0.5
+
+[node name="Luz_23200" type="Node2D" parent="Puntos" unique_id=415156705]
+position = Vector2(23200, 300)
+script = ExtResource("37_xkax3")
+clase = "Luz"
+valor = 0.8
+
+[node name="Luz_25000" type="Node2D" parent="Puntos" unique_id=1063037960]
+position = Vector2(25000, 300)
+script = ExtResource("37_xkax3")
+clase = "Luz"
+valor = 0.85

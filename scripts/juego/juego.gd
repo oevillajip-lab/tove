@@ -33,6 +33,9 @@ func _ready() -> void:
 	escena = Escena.new()
 	add_child(escena)
 	escena.cargar(ESCENA_INICIAL)
+	if escena.prueba_inicio != null and not _prueba.has("x"):   # el punto de Prueba del editor
+		_prueba["x"] = escena.prueba_inicio.x
+		_prueba["y"] = escena.prueba_inicio.y - 100.0
 	var ini: Array = escena.datos.get("inicio", [220, 880])
 	punto_control = Vector2(ini[0], ini[1])
 	nino = Nino.new()
