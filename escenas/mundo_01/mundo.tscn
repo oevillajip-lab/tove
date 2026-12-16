@@ -33,7 +33,7 @@
 [ext_resource type="Script" uid="uid://cpucdx4a2q82" path="res://scripts/editor/pieza_liana.gd" id="30_hwlem"]
 [ext_resource type="Script" uid="uid://c1alli74qaej6" path="res://scripts/editor/pieza_evento.gd" id="32_3dmb1"]
 [ext_resource type="Script" uid="uid://d4lci82jadx3d" path="res://scripts/editor/pieza_marca.gd" id="33_rqquw"]
-[ext_resource type="Texture2D" uid="uid://vhap3srn3ly1" path="res://personajes/jasy_jatere/frente/00.png" id="34_svirw"]
+[ext_resource type="Texture2D" path="res://personajes/jasy_jatere/aparecer/41.png" id="34_svirw"]
 [ext_resource type="Texture2D" uid="uid://hxhjl8i1masn" path="res://vegetacion/frente/arbol_seco.png" id="35_63yiy"]
 [ext_resource type="Texture2D" uid="uid://26pumagjen1" path="res://vegetacion/arboles/gigante.png" id="36_dtp26"]
 [ext_resource type="Script" uid="uid://didiqdb1hrvbl" path="res://scripts/editor/pieza_punto.gd" id="37_xkax3"]
@@ -101,14 +101,6 @@ pasto = false
 [node name="Suelo11" type="Polygon2D" parent="Suelo" unique_id=699418613]
 color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(13276, 922, 13280, 800, 13284, 742, 13292, 732, 13320, 727, 13360, 733, 13400, 724, 13440, 731, 13452, 740, 13457, 790, 13462, 914)
-script = ExtResource("1_wy10k")
-pasto = false
-
-[node name="Suelo12" type="Polygon2D" parent="Suelo" unique_id=1551677706]
-position = Vector2(-4280.701, -193.68079)
-scale = Vector2(1.2127616, 1.2127659)
-color = Color(0, 0, 0, 1)
-polygon = PackedVector2Array(19880, 962, 19888, 874, 19930, 868, 19975, 872, 19986, 962)
 script = ExtResource("1_wy10k")
 pasto = false
 
@@ -1120,12 +1112,12 @@ ajustes = {
 }
 
 [node name="jaguar_19350" type="Node2D" parent="Eventos" unique_id=377970757]
-position = Vector2(19350, 0)
+position = Vector2(18830, 0)
 script = ExtResource("32_3dmb1")
 tipo = "jaguar"
 
 [node name="jasy_x" type="Node2D" parent="Eventos/jaguar_19350" unique_id=1719753086]
-position = Vector2(2000, 900.183)
+position = Vector2(2520, 900.183)
 script = ExtResource("33_rqquw")
 clave = "jasy_x"
 vista = ExtResource("34_svirw")

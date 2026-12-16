@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://56jn3qkjvc82"
-path="res://.godot/imported/00.png-d171faf79ee366357b223e3ee4928f69.ctex"
+uid="uid://hp0wjjwg5shc"
+path="res://.godot/imported/06.png-10b8e13d5e4fd680e53dc7c91701ac12.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://personajes/jasy_jatere/quieto/00.png"
-dest_files=["res://.godot/imported/00.png-d171faf79ee366357b223e3ee4928f69.ctex"]
+source_file="res://personajes/jasy_jatere/correr/06.png"
+dest_files=["res://.godot/imported/06.png-10b8e13d5e4fd680e53dc7c91701ac12.ctex"]
 
 [params]
 

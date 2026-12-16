@@ -238,6 +238,8 @@ func _reaparecer() -> void:
 	_volviendo = false
 	for m in manadas:
 		m.reiniciar()
+	if jaguar:
+		jaguar.reiniciar()
 	if apertura and punto_control.x < apertura.retirada():   # cerca del inicio: vuelven los perseguidores
 		apertura.comenzar()
 	else:

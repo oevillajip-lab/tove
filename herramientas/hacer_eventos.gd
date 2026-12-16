@@ -13,7 +13,7 @@ const MARCAS := {
 	"arbol_cae": ["x", "pared"],
 }
 const VISTAS := {
-	"jaguar/jasy_x": ["res://personajes/jasy_jatere/frente/00.png", 118.0],
+	"jaguar/jasy_x": ["res://personajes/jasy_jatere/aparecer/41.png", 118.0],
 	"luna/arbol_x": ["res://vegetacion/frente/arbol_seco.png", 650.0],
 }
 const SOBRAN := {"jaguar": ["arbol_x", "pared_x"]}   # valores viejos que ya no se usan

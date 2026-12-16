@@ -1,11 +1,11 @@
 class_name EventoJaguar
 extends Node2D
-## El final del mundo 1. En el camino recto suena a lo lejos el silbido del Jasy Jateré
-## y aparece el jaguar por detrás. Si te alcanza, salta desde unos cuerpos y te derriba
-## (vuelve el lavado gris). Si corrés bien y llegás al centro, vuelve el silbido, fuerte:
-## el niño se queda quieto sin control mirando al Jasy Jateré; el jaguar frena, se queda
-## un segundo, se da vuelta y huye. El Jasy Jateré se acerca un poco, te mira, se da
-## vuelta y se va despacio; cuando sale de la pantalla, volvés a moverte.
+## El final del mundo 1. Cuando el niño pisa el suelo pasando la línea (después de la
+## liana, nunca colgado), ruge el jaguar sin verse. Recién cuando el niño se mueve, el
+## jaguar aparece saltando el barranco de atrás y lo persigue, más rápido que él: la
+## carrera es tensa y lo va alcanzando justo hasta el Jasy Jateré. Si te alcanza antes,
+## salta y te queda encima. Si llegás, suena el silbido fuerte, el niño queda quieto, el
+## Jasy se levanta, el jaguar frena, mira, se da vuelta y huye.
 ## cfg: {disparo_x, jasy_x}
 
 signal atrapo
@@ -24,6 +24,8 @@ var _t := 0.0
 var _vel := 0.0
 var _salto_desde := 0.0
 var _salto_hasta := 0.0
+var _br_dur := 0.9
+var _inicio := 0.0
 
 
 func iniciar(cfg: Dictionary, n: Nino, t: Terreno) -> void:
@@ -46,21 +48,29 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	var nx := nino.global_position.x
 	match _estado:
-		"espera":
-			if nino.activo and nx > _disparo and jasy != null:
-				_estado = "corre"
+		"espera":   # pisó el suelo pasando la línea (no colgado de la liana): ruge, sin verse
+			if nino.activo and nx > _disparo and nino.is_on_floor() and not nino._liana.colgado() and jasy != null:
+				_estado = "ruge"
 				_t = 0.0
-				_vel = 650.0
-				jaguar.visible = true
-				jaguar.position.x = nx - 1500.0   # viene de lejos (fuera de la pantalla) y entra corriendo
-				_silbar(-22.0)   # a lo lejos, antes de que aparezca
-				Ambiente.tocar(self, "jaguar_rugido", -5.0)
+				Ambiente.tocar(self, "jaguar_rugido", -4.0)
+				_silbar(-22.0)   # el Jasy, muy a lo lejos
+		"ruge":   # recién cuando el niño se mueve, aparece saltando el barranco de atrás
+			if absf(nino.velocity.x) > 30.0 and _t > 0.4:
+				_entrar(nx)
+		"entra":   # el salto largo por encima del barranco
+			var f := minf(1.0, _t / _br_dur)
+			jaguar.position.x = lerpf(_salto_desde, _salto_hasta, f)
+			jaguar.poner("saltar", mini(4, int(f * 4.99)))
+			if f >= 1.0:
+				_estado = "corre"
+				_vel = 420.0
+				_inicio = nx
 		"corre":
-			if nx < _disparo - 200.0:   # el niño reapareció atrás: empieza de nuevo
-				_reiniciar()
-				return
-			if nx - jaguar.position.x < 900.0:   # ya se lo ve: persigue a la par
-				_vel = move_toward(_vel, 470.0, 60.0 * delta)
+			# lo va alcanzando: la distancia que deja se achica hasta casi tocarlo al llegar al Jasy
+			var avance := clampf((nx - _inicio) / maxf(1.0, _jasy_x - 650.0 - _inicio), 0.0, 1.0)
+			var deja := lerpf(520.0, SALTO + 25.0, avance)
+			var gap := nx - jaguar.position.x
+			_vel = clampf(maxf(nino.velocity.x, 0.0) + (gap - deja) * 2.5, 120.0, 560.0)
 			_avanzar(_vel * delta)
 			jaguar.mirando = 1.0
 			if _br.is_empty():
@@ -93,8 +103,7 @@ func _physics_process(delta: float) -> void:
 				atrapo.emit()
 				_estado = "espera_vuelta"
 		"espera_vuelta":
-			if nino.activo and nx < _disparo - 200.0:
-				_reiniciar()
+			pass
 		"frena":   # frena detrás del niño, se queda un segundo mirando, y huye
 			_vel = maxf(0.0, _vel - 1100.0 * delta)
 			_avanzar(_vel * delta)
@@ -116,6 +125,9 @@ func _physics_process(delta: float) -> void:
 		var y := _suelo(jaguar.position.x) + (-2.0 if _estado == "mira" else 8.0)
 		if _estado == "salta":
 			y -= sin(minf(1.0, _t / 0.5) * PI) * 80.0
+		if _estado == "entra":   # el arco del salto sobre el barranco
+			var f := minf(1.0, _t / _br_dur)
+			y = lerpf(_suelo(_salto_desde), _suelo(_salto_hasta), f) + 8.0 - sin(f * PI) * 170.0
 		if not _br.is_empty():   # saltando un pozo
 			_br["t"] += delta
 			var f := minf(1.0, _br["t"] / _br["dur"])
@@ -147,6 +159,30 @@ func _avanzar(dx: float) -> void:
 	jaguar.position.x += dx   # no hay dónde caer (no debería pasar en el camino)
 
 
+## Aparece del otro lado del barranco que el niño acaba de cruzar y lo salta.
+func _entrar(nx: float) -> void:
+	var x := nx
+	while x > nx - 1500.0 and not is_nan(terreno.altura_en(x)):   # el borde del barranco
+		x -= 10.0
+	var borde := x
+	while x > borde - 1500.0 and is_nan(terreno.altura_en(x)):    # el otro lado
+		x -= 10.0
+	_salto_desde = x - 60.0
+	_salto_hasta = borde + 90.0
+	_br_dur = clampf((_salto_hasta - _salto_desde) / 700.0, 0.6, 1.1)
+	jaguar.position.x = _salto_desde
+	jaguar.mirando = 1.0
+	jaguar.visible = true
+	_estado = "entra"
+	_t = 0.0
+
+
+## El niño murió y reaparece: el jaguar vuelve a esperar (el niño no lo vio).
+func reiniciar() -> void:
+	if _estado in ["ruge", "entra", "corre", "salta", "mira", "espera_vuelta"]:
+		_reiniciar()
+
+
 func _jasy_se_fue() -> void:
 	jasy = null
 	nino.congelado = false   # vuelve el control
@@ -173,4 +209,4 @@ func _silbar(db: float) -> void:
 
 ## Está persiguiendo o atacando (los hombres no aparecen mientras tanto).
 func ocupado() -> bool:
-	return _estado in ["corre", "salta", "mira", "frena", "huye"]
+	return _estado in ["ruge", "entra", "corre", "salta", "mira", "frena", "huye"]

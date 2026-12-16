@@ -1,20 +1,24 @@
 class_name EventoJasy
 extends Node2D
-## El Jasy Jateré, parado en medio del camino. No ataca. Cuando el jaguar huye, camina
-## un poco hacia el niño, se queda mirándolo, se da vuelta y se va despacio. Al salir de
-## la pantalla avisa (el niño vuelve a moverse) y no vuelve hasta el final del juego.
+## El Jasy Jateré (en 3D, con su vara), agachado entre el pasto en medio del camino.
+## Cuando el niño llega y suena el silbido, se levanta. El jaguar huye; él camina unos
+## 6 pasos hacia el niño, se queda un momento, se da vuelta y sale corriendo (con una
+## risa de niño travieso). Al salir de la pantalla avisa (el niño vuelve a moverse).
 
 signal se_fue
 
-const PASO := 86.0   # px por segundo caminando: un paso (43 px) cada medio segundo
+const PASO := 90.0        # px por segundo caminando (los pies no patinan)
+const PASOS := 6
+const CORRE := 300.0
+const DURA_PASO := 0.7    # cada paso (un ciclo de caminar son dos)
 
 var nino: Nino
 var animado: Animado
-var esperar := false             # mientras el jaguar persigue, quieto de frente
-var _fase := "parado"            # parado, viene, mira, se_va
+var esperar := false             # el jaguar frenó: se levanta
+var _fase := "agachado"          # agachado, aparece, viene, mira, corre
 var _t := 0.0
-var _hasta := 0.0
 var _terreno: Terreno
+var _quiere_venir := false
 
 
 func iniciar(x: float, n: Nino, t: Terreno) -> void:
@@ -24,18 +28,15 @@ func iniciar(x: float, n: Nino, t: Terreno) -> void:
 	animado = Animado.new()
 	animado.cargar("res://personajes/jasy_jatere")
 	add_child(animado)
-	animado.poner("frente", 0)
-	animado.position.y = 8.0
+	animado.mirando = -1.0          # mira hacia donde viene el niño
+	animado.poner("aparecer", 0)    # agachado, quieto entre el pasto
 	global_position = Vector2(x, 0)
 	_apoyar()
 
 
-## El jaguar huyó: se acerca un poco al niño.
+## El jaguar huyó: camina unos pasos hacia el niño.
 func acercarse() -> void:
-	_fase = "viene"
-	_t = 0.0
-	_hasta = global_position.x - 130.0
-	animado.mirando = -1.0
+	_quiere_venir = true   # recién cuando termina de pararse
 
 
 func _apoyar() -> void:
@@ -47,23 +48,33 @@ func _apoyar() -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	match _fase:
+		"agachado":
+			if esperar:   # el silbido: se levanta despacio
+				_fase = "aparece"
+				animado.poner("aparecer")
+		"aparece":
+			if _quiere_venir and (not animado.is_playing() or animado.frame >= animado.cantidad("aparecer") - 1):
+				_fase = "viene"
+				_t = 0.0
 		"viene":
-			global_position.x = move_toward(global_position.x, _hasta, PASO * 0.7 * delta)
-			animado.poner("caminar", -1, 0.7)   # los pies no patinan: avanza lo que da el paso
-			if absf(global_position.x - _hasta) < 1.0:
+			global_position.x -= PASO * delta
+			animado.poner("caminar")
+			if _t > PASOS * DURA_PASO:
 				_fase = "mira"
 				_t = 0.0
-				animado.poner("frente", 0)
+				animado.poner("aparecer", animado.cantidad("aparecer") - 1)   # parado, mirándolo
 		"mira":
-			if _t > 1.8:   # se da vuelta y se va despacio
-				_fase = "se_va"
+			if _t > 0.9:   # se da vuelta y sale corriendo, riéndose
+				_fase = "corre"
 				animado.mirando = 1.0
-		"se_va":
-			global_position.x += PASO * 1.3 * delta
-			animado.poner("caminar", -1, 1.3)
+				if ResourceLoader.exists("res://sonidos/jasy_risa.ogg"):
+					Ambiente.tocar(self, "jasy_risa", -8.0)
+		"corre":
+			global_position.x += CORRE * delta
+			animado.poner("correr")
 			var vp := get_viewport()
 			var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
-			if global_position.x > r.end.x + 120.0:   # recién fuera de la pantalla
+			if global_position.x > r.end.x + 150.0:   # recién fuera de la pantalla
 				se_fue.emit()
 				queue_free()
 	_apoyar()

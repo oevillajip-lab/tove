@@ -6,7 +6,7 @@ extends Node
 
 const AGARRE := 55.0            # distancia de las manos a la liana para agarrarla
 const IMPULSO := 0.3           # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
-const MAX_AMPLITUD := 0.46      # empujando, el vaivén no crece más que esto (no te lanza por el aire)
+const MAX_AMPLITUD := 0.17      # el vaivén justo para cruzar: no te lanza lejos
 const SUAVE := 0.5             # desde acá la liana frena de a poco (no rebota contra un tope)
 const TOMA := 0.55              # cuánto del envión se lleva la liana al agarrarla
 

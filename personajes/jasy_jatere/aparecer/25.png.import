@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vhap3srn3ly1"
-path="res://.godot/imported/00.png-b3425729dbe884d993dcd980492d08e6.ctex"
+uid="uid://c85a68sy5oagv"
+path="res://.godot/imported/25.png-ed5c0d5d44a5e4463ec1ad27d19754e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://personajes/jasy_jatere/frente/00.png"
-dest_files=["res://.godot/imported/00.png-b3425729dbe884d993dcd980492d08e6.ctex"]
+source_file="res://personajes/jasy_jatere/aparecer/25.png"
+dest_files=["res://.godot/imported/25.png-ed5c0d5d44a5e4463ec1ad27d19754e4.ctex"]
 
 [params]
 
