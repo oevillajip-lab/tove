@@ -67,7 +67,11 @@ func decorar() -> void:
 		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.1)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = int(d.get("z", 7))   # las plantas delante del niño: entre arbustos nunca parece flotar
+		s.rotation = float(d.get("rotacion", 0.0))
+		s.flip_h = bool(d.get("espejo", false))
 		add_child(s)
+		if d.get("solido", false):
+			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)))
 	for l in datos.get("lianas", []):
 		var liana := Liana.new()
 		add_child(liana)
@@ -77,6 +81,32 @@ func decorar() -> void:
 		add_child(arbol)
 		var y := float(a["y"]) if a.has("y") else terreno.altura_en(float(a["x"]))
 		arbol.armar(a, y)
+
+
+## Una roca o tronco sólido: la forma que se pisa sale del mismo dibujo (su silueta).
+func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
+	var img := s.texture.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var bm := BitMap.new()
+	bm.create_from_image_alpha(img, 0.5)
+	var cuerpo := terreno.cuerpo
+	if resbala:   # un cuerpo aparte: el niño lo reconoce como liso (y puede caerse a través)
+		cuerpo = StaticBody2D.new()
+		cuerpo.add_to_group("resbaloso")
+		add_child(cuerpo)
+	for forma in bm.opaque_to_polygons(Rect2i(Vector2i.ZERO, img.get_size()), 2.0):
+		if forma.size() < 3:
+			continue
+		var pts := PackedVector2Array()
+		for p in forma:
+			if s.flip_h:
+				p.x = img.get_width() - p.x
+			pts.append(s.position + ((p + s.offset) * s.scale).rotated(s.rotation))
+		var c := CollisionPolygon2D.new()
+		c.polygon = pts
+		c.one_way_collision = solo_arriba
+		cuerpo.add_child(c)
 
 
 ## Los datos de cada pieza de un grupo del mundo editable (vacío si no hay).

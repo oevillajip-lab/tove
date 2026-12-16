@@ -14,28 +14,74 @@ extends Sprite2D
 		ancho = v
 		_ajustar()
 @export var viento := -1.0   ## cuánto se mece (-1: las plantas sí, lo demás no)
+@export var solido := false:      ## se pisa por donde está el dibujo (rocas, troncos)
+	set(v):
+		solido = v
+		_ajustar()
+@export var resbala := false:     ## si es sólido: corriendo resbalás y caés, en sigilo pasás
+	set(v):
+		resbala = v
+		_ajustar()
+@export var solo_arriba := false:  ## si es sólido: se pisa por arriba, se atraviesa de abajo y de costado
+	set(v):
+		solo_arriba = v
+		queue_redraw()
 
 
 func _ready() -> void:
 	centered = false
+	_desde_escala()
 	_ajustar()
 	if not Engine.is_editor_hint():
 		visible = false
+
+
+## Si en el editor la agrandaste con las manijas, ese tamaño manda: alto y ancho
+## se ponen al día con la escala que quedó guardada.
+func _desde_escala() -> void:
+	if texture == null or scale == Vector2.ONE:
+		return
+	var sx := absf(scale.x)
+	var sy := absf(scale.y)
+	ancho = texture.get_width() * sx if absf(sx - sy) > 0.0001 else 0.0
+	alto = texture.get_height() * sy
 
 
 func _ajustar() -> void:
 	if texture == null:
 		return
 	var k := alto / texture.get_height()
-	scale = Vector2(ancho / texture.get_width() if ancho > 0.0 else k, k)
+	var signo := -1.0 if scale.x < 0.0 else 1.0   # dada vuelta (espejo) se mantiene
+	scale = Vector2((ancho / texture.get_width() if ancho > 0.0 else k) * signo, k)
 	offset = Vector2(-texture.get_width() / 2.0, -texture.get_height())
+	queue_redraw()
+
+
+## En el editor se nota qué es sólido: un recuadro azul (naranja si resbala) con el cartel.
+func _draw() -> void:
+	if not Engine.is_editor_hint() or not solido or texture == null:
+		return
+	var r := Rect2(offset, texture.get_size())
+	var c := Color(1.0, 0.5, 0.0) if resbala else Color(0.2, 0.5, 1.0)
+	draw_rect(r, c, false, 3.0 / scale.y)
+	var texto := "SÓLIDO" + (" + RESBALA" if resbala else "") + (" (solo arriba)" if solo_arriba else "")
+	draw_set_transform(r.position + Vector2(8, -10) / scale, 0.0, Vector2.ONE / scale)
+	draw_string(ThemeDB.fallback_font, Vector2.ZERO, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, c)
 
 
 func datos() -> Dictionary:
+	# el tamaño real es el que se ve (por si se agrandó con las manijas)
+	var sx := absf(scale.x)
+	var sy := absf(scale.y)
 	var d := {"pieza": texture.resource_path, "x": position.x, "y": position.y,
-		"alto": alto, "hundir": 0.0, "z": z_index}
-	if ancho > 0.0:
-		d["ancho"] = ancho
+		"alto": texture.get_height() * sy, "hundir": 0.0, "z": z_index,
+		"rotacion": rotation, "espejo": scale.x < 0.0 or flip_h}
+	if absf(sx - sy) > 0.0001:
+		d["ancho"] = texture.get_width() * sx
 	if viento >= 0.0:
 		d["viento"] = viento
+	if solido:
+		d["solido"] = true
+		d["resbala"] = resbala
+		d["solo_arriba"] = solo_arriba
 	return d

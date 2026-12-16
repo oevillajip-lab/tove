@@ -18,6 +18,8 @@ extends Sprite2D
 
 func _ready() -> void:
 	centered = false
+	if texture and scale != Vector2.ONE:   # agrandado con las manijas: ese tamaño manda
+		alto = texture.get_height() * absf(scale.y)
 	_ajustar()
 	if not Engine.is_editor_hint():
 		visible = false
@@ -32,4 +34,5 @@ func _ajustar() -> void:
 
 func datos() -> Dictionary:
 	return {"pieza": texture.resource_path.get_file().get_basename(), "x": position.x,
-		"y": position.y, "alto": alto, "espejo": espejo, "hundir": 0.0, "ramas": ramas}
+		"y": position.y, "alto": texture.get_height() * absf(scale.y), "espejo": espejo or scale.x < 0.0,
+		"hundir": 0.0, "ramas": ramas, "rotacion": rotation}
