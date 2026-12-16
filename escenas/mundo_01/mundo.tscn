@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/editor/mundo_editable.gd" id="0_mundo"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_suelo.gd" id="1_wy10k"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_1.png" id="2_fjee6"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_arbol.gd" id="3_jr7bt"]
