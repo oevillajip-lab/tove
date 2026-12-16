@@ -109,6 +109,10 @@ func _terminar(arriba: bool) -> void:
 	nino.animado.position.y = Nino.HUNDIR
 	var f := nino.animado.fin("subir_rama")
 	nino.global_position = _punto + (Vector2(f.x, -2.0) if arriba else Vector2(0, 150))
+	if arriba:   # en una rama inclinada (un tronco caído): los pies justo sobre la rama, donde quedan
+		var hit := _rayo(nino.global_position + Vector2(0, -40), nino.global_position + Vector2(0, 40))
+		if hit:
+			nino.global_position.y = hit.position.y - 2.0
 	_colision(true)
 	nino.trepando = false
 	if not arriba:

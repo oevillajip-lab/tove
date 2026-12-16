@@ -104,39 +104,49 @@ func _decir(frase: String, db := -12.0) -> void:
 	Ambiente.tocar(mundo, frase, db)
 
 
+const VISTA := 1300.0     # más lejos que esto, lo perdieron de vista
+const ESPERAN := 6.0      # parados en un borde que no pueden pasar, después se van
+
+
 func _buscar(delta: float) -> void:
 	var x := nino.global_position.x
 	var cerca := INF
-	if x > retirada() or (not personas.is_empty() and x - personas[0].global_position.x > 1500.0):
-		_buscando += delta
-		if _buscando > 0.3:
-			_decir("hombres_se_quedan", -14.0)
-		if _buscando > 3.2:
-			_decir("hombres_se_pierde", -15.0)   # "¿cómo se va a perder de nosotros aquí?"
-		if _buscando > 4.0:   # lo perdieron: se van
-			for p in personas:
-				p.queue_free()
-			personas.clear()
-			_fase = "fin"
-			return
+	var alcanzables := 0
+	var trabados := 0
 	for p in personas:
 		var e := _t - float(p.get_meta("t0"))
 		if e < 0.0:
 			continue
-		var y := terreno.altura_en(p.global_position.x, p.global_position.y - 150.0)
-		if not is_nan(y):
-			p.global_position.y = y
-		if _buscando > 0.0:
-			p.pose({"hombre_machete": "buscar", "hombre_viejo": "senalar"}.get(p.nombre, "quieto"))
-			continue
+		if p.get_meta("se_va", false):
+			if x < float(p.get_meta("x_niño", x)) - 300.0:   # volvió hacia ellos: lo persiguen otra vez
+				p.set_meta("se_va", false)
+				_buscando = 0.0
+			else:   # se vuelven caminando; desaparecen fuera de la pantalla
+				p.ir(p.global_position.x - 2000.0, 140.0, "caminar")
+				continue
 		if e < 0.8:
 			p.ir(p.global_position.x + 60.0, 70.0, "caminar")
 		elif e < 1.3 and p.nombre == "hombre_machete":
 			p.pose("llamar")
 			_decir("hombres_lejos", -14.0)
+		elif absf(x - p.global_position.x) > VISTA:
+			p.pose({"hombre_machete": "buscar", "hombre_viejo": "senalar"}.get(p.nombre, "quieto"))
+			trabados += 1
 		else:
-			p.ir(x - 40.0, VELOCIDAD, "correr")
-		cerca = minf(cerca, absf(x - p.global_position.x))
+			var i := personas.find(p)
+			var jefe := personas[0]
+			if i > 0 and jefe.bloqueado:   # el primero se frenó en el borde: los otros, detrás
+				p.ir(jefe.global_position.x - signf(x - jefe.global_position.x) * 75.0 * i, VELOCIDAD, "correr")
+				trabados += 1
+			else:
+				p.ir(x - 40.0, VELOCIDAD, "correr")
+				if p.bloqueado:
+					trabados += 1
+		var d := absf(x - p.global_position.x)
+		if not p.bloqueado and absf(nino.global_position.y - p.global_position.y) < 90.0:
+			cerca = minf(cerca, d)
+			alcanzables += 1
+	_retirarse(delta, trabados)
 	if cerca < 450.0:
 		_decir("hombres_encuentran", -12.0)
 	var corre := absf(nino.velocity.x) > 200.0
@@ -145,6 +155,33 @@ func _buscar(delta: float) -> void:
 		_poses(corre)
 		atrapo.emit(personas.duplicate(), corre)
 		mundo.get_tree().create_timer(1.1).timeout.connect(func(): Ambiente.tocar(mundo, "hombres_que_le_pasa", -12.0))
+
+
+## No lo alcanzan (un barranco, una pared, o los dejó atrás): se quedan un rato
+## y después se vuelven. Recién desaparecen cuando ya no se los ve.
+func _retirarse(delta: float, trabados: int) -> void:
+	var activos := personas.filter(func(p): return _t >= float(p.get_meta("t0")) + 1.3)
+	if activos.is_empty():
+		return
+	if trabados >= activos.size():
+		_buscando += delta
+	else:
+		_buscando = 0.0
+	if _buscando > 0.3:
+		_decir("hombres_se_quedan", -14.0)
+	if _buscando > ESPERAN * 0.6:
+		_decir("hombres_se_pierde", -15.0)   # "¿cómo se va a perder de nosotros aquí?"
+	if _buscando > ESPERAN:
+		for p in personas:
+			if not p.get_meta("se_va", false):
+				p.set_meta("se_va", true)
+				p.set_meta("x_niño", nino.global_position.x)
+	for p in personas.duplicate():
+		if p.get_meta("se_va", false) and p.fuera_de_pantalla():
+			personas.erase(p)
+			p.queue_free()
+	if personas.is_empty():
+		_fase = "fin"
 
 
 ## Cómo quedan al rodearlo: si cayó, se agachan; si está de pie, se inclinan.

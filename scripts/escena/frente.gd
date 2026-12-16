@@ -17,5 +17,17 @@ func armar(f: Dictionary) -> void:
 		s.offset = Vector2(-s.texture.get_width() / 2.0, 0.0 if arriba else -s.texture.get_height())
 		if arriba:
 			s.scale *= 1.25
+			_encima(d, s)
 		add_child(s)
 	add_child(HojasFrente.new())
+
+
+## Lo que cuelga de arriba sigue hacia arriba (la misma mata dada vuelta): saltando o
+## trepando nunca se ve dónde termina el dibujo.
+func _encima(d: Dictionary, abajo: Sprite2D) -> void:
+	var s := Silueta.crear(d["pieza"], float(d.get("alto", 500)), Color.BLACK, float(d.get("desenfoque", 12)), 0.0, float(d["x"]))
+	s.flip_v = true
+	s.scale = abajo.scale
+	s.offset = abajo.offset
+	s.position = abajo.position - Vector2(0, abajo.texture.get_height() * abajo.scale.y - 40.0)
+	add_child(s)

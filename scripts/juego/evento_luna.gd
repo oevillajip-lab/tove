@@ -1,60 +1,68 @@
 class_name EventoLuna
 extends Node2D
-## Algo posado en la punta de un árbol seco de la capa del frente, que queda
-## recortado contra la luna justo cuando el niño pasa por "encuentro_x".
-## Ahí hace su animación una sola vez (el urutau canta) y se queda quieto.
-## Se mueve como la capa del frente: rápido respecto de la luna, que casi no se mueve.
+## El urutau posado en la punta de un árbol seco, en el mismo plano que el niño: el
+## árbol ya está ahí desde lejos y entra en la pantalla caminando, como todo. La luna
+## sigue su paralaje de siempre, pero se acomoda (sin saltos: mientras todavía no se ve)
+## para que justo cuando el niño llega a "encuentro_x" el urutau quede recortado contra
+## el disco. Ahí abre el pico y canta, una sola vez en todo el juego.
+## cfg: {disparo_x, encuentro_x, arbol_x, luna_dx, luna_dy, animal, arbol}
 
 const SHADER := preload("res://shaders/silueta.gdshader")
+const PARALAJE := 0.05      # el de la capa de la luna
 
 var cfg := {}
 var escena: Escena
 var animado: Animado
-var _paralaje := 1.35     # frente (1.4) menos luna (0.05)
-var _encuentro := 0.0
+var _c_encuentro := 0.0     # centro de la cámara en el encuentro
+var _luna := Vector2.ZERO   # dónde queda la luna en pantalla (desde el centro) en el encuentro
 var _hecho := false
-static var ya_paso := false   # el urutau canta una sola vez en todo el juego
+static var ya_paso := false
 
 
 func iniciar(datos: Dictionary, esc: Escena) -> void:
 	cfg = datos
 	escena = esc
-	z_index = 20
-	_encuentro = float(cfg.get("encuentro_x", 0)) + Camara.ADELANTE
-	_paralaje = float(esc.datos.get("frente", {}).get("paralaje", 1.4)) - 0.05
+	z_index = 2
+	_c_encuentro = float(cfg["encuentro_x"]) + Camara.ADELANTE
+	var cam := esc.get_viewport().get_camera_2d()
+	if cam:   # cerca del final la cámara ya no avanza: el encuentro tiene que pasar antes
+		var medio := esc.get_viewport().get_visible_rect().size.x / 2.0 / cam.zoom.x
+		_c_encuentro = minf(_c_encuentro, cam.limit_right - medio - 40.0)
+	_luna = Vector2(float(cfg.get("luna_dx", 300)), float(cfg.get("luna_dy", -330)))
+	var x := _c_encuentro + _luna.x                      # el árbol, justo debajo de la luna
+	var suelo := esc.terreno.altura_en(x)
+	var cam_y := suelo - (Camara.ALTURA_SUELO - 0.5) * 1080.0
+	var arriba := cam_y + _luna.y - 10.0                 # los pies del urutau: el cuerpo tapa el disco
+	global_position = Vector2(x, arriba)
+	var ruta := String(cfg.get("arbol", "res://vegetacion/frente/arbol_seco.png"))
+	var tex: Texture2D = Carga.textura(ruta)
+	var punta: Array = Carga.json(ruta.get_basename() + ".json").get("punta", [0, 0])
 	var arbol := Sprite2D.new()
-	arbol.texture = Carga.textura(cfg.get("arbol", "res://vegetacion/frente/arbol_seco.png"))
-	var punta: Array = Carga.json(String(cfg.get("arbol", "res://vegetacion/frente/arbol_seco.png")).get_basename() + ".json").get("punta", [0, 0])
+	arbol.texture = tex
 	arbol.centered = false
+	var k := (suelo + 40.0 - arriba) / (tex.get_height() - float(punta[1]))   # de la punta hasta enterrado
+	arbol.scale = Vector2.ONE * k
 	arbol.offset = -Vector2(punta[0], punta[1])
-	arbol.material = _silueta(float(cfg.get("desenfoque", 5.0)))   # del frente: desenfocado, no es un obstáculo
+	var m := ShaderMaterial.new()
+	m.shader = SHADER
+	arbol.material = m
 	add_child(arbol)
 	animado = Animado.new()
-	animado.cargar("res://animales/" + String(cfg.get("animal", "urutau")), Color.BLACK, 3.5)
+	animado.cargar("res://animales/" + String(cfg.get("animal", "urutau")), Color.BLACK, float(cfg.get("tam", 1.2)))
 	add_child(animado)
 	animado.poner(String(cfg.get("quieto", "posado")))
 	_hecho = ya_paso
-
-
-func _silueta(desenfoque: float) -> ShaderMaterial:
-	var m := ShaderMaterial.new()
-	m.shader = SHADER
-	m.set_shader_parameter("desenfoque", desenfoque)
-	return m
 
 
 func _process(_delta: float) -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam == null or escena.luna == null:
 		return
-	var c := cam.get_screen_center_position().x
-	var luna := escena.luna.global_position
-	global_position = Vector2(luna.x + (_encuentro - c) * _paralaje, luna.y + float(cfg.get("bajo_luna", 60)))
-	# canta cuando se acerca a la luna (antes de tapar el disco), así se ve entero
-	if not _hecho and global_position.x - luna.x < float(cfg.get("canta_antes", 260)):
+	var c := cam.get_screen_center_position()
+	# la luna: casi quieta en la pantalla (se corre un poquito, como su capa)
+	escena.luna.global_position = Vector2(c.x + _luna.x - PARALAJE * (c.x - _c_encuentro), c.y + _luna.y)
+	if not _hecho and c.x > _c_encuentro - 30.0:   # el urutau tapa la luna: canta
 		_hecho = true
 		ya_paso = true
 		animado.poner(String(cfg.get("accion", "cantar")), -1, 0.75)
 		Ambiente.tocar(self, "urutau_canto", -6.0)
-	if c - _encuentro > 3000.0:
-		queue_free()

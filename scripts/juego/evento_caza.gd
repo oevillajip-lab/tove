@@ -21,7 +21,7 @@ func iniciar(cfg: Dictionary, l: BaseLejana) -> void:
 	cazador = _animal(String(cfg.get("cazador", "jaguar")))
 	var cam := get_viewport().get_camera_2d()
 	var centro := lejana.to_local(cam.get_screen_center_position()).x if cam else 0.0
-	presa.position.x = centro - 1000.0           # entran por la izquierda y van a la derecha
+	presa.position.x = centro - 1500.0           # entran por la izquierda (desde fuera de la pantalla) y van a la derecha
 	cazador.position.x = presa.position.x - 520.0
 	presa.poner("correr")
 	cazador.poner("correr")

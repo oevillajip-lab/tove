@@ -22,7 +22,7 @@ func armar(cfg: Dictionary) -> void:
 	add_to_group("lianas")
 	_cuerda = Line2D.new()
 	_cuerda.default_color = Color.BLACK
-	_cuerda.width = 9.0
+	_cuerda.width = 11.0
 	var ancho := Curve.new()
 	ancho.add_point(Vector2(0, 1.0))
 	ancho.add_point(Vector2(1, 0.45))
@@ -53,6 +53,7 @@ func _dibujar() -> void:
 	for i in 13:   # toda entera, del amarre a la punta, con una curva apenas
 		var f := float(i) / 12.0
 		var p := Vector2(-sin(angulo), cos(angulo)) * largo * f
-		p.x += sin(f * PI) * 6.0 * sin(_t * 0.8)
+		# una cuerda pesada: la parte del medio se queda atrás del movimiento
+		p += Vector2(cos(angulo), sin(angulo)) * sin(f * PI) * (6.0 * sin(_t * 0.8) + clampf(vel_ang, -0.6, 0.6) * largo * 0.05)
 		puntos.append(p)
 	_cuerda.points = puntos

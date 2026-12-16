@@ -6,6 +6,8 @@ extends Node2D
 
 signal se_fue
 
+const PASO := 86.0   # px por segundo caminando: un paso (43 px) cada medio segundo
+
 var nino: Nino
 var animado: Animado
 var esperar := false             # mientras el jaguar persigue, quieto de frente
@@ -46,8 +48,8 @@ func _process(delta: float) -> void:
 	_t += delta
 	match _fase:
 		"viene":
-			global_position.x = move_toward(global_position.x, _hasta, 55.0 * delta)
-			animado.poner("caminar", -1, 0.7)
+			global_position.x = move_toward(global_position.x, _hasta, PASO * 0.7 * delta)
+			animado.poner("caminar", -1, 0.7)   # los pies no patinan: avanza lo que da el paso
 			if absf(global_position.x - _hasta) < 1.0:
 				_fase = "mira"
 				_t = 0.0
@@ -57,10 +59,11 @@ func _process(delta: float) -> void:
 				_fase = "se_va"
 				animado.mirando = 1.0
 		"se_va":
-			global_position.x += 110.0 * delta
-			animado.poner("caminar", -1, 0.8)
-			var cam := get_viewport().get_camera_2d()
-			if cam and global_position.x - cam.get_screen_center_position().x > 900.0:
+			global_position.x += PASO * 1.3 * delta
+			animado.poner("caminar", -1, 1.3)
+			var vp := get_viewport()
+			var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
+			if global_position.x > r.end.x + 120.0:   # recién fuera de la pantalla
 				se_fue.emit()
 				queue_free()
 	_apoyar()

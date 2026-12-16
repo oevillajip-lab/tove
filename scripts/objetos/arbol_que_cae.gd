@@ -1,48 +1,55 @@
 class_name ArbolQueCae
 extends Node2D
-## El cierre del mundo 1: un árbol gigante en el camino. Cuando el niño lo pasa, cruje,
-## tiembla y cae hacia adelante, cada vez más rápido. Si el niño no corre lo aplasta;
-## si llega a la esquina de la pared, cae a centímetros: queda apoyado en el borde de
-## arriba y el tronco es la rampa para subir. Si el niño muere, el árbol vuelve a pararse.
+## El cierre del mundo 1: un árbol gigante, de los de primer plano (la copa fuera de la
+## pantalla). Cuando el niño lo pasa, cruje, tiembla y cae hacia adelante, cada vez más
+## rápido. Si el niño queda debajo lo aplasta; si corre hasta la pared, cae a centímetros:
+## queda apoyado en el borde de arriba y el tronco es la rampa para subir.
+## Si el niño muere, el árbol vuelve a estar parado.
 ## cfg: {x, pieza, alto, pared_x, pared_y}
 
 const SHADER := preload("res://shaders/silueta.gdshader")
+const MEDIO_ANCHO := 60.0      # medio grosor del tronco (la corteza de arriba es la rampa)
 
 var nino: Nino
 var _base := Vector2.ZERO
-var _alto := 1000.0
-var _angulo_final := 1.2
 var _borde := Vector2.ZERO
+var _alto := 2500.0
+var _angulo_final := 1.2
 var _ang := 0.0
 var _vel := 0.0
 var _estado := "parado"     # parado, cruje, cae, caido
 var _t := 0.0
 var _sprite: Sprite2D
-var _mat: ShaderMaterial
+var _sonido: AudioStreamPlayer
 
 
 func iniciar(cfg: Dictionary, n: Nino, suelo_y: float) -> void:
 	nino = n
 	z_index = 2
 	_base = Vector2(float(cfg["x"]), suelo_y)
-	_alto = float(cfg.get("alto", 1000))
-	var pared := Vector2(float(cfg["pared_x"]), float(cfg["pared_y"]))
-	_borde = pared
-	position = _base + Vector2(0, 80.0)   # las raíces bien metidas en la tierra
-	var hasta := pared + Vector2(0, 28.0)   # el eje pasa por debajo: la corteza apoya en el borde
-	_angulo_final = atan2(hasta.x - position.x, position.y - hasta.y)   # desde la vertical
+	_alto = float(cfg.get("alto", 2500))
+	_borde = Vector2(float(cfg["pared_x"]), float(cfg["pared_y"]))
+	position = _base + Vector2(0, 70.0)   # las raíces bien metidas en la tierra
+	# cae hasta que la corteza de arriba toca el borde de la pared
+	var d := position.distance_to(_borde)
+	var a := atan2(_borde.x - position.x, position.y - _borde.y)
+	_angulo_final = a + asin(clampf(MEDIO_ANCHO / d, 0.0, 0.5))
 	var tex: Texture2D = Carga.textura("res://vegetacion/arboles/%s.png" % cfg.get("pieza", "gigante"))
 	_sprite = Sprite2D.new()
 	_sprite.texture = tex
 	_sprite.centered = false
 	_sprite.scale = Vector2.ONE * _alto / tex.get_height()
-	_sprite.offset = Vector2(-tex.get_width() / 2.0, -tex.get_height())
-	_mat = ShaderMaterial.new()
-	_mat.shader = SHADER
-	_mat.set_shader_parameter("viento", 6.0 / _sprite.scale.x)
-	_mat.set_shader_parameter("copa", 0.25)
-	_sprite.material = _mat
+	_sprite.offset = Vector2(-tex.get_width() / 2.0 + 20.0, -tex.get_height())   # el eje del tronco en el origen
+	var mat := ShaderMaterial.new()
+	mat.shader = SHADER
+	mat.set_shader_parameter("viento", 3.0 / _sprite.scale.x)
+	mat.set_shader_parameter("copa", 0.3)
+	_sprite.material = mat
 	add_child(_sprite)
+
+
+func _dir() -> Vector2:
+	return Vector2(sin(_ang), -cos(_ang))
 
 
 func _physics_process(delta: float) -> void:
@@ -50,53 +57,57 @@ func _physics_process(delta: float) -> void:
 	var nx := nino.global_position.x
 	match _estado:
 		"parado":
-			if nino.activo and not nino.congelado and nx > _base.x + 120.0:
+			if nino.activo and not nino.congelado and nx > _base.x + 160.0:
 				_estado = "cruje"
 				_t = 0.0
-				Ambiente.tocar(self, "arbol_cae", -2.0)
-				_hojas(8)
+				_sonido = Ambiente.tocar(self, "arbol_cae", -2.0)
+				_hojas(10)
 		"cruje":   # tiembla y se empieza a inclinar
-			_ang = 0.015 * _t + sin(_t * 30.0) * 0.004
-			if _t > 1.3:
+			_ang = 0.012 * _t + sin(_t * 28.0) * 0.003
+			if _t > 1.2:
 				_estado = "cae"
-				_vel = 0.05
+				_vel = 0.04
 		"cae":
-			_vel += 3.6 * sin(maxf(_ang, 0.05)) * delta + 0.3 * delta
+			_vel += (1.0 + 3.0 * sin(_ang)) * delta   # cada vez más rápido
 			_ang += _vel * delta
 			_aplastar()
 			if _ang >= _angulo_final:
 				_ang = _angulo_final
 				_estado = "caido"
-				_hojas(14)
+				Ambiente.apagar(_sonido, 0.5)   # ya cayó: el crujido no sigue
+				Ambiente.tocar(self, "aterrizar", 2.0, 0.45)   # el golpe contra el borde
+				_hojas(18)
 				_rampa()
-		"caido":
-			pass
+				_sacudir()
 	if _estado in ["cruje", "cae"] and nx < _base.x - 150.0:   # el niño volvió (reapareció)
 		_estado = "parado"
 		_ang = 0.0
+		Ambiente.apagar(_sonido, 0.2)
 	_sprite.rotation = _ang
 
 
 func _aplastar() -> void:
 	if not nino.activo:
 		return
-	var dx := nino.global_position.x - _base.x
-	if dx < 0.0 or dx > _alto * sin(_ang):
+	var rel := nino.global_position - position
+	var largo := rel.dot(_dir())
+	if largo < 0.0 or largo > _alto * 0.8:
 		return
-	var altura := dx / maxf(tan(_ang), 0.001)   # qué tan alto pasa el tronco sobre el niño
-	if altura < 150.0 and _ang > 0.5 and nino.global_position.y > _base.y - 160.0:
+	var lejos := absf(rel.cross(_dir()))   # distancia del niño al eje del tronco
+	if lejos < MEDIO_ANCHO + 40.0 and _ang > 0.4:
 		nino.morir()
 
 
-## Caído y apoyado en el borde: el tronco es una rampa (se sube por arriba, se pasa por abajo).
+## Caído y apoyado en el borde: la corteza de arriba es una rampa (se sube saltando).
 func _rampa() -> void:
 	var cuerpo := StaticBody2D.new()
 	cuerpo.collision_layer = Nino.CAPA_RAMAS
 	cuerpo.collision_mask = 0
 	cuerpo.add_to_group("ramas")
-	var seg := SegmentShape2D.new()   # la corteza de arriba, del suelo al borde de la pared
-	seg.a = Vector2(_base.x + 70.0, _base.y - 4.0) - global_position
-	seg.b = _borde + Vector2(6.0, -1.0) - global_position
+	var arriba := Vector2(-cos(_ang), -sin(_ang)) * MEDIO_ANCHO   # de la línea del eje a la corteza
+	var seg := SegmentShape2D.new()
+	seg.a = _dir() * 230.0 + arriba
+	seg.b = _borde + Vector2(40.0, -16.0) - global_position   # pasa un poco sobre el borde: sin escalón
 	var c := CollisionShape2D.new()
 	c.shape = seg
 	c.one_way_collision = true
@@ -104,8 +115,13 @@ func _rampa() -> void:
 	add_child(cuerpo)
 
 
+func _sacudir() -> void:   # el golpe lo hace rebotar apenas
+	var tw := create_tween()
+	tw.tween_property(_sprite, "position:y", -6.0, 0.08)
+	tw.tween_property(_sprite, "position:y", 0.0, 0.25)
+
+
 func _hojas(n: int) -> void:
 	var ef := get_tree().get_first_node_in_group("efectos")
 	if ef:
-		var copa := _base + Vector2(sin(_ang), -cos(_ang)) * _alto * 0.8
-		ef.hojitas(copa, n, 1.2, 0.0)
+		ef.hojitas(position + _dir() * _alto * 0.75, n, 1.2, 0.0)

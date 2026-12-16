@@ -4,23 +4,23 @@
 	"hora": [
 		[
 			0,
-			0.0
+			0
 		],
 		[
 			21500,
 			0.04
 		],
 		[
-			23000,
-			0.4
+			22600,
+			0.5
 		],
 		[
-			24300,
-			0.75
+			23200,
+			0.8
 		],
 		[
 			25000,
-			0.78
+			0.85
 		]
 	],
 	"inicio": [
@@ -38,7 +38,7 @@
 			"tipo": "luna",
 			"x": 1450,
 			"y": 230,
-			"radio": 80,
+			"radio": 105,
 			"paralaje": 0.05
 		},
 		{
@@ -390,10 +390,10 @@
 		{
 			"pieza": "res://vegetacion/suelo/tronco_gigante.png",
 			"x": 17200,
-			"alto": 230,
+			"alto": 193,
 			"hundir": 0.0,
-			"y": 1095,
-			"ancho": 980
+			"y": 1001,
+			"ancho": 1000
 		},
 		{
 			"pieza": "res://vegetacion/plantas/helecho_1.png",
@@ -604,6 +604,15 @@
 			"alto": 98,
 			"hundir": 0.2,
 			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/frente/tronco_2.png",
+			"x": 17960,
+			"alto": 1750,
+			"hundir": 0.045,
+			"z": 2,
+			"arbol_liana": true,
+			"y": 900
 		}
 	],
 	"frente": {
@@ -981,10 +990,10 @@
 		},
 		{
 			"tipo": "tala",
-			"disparo_x": 11000,
+			"disparo_x": 9800,
 			"x": 11900,
-			"pieza": "res://vegetacion/fondo/palmera.png",
-			"alto": 330
+			"pieza": "res://vegetacion/fondo/arbol_talado.png",
+			"alto": 430
 		},
 		{
 			"tipo": "jaguar",
@@ -1002,20 +1011,22 @@
 		},
 		{
 			"tipo": "luna",
-			"disparo_x": 23300,
-			"encuentro_x": 24100,
+			"disparo_x": 21900,
+			"encuentro_x": 23400,
+			"luna_dx": 300,
+			"luna_dy": -330,
 			"animal": "urutau",
-			"arbol": "res://vegetacion/frente/arbol_seco.png",
-			"bajo_luna": 60
+			"tam": 1.25,
+			"arbol": "res://vegetacion/frente/arbol_seco.png"
 		},
 		{
 			"tipo": "arbol_cae",
-			"x": 22050,
+			"x": 22020,
 			"pieza": "gigante",
-			"alto": 1300,
+			"alto": 2560,
 			"pared_x": 22884,
 			"pared_y": 600,
-			"disparo_x": 21000
+			"disparo_x": 19500
 		}
 	],
 	"aguas": [
@@ -1045,34 +1056,13 @@
 			"x": 15030,
 			"alto": 520,
 			"espejo": false
-		},
-		{
-			"pieza": "trepar_1",
-			"x": 18120,
-			"alto": 476,
-			"espejo": true
-		},
-		{
-			"pieza": "trepar_3",
-			"x": 18330,
-			"alto": 1250,
-			"espejo": false,
-			"y": 1500,
-			"hundir": 0,
-			"ramas": false
-		},
-		{
-			"pieza": "trepar_3",
-			"x": 19050,
-			"alto": 520,
-			"espejo": true
 		}
 	],
 	"lianas": [
 		{
 			"x": 18420,
-			"y": 230,
-			"largo": 600
+			"y": -700,
+			"largo": 1530
 		}
 	]
 }

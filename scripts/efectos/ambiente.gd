@@ -84,16 +84,24 @@ func _process(delta: float) -> void:
 
 
 ## Atajo para cualquier nodo: Ambiente.tocar(self, "jaguar_rugido", -6)
-static func tocar(desde: Node, nombre: String, db := 0.0, tono := 1.0) -> void:
+static func tocar(desde: Node, nombre: String, db := 0.0, tono := 1.0) -> AudioStreamPlayer:
 	var a := desde.get_tree().get_first_node_in_group("ambiente") if desde.is_inside_tree() else null
-	if a:
-		a.uno(nombre, db, tono)
+	return a.uno(nombre, db, tono) if a else null
+
+
+## Apaga un sonido de a poco (el árbol ya cayó: no sigue sonando).
+static func apagar(p, segundos := 0.35) -> void:
+	if p == null or not is_instance_valid(p):
+		return
+	var tw: Tween = (p as Node).create_tween()
+	tw.tween_property(p, "volume_db", -60.0, segundos)
+	tw.tween_callback(p.queue_free)
 
 
 ## Un sonido por su nombre (sonidos/<nombre>.ogg). Si hay variantes (<nombre>_1, _2...)
 ## elige una al azar, nunca la misma dos veces seguidas. Cualquiera puede llamarlo:
 ##   get_tree().get_first_node_in_group("ambiente").uno("paso_tierra", -16)
-func uno(nombre: String, db := 0.0, tono := 1.0) -> void:
+func uno(nombre: String, db := 0.0, tono := 1.0) -> AudioStreamPlayer:
 	if not _variantes.has(nombre):
 		var lista: Array = []
 		var i := 1
@@ -104,12 +112,11 @@ func uno(nombre: String, db := 0.0, tono := 1.0) -> void:
 			lista.append(load("res://sonidos/%s.ogg" % nombre))
 		_variantes[nombre] = Bolsa.new(lista) if not lista.is_empty() else null
 	var b: Bolsa = _variantes[nombre]
-	if b:
-		sonar(b.sacar(), db, tono * randf_range(0.95, 1.05))
+	return sonar(b.sacar(), db, tono * randf_range(0.95, 1.05)) if b else null
 
 
 ## Un sonido suelto (el silbido del Jasy Jateré): lejos suena bajo y apagado.
-func sonar(stream: AudioStream, db := 0.0, tono := 1.0) -> void:
+func sonar(stream: AudioStream, db := 0.0, tono := 1.0) -> AudioStreamPlayer:
 	var p := AudioStreamPlayer.new()
 	p.stream = stream
 	p.volume_db = db
@@ -117,3 +124,4 @@ func sonar(stream: AudioStream, db := 0.0, tono := 1.0) -> void:
 	add_child(p)
 	p.play()
 	p.finished.connect(p.queue_free)
+	return p

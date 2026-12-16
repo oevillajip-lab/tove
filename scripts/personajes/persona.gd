@@ -38,7 +38,8 @@ func ir(x: float, vel: float, anim: String) -> void:
 func pose(p: String) -> void:
 	_meta = INF
 	_vel = 0.0
-	animado.poner(p, 0 if p != "caminar" and p != "correr" else -1)
+	if _salto.is_empty():
+		animado.poner(p, 0 if p != "caminar" and p != "correr" else -1)
 
 
 func rodear(x: float, mira: float) -> void:
@@ -46,14 +47,23 @@ func rodear(x: float, mira: float) -> void:
 	animado.set_meta("mira_final", mira)
 
 
+## Fuera de lo que se ve (con margen): recién ahí puede desaparecer.
+func fuera_de_pantalla(margen := 150.0) -> bool:
+	var vp := get_viewport()
+	var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
+	return global_position.x < r.position.x - margen or global_position.x > r.end.x + margen
+
+
 func _process(delta: float) -> void:
 	_t += delta
-	if _meta != INF:
+	if not _salto.is_empty():
+		_saltando(delta)
+	elif _meta != INF:
 		var d := _meta - global_position.x
 		if absf(d) > 3.0:
 			animado.mirando = signf(d)
-			global_position.x += signf(d) * minf(_vel * delta, absf(d))
-			animado.poner(_anim)
+			bloqueado = not _paso(signf(d) * minf(_vel * delta, absf(d)))
+			animado.poner(_anim if not bloqueado else "quieto", -1 if not bloqueado else 0)
 		elif _llego < 0.0:
 			_llego = _t
 			animado.mirando = animado.get_meta("mira_final", animado.mirando)
@@ -64,6 +74,60 @@ func _process(delta: float) -> void:
 					p = par[1]
 			animado.poner(p, 0)
 	_alumbrar(delta)
+
+
+# ---------- física simple: caminar por el suelo, saltar pozos, frenar donde no se puede ----------
+const SUBE := 45.0          # escalón que se sube caminando
+const BAJA := 60.0          # escalón que se baja caminando
+const SALTA_ARRIBA := 130.0 # lo más alto que salta corriendo
+const SALTA_ABAJO := 220.0
+const SALTO_MAX := 230.0    # el pozo más ancho que salta
+
+var bloqueado := false      # llegó a un borde que no puede pasar
+var _salto := {}            # {desde, hasta, t, dur}
+
+
+func _suelo(x: float) -> float:
+	var escena: Node = get_tree().get_first_node_in_group("escena")
+	if escena == null:
+		return global_position.y
+	return escena.terreno.altura_en(x, global_position.y - 250.0)
+
+
+## Avanza dx por el suelo. Si adelante hay un pozo o un escalón, salta si puede.
+func _paso(dx: float) -> bool:
+	var y0 := global_position.y
+	var nx := global_position.x + dx
+	var y1 := _suelo(nx)
+	if not is_nan(y1) and y1 - y0 < BAJA and y0 - y1 < SUBE:
+		global_position = Vector2(nx, lerpf(y0, y1, 0.6))
+		return true
+	var dir := signf(dx)
+	for s in range(50, int(SALTO_MAX) + 1, 10):   # ¿dónde caería saltando?
+		var lx := global_position.x + dir * s
+		var ly := _suelo(lx)
+		if is_nan(ly) or ly - y0 > SALTA_ABAJO or y0 - ly > SALTA_ARRIBA:
+			continue
+		var cerca := _suelo(lx + dir * 12.0)   # que no sea el filo de una pared
+		if is_nan(cerca) or absf(cerca - ly) > 20.0:
+			continue
+		_salto = {"desde": global_position, "hasta": Vector2(lx + dir * 10.0, ly), "t": 0.0,
+			"dur": clampf(s / maxf(_vel, 200.0) * 1.1, 0.35, 0.75)}
+		return true
+	return false
+
+
+func _saltando(delta: float) -> void:
+	_salto["t"] += delta
+	var f := minf(1.0, _salto["t"] / _salto["dur"])
+	var a: Vector2 = _salto["desde"]
+	var b: Vector2 = _salto["hasta"]
+	var alto := 60.0 + maxf(0.0, a.y - b.y)
+	global_position = Vector2(lerpf(a.x, b.x, f), lerpf(a.y, b.y, f) - sin(f * PI) * alto)
+	animado.mirando = signf(b.x - a.x)
+	animado.poner("correr", 2)   # el paso largo de la carrera: salta corriendo
+	if f >= 1.0:
+		_salto = {}
 
 
 # ---------- linterna ----------

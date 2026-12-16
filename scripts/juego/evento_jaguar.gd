@@ -50,16 +50,17 @@ func _physics_process(delta: float) -> void:
 			if nino.activo and nx > _disparo and jasy != null:
 				_estado = "corre"
 				_t = 0.0
-				_vel = 250.0
+				_vel = 650.0
 				jaguar.visible = true
-				jaguar.position.x = nx - 760.0
+				jaguar.position.x = nx - 1500.0   # viene de lejos (fuera de la pantalla) y entra corriendo
 				_silbar(-22.0)   # a lo lejos, antes de que aparezca
 				Ambiente.tocar(self, "jaguar_rugido", -5.0)
 		"corre":
 			if nx < _disparo - 200.0:   # el niño reapareció atrás: empieza de nuevo
 				_reiniciar()
 				return
-			_vel = minf(480.0, _vel + 48.0 * delta)
+			if nx - jaguar.position.x < 900.0:   # ya se lo ve: persigue a la par
+				_vel = move_toward(_vel, 470.0, 60.0 * delta)
 			jaguar.position.x += _vel * delta
 			jaguar.mirando = 1.0
 			jaguar.poner("correr", -1, clampf(_vel / 400.0, 0.7, 1.2))
@@ -74,20 +75,20 @@ func _physics_process(delta: float) -> void:
 				_estado = "salta"
 				_t = 0.0
 				_salto_desde = jaguar.position.x
-				_salto_hasta = nx - 30.0
-		"salta":   # un salto largo en arco hasta caerle encima
-			var f := minf(1.0, _t / 0.45)
+				_salto_hasta = nx - 10.0   # el cuerpo le queda encima
+		"salta":   # un salto largo en arco: le cae encima y se queda echado sobre él
+			var f := minf(1.0, _t / 0.5)
 			jaguar.position.x = lerpf(_salto_desde, _salto_hasta, f)
-			jaguar.poner("saltar", mini(5, int(f * 5.0)))
-			jaguar.offset.y = 0.0
-			if f > 0.75 and nino.activo:
+			jaguar.poner("saltar", mini(5, int(f * 5.99)))
+			if f > 0.7 and nino.activo:
 				nino.atrapado(true)
-			if _t > 0.9:
+			if f >= 1.0:
 				_estado = "mira"
 				_t = 0.0
 		"mira":
-			jaguar.poner("mirar_abajo")
-			if _t > 1.6:
+			jaguar.poner("saltar", 5)   # echado encima, no se mueve más
+			jaguar.z_index = 9          # delante del pasto y del niño: se ve que lo tiene
+			if _t > 1.8:
 				atrapo.emit()
 				_estado = "espera_vuelta"
 		"espera_vuelta":
@@ -109,9 +110,9 @@ func _physics_process(delta: float) -> void:
 				jaguar.visible = false
 				_estado = "listo"
 	if jaguar.visible:
-		var y := _suelo(jaguar.position.x) + 8.0
+		var y := _suelo(jaguar.position.x) + (-2.0 if _estado == "mira" else 8.0)
 		if _estado == "salta":
-			y -= sin(minf(1.0, _t / 0.45) * PI) * 70.0
+			y -= sin(minf(1.0, _t / 0.5) * PI) * 80.0
 		jaguar.position.y = y
 
 
@@ -127,6 +128,7 @@ func _suelo(x: float) -> float:
 
 func _reiniciar() -> void:
 	_estado = "espera"
+	jaguar.z_index = 5
 	jaguar.visible = false
 	if jasy:
 		jasy.esperar = false

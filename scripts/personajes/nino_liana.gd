@@ -5,8 +5,9 @@ extends Node
 ## lado; deslizar arriba se suelta y sale volando; deslizar abajo se deja caer.
 
 const AGARRE := 55.0            # distancia de las manos a la liana para agarrarla
-const IMPULSO := 2.6            # cuánto empuja balancearse hacia un lado (rad/s²)
-const MAX_ANG := 1.15           # no pasa de esto (≈66°)
+const IMPULSO := 0.3           # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
+const SUAVE := 0.42             # desde acá la liana frena de a poco (no rebota contra un tope)
+const TOMA := 0.55              # cuánto del envión se lleva la liana al agarrarla
 
 var nino: Nino
 var liana: Liana = null
@@ -47,7 +48,7 @@ func _tomar(lia: Liana, c: Vector2) -> void:
 	_dist = clampf(c.distance_to(lia.global_position), 80.0, lia.largo)
 	# la velocidad que traía se convierte en balanceo
 	var tangente := Vector2(-cos(lia.angulo), -sin(lia.angulo))
-	lia.vel_ang = nino.velocity.dot(tangente) / _dist
+	lia.vel_ang = clampf(nino.velocity.dot(tangente) * TOMA / _dist, -0.35, 0.35)
 	nino.trepando = true
 	_colgado = 0.0
 	nino.velocity = Vector2.ZERO
@@ -63,15 +64,18 @@ func _physics_process(delta: float) -> void:
 	if absf(e) > 0.1:
 		nino.mirando = signf(e)
 	# péndulo: la gravedad lo trae al centro; el impulso suma para el lado que empuja
-	var acel := -Liana.GRAVEDAD / _dist * sin(liana.angulo) - e * IMPULSO
-	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.08 * delta)
-	liana.angulo = clampf(liana.angulo + liana.vel_ang * delta, -MAX_ANG, MAX_ANG)
-	if absf(liana.angulo) >= MAX_ANG:
-		liana.vel_ang *= -0.2
+	var a := liana.angulo
+	var acel := -Liana.GRAVEDAD / _dist * sin(a)
+	if e * liana.vel_ang < 0.0:   # empuja a favor del balanceo: le da cuerda
+		acel -= e * IMPULSO
+	if absf(a) > SUAVE:   # más allá cuesta cada vez más: frena suave
+		acel -= signf(a) * 12.0 * (absf(a) - SUAVE)
+	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.05 * delta)
+	liana.angulo += liana.vel_ang * delta
 	nino.global_position = liana.punto(_dist)
 	nino.animado.mirando = nino.mirando
 	nino.animado.poner("colgado", int(Time.get_ticks_msec() / 66.0) % nino.animado.cantidad("colgado"))
-	nino.animado.rotation = liana.angulo * 0.6
+	nino.animado.rotation = liana.angulo * 0.5
 	_colgado += delta
 	if _colgado < 0.3:
 		return
