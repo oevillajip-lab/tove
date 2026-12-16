@@ -98,3 +98,12 @@ Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de 
 - `scripts/escena/agua.gd` + `shaders/agua.gdshader`: charcos con reflejo y ondas.
 - `scripts/objetos/arbol.gd`: árboles para trepar (ramas sacadas de la imagen por `herramientas/preparar_arte.py`).
 - `scripts/efectos/`: hojitas, gotas y salpicaduras; hojas que caen en el frente; todo sale de una bolsa sin repetir.
+
+## Editar el mundo a mano (en Godot)
+
+Abrí `escenas/mundo_01/mundo.tscn`. Ahí está el mundo 1 visible:
+- **Suelo**: cada pedazo es un polígono negro. Seleccionalo y arrastrá sus puntos (clic sobre una línea agrega un punto). Los celestes son colisión invisible; los marrones resbalan.
+- **Arboles**: arrastralos; el punto del nodo es la base del tronco. En el Inspector: `alto`, `espejo`, `ramas`.
+- **Plantas**: plantas, rocas y troncos; el punto es la base (bajalo para hundirlo). `alto`, `ancho`, `viento`, y `Z Index` (7 = delante del niño).
+- **Lianas**: el punto naranja es de donde cuelga; `largo` hasta dónde llega.
+Guardá (Ctrl+S) y F5: el juego usa lo que ves.

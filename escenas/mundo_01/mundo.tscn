@@ -1,0 +1,896 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/editor/pieza_suelo.gd" id="1_wy10k"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_1.png" id="2_fjee6"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_arbol.gd" id="3_jr7bt"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_2.png" id="4_cutgy"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_3.png" id="5_0e6ib"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/bromelia.png" id="6_mi63r"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_planta.gd" id="7_i1gq1"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/pasto_1.png" id="8_3dmb1"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/margaritas.png" id="9_rqquw"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_bajo.png" id="10_svirw"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/costilla_adan.png" id="11_63yiy"]
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/piedras.png" id="12_dtp26"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/planta_espigas.png" id="13_xkax3"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_2.png" id="14_isjor"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_1.png" id="15_t4a5y"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/hojas_corazon.png" id="16_lgmvt"]
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/ramas.png" id="17_4tnwc"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/hierbas.png" id="18_y1uii"]
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/tronco_gigante.png" id="19_g0t0g"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/hojas_elefante.png" id="20_gyg8j"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/arbusto.png" id="21_lkqoe"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_arbol.png" id="22_cwo1i"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/palmito.png" id="23_chgs6"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_redondo.png" id="24_ajhgb"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/bromelia_2.png" id="25_qo1bk"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/pasto_penacho.png" id="26_4vn57"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/hojas_grandes.png" id="27_1ksse"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/pasto_2.png" id="28_j0s0q"]
+[ext_resource type="Texture2D" path="res://vegetacion/frente/tronco_2.png" id="29_d4fyk"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="30_hwlem"]
+
+[node name="Mundo" type="Node2D" unique_id=841176809]
+
+[node name="Suelo" type="Node2D" parent="." unique_id=283945590]
+
+[node name="Suelo0" type="Polygon2D" parent="Suelo" unique_id=515658582]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(0, 900, 600, 902, 1200, 896, 1800, 903, 2350, 900, 2350, 1500, 0, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo1" type="Polygon2D" parent="Suelo" unique_id=977029495]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(2430, 902, 2650, 900, 3000, 845, 3300, 790, 3600, 805, 3950, 880, 4180, 905, 4280, 905, 4280, 1500, 2430, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo2" type="Polygon2D" parent="Suelo" unique_id=1656292434]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(4360, 908, 5000, 910, 5620, 910, 5680, 940, 6620, 940, 6690, 910, 7240, 910, 7244, 730, 7600, 722, 7800, 680, 8000, 612, 8300, 586, 8600, 590, 9000, 700, 9400, 860, 9700, 900, 10300, 895, 10900, 903, 11200, 900, 11200, 1500, 4360, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo3" type="Polygon2D" parent="Suelo" unique_id=2033844602]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(11285, 902, 12000, 900, 12700, 902, 12700, 1500, 11285, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo4" type="Polygon2D" parent="Suelo" unique_id=551279424]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(12790, 902, 13100, 880, 13600, 850, 13900, 800, 14300, 700, 14600, 690, 14700, 700, 15000, 860, 15200, 905, 15380, 905, 15384, 720, 15900, 716, 16100, 735, 16300, 760, 16300, 1500, 12790, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo5" type="Polygon2D" parent="Suelo" unique_id=601345009]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(16390, 770, 16600, 880, 16780, 885, 16780, 1500, 16390, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo6" type="Polygon2D" parent="Suelo" unique_id=145439600]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(17620, 885, 18000, 890, 18260, 895, 18260, 1500, 17620, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo7" type="Polygon2D" parent="Suelo" unique_id=118168678]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(18920, 895, 19000, 900, 19600, 900, 20500, 903, 20500, 1500, 18920, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo8" type="Polygon2D" parent="Suelo" unique_id=526894886]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(20580, 903, 21400, 900, 22000, 900, 22880, 902, 22884, 600, 23300, 596, 23900, 605, 24500, 598, 24950, 600, 24950, 1500, 20580, 1500)
+script = ExtResource("1_wy10k")
+
+[node name="Suelo9" type="Polygon2D" parent="Suelo" unique_id=1983479759]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(4150, 968, 4160, 878, 4200, 870, 4250, 872, 4268, 968)
+script = ExtResource("1_wy10k")
+pasto = false
+
+[node name="Suelo10" type="Polygon2D" parent="Suelo" unique_id=1089033613]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(12330, 962, 12338, 872, 12370, 866, 12410, 869, 12422, 962)
+script = ExtResource("1_wy10k")
+pasto = false
+
+[node name="Suelo11" type="Polygon2D" parent="Suelo" unique_id=699418613]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(13276, 922, 13280, 800, 13284, 742, 13292, 732, 13320, 727, 13360, 733, 13400, 724, 13440, 731, 13452, 740, 13457, 790, 13462, 914)
+script = ExtResource("1_wy10k")
+pasto = false
+
+[node name="Suelo12" type="Polygon2D" parent="Suelo" unique_id=1551677706]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(19880, 962, 19888, 874, 19930, 868, 19975, 872, 19986, 962)
+script = ExtResource("1_wy10k")
+pasto = false
+
+[node name="Suelo13" type="Polygon2D" parent="Suelo" unique_id=864652365]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(8222, 664, 8226, 560, 8230, 500, 8233, 462, 8240, 451, 8256, 445, 8290, 451, 8318, 441, 8350, 447, 8385, 438, 8418, 446, 8446, 443, 8461, 452, 8467, 470, 8471, 530, 8476, 664)
+script = ExtResource("1_wy10k")
+pasto = false
+
+[node name="Suelo14" type="Polygon2D" parent="Suelo" unique_id=1747586235]
+color = Color(0.45, 0.25, 0.1, 0.35)
+polygon = PackedVector2Array(16740, 886, 16800, 878, 17200, 872, 17600, 878, 17660, 886, 17660, 905, 16740, 905)
+script = ExtResource("1_wy10k")
+pasto = false
+dibujo = false
+resbala = true
+
+[node name="Suelo15" type="Polygon2D" parent="Suelo" unique_id=1050337000]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(24950, 0, 25100, 0, 25100, 1500, 24950, 1500)
+script = ExtResource("1_wy10k")
+pasto = false
+
+[node name="Arboles" type="Node2D" parent="." unique_id=1324061101]
+
+[node name="trepar_1_1700" type="Sprite2D" parent="Arboles" unique_id=2027898855]
+position = Vector2(1700, 935.1534)
+scale = Vector2(0.40963855, 0.40963855)
+texture = ExtResource("2_fjee6")
+offset = Vector2(-363.5, -1162)
+script = ExtResource("3_jr7bt")
+alto = 476.0
+
+[node name="trepar_2_5800" type="Sprite2D" parent="Arboles" unique_id=266635640]
+position = Vector2(5800, 1053)
+scale = Vector2(0.53264606, 0.53264606)
+texture = ExtResource("4_cutgy")
+offset = Vector2(-391, -1164)
+flip_h = true
+script = ExtResource("3_jr7bt")
+alto = 620.0
+espejo = true
+
+[node name="trepar_3_15030" type="Sprite2D" parent="Arboles" unique_id=1138992002]
+position = Vector2(15030, 903.1499)
+scale = Vector2(0.47882137, 0.47882137)
+texture = ExtResource("5_0e6ib")
+offset = Vector2(-426.5, -1086)
+script = ExtResource("3_jr7bt")
+alto = 520.0
+
+[node name="Plantas" type="Node2D" parent="." unique_id=1511406781]
+
+[node name="bromelia_300" type="Sprite2D" parent="Plantas" unique_id=1547505930]
+z_index = 7
+position = Vector2(300, 910.6654)
+scale = Vector2(0.261708, 0.261708)
+texture = ExtResource("6_mi63r")
+offset = Vector2(-249.5, -363)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="pasto_1_869" type="Sprite2D" parent="Plantas" unique_id=135273535]
+z_index = 7
+position = Vector2(869, 903.4308)
+scale = Vector2(0.10526316, 0.10526316)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 40.0
+
+[node name="margaritas_1369" type="Sprite2D" parent="Plantas" unique_id=1177525173]
+z_index = 7
+position = Vector2(1369, 904.90295)
+scale = Vector2(0.20967741, 0.20967741)
+texture = ExtResource("9_rqquw")
+offset = Vector2(-232, -310)
+script = ExtResource("7_i1gq1")
+alto = 65.0
+
+[node name="bromelia_2793" type="Sprite2D" parent="Plantas" unique_id=1139846191]
+z_index = 7
+position = Vector2(2793, 899.3789)
+scale = Vector2(0.3305785, 0.3305785)
+texture = ExtResource("6_mi63r")
+offset = Vector2(-249.5, -363)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="pasto_1_3060" type="Sprite2D" parent="Plantas" unique_id=1121464484]
+z_index = 7
+position = Vector2(3060, 842.54517)
+scale = Vector2(0.14473684, 0.14473684)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 55.0
+
+[node name="helecho_bajo_3622" type="Sprite2D" parent="Plantas" unique_id=1922917308]
+z_index = 7
+position = Vector2(3622, 829.8512)
+scale = Vector2(0.3041825, 0.3041825)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+
+[node name="costilla_adan_4124" type="Sprite2D" parent="Plantas" unique_id=553684]
+z_index = 7
+position = Vector2(4124, 914.13477)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("11_63yiy")
+offset = Vector2(-247, -400)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="piedras_4914" type="Sprite2D" parent="Plantas" unique_id=1388739550]
+z_index = 7
+position = Vector2(4914, 913.3086)
+scale = Vector2(0.13565892, 0.13565892)
+texture = ExtResource("12_dtp26")
+offset = Vector2(-240.5, -258)
+script = ExtResource("7_i1gq1")
+alto = 35.0
+
+[node name="planta_espigas_5243" type="Sprite2D" parent="Plantas" unique_id=356778128]
+z_index = 7
+position = Vector2(5243, 921.9999)
+scale = Vector2(0.3030303, 0.3030303)
+texture = ExtResource("13_xkax3")
+offset = Vector2(-207, -396)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="helecho_2_7688" type="Sprite2D" parent="Plantas" unique_id=793633046]
+z_index = 7
+position = Vector2(7688, 716.4282)
+scale = Vector2(0.14038877, 0.14038877)
+texture = ExtResource("14_isjor")
+offset = Vector2(-286, -463)
+script = ExtResource("7_i1gq1")
+alto = 65.0
+
+[node name="helecho_bajo_8120" type="Sprite2D" parent="Plantas" unique_id=1327276750]
+z_index = 7
+position = Vector2(8120, 614.50867)
+scale = Vector2(0.3041825, 0.3041825)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+
+[node name="helecho_1_8690" type="Sprite2D" parent="Plantas" unique_id=1516487706]
+z_index = 7
+position = Vector2(8690, 637.82434)
+scale = Vector2(0.32312927, 0.32312927)
+texture = ExtResource("15_t4a5y")
+offset = Vector2(-201, -294)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="planta_espigas_9822" type="Sprite2D" parent="Plantas" unique_id=1492210371]
+z_index = 7
+position = Vector2(9822, 907.24817)
+scale = Vector2(0.2020202, 0.2020202)
+texture = ExtResource("13_xkax3")
+offset = Vector2(-207, -396)
+script = ExtResource("7_i1gq1")
+
+[node name="hojas_corazon_10145" type="Sprite2D" parent="Plantas" unique_id=895100471]
+z_index = 7
+position = Vector2(10145, 901.32684)
+scale = Vector2(0.17518248, 0.17518248)
+texture = ExtResource("16_lgmvt")
+offset = Vector2(-212, -274)
+script = ExtResource("7_i1gq1")
+alto = 48.0
+
+[node name="ramas_10581" type="Sprite2D" parent="Plantas" unique_id=19680870]
+z_index = 7
+position = Vector2(10581, 903.65393)
+scale = Vector2(0.16304348, 0.16304348)
+texture = ExtResource("17_4tnwc")
+offset = Vector2(-246.5, -276)
+script = ExtResource("7_i1gq1")
+alto = 45.0
+
+[node name="helecho_2_10851" type="Sprite2D" parent="Plantas" unique_id=179356607]
+z_index = 7
+position = Vector2(10851, 907.4471)
+scale = Vector2(0.10367171, 0.10367171)
+texture = ExtResource("14_isjor")
+offset = Vector2(-286, -463)
+script = ExtResource("7_i1gq1")
+alto = 48.0
+
+[node name="planta_espigas_11693" type="Sprite2D" parent="Plantas" unique_id=364684264]
+z_index = 7
+position = Vector2(11693, 907.431)
+scale = Vector2(0.16414142, 0.16414142)
+texture = ExtResource("13_xkax3")
+offset = Vector2(-207, -396)
+script = ExtResource("7_i1gq1")
+alto = 65.0
+
+[node name="pasto_1_11971" type="Sprite2D" parent="Plantas" unique_id=998432985]
+z_index = 7
+position = Vector2(11971, 904.9217)
+scale = Vector2(0.12631579, 0.12631579)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 48.0
+
+[node name="hierbas_12538" type="Sprite2D" parent="Plantas" unique_id=702954586]
+z_index = 7
+position = Vector2(12538, 913.6565)
+scale = Vector2(0.2962963, 0.2962963)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="tronco_gigante_5300" type="Sprite2D" parent="Plantas" unique_id=1315972243]
+z_index = 7
+position = Vector2(5300, 1118)
+scale = Vector2(1.8081181, 0.9504132)
+texture = ExtResource("19_g0t0g")
+offset = Vector2(-271, -242)
+script = ExtResource("7_i1gq1")
+alto = 230.0
+ancho = 980.0
+
+[node name="hojas_elefante_1600" type="Sprite2D" parent="Plantas" unique_id=1705618593]
+z_index = 7
+position = Vector2(1600, 916.71814)
+scale = Vector2(0.48701298, 0.48701298)
+texture = ExtResource("20_gyg8j")
+offset = Vector2(-243.5, -308)
+script = ExtResource("7_i1gq1")
+alto = 150.0
+
+[node name="helecho_2_1670" type="Sprite2D" parent="Plantas" unique_id=64124322]
+z_index = 7
+position = Vector2(1670, 919.9419)
+scale = Vector2(0.37796977, 0.37796977)
+texture = ExtResource("14_isjor")
+offset = Vector2(-286, -463)
+script = ExtResource("7_i1gq1")
+alto = 175.0
+
+[node name="arbusto_1745" type="Sprite2D" parent="Plantas" unique_id=1110425513]
+z_index = 7
+position = Vector2(1745, 916.9625)
+scale = Vector2(0.41420117, 0.41420117)
+texture = ExtResource("21_lkqoe")
+offset = Vector2(-196.5, -338)
+script = ExtResource("7_i1gq1")
+alto = 140.0
+
+[node name="helecho_arbol_1810" type="Sprite2D" parent="Plantas" unique_id=1863856399]
+z_index = 7
+position = Vector2(1810, 919.44543)
+scale = Vector2(0.43421054, 0.43421054)
+texture = ExtResource("22_cwo1i")
+offset = Vector2(-253.5, -380)
+script = ExtResource("7_i1gq1")
+alto = 165.0
+
+[node name="palmito_12551" type="Sprite2D" parent="Plantas" unique_id=508737449]
+z_index = 7
+position = Vector2(12551, 911.21326)
+scale = Vector2(0.25745258, 0.25745258)
+texture = ExtResource("23_chgs6")
+offset = Vector2(-248.5, -369)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="arbusto_13002" type="Sprite2D" parent="Plantas" unique_id=1472636551]
+z_index = 7
+position = Vector2(13002, 902.7175)
+scale = Vector2(0.35502958, 0.35502958)
+texture = ExtResource("21_lkqoe")
+offset = Vector2(-196.5, -338)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="arbusto_13633" type="Sprite2D" parent="Plantas" unique_id=613719964]
+z_index = 7
+position = Vector2(13633, 860.03845)
+scale = Vector2(0.28106508, 0.28106508)
+texture = ExtResource("21_lkqoe")
+offset = Vector2(-196.5, -338)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="costilla_adan_13948" type="Sprite2D" parent="Plantas" unique_id=1006912626]
+z_index = 7
+position = Vector2(13948, 808.646)
+scale = Vector2(0.2375, 0.2375)
+texture = ExtResource("11_63yiy")
+offset = Vector2(-247, -400)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="planta_espigas_14323" type="Sprite2D" parent="Plantas" unique_id=1313056343]
+z_index = 7
+position = Vector2(14323, 704.3292)
+scale = Vector2(0.11363637, 0.11363637)
+texture = ExtResource("13_xkax3")
+offset = Vector2(-207, -396)
+script = ExtResource("7_i1gq1")
+alto = 45.0
+
+[node name="pasto_1_14818" type="Sprite2D" parent="Plantas" unique_id=133041274]
+z_index = 7
+position = Vector2(14818, 794.2615)
+scale = Vector2(0.31578946, 0.31578946)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="helecho_redondo_15240" type="Sprite2D" parent="Plantas" unique_id=2142227533]
+z_index = 7
+position = Vector2(15240, 917)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("24_ajhgb")
+offset = Vector2(-197, -400)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="bromelia_15540" type="Sprite2D" parent="Plantas" unique_id=700917747]
+z_index = 7
+position = Vector2(15540, 731.2766)
+scale = Vector2(0.3305785, 0.3305785)
+texture = ExtResource("6_mi63r")
+offset = Vector2(-249.5, -363)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="pasto_1_15792" type="Sprite2D" parent="Plantas" unique_id=1060481231]
+z_index = 7
+position = Vector2(15792, 721.4425)
+scale = Vector2(0.118421055, 0.118421055)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 45.0
+
+[node name="hojas_elefante_16109" type="Sprite2D" parent="Plantas" unique_id=1195357572]
+z_index = 7
+position = Vector2(16109, 757.1377)
+scale = Vector2(0.38961038, 0.38961038)
+texture = ExtResource("20_gyg8j")
+offset = Vector2(-243.5, -308)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="arbusto_17953" type="Sprite2D" parent="Plantas" unique_id=1639910951]
+z_index = 7
+position = Vector2(17953, 895.73035)
+scale = Vector2(0.17751479, 0.17751479)
+texture = ExtResource("21_lkqoe")
+offset = Vector2(-196.5, -338)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="helecho_1_19252" type="Sprite2D" parent="Plantas" unique_id=859730408]
+z_index = 7
+position = Vector2(19252, 909.5)
+scale = Vector2(0.32312927, 0.32312927)
+texture = ExtResource("15_t4a5y")
+offset = Vector2(-201, -294)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="helecho_bajo_19754" type="Sprite2D" parent="Plantas" unique_id=1089477947]
+z_index = 7
+position = Vector2(19754, 908.70215)
+scale = Vector2(0.3041825, 0.3041825)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+
+[node name="hojas_elefante_20135" type="Sprite2D" parent="Plantas" unique_id=1641007045]
+z_index = 7
+position = Vector2(20135, 914.0237)
+scale = Vector2(0.38961038, 0.38961038)
+texture = ExtResource("20_gyg8j")
+offset = Vector2(-243.5, -308)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="helecho_bajo_20737" type="Sprite2D" parent="Plantas" unique_id=5145758]
+z_index = 7
+position = Vector2(20737, 914.73645)
+scale = Vector2(0.45627376, 0.45627376)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="hierbas_21012" type="Sprite2D" parent="Plantas" unique_id=278776734]
+z_index = 7
+position = Vector2(21012, 905.9768)
+scale = Vector2(0.11111111, 0.11111111)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 45.0
+
+[node name="hierbas_21380" type="Sprite2D" parent="Plantas" unique_id=1783281428]
+z_index = 7
+position = Vector2(21380, 904.6305)
+scale = Vector2(0.11111111, 0.11111111)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 45.0
+
+[node name="bromelia_21608" type="Sprite2D" parent="Plantas" unique_id=1905295312]
+z_index = 7
+position = Vector2(21608, 906)
+scale = Vector2(0.16528925, 0.16528925)
+texture = ExtResource("6_mi63r")
+offset = Vector2(-249.5, -363)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="pasto_1_21935" type="Sprite2D" parent="Plantas" unique_id=288135132]
+z_index = 7
+position = Vector2(21935, 909.5)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="hierbas_22347" type="Sprite2D" parent="Plantas" unique_id=466893383]
+z_index = 7
+position = Vector2(22347, 910.3638)
+scale = Vector2(0.2345679, 0.2345679)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="hojas_corazon_22604" type="Sprite2D" parent="Plantas" unique_id=1630631479]
+z_index = 7
+position = Vector2(22604, 909.4796)
+scale = Vector2(0.2919708, 0.2919708)
+texture = ExtResource("16_lgmvt")
+offset = Vector2(-212, -274)
+script = ExtResource("7_i1gq1")
+
+[node name="helecho_bajo_22996" type="Sprite2D" parent="Plantas" unique_id=940392679]
+z_index = 7
+position = Vector2(22996, 607.4678)
+scale = Vector2(0.3041825, 0.3041825)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+
+[node name="bromelia_23386" type="Sprite2D" parent="Plantas" unique_id=1897718016]
+z_index = 7
+position = Vector2(23386, 607.5343)
+scale = Vector2(0.261708, 0.261708)
+texture = ExtResource("6_mi63r")
+offset = Vector2(-249.5, -363)
+script = ExtResource("7_i1gq1")
+alto = 95.0
+
+[node name="planta_espigas_23666" type="Sprite2D" parent="Plantas" unique_id=760445342]
+z_index = 7
+position = Vector2(23666, 607.84753)
+scale = Vector2(0.15151516, 0.15151516)
+texture = ExtResource("13_xkax3")
+offset = Vector2(-207, -396)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="bromelia_23937" type="Sprite2D" parent="Plantas" unique_id=780006732]
+z_index = 7
+position = Vector2(23937, 609.3425)
+scale = Vector2(0.12396694, 0.12396694)
+texture = ExtResource("6_mi63r")
+offset = Vector2(-249.5, -363)
+script = ExtResource("7_i1gq1")
+alto = 45.0
+
+[node name="bromelia_2_24395" type="Sprite2D" parent="Plantas" unique_id=1874356297]
+z_index = 7
+position = Vector2(24395, 605.5371)
+scale = Vector2(0.15075377, 0.15075377)
+texture = ExtResource("25_qo1bk")
+offset = Vector2(-233.5, -398)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="tronco_gigante_17200" type="Sprite2D" parent="Plantas" unique_id=1427875278]
+z_index = 7
+position = Vector2(17200, 1001)
+scale = Vector2(1.8450185, 0.79752064)
+texture = ExtResource("19_g0t0g")
+offset = Vector2(-271, -242)
+script = ExtResource("7_i1gq1")
+alto = 193.0
+ancho = 1000.0
+
+[node name="helecho_1_8202" type="Sprite2D" parent="Plantas" unique_id=925935538]
+z_index = 7
+position = Vector2(8202, 628.03864)
+scale = Vector2(0.585034, 0.585034)
+texture = ExtResource("15_t4a5y")
+offset = Vector2(-201, -294)
+script = ExtResource("7_i1gq1")
+alto = 172.0
+
+[node name="pasto_penacho_8230" type="Sprite2D" parent="Plantas" unique_id=457208741]
+z_index = 7
+position = Vector2(8230, 617.7545)
+scale = Vector2(0.2765432, 0.2765432)
+texture = ExtResource("26_4vn57")
+offset = Vector2(-180.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 112.0
+
+[node name="hojas_grandes_8501" type="Sprite2D" parent="Plantas" unique_id=466394692]
+z_index = 7
+position = Vector2(8501, 613.398)
+scale = Vector2(0.4293478, 0.4293478)
+texture = ExtResource("27_1ksse")
+offset = Vector2(-234, -368)
+script = ExtResource("7_i1gq1")
+alto = 158.0
+
+[node name="hierbas_8470" type="Sprite2D" parent="Plantas" unique_id=765532855]
+z_index = 7
+position = Vector2(8470, 605.4565)
+scale = Vector2(0.2074074, 0.2074074)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 84.0
+
+[node name="pasto_2_8267" type="Sprite2D" parent="Plantas" unique_id=1092636517]
+z_index = 7
+position = Vector2(8267, 476.61877)
+scale = Vector2(0.14357683, 0.14357683)
+texture = ExtResource("28_j0s0q")
+offset = Vector2(-280.5, -397)
+script = ExtResource("7_i1gq1")
+alto = 57.0
+
+[node name="hierbas_8349" type="Sprite2D" parent="Plantas" unique_id=1479960509]
+z_index = 7
+position = Vector2(8349, 467.4625)
+scale = Vector2(0.14567901, 0.14567901)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 59.0
+
+[node name="pasto_1_8431" type="Sprite2D" parent="Plantas" unique_id=1882364532]
+z_index = 7
+position = Vector2(8431, 465.8949)
+scale = Vector2(0.15263158, 0.15263158)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 58.0
+
+[node name="helecho_1_13256" type="Sprite2D" parent="Plantas" unique_id=382062228]
+z_index = 7
+position = Vector2(13256, 901.8022)
+scale = Vector2(0.585034, 0.585034)
+texture = ExtResource("15_t4a5y")
+offset = Vector2(-201, -294)
+script = ExtResource("7_i1gq1")
+alto = 172.0
+
+[node name="pasto_penacho_13284" type="Sprite2D" parent="Plantas" unique_id=880963861]
+z_index = 7
+position = Vector2(13284, 893.6362)
+scale = Vector2(0.2765432, 0.2765432)
+texture = ExtResource("26_4vn57")
+offset = Vector2(-180.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 112.0
+
+[node name="hojas_grandes_13487" type="Sprite2D" parent="Plantas" unique_id=795402156]
+z_index = 7
+position = Vector2(13487, 880.48004)
+scale = Vector2(0.4293478, 0.4293478)
+texture = ExtResource("27_1ksse")
+offset = Vector2(-234, -368)
+script = ExtResource("7_i1gq1")
+alto = 158.0
+
+[node name="hierbas_13456" type="Sprite2D" parent="Plantas" unique_id=1912643481]
+z_index = 7
+position = Vector2(13456, 874.51666)
+scale = Vector2(0.2074074, 0.2074074)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 84.0
+
+[node name="pasto_2_13321" type="Sprite2D" parent="Plantas" unique_id=1299825436]
+z_index = 7
+position = Vector2(13321, 753.9593)
+scale = Vector2(0.14357683, 0.14357683)
+texture = ExtResource("28_j0s0q")
+offset = Vector2(-280.5, -397)
+script = ExtResource("7_i1gq1")
+alto = 57.0
+
+[node name="hierbas_13369" type="Sprite2D" parent="Plantas" unique_id=966499801]
+z_index = 7
+position = Vector2(13369, 753.37866)
+scale = Vector2(0.14567901, 0.14567901)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 59.0
+
+[node name="pasto_1_13417" type="Sprite2D" parent="Plantas" unique_id=784701991]
+z_index = 7
+position = Vector2(13417, 750.3403)
+scale = Vector2(0.15263158, 0.15263158)
+texture = ExtResource("8_3dmb1")
+offset = Vector2(-151, -380)
+script = ExtResource("7_i1gq1")
+alto = 58.0
+
+[node name="helecho_redondo_7216" type="Sprite2D" parent="Plantas" unique_id=1653720566]
+z_index = 7
+position = Vector2(7216, 932.4999)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("24_ajhgb")
+offset = Vector2(-197, -400)
+script = ExtResource("7_i1gq1")
+alto = 150.0
+
+[node name="pasto_penacho_7238" type="Sprite2D" parent="Plantas" unique_id=310636396]
+z_index = 7
+position = Vector2(7238, 933.9999)
+scale = Vector2(0.2962963, 0.2962963)
+texture = ExtResource("26_4vn57")
+offset = Vector2(-180.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="pasto_2_7284" type="Sprite2D" parent="Plantas" unique_id=1677133154]
+z_index = 7
+position = Vector2(7284, 750.8252)
+scale = Vector2(0.15113351, 0.15113351)
+texture = ExtResource("28_j0s0q")
+offset = Vector2(-280.5, -397)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="hierbas_7354" type="Sprite2D" parent="Plantas" unique_id=694217814]
+z_index = 7
+position = Vector2(7354, 750.07086)
+scale = Vector2(0.15555556, 0.15555556)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 63.0
+
+[node name="helecho_redondo_15356" type="Sprite2D" parent="Plantas" unique_id=2076379084]
+z_index = 7
+position = Vector2(15356, 927.5)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("24_ajhgb")
+offset = Vector2(-197, -400)
+script = ExtResource("7_i1gq1")
+alto = 150.0
+
+[node name="pasto_penacho_15378" type="Sprite2D" parent="Plantas" unique_id=241123405]
+z_index = 7
+position = Vector2(15378, 929)
+scale = Vector2(0.2962963, 0.2962963)
+texture = ExtResource("26_4vn57")
+offset = Vector2(-180.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="pasto_2_15424" type="Sprite2D" parent="Plantas" unique_id=879444684]
+z_index = 7
+position = Vector2(15424, 740.9397)
+scale = Vector2(0.15113351, 0.15113351)
+texture = ExtResource("28_j0s0q")
+offset = Vector2(-280.5, -397)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="hierbas_15494" type="Sprite2D" parent="Plantas" unique_id=1036047954]
+z_index = 7
+position = Vector2(15494, 741.36725)
+scale = Vector2(0.15555556, 0.15555556)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 63.0
+
+[node name="helecho_redondo_22856" type="Sprite2D" parent="Plantas" unique_id=1596936490]
+z_index = 7
+position = Vector2(22856, 924.44543)
+scale = Vector2(0.375, 0.375)
+texture = ExtResource("24_ajhgb")
+offset = Vector2(-197, -400)
+script = ExtResource("7_i1gq1")
+alto = 150.0
+
+[node name="pasto_penacho_22878" type="Sprite2D" parent="Plantas" unique_id=1393714921]
+z_index = 7
+position = Vector2(22878, 925.9955)
+scale = Vector2(0.2962963, 0.2962963)
+texture = ExtResource("26_4vn57")
+offset = Vector2(-180.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 120.0
+
+[node name="pasto_2_22924" type="Sprite2D" parent="Plantas" unique_id=1131056942]
+z_index = 7
+position = Vector2(22924, 620.9253)
+scale = Vector2(0.15113351, 0.15113351)
+texture = ExtResource("28_j0s0q")
+offset = Vector2(-280.5, -397)
+script = ExtResource("7_i1gq1")
+alto = 60.0
+
+[node name="hierbas_22994" type="Sprite2D" parent="Plantas" unique_id=466736496]
+z_index = 7
+position = Vector2(22994, 621.2032)
+scale = Vector2(0.15555556, 0.15555556)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 63.0
+
+[node name="hierbas_12235" type="Sprite2D" parent="Plantas" unique_id=1703581351]
+z_index = 7
+position = Vector2(12235, 916.1481)
+scale = Vector2(0.19012345, 0.19012345)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 77.0
+
+[node name="helecho_bajo_12425" type="Sprite2D" parent="Plantas" unique_id=342737632]
+z_index = 7
+position = Vector2(12425, 921.0126)
+scale = Vector2(0.37262356, 0.37262356)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+alto = 98.0
+
+[node name="hierbas_19785" type="Sprite2D" parent="Plantas" unique_id=887636927]
+z_index = 7
+position = Vector2(19785, 916.1061)
+scale = Vector2(0.19012345, 0.19012345)
+texture = ExtResource("18_y1uii")
+offset = Vector2(-185.5, -405)
+script = ExtResource("7_i1gq1")
+alto = 77.0
+
+[node name="helecho_bajo_19975" type="Sprite2D" parent="Plantas" unique_id=1965689535]
+z_index = 7
+position = Vector2(19975, 921.0813)
+scale = Vector2(0.37262356, 0.37262356)
+texture = ExtResource("10_svirw")
+offset = Vector2(-245, -263)
+script = ExtResource("7_i1gq1")
+alto = 98.0
+
+[node name="tronco_2_17820" type="Sprite2D" parent="Plantas" unique_id=104325783]
+z_index = 2
+position = Vector2(17820, 1048.75)
+scale = Vector2(1.7766497, 1.7766497)
+texture = ExtResource("29_d4fyk")
+offset = Vector2(-309, -985)
+script = ExtResource("7_i1gq1")
+alto = 1750.0
+
+[node name="Lianas" type="Node2D" parent="." unique_id=2014095626]
+
+[node name="Liana_18420" type="Node2D" parent="Lianas" unique_id=507421009]
+position = Vector2(18420, -700)
+script = ExtResource("30_hwlem")
+largo = 1530.0

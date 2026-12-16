@@ -99,20 +99,53 @@ func _aplastar() -> void:
 
 
 ## Caído y apoyado en el borde: la corteza de arriba es una rampa (se sube saltando).
+## Se arma mirando el dibujo mismo: en cada punto, donde empieza el tronco por arriba;
+## así los pies van justo sobre la corteza que se ve, nunca flotando.
 func _rampa() -> void:
 	var cuerpo := StaticBody2D.new()
 	cuerpo.collision_layer = Nino.CAPA_RAMAS
 	cuerpo.collision_mask = 0
 	cuerpo.add_to_group("ramas")
-	var arriba := Vector2(-cos(_ang), -sin(_ang)) * MEDIO_ANCHO   # de la línea del eje a la corteza
-	var seg := SegmentShape2D.new()
-	seg.a = _dir() * 230.0 + arriba
-	seg.b = _borde + Vector2(40.0, -16.0) - global_position   # pasa un poco sobre el borde: sin escalón
-	var c := CollisionShape2D.new()
-	c.shape = seg
-	c.one_way_collision = true
-	cuerpo.add_child(c)
 	add_child(cuerpo)
+	var puntos := _corteza()
+	puntos.append(_borde + Vector2(40.0, -16.0))   # pasa un poco sobre el borde: sin escalón
+	for i in puntos.size() - 1:
+		var seg := SegmentShape2D.new()
+		seg.a = puntos[i] - global_position
+		seg.b = puntos[i + 1] - global_position
+		var c := CollisionShape2D.new()
+		c.shape = seg
+		c.one_way_collision = true
+		cuerpo.add_child(c)
+
+
+func _corteza() -> PackedVector2Array:
+	var img := _sprite.texture.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var dir := _dir()
+	var res := PackedVector2Array()
+	var x := position.x + 180.0
+	while x < _borde.x - 30.0:
+		var t := (x - position.x) / dir.x
+		var eje := position.y + dir.y * t
+		for y in range(int(eje - 240.0), int(eje + 40.0), 3):
+			if _opaco(img, Vector2(x, y)):
+				res.append(Vector2(x, y + 3.0))   # los pies apenas metidos en la corteza
+				break
+		x += 24.0
+	for i in range(1, res.size() - 1):   # sin saltitos: cada punto, el del medio de sus vecinos
+		var ys := [res[i - 1].y, res[i].y, res[i + 1].y]
+		ys.sort()
+		res[i].y = ys[1]
+	return res
+
+
+func _opaco(img: Image, mundo: Vector2) -> bool:
+	var l := (mundo - global_position).rotated(-_ang) / _sprite.scale.x - _sprite.offset
+	if l.x < 0 or l.y < 0 or l.x >= img.get_width() or l.y >= img.get_height():
+		return false
+	return img.get_pixelv(Vector2i(l)).a > 0.5
 
 
 func _sacudir() -> void:   # el golpe lo hace rebotar apenas

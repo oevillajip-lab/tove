@@ -16,6 +16,9 @@ var animado: Animado
 var _c_encuentro := 0.0     # centro de la cámara en el encuentro
 var _luna := Vector2.ZERO   # dónde queda la luna en pantalla (desde el centro) en el encuentro
 var _hecho := false
+var _canto := -1.0
+const DURA_CANTO := 20.0   # lo que dura el canto entero
+const NOTA := 3.2          # cada cuánto vuelve a abrir el pico
 static var ya_paso := false
 
 
@@ -72,5 +75,16 @@ func _process(_delta: float) -> void:
 	escena.luna.global_position = Vector2(c.x + _luna.x - PARALAJE * (c.x - _c_encuentro), c.y + _luna.y)
 	if not _hecho and nino_x() > global_position.x - 60.0:   # el niño pasa por al lado: canta
 		_hecho = true
-		animado.poner(String(cfg.get("accion", "cantar")), -1, 0.75)
+		_canto = 0.0
 		Ambiente.tocar(self, "urutau_canto", -6.0)
+	if _canto >= 0.0:   # canta todo lo que dura el sonido: abre el pico en cada nota
+		var antes := _canto
+		_canto += get_process_delta_time()
+		if _canto < DURA_CANTO and fmod(antes, NOTA) > fmod(_canto, NOTA) or antes == 0.0:
+			var a := String(cfg.get("accion", "cantar"))
+			animado.poner(a, -1, 0.75)
+			animado.stop()
+			animado.play(a)   # de nuevo desde el principio: otra nota
+		if _canto >= DURA_CANTO:
+			_canto = -1.0
+			animado.poner(String(cfg.get("quieto", "posado")))

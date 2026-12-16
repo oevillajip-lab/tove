@@ -10,11 +10,12 @@ const PASO_RUGOSO := 9.0
 var cuerpo: StaticBody2D
 
 
-func armar(ruta_svg: String, pasto: Dictionary, largo: float) -> void:
+## piezas: el suelo de la escena editable; si no hay, se lee el SVG.
+func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := []) -> void:
 	_profundidad(largo)
 	cuerpo = StaticBody2D.new()
 	add_child(cuerpo)
-	for p in Svg.poligonos(ruta_svg):
+	for p in (piezas if not piezas.is_empty() else Svg.poligonos(ruta_svg)):
 		var col := CollisionPolygon2D.new()
 		col.polygon = p["puntos"]
 		if p["resbala"]:   # un tronco liso: si corrés encima, resbalás (Nino lo mira)

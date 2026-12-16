@@ -153,7 +153,7 @@ func _buscar(delta: float) -> void:
 				if p.bloqueado:
 					trabados += 1
 		var d := absf(x - p.global_position.x)
-		if not p.bloqueado and absf(nino.global_position.y - p.global_position.y) < 90.0:
+		if not p.bloqueado and absf(nino.global_position.y - p.global_position.y) < 90.0 and p.llega_a(x):
 			cerca = minf(cerca, d)
 			alcanzables += 1
 	_retirarse(delta, trabados)
@@ -162,8 +162,8 @@ func _buscar(delta: float) -> void:
 	var corre := absf(nino.velocity.x) > 200.0
 	if (corre and cerca < CERCA_CORRIENDO) or (not corre and cerca < CERCA_QUIETO):
 		_fase = "atrapado"
-		_poses(corre)
-		atrapo.emit(personas.duplicate(), corre)
+		_poses(false)
+		atrapo.emit(personas.duplicate(), false)   # no lo golpean: se queda sin control y lo rodean de pie
 		mundo.get_tree().create_timer(1.1).timeout.connect(func(): Ambiente.tocar(mundo, "hombres_que_le_pasa", -12.0))
 
 

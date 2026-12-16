@@ -82,8 +82,8 @@ func _mover(delta: float, x: float) -> void:
 			p.ir(meta, 300.0, "correr")
 			if p.bloqueado or (i > 0 and _gente[0].bloqueado):
 				trabados += 1
-			elif absf(p.global_position.x - x) < 100.0 and absf(p.global_position.y - nino.global_position.y) < 90.0:
-				atrapo.emit(_gente.duplicate(), absf(nino.velocity.x) > 150.0)
+			elif absf(p.global_position.x - x) < 100.0 and absf(p.global_position.y - nino.global_position.y) < 90.0 and p.llega_a(x):
+				atrapo.emit(_gente.duplicate(), false)   # no lo golpean: lo rodean de pie
 				juego.get_tree().create_timer(1.1).timeout.connect(func(): Ambiente.tocar(juego, "hombres_que_le_pasa", -12.0))
 				_corren = false
 				return

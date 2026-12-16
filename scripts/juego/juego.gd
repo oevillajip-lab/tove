@@ -190,7 +190,7 @@ func registrar_apertura(a: Apertura) -> void:
 		var px := float(_prueba["x"])
 		var py := escena.terreno.altura_en(px, float(_prueba.get("y", -500)))
 		nino.reaparecer(Vector2(px, (900.0 if is_nan(py) else py) - 30.0))
-	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false))
+	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false, _empezar_de_nuevo))   # todo de nuevo desde el principio
 
 
 func registrar_jaguar(j: EventoJaguar) -> void:

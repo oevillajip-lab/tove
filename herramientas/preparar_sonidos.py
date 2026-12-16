@@ -24,7 +24,7 @@ SUELTOS = {
     "arbol_cae": ("37715daa-nematoki-falling-tree-in-woods-390782.mp3", "highpass=f=40", -15, None),
     "motosierra_lejos": ("37d3e541-freesound_community-chain-saw-1-27480.mp3", "highpass=f=200,lowpass=f=2500", -27, [2, 12]),
     "chapuzon": ("9ad8959a-freesound_community-27-chapuzon-agua-splashdown-46950.mp3", "highpass=f=80,afade=t=out:st=0.9:d=0.5", -17, [0, 1.4]),   # solo el golpe: después no queda sonando
-    "urutau_canto": ("2df219e7-urutau.mp3", "highpass=f=120", -16, [0, 14]),
+    "urutau_canto": ("2df219e7-urutau.mp3", "highpass=f=120,afade=t=out:st=19.5:d=1.6", -16, None),   # el canto entero
     "ave_1": ("f9bd69f8-FDownload.app-967281269583615-320kbps.mp3", "highpass=f=300", -20, [0, 10]),
     "ave_2": ("08e18130-pirincho.mp3", "highpass=f=300", -20, None),
     "hojas": ("5137f1af-tanweraman-leaves-rustling-2-329002.mp3", "highpass=f=150", -22, None),

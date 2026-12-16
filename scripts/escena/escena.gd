@@ -21,15 +21,24 @@ var _niebla_crece := []        # [material, [[x, fuerza], ...]]
 var _z := -40
 
 
+var _mundo: Node   # la escena editable (mundo.tscn): de ahí salen suelo, árboles, plantas y lianas
+
+
 func cargar(ruta_json: String) -> void:
 	add_to_group("escena")
 	datos = Carga.json(ruta_json)
+	var ruta_mundo := ruta_json.get_base_dir().path_join("mundo.tscn")
+	if ResourceLoader.exists(ruta_mundo):
+		_mundo = load(ruta_mundo).instantiate()
+		datos["decorado"] = _piezas("Plantas")
+		datos["arboles"] = _piezas("Arboles")
+		datos["lianas"] = _piezas("Lianas")
 	largo = float(datos.get("largo", 8000))
 	for capa in datos.get("capas", []):
 		_capa(capa)
 	terreno = Terreno.new()
 	add_child(terreno)
-	terreno.armar(datos.get("terreno", ""), datos.get("pasto", {}), largo)
+	terreno.armar(datos.get("terreno", ""), datos.get("pasto", {}), largo, _piezas("Suelo"))
 	for a in datos.get("aguas", []):
 		var agua := Agua.new()
 		add_child(agua)
@@ -65,6 +74,21 @@ func decorar() -> void:
 		add_child(arbol)
 		var y := float(a["y"]) if a.has("y") else terreno.altura_en(float(a["x"]))
 		arbol.armar(a, y)
+
+
+## Los datos de cada pieza de un grupo del mundo editable (vacío si no hay).
+func _piezas(grupo: String) -> Array:
+	var res := []
+	if _mundo and _mundo.has_node(grupo):
+		for p in _mundo.get_node(grupo).get_children():
+			if p.has_method("datos"):
+				res.append(p.datos())
+	return res
+
+
+func _exit_tree() -> void:
+	if _mundo:
+		_mundo.free()
 
 
 ## Dónde apoyar algo de este ancho: en lo más bajo del suelo debajo de él,

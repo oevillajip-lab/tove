@@ -47,6 +47,22 @@ func rodear(x: float, mira: float) -> void:
 	animado.set_meta("mira_final", mira)
 
 
+## ¿Hay suelo seguido (sin pozos ni paredes) de acá hasta x? Si no, no lo puede agarrar.
+func llega_a(x: float) -> bool:
+	var y := global_position.y
+	var paso := 20.0 * signf(x - global_position.x)
+	if paso == 0.0:
+		return true
+	var px := global_position.x
+	while absf(x - px) > 20.0:
+		px += paso
+		var h := _suelo(px)
+		if is_nan(h) or absf(h - y) > SUBE + 5.0:
+			return false
+		y = h
+	return true
+
+
 ## Fuera de lo que se ve (con margen): recién ahí puede desaparecer.
 func fuera_de_pantalla(margen := 150.0) -> bool:
 	var vp := get_viewport()
@@ -84,6 +100,7 @@ const SALTA_ABAJO := 220.0
 const SALTO_MAX := 230.0    # el pozo más ancho que salta
 
 var bloqueado := false      # llegó a un borde que no puede pasar
+var puede_saltar := false   # (por ahora nadie salta pozos)
 var _salto := {}            # {desde, hasta, t, dur}
 
 
@@ -100,9 +117,12 @@ func _paso(dx: float) -> bool:
 	var y0 := global_position.y
 	var nx := global_position.x + dx
 	var y1 := _suelo(nx)
-	if not is_nan(y1) and y1 - y0 < BAJA and y0 - y1 < SUBE:
+	var punta := _suelo(nx + signf(dx) * 22.0)   # la punta del pie: se frena antes del borde, no encima del pozo
+	if not is_nan(y1) and y1 - y0 < BAJA and y0 - y1 < SUBE and not is_nan(punta) and punta - y0 < BAJA:
 		global_position = Vector2(nx, lerpf(y0, y1, 0.6))
 		return true
+	if not puede_saltar:   # los hombres no cruzan barrancos: se quedan en el borde mirando
+		return false
 	var dir := signf(dx)
 	for s in range(50, int(SALTO_MAX) + 1, 10):   # ¿dónde caería saltando?
 		var lx := global_position.x + dir * s
