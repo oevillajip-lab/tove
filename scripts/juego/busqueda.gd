@@ -46,18 +46,21 @@ func _process(delta: float) -> void:
 		_llegar(x)
 	if _quieto > VIENEN and not _corren:
 		_corren = true
+		Ambiente.tocar(juego, "hombres_lejos", -13.0)
 	for i in _gente.size():
 		var p := _gente[i]
 		if _corren:
 			p.ir(nino.global_position.x - 60.0 * i, 300.0, "correr")
 			if absf(p.global_position.x - x) < 100.0:
 				atrapo.emit(_gente.duplicate(), absf(nino.velocity.x) > 150.0)
+				juego.get_tree().create_timer(1.1).timeout.connect(func(): Ambiente.tocar(juego, "hombres_que_le_pasa", -12.0))
 				_corren = false
 				return
 		var y := terreno.altura_en(p.global_position.x, p.global_position.y - 150.0)
 		if not is_nan(y):
 			p.global_position.y = y
 	if _corren and not _gente.is_empty() and x - _gente[0].global_position.x > 1500.0:
+		Ambiente.tocar(juego, "hombres_se_pierde", -18.0)
 		_irse()   # se escapó
 
 
@@ -71,6 +74,7 @@ func _llegar(x: float) -> void:
 		p.ir(x - 1050.0 - i * 110.0, 90.0, "caminar")
 		p.alumbra_a = nino.global_position
 		_gente.append(p)
+	Ambiente.tocar(juego, "hombres_se_quedan", -18.0)   # a lo lejos: vienen buscando
 
 
 func _irse() -> void:

@@ -30,7 +30,6 @@ func armar(cfg: Dictionary) -> void:
 	_cuerda.joint_mode = Line2D.LINE_JOINT_ROUND
 	_cuerda.end_cap_mode = Line2D.LINE_CAP_ROUND
 	add_child(_cuerda)
-	# la parte de arriba se pierde fuera de la pantalla: se dibuja más larga
 	_dibujar()
 
 
@@ -50,8 +49,8 @@ func _process(delta: float) -> void:
 
 
 func _dibujar() -> void:
-	var puntos := PackedVector2Array([Vector2(0, -700)])
-	for i in 13:   # una curva apenas, como una cuerda de verdad
+	var puntos := PackedVector2Array()
+	for i in 13:   # toda entera, del amarre a la punta, con una curva apenas
 		var f := float(i) / 12.0
 		var p := Vector2(-sin(angulo), cos(angulo)) * largo * f
 		p.x += sin(f * PI) * 6.0 * sin(_t * 0.8)

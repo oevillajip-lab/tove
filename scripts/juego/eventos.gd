@@ -45,15 +45,15 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 					var t := EventoTala.new()
 					escena.lejana.add_child(t)
 					t.iniciar(e, escena.lejana)
-			"roca":
-				var r := RocaRodante.new()
-				juego.add_child(r)
-				r.iniciar(e, nino, escena.terreno)
 			"jaguar":
 				var j := EventoJaguar.new()
 				juego.add_child(j)
 				j.iniciar(e, nino, escena.terreno)
 				juego.registrar_jaguar(j)
+			"arbol_cae":
+				var a := ArbolQueCae.new()
+				juego.add_child(a)
+				a.iniciar(e, nino, escena.terreno.altura_en(float(e["x"])))
 			"luna":
 				var l := EventoLuna.new()
 				juego.add_child(l)

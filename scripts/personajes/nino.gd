@@ -12,9 +12,10 @@ signal piso_agua(pos: Vector2, fuerte: bool)    # cada paso dentro del agua
 const CORRER := 330.0
 const SIGILO := 110.0
 const EN_AGUA := 0.6             # el agua frena
-const ACELERACION := 1500.0      # suave, sin arranques bruscos
-const FRENADO := 1900.0
-const CONTROL_AIRE := 900.0
+const ACELERACION := 1100.0      # suave, sin arranques bruscos
+const FRENADO := 1400.0
+const CONTROL_AIRE := 700.0
+const FLOTE := 0.55              # arriba del salto la gravedad afloja: un instante suspendido
 const GRAVEDAD := 2160.0         # 20 % menos que la real: todo más liviano
 const SALTO := -465.0            # siempre el mismo: un tercio de su altura (~50 px)
 const MANOS := 150.0             # de los pies a las manos estiradas: lo que alcanza a agarrar
@@ -32,6 +33,7 @@ const CAPA_RAMAS := 2
 var mirando := 1.0
 var activo := true
 var guion := 0.0                 # dirección forzada (escenas sin control, como la entrada)
+var congelado := false           # se queda quieto mirando (el Jasy Jateré): no responde al control
 var trepando := false            # NinoTrepar o NinoRamas tienen el control
 var en_agua := false
 var en_rama := false             # parado sobre una rama (se mueve agachado)
@@ -46,7 +48,8 @@ var luz_desde := Vector2.ZERO    # de dónde viene esa luz
 var _coyote := 0.0
 var _buffer := 0.0
 var _saltando := false
-var _patina := 0.0             # corriendo sobre un tronco liso          # saltó él: si las manos llegan a un borde o rama, se agarra
+var _patina := 0.0
+var _paso_t := 0.0             # corriendo sobre un tronco liso          # saltó él: si las manos llegan a un borde o rama, se agarra
 var _anim: NinoAnim
 var _suelo: NinoSuelo
 var _trepar: NinoTrepar
@@ -87,11 +90,13 @@ func _ready() -> void:
 func eje() -> float:
 	if guion != 0.0:
 		return guion
+	if congelado:
+		return 0.0
 	return Input.get_axis("izquierda", "derecha") if activo else 0.0
 
 
 func sigilo() -> bool:
-	return activo and Input.is_action_pressed("sigilo")
+	return activo and not congelado and Input.is_action_pressed("sigilo")
 
 
 func _physics_process(delta: float) -> void:
@@ -104,9 +109,10 @@ func _physics_process(delta: float) -> void:
 	if absf(e) > 0.1:
 		mirando = signf(e)
 	if not is_on_floor():
-		velocity.y = minf(velocity.y + GRAVEDAD * delta, CAIDA_MAX)
+		var g := GRAVEDAD * (FLOTE if absf(velocity.y) < 110.0 else 1.0)
+		velocity.y = minf(velocity.y + g * delta, CAIDA_MAX)
 	_coyote = COYOTE if is_on_floor() else _coyote - delta
-	_buffer = BUFFER if activo and Input.is_action_just_pressed("saltar") else _buffer - delta
+	_buffer = BUFFER if activo and not congelado and Input.is_action_just_pressed("saltar") else _buffer - delta
 	if _buffer > 0.0 and golpe <= 0.0 and _coyote > 0.0:
 		velocity.y = SALTO
 		_buffer = 0.0
@@ -120,7 +126,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor() and _liana.agarrar():
 		_saltando = false
 		return
-	if activo and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
+	if activo and not congelado and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
 		_ramas.soltarse()
 	var tope := SIGILO if sigilo() or en_rama else CORRER
 	if en_agua:
@@ -145,6 +151,7 @@ func _physics_process(delta: float) -> void:
 		if c is Node and c.is_in_group("resbaloso"):
 			liso = c
 	_resbalar(liso, delta)
+	_pasos(delta)
 	_suelo.caidas()
 	_suelo.pasos_en_agua(delta)
 	if global_position.y > LIMITE_CAIDA and (activo or guion != 0.0):
@@ -162,6 +169,18 @@ func _resbalar(liso: Node, delta: float) -> void:
 		add_collision_exception_with(liso)   # se le van los pies: cae al abismo
 		lento = TRASTABILLA
 		velocity.y = -120.0
+
+
+## Pasos descalzos en la tierra (en el agua los pone NinoSuelo; en las ramas no suenan).
+func _pasos(delta: float) -> void:
+	if not is_on_floor() or en_agua or en_rama or absf(velocity.x) < 40.0:
+		_paso_t = 0.0
+		return
+	_paso_t += delta
+	var cada := 0.44 if sigilo() else 0.27
+	if _paso_t > cada:
+		_paso_t = 0.0
+		Ambiente.tocar(self, "paso_tierra", -26.0 if sigilo() else -15.0)
 
 
 ## Cuánto ruido hace: los animales lo oyen desde más lejos cuanto más ruido.
@@ -213,6 +232,7 @@ func reaparecer(pos: Vector2) -> void:
 	global_position = pos
 	velocity = Vector2.ZERO
 	trepando = false
+	congelado = false
 	golpe = 0.0
 	lento = 0.0
 	_suelo.en_aire = false

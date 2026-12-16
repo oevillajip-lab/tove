@@ -31,7 +31,7 @@ func caidas() -> void:
 		n.golpe = 0.7
 		n.lento = Nino.TRASTABILLA
 		n.aterrizo.emit(n.global_position, 1.0)
-	else:
+	elif caida > 24.0:   # un saltito de nada no levanta hojas ni suena
 		n.aterrizo.emit(n.global_position, 0.0)
 	if n.en_agua and caida > 60.0:
 		n.ruido_extra = 3.0

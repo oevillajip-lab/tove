@@ -32,7 +32,8 @@ func armar(cfg: Dictionary, base_y: float) -> void:
 	s.material = m
 	add_child(s)
 	_mat = m
-	_ramas(Carga.json(ruta + ".json").get("ramas", []), tex.get_size(), k, espejo)
+	if cfg.get("ramas", true):   # un árbol solo de fondo (el de la liana) no tiene ramas para pararse
+		_ramas(Carga.json(ruta + ".json").get("ramas", []), tex.get_size(), k, espejo)
 
 
 func _ramas(ramas: Array, tam: Vector2, k: float, espejo: bool) -> void:
@@ -64,6 +65,7 @@ func _punto(p: Array, tam: Vector2, k: float, espejo: bool) -> Vector2:
 ## Alguien se colgó o cayó en una rama: la copa se sacude, se calma sola y caen unas hojas.
 func sacudir(punto: Vector2, fuerza := 1.0) -> void:
 	_sacudida = maxf(_sacudida, fuerza)
+	Ambiente.tocar(self, "rama_cruje", -12.0)
 	var ef := get_tree().get_first_node_in_group("efectos")
 	if ef:
 		ef.hojitas(punto + Vector2(0, -30), int(3 + fuerza * 3), 0.5, 0.0)

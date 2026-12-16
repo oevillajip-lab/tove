@@ -8,7 +8,7 @@ extends Node
 ## alineada a la esquina del borde. Bajar es la misma secuencia al revés.
 
 const MIN_BORDE := 55.0        # más bajo que esto no se trepa: se pasa saltando
-const PEGADO := 4.0           # px que el dibujo se mete contra la pared al colgarse
+const PEGADO := 10.0          # px que el dibujo se mete en la pared al colgarse: se ve agarrado
 const VENTANA := 28.0          # el borde, entre las manos estiradas (más este margen) y la rodilla
 const BAJAR_MIN := 150.0       # escalones más bajos se bajan caminando
 const BAJAR_MAX := 420.0       # más profundo que esto es un pozo: se cae
@@ -92,7 +92,7 @@ func _empezar(esquina: Vector2, mirar: float, cuadros: Array, al_terminar: Calla
 	_al_terminar = al_terminar
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
-	nino.global_position = esquina + Vector2(mirar * PEGADO, 2.0)   # las manos sobre el borde, el cuerpo contra la pared
+	nino.global_position = esquina + Vector2(mirar * PEGADO, 7.0)   # las manos agarran el borde, el cuerpo contra la pared
 	nino.animado.mirando = mirar
 	nino.animado.position.y = 0.0
 	_colision(false)

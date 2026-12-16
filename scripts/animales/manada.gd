@@ -62,9 +62,11 @@ func _physics_process(delta: float) -> void:
 	if not nino.activo:
 		return
 	_irse()
+	_grunir(delta)
 	if _alarma < 0.0:
 		if _lo_notan():
 			_alarma = _t
+			Ambiente.tocar(self, "pecari_alarma", -8.0)
 		return
 	var arriba := _niño_arriba()
 	_arriba = _arriba + delta if arriba else 0.0
@@ -115,6 +117,20 @@ func _irse() -> void:
 				p.queue_free()
 	if miembros.is_empty() and not ida:
 		ida = true
+
+
+var _grunido := 3.0
+
+
+## Cada tanto alguno gruñe; más fuerte cuanto más cerca está el niño.
+func _grunir(delta: float) -> void:
+	_grunido -= delta
+	if _grunido > 0.0 or miembros.is_empty():
+		return
+	_grunido = randf_range(2.5, 7.0) if _alarma < 0.0 else randf_range(0.6, 1.4)
+	var d := _lejos()
+	if d < 1600.0:
+		Ambiente.tocar(self, "pecari_grunido", lerpf(-12.0, -30.0, d / 1600.0), randf_range(0.9, 1.1))
 
 
 func _centro() -> float:

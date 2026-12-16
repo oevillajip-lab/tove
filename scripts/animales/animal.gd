@@ -21,6 +21,7 @@ var _alto := 80.0
 var _sx := 0.0       # capa frente: posición horizontal relativa a la cámara
 var _t := 0.0
 var _visto := false
+var _huye := false
 
 
 ## Con capa "lejos" el animal tiene que estar ya dentro de la capa de la base lejana.
@@ -66,6 +67,13 @@ func _centro_pantalla() -> float:
 func _physics_process(delta: float) -> void:
 	_t += delta
 	var vel := float(datos.get("velocidad_caminar", 80))
+	if capa == "lejos":   # ¿viene el jaguar? se da vuelta y huye
+		for c in get_tree().get_nodes_in_group("caza"):
+			var jx: float = c.cazador_x()
+			if absf(jx - position.x) < 650.0:
+				direccion = signf(position.x - jx)
+				vel *= 3.5
+				_huye = true
 	match estado:
 		Estado.PERSIGUE:
 			direccion = signf(nino.global_position.x - global_position.x)
@@ -87,7 +95,7 @@ func _physics_process(delta: float) -> void:
 	_mover(vel * delta)
 	animado.mirando = direccion
 	var corre := estado == Estado.PERSIGUE and animado.tiene("correr")
-	animado.poner("correr" if corre else "caminar")
+	animado.poner("correr" if corre else "caminar", -1, 2.4 if _huye else 1.0)
 	_quitar_si_se_fue()
 
 

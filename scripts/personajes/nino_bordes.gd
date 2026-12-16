@@ -11,6 +11,7 @@ const PIE := 16.0           # el pie de adelante, desde el centro
 
 var n: Nino
 var _espera := 0.0
+var _subio := 0.0            # acaba de subir un escaloncito (una vez, sin temblar)
 
 
 func _init(nino: Nino) -> void:
@@ -19,6 +20,7 @@ func _init(nino: Nino) -> void:
 
 func revisar(eje: float, iba_rapido: bool, delta: float) -> void:
 	_espera = maxf(0.0, _espera - delta)
+	_subio = maxf(0.0, _subio - delta)
 	if not n.is_on_floor():
 		return
 	var p := n.global_position
@@ -27,8 +29,11 @@ func revisar(eje: float, iba_rapido: bool, delta: float) -> void:
 		var lado := -n.mirando if _pisa(p.x - n.mirando * LADO, p.y) else (n.mirando if _pisa(p.x + n.mirando * LADO * 2.0, p.y) else 0.0)
 		n.global_position.x += lado * PASITO * delta
 	# trabado en la esquina de un borde un poco más alto (cayó justo): sube el escaloncito
-	if absf(eje) > 0.1 and absf(n.velocity.x) < 20.0 and not _pisa(p.x, p.y) and _pisa(p.x + signf(eje) * LADO * 2.0, p.y - 4.0):
-		n.global_position += Vector2(signf(eje) * 6.0, -10.0)
+	if _subio <= 0.0 and absf(eje) > 0.1 and absf(n.velocity.x) < 20.0 and not _pisa(p.x, p.y):
+		var escalon := _rayo(Vector2(p.x + signf(eje) * LADO * 2.0, p.y - 16.0), Vector2(p.x + signf(eje) * LADO * 2.0, p.y + 2.0))
+		if not escalon.is_empty() and p.y - escalon.position.y > 2.0:
+			n.global_position = Vector2(p.x + signf(eje) * 10.0, escalon.position.y - 1.0)
+			_subio = 0.4
 	if iba_rapido and n.is_on_wall() and _espera <= 0.0:
 		var dir := n.mirando
 		var rodilla := _rayo(p + Vector2(0, -22), p + Vector2(dir * 40, -22))

@@ -7,16 +7,20 @@
 			0.0
 		],
 		[
-			21000,
+			21500,
 			0.04
 		],
 		[
-			22600,
-			0.3
+			23000,
+			0.4
+		],
+		[
+			24300,
+			0.75
 		],
 		[
 			25000,
-			0.5
+			0.78
 		]
 	],
 	"inicio": [
@@ -226,10 +230,12 @@
 			"alto": 120
 		},
 		{
-			"pieza": "res://vegetacion/suelo/tronco_caido.png",
+			"pieza": "res://vegetacion/suelo/tronco_gigante.png",
 			"x": 5300,
-			"alto": 66,
-			"hundir": 0.1
+			"alto": 230,
+			"hundir": 0.1,
+			"y": 1095,
+			"ancho": 980
 		},
 		{
 			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
@@ -307,11 +313,6 @@
 			"alto": 60
 		},
 		{
-			"pieza": "res://vegetacion/plantas/bromelia.png",
-			"x": 18798,
-			"alto": 45
-		},
-		{
 			"pieza": "res://vegetacion/plantas/helecho_1.png",
 			"x": 19252,
 			"alto": 95
@@ -387,12 +388,222 @@
 			"alto": 60
 		},
 		{
-			"pieza": "res://vegetacion/suelo/tronco_caido.png",
+			"pieza": "res://vegetacion/suelo/tronco_gigante.png",
 			"x": 17200,
-			"alto": 380,
+			"alto": 230,
 			"hundir": 0.0,
-			"y": 1105,
+			"y": 1095,
 			"ancho": 980
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_1.png",
+			"x": 8202,
+			"alto": 172,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 8230,
+			"alto": 112,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_grandes.png",
+			"x": 8501,
+			"alto": 158,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 8470,
+			"alto": 84,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_2.png",
+			"x": 8267,
+			"alto": 57,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 8349,
+			"alto": 59,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 8431,
+			"alto": 58,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_1.png",
+			"x": 13256,
+			"alto": 172,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 13284,
+			"alto": 112,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_grandes.png",
+			"x": 13487,
+			"alto": 158,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 13456,
+			"alto": 84,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_2.png",
+			"x": 13321,
+			"alto": 57,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 13369,
+			"alto": 59,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 13417,
+			"alto": 58,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_redondo.png",
+			"x": 7216,
+			"alto": 150,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 7238,
+			"alto": 120,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_2.png",
+			"x": 7284,
+			"alto": 60,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 7354,
+			"alto": 63,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_redondo.png",
+			"x": 15356,
+			"alto": 150,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 15378,
+			"alto": 120,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_2.png",
+			"x": 15424,
+			"alto": 60,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 15494,
+			"alto": 63,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_redondo.png",
+			"x": 22856,
+			"alto": 150,
+			"hundir": 0.15,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_penacho.png",
+			"x": 22878,
+			"alto": 120,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_2.png",
+			"x": 22924,
+			"alto": 60,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 22994,
+			"alto": 63,
+			"hundir": 0.35,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 12235,
+			"alto": 77,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 12425,
+			"alto": 98,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 19785,
+			"alto": 77,
+			"hundir": 0.2,
+			"base_obstaculo": true
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 19975,
+			"alto": 98,
+			"hundir": 0.2,
+			"base_obstaculo": true
 		}
 	],
 	"frente": {
@@ -668,7 +879,7 @@
 		],
 		[
 			15600,
-			640
+			716
 		],
 		[
 			16650,
@@ -683,8 +894,12 @@
 			900
 		],
 		[
-			22700,
-			890
+			21800,
+			900
+		],
+		[
+			23100,
+			596
 		]
 	],
 	"objetos": [],
@@ -772,16 +987,11 @@
 			"alto": 330
 		},
 		{
-			"tipo": "roca",
-			"disparo_x": 14750,
-			"desde_x": 14520,
-			"pared_x": 15384,
-			"radio": 62
-		},
-		{
 			"tipo": "jaguar",
 			"disparo_x": 19350,
-			"jasy_x": 21350
+			"jasy_x": 21350,
+			"arbol_x": 22050,
+			"pared_x": 22880
 		},
 		{
 			"tipo": "animal",
@@ -789,6 +999,23 @@
 			"disparo_x": 16000,
 			"capa": "lejos",
 			"direccion": -1
+		},
+		{
+			"tipo": "luna",
+			"disparo_x": 23300,
+			"encuentro_x": 24100,
+			"animal": "urutau",
+			"arbol": "res://vegetacion/frente/arbol_seco.png",
+			"bajo_luna": 60
+		},
+		{
+			"tipo": "arbol_cae",
+			"x": 22050,
+			"pieza": "gigante",
+			"alto": 1300,
+			"pared_x": 22884,
+			"pared_y": 600,
+			"disparo_x": 21000
 		}
 	],
 	"aguas": [
@@ -821,22 +1048,31 @@
 		},
 		{
 			"pieza": "trepar_1",
-			"x": 18150,
+			"x": 18120,
 			"alto": 476,
 			"espejo": true
 		},
 		{
 			"pieza": "trepar_3",
-			"x": 18660,
+			"x": 18330,
+			"alto": 1250,
+			"espejo": false,
+			"y": 1500,
+			"hundir": 0,
+			"ramas": false
+		},
+		{
+			"pieza": "trepar_3",
+			"x": 19050,
 			"alto": 520,
 			"espejo": true
 		}
 	],
 	"lianas": [
 		{
-			"x": 18400,
-			"y": 420,
-			"largo": 390
+			"x": 18420,
+			"y": 230,
+			"largo": 600
 		}
 	]
 }

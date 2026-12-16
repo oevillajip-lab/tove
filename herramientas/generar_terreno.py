@@ -32,24 +32,23 @@ PERFIL = [
     None,                                                                   # pozo 4 (90 px)
     (12790, 902), (13100, 880), (13600, 850),                               # 8. roca
     (13900, 800), (14300, 700), (14600, 690),                               # 9. loma: desde arriba rueda la roca
-    (14700, 700), (15000, 860), (15200, 905), (15380, 905),                 # 10. bajada; árbol para escapar
-    (15384, 640), (15900, 640), (16100, 700), (16300, 760),                 # 11. pared alta (265): se sube desde la roca
+    (14700, 700), (15000, 860), (15200, 905), (15380, 905),                 # 10. bajada con un árbol
+    (15384, 720), (15900, 716), (16100, 735), (16300, 760),                 # 11. pared (185): se trepa saltando
     None,                                                                   # pozo 5 (90 px)
     (16390, 770), (16600, 880), (16780, 885),
     None,                                                                   # 12. abismo con el tronco gigante (840 px)
     (17620, 885), (18000, 890), (18260, 895),
-    None,                                                                   # 13. abismo con la liana (280 px)
-    (18540, 895), (19000, 900), (19600, 900), (20500, 903),                 # 14. camino recto: el jaguar
+    None,                                                                   # 13. abismo con la liana (660 px): solo se cruza colgado
+    (18920, 895), (19000, 900), (19600, 900), (20500, 903),                 # 14. camino recto: el jaguar
     None,                                                                   # pozo 6 (80 px)
-    (20580, 903), (21400, 900), (22300, 900),                               # 15. el Jasy Jateré
-    (22900, 890), (23500, 880), (24300, 900), (24950, 900),                 # 16. roca y atardecer
+    (20580, 903), (21400, 900), (22000, 900), (22880, 902),                 # 15. el Jasy Jateré; el árbol gigante que cae
+    (22884, 600), (23300, 596), (23900, 605), (24500, 598), (24950, 600),   # 16. arriba de la pared (300): el árbol caído es la rampa; anochece
 ]
 OBSTACULOS = [  # polígonos extra con colisión
     [(4150, 908), (4160, 878), (4200, 870), (4250, 872), (4268, 908)],     # tronco chico en el borde (se salta; chocarlo corriendo hace trastabillar)
     [(12330, 902), (12338, 872), (12370, 866), (12410, 869), (12422, 902)],  # tronco para saltar
     [(13276, 862), (13280, 800), (13284, 742), (13292, 732), (13320, 727), (13360, 733), (13400, 724), (13440, 731), (13452, 740), (13457, 790), (13462, 854)],   # roca (125 px)
     [(19880, 902), (19888, 874), (19930, 868), (19975, 872), (19986, 902)],  # tronco en el camino del jaguar
-    [(22396, 902), (22400, 840), (22404, 782), (22412, 772), (22450, 768), (22500, 774), (22540, 766), (22556, 776), (22561, 840), (22566, 902)],   # roca antes del atardecer
     [(8222, 604), (8226, 560), (8230, 500), (8233, 462), (8240, 451), (8256, 445), (8290, 451), (8318, 441), (8350, 447), (8385, 438), (8418, 446), (8446, 443), (8461, 452), (8467, 470), (8471, 530), (8476, 604)],   # la roca: pared de los dos lados (130 px: se trepa de ida y de vuelta)
 ]
 
@@ -69,13 +68,19 @@ def poly(puntos):
     return " ".join(f"{x},{y}" for x, y in puntos)
 
 
+def enterrar(o, hondo=60):
+    """Los puntos de abajo de un obstáculo bajan 60 px: queda metido en la tierra, nunca flota."""
+    piso = max(y for _, y in o)
+    return [(x, y + hondo if y >= piso - 12 else y) for x, y in o]
+
+
 cuerpo = []
 for t in tramos():
     cuerpo.append(f'<polygon data-colision="1" fill="#000" points="{poly(t + [(t[-1][0], FONDO), (t[0][0], FONDO)])}"/>')
 for o in OBSTACULOS:
-    cuerpo.append(f'<polygon data-colision="1" data-pasto="0" fill="#000" points="{poly(o)}"/>')
+    cuerpo.append(f'<polygon data-colision="1" data-pasto="0" fill="#000" points="{poly(enterrar(o))}"/>')
 # tronco gigante sobre el abismo: solo la colisión (el dibujo es la pieza tronco_caido); resbala si corrés
-cuerpo.append(f'<polygon data-colision="1" data-pasto="0" data-dibujo="0" data-resbala="1" fill="#000" points="{poly([(16740, 886), (16800, 878), (17200, 872), (17600, 878), (17660, 886), (17660, 920), (16740, 920)])}"/>')
+cuerpo.append(f'<polygon data-colision="1" data-pasto="0" data-dibujo="0" data-resbala="1" fill="#000" points="{poly([(16740, 886), (16800, 878), (17200, 872), (17600, 878), (17660, 886), (17660, 905), (16740, 905)])}"/>')
 cuerpo.append(f'<polygon data-colision="1" data-pasto="0" fill="#000" points="{poly([(24950, 0), (25100, 0), (25100, FONDO), (24950, FONDO)])}"/>')
 
 ruta = os.path.join(RAIZ, "escenas/mundo_01/terreno.svg")

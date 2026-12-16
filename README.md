@@ -78,7 +78,9 @@ Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de 
 - La linterna apunta al niño (parado) o derecho (agachado); si lo alcanza, le ilumina el borde.
 - Los pecaríes galopan con saltitos, saltan los pozos y, al alcanzarte, muerden una vez y se quedan quietos.
 - El urutau canta una sola vez en todo el juego (ahora queda para el mundo 2, de noche).
-- Mundo 1 de 25.000 px, de siesta cálida hasta el Jasy Jateré: roca que rueda (escapar a un árbol y usarla de escalón), tronco gigante que resbala si corrés, liana para cruzar un abismo, venado cazado por el jaguar y una palmera talada a lo lejos, y al final el jaguar que te persigue hasta que aparece el Jasy Jateré.
+- Mundo 1 de 25.000 px, de siesta cálida hasta el Jasy Jateré (después la noche no vuelve): tronco gigante que resbala si corrés, liana para cruzar un abismo, venado cazado por el jaguar a lo lejos (los otros animales huyen al verlo), una palmera talada, y el final: silbido lejano, el jaguar te persigue (si te alcanza salta desde lejos), en el centro vuelve el silbido y el niño se queda quieto mirando al Jasy Jateré; el jaguar huye, el Jasy se acerca, mira y se va. Después un árbol gigante cae a centímetros de la pared y su tronco es la rampa para subir. Oscurece y canta el urutau con la luna.
+- Sonido: solo ambiente, siesta y noche distintas y mezcladas; voces de los hombres en estéreo, bajitas. Las linternas se prenden solo de noche.
+- Pruebas: `--solo=tipo` corre un solo evento (por ejemplo `--solo=arbol_cae`).
 - Pecaríes: se van a comer a otro lugar y te tapan el regreso; si te quedás cerca 30 s se van del juego; nunca caen a un pozo.
 - Si en 2 minutos no avanzás, vuelven los hombres (a 1:30 se ve su linterna); si te atrapan, el juego empieza de nuevo.
 - Los pies de cada cuadro se apoyan exacto en el suelo o la rama (Animado.pies_en).

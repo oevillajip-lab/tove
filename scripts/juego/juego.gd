@@ -15,6 +15,7 @@ var gestos: Gestos
 var apertura: Apertura
 var manadas: Array[Manada] = []
 var jaguar: EventoJaguar
+var ambiente: Ambiente
 var busqueda: Busqueda
 var post: ShaderMaterial
 var objetos: Array[Objeto] = []
@@ -41,18 +42,24 @@ func _ready() -> void:
 	add_child(nino)
 	nino.murio.connect(_al_morir)
 	add_child(Viento.new())
+	ambiente = Ambiente.new()
+	add_child(ambiente)
+	ambiente.iniciar(escena)
 	efectos = Efectos.new()
 	efectos.add_to_group("efectos")
 	add_child(efectos)
-	nino.arranco.connect(func(p): if not nino.en_agua: efectos.hojitas(p, 4, 0.7, -nino.mirando * 90.0))
-	nino.aterrizo.connect(func(p, f): if not nino.en_agua: efectos.hojitas(p, 3 if f < 0.5 else 9, 0.6 + f * 0.6))
+	nino.arranco.connect(func(p): if not nino.en_agua and not nino.en_rama: efectos.hojitas(p, 4, 0.7, -nino.mirando * 90.0))
+	nino.aterrizo.connect(_aterrizo)
 	nino.piso_agua.connect(_piso_agua)
 	camara = Camara.new()
 	add_child(camara)
 	camara.seguir(nino, escena.largo)
 	eventos = Eventos.new()
 	add_child(eventos)
-	eventos.iniciar(escena.datos.get("eventos", []), self, _capa(1))
+	var lista: Array = escena.datos.get("eventos", [])
+	if _prueba.has("solo"):   # pruebas: un solo tipo de evento
+		lista = lista.filter(func(e): return e.get("tipo", "") == _prueba["solo"])
+	eventos.iniciar(lista, self, _capa(1))
 	var r := ColorRect.new()
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -113,7 +120,7 @@ func _process(_delta: float) -> void:
 	nino.en_agua = agua != null and nino.global_position.y > agua.superficie - 6.0
 	gestos.con_objeto = nino.objeto_en_mano != null
 	escena.actualizar(x, camara.get_screen_center_position().x)
-	if not _prueba.has("sin_eventos"):
+	if not _prueba.has("sin_eventos") or _prueba.has("solo"):
 		eventos.revisar(x, nino, escena)
 	post.set_shader_parameter("oscuridad", _oscuridad)
 	post.set_shader_parameter("lavado", _lavado)
@@ -129,10 +136,25 @@ func _process(_delta: float) -> void:
 		Prueba.paso(self, _prueba)
 
 
+## Hojitas y golpe al caer: solo en la tierra (en una rama cruje la rama).
+func _aterrizo(p: Vector2, f: float) -> void:
+	if nino.en_rama:
+		Ambiente.tocar(self, "rama_cruje", -20.0)
+		return
+	if nino.en_agua:
+		return
+	efectos.hojitas(p, 3 if f < 0.5 else 9, 0.6 + f * 0.6)
+	Ambiente.tocar(self, "aterrizar", -16.0 + f * 6.0)
+
+
 func _piso_agua(p: Vector2, fuerte: bool) -> void:
 	var a := escena.agua_en(p.x)
 	if a == null:
 		return
+	if nino.ruido_extra > 2.0:
+		Ambiente.tocar(self, "chapuzon", -8.0)
+	else:
+		Ambiente.tocar(self, "paso_agua", -14.0 if fuerte else -24.0)
 	efectos.salpicar(Vector2(p.x, a.superficie), "grande" if nino.ruido_extra > 2.0 else "chica", 1.0 if fuerte else 0.5)
 	a.onda(p.x, 1.4 if nino.ruido_extra > 2.0 else (0.8 if fuerte else 0.5))
 
@@ -166,7 +188,8 @@ func registrar_apertura(a: Apertura) -> void:
 	if _prueba.has("x"):
 		a.saltear()
 		var px := float(_prueba["x"])
-		nino.reaparecer(Vector2(px, escena.terreno.altura_en(px, float(_prueba.get("y", -500))) - 30.0))
+		var py := escena.terreno.altura_en(px, float(_prueba.get("y", -500)))
+		nino.reaparecer(Vector2(px, (900.0 if is_nan(py) else py) - 30.0))
 	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false))
 
 
@@ -195,6 +218,7 @@ func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool, al_fina
 ## Los hombres lo encontraron por quedarse quieto: todo vuelve a empezar desde el principio.
 func _empezar_de_nuevo() -> void:
 	_volviendo = true
+	Ambiente.tocar(self, "captura", -4.0)
 	var t := create_tween()
 	t.tween_property(self, "_lavado", 1.0, 1.2)
 	t.tween_interval(0.5)
@@ -204,6 +228,7 @@ func _empezar_de_nuevo() -> void:
 ## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.
 func _devolver() -> void:
 	_volviendo = true
+	Ambiente.tocar(self, "captura", -6.0)
 	var t := create_tween()
 	t.tween_property(self, "_lavado", 1.0, 1.0)
 	t.tween_interval(0.4)

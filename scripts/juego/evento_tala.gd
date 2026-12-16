@@ -23,8 +23,17 @@ func iniciar(cfg: Dictionary, l: BaseLejana) -> void:
 	position = Vector2(x, lejana.altura_en(x) + 30.0)
 
 
+var _sono := 0
+
+
 func _process(delta: float) -> void:
 	_t += delta
+	if _sono == 0:
+		_sono = 1
+		Ambiente.tocar(self, "motosierra_lejos", -6.0)
+	elif _sono == 1 and _t > 2.6:
+		_sono = 2
+		Ambiente.tocar(self, "arbol_cae", -18.0, 0.9)   # lejos: más bajo y grave
 	(_arbol.material as ShaderMaterial).set_shader_parameter("color", lejana.color)
 	if _t < 2.6:   # la motosierra: tiembla apenas
 		_arbol.rotation = sin(_t * 40.0) * 0.004 * _t

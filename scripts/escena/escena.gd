@@ -22,6 +22,7 @@ var _z := -40
 
 
 func cargar(ruta_json: String) -> void:
+	add_to_group("escena")
 	datos = Carga.json(ruta_json)
 	largo = float(datos.get("largo", 8000))
 	for capa in datos.get("capas", []):
@@ -145,7 +146,7 @@ func _capa(c: Dictionary) -> void:
 
 ## Se llama cada cuadro con la posición del niño y de la cámara.
 func actualizar(x_nino: float, camara_x: float) -> void:
-	hora = _hora_en(x_nino)
+	hora = maxf(hora, _hora_en(x_nino))   # una vez que oscureció, no vuelve la siesta
 	var col := Paleta.en(hora)
 	for m in _fondos:
 		m.set_shader_parameter("cielo_arriba", col["cielo_arriba"])

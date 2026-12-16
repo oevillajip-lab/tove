@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 			animado.poner("grunir" if int(_t * 1.5 + tam * 7.0) % 3 == 0 else "alerta")
 		Estado.RODEA:
 			if absf(global_position.x - _rodeo) > 8.0 and _mordida < 0.0:
-				_ir(_rodeo, 220.0, "caminar")
+				_ir(_rodeo, 160.0, "caminar")
 				_al_suelo()
 				return
 			_vel = 0.0
@@ -105,7 +105,7 @@ func perseguir(x: float, delta: float) -> void:
 	animado.mirando = mirando
 	animado.poner("correr", -1, ritmo)
 	if not _en_aire and not en_agua:   # galope: cada tranco un saltito
-		animado.position.y = -absf(sin(_t * 7.5 * ritmo)) * 7.0 * tam
+		animado.position.y = -absf(sin(_t * 5.5 * ritmo)) * 3.0 * tam
 
 
 func _pozo_adelante() -> bool:

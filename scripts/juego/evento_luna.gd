@@ -55,5 +55,6 @@ func _process(_delta: float) -> void:
 		_hecho = true
 		ya_paso = true
 		animado.poner(String(cfg.get("accion", "cantar")), -1, 0.75)
+		Ambiente.tocar(self, "urutau_canto", -6.0)
 	if c - _encuentro > 3000.0:
 		queue_free()

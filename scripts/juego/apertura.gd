@@ -48,6 +48,7 @@ func iniciar(datos: Dictionary, n: Nino, m: Node2D, t: Terreno) -> void:
 
 
 func comenzar() -> void:
+	_dijo.clear()
 	for p in personas:
 		p.queue_free()
 	personas.clear()
@@ -92,11 +93,26 @@ func _aparecen() -> void:
 		i += 1
 
 
+var _dijo := {}
+
+
+## Cada frase se dice una sola vez por persecución; bajito (con auriculares se oyen bien).
+func _decir(frase: String, db := -12.0) -> void:
+	if _dijo.has(frase):
+		return
+	_dijo[frase] = true
+	Ambiente.tocar(mundo, frase, db)
+
+
 func _buscar(delta: float) -> void:
 	var x := nino.global_position.x
 	var cerca := INF
 	if x > retirada() or (not personas.is_empty() and x - personas[0].global_position.x > 1500.0):
 		_buscando += delta
+		if _buscando > 0.3:
+			_decir("hombres_se_quedan", -14.0)
+		if _buscando > 3.2:
+			_decir("hombres_se_pierde", -15.0)   # "¿cómo se va a perder de nosotros aquí?"
 		if _buscando > 4.0:   # lo perdieron: se van
 			for p in personas:
 				p.queue_free()
@@ -117,14 +133,18 @@ func _buscar(delta: float) -> void:
 			p.ir(p.global_position.x + 60.0, 70.0, "caminar")
 		elif e < 1.3 and p.nombre == "hombre_machete":
 			p.pose("llamar")
+			_decir("hombres_lejos", -14.0)
 		else:
 			p.ir(x - 40.0, VELOCIDAD, "correr")
 		cerca = minf(cerca, absf(x - p.global_position.x))
+	if cerca < 450.0:
+		_decir("hombres_encuentran", -12.0)
 	var corre := absf(nino.velocity.x) > 200.0
 	if (corre and cerca < CERCA_CORRIENDO) or (not corre and cerca < CERCA_QUIETO):
 		_fase = "atrapado"
 		_poses(corre)
 		atrapo.emit(personas.duplicate(), corre)
+		mundo.get_tree().create_timer(1.1).timeout.connect(func(): Ambiente.tocar(mundo, "hombres_que_le_pasa", -12.0))
 
 
 ## Cómo quedan al rodearlo: si cayó, se agachan; si está de pie, se inclinan.

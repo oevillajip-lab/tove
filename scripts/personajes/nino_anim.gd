@@ -25,7 +25,7 @@ func _apoyar() -> void:
 	var a := nino.animado
 	if not a.tiene(a.animation):
 		return
-	var hundir := (3.0 if nino.en_rama else Nino.HUNDIR) if nino.is_on_floor() else 0.0
+	var hundir := (7.0 if nino.en_rama else Nino.HUNDIR) if nino.is_on_floor() else 0.0   # los pies se apoyan dentro de la rama
 	a.position.y = hundir - a.pies_en(a.animation, a.frame)
 
 

@@ -43,6 +43,7 @@ func agarrar() -> bool:
 func _tomar(lia: Liana, c: Vector2) -> void:
 	liana = lia
 	lia.ocupada = true
+	Ambiente.tocar(nino, "liana", -12.0)
 	_dist = clampf(c.distance_to(lia.global_position), 80.0, lia.largo)
 	# la velocidad que traía se convierte en balanceo
 	var tangente := Vector2(-cos(lia.angulo), -sin(lia.angulo))

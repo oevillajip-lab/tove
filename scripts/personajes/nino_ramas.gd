@@ -6,7 +6,7 @@ extends Node
 ## al punto de la rama donde se agarra (agarrarse, colgado, subir_rama).
 
 const CABEZA := 95.0          # la rama tiene que estar entre la cabeza y las manos estiradas
-const SECUENCIA := [["agarrarse", 0.2], ["colgado", 0.5], ["subir_rama", 1.17]]
+const SECUENCIA := [["agarrarse", 0.3], ["colgado", 0.7], ["subir_rama", 1.55]]   # sin apuro
 
 var nino: Nino
 var _paso := -1
@@ -56,7 +56,7 @@ func _empezar() -> void:
 	_t = 0.0
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
-	nino.global_position = _punto
+	nino.global_position = _punto + Vector2(0, 7.0)   # las manos rodean la rama, no quedan encima
 	nino.animado.position.y = 0.0
 	_vaiven = 0.0
 	nino.animado.mirando = nino.mirando

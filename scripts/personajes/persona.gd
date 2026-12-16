@@ -76,7 +76,9 @@ func _alumbrar(delta: float) -> void:
 	if _luz == null:
 		return
 	var cfg: Dictionary = animado.datos.get(animado.animation, {})
-	var prendida := alumbra_a != Vector2.INF and _llego >= 0.0 and _t - _llego > 0.3 and cfg.has("punta")
+	var escena: Node = get_tree().get_first_node_in_group("escena")
+	var de_noche: bool = escena != null and float(escena.get("hora")) > 0.3   # a la siesta no se prende
+	var prendida := de_noche and alumbra_a != Vector2.INF and _llego >= 0.0 and _t - _llego > 0.3 and cfg.has("punta")
 	if not prendida:
 		_luz.apagar()
 		return
