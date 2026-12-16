@@ -27,3 +27,20 @@ func _destino() -> Vector2:
 func _process(delta: float) -> void:
 	if objetivo:
 		global_position = global_position.lerp(_destino(), minf(1.0, delta * 3.0))
+	if _temblor > 0.0:   # un temblor corto y chico (un golpe fuerte cerca)
+		_temblor = maxf(0.0, _temblor - delta)
+		var f := _temblor / _dur * _fuerza
+		offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * f
+	elif offset != Vector2.ZERO:
+		offset = Vector2.ZERO
+
+
+var _temblor := 0.0
+var _dur := 1.0
+var _fuerza := 0.0
+
+
+func temblar(fuerza := 10.0, segundos := 0.5) -> void:
+	_fuerza = fuerza
+	_dur = segundos
+	_temblor = segundos

@@ -8,7 +8,7 @@ extends Node2D
 ## cfg: {x, pieza, alto, pared_x, pared_y}
 
 const SHADER := preload("res://shaders/silueta.gdshader")
-const MEDIO_ANCHO := 60.0      # medio grosor del tronco (la corteza de arriba es la rampa)
+const MEDIO_ANCHO := 100.0     # medio grosor del tronco (la corteza de arriba es la rampa)
 
 var nino: Nino
 var _base := Vector2.ZERO
@@ -39,7 +39,7 @@ func iniciar(cfg: Dictionary, n: Nino, suelo_y: float) -> void:
 	_sprite.texture = tex
 	_sprite.centered = false
 	_sprite.scale = Vector2.ONE * _alto / tex.get_height()
-	_sprite.offset = Vector2(-tex.get_width() / 2.0 + 20.0, -tex.get_height())   # el eje del tronco en el origen
+	_sprite.offset = Vector2(-tex.get_width() / 2.0 - 16.0, -tex.get_height() + 20.0)   # el eje del tronco en el origen
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
 	mat.set_shader_parameter("viento", 3.0 / _sprite.scale.x)
@@ -76,7 +76,7 @@ func _physics_process(delta: float) -> void:
 				_estado = "caido"
 				Ambiente.apagar(_sonido, 0.5)   # ya cayó: el crujido no sigue
 				Ambiente.tocar(self, "aterrizar", 2.0, 0.45)   # el golpe contra el borde
-				_hojas(18)
+				_golpe()
 				_rampa()
 				_sacudir()
 	if _estado in ["cruje", "cae"] and nx < _base.x - 150.0:   # el niño volvió (reapareció)
@@ -119,6 +119,21 @@ func _sacudir() -> void:   # el golpe lo hace rebotar apenas
 	var tw := create_tween()
 	tw.tween_property(_sprite, "position:y", -6.0, 0.08)
 	tw.tween_property(_sprite, "position:y", 0.0, 0.25)
+
+
+## El golpe contra el suelo: tiembla la pantalla y saltan muchas hojas a lo largo
+## del tronco y de la copa, que caen despacio.
+func _golpe() -> void:
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method("temblar"):
+		cam.temblar(9.0, 0.6)
+	var ef := get_tree().get_first_node_in_group("efectos")
+	if ef == null:
+		return
+	for i in 14:
+		var p := position + _dir() * _alto * randf_range(0.15, 0.95)
+		ef.hojitas(p, 4, randf_range(0.8, 1.5), randf_range(-60.0, 60.0))
+	ef.hojitas(Vector2(_base.x + 300.0, _base.y), 12, 1.3, 80.0)   # las del suelo, levantadas por el golpe
 
 
 func _hojas(n: int) -> void:

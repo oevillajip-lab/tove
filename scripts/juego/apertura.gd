@@ -9,7 +9,7 @@ extends Node
 
 signal atrapo(captores: Array, cae: bool)
 
-const VELOCIDAD := 300.0      # un poco menos que el niño corriendo: se puede escapar
+const VELOCIDAD := 270.0      # menos que el niño corriendo: corriendo bien, se los deja atrás
 const CERCA_CORRIENDO := 120.0
 const CERCA_QUIETO := 170.0
 
@@ -22,6 +22,7 @@ var _t := 0.0
 var _fase := "entra"
 var _parado := 0.0
 var _buscando := 0.0         # cuánto llevan buscando sin verlo
+var _dist0 := 0.0            # a qué distancia aparecieron
 
 
 ## Para probar otras partes del mundo sin pasar por la apertura.
@@ -81,13 +82,18 @@ func _physics_process(delta: float) -> void:
 
 func _aparecen() -> void:
 	var cam := mundo.get_viewport().get_camera_2d()
-	var borde := cam.get_screen_center_position().x - mundo.get_viewport_rect().size.x / 2.0 - 160.0
+	var vp := mundo.get_viewport()
+	var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
+	var borde := r.position.x - 160.0   # fuera de la pantalla, en cualquier teléfono
+	_dist0 = nino.global_position.x - borde
 	var i := 0
 	for n in cfg.get("personas", ["hombre_machete", "hombre_linterna", "hombre_viejo"]):
 		var p := Persona.new()
 		mundo.add_child(p)
 		p.iniciar(n)
-		p.global_position = Vector2(borde - i * 110.0, nino.global_position.y)
+		var px := borde - i * 110.0
+		var py := terreno.altura_en(maxf(px, 12.0))
+		p.global_position = Vector2(px, nino.global_position.y if is_nan(py) else py)
 		p.set_meta("t0", _t + i * 0.7)
 		personas.append(p)
 		i += 1
@@ -104,13 +110,17 @@ func _decir(frase: String, db := -12.0) -> void:
 	Ambiente.tocar(mundo, frase, db)
 
 
-const VISTA := 1300.0     # más lejos que esto, lo perdieron de vista
+const VISTA := 950.0      # más lejos que esto, lo perdieron de vista (ya no se los ve en la pantalla)
 const ESPERAN := 6.0      # parados en un borde que no pueden pasar, después se van
 
 
 func _buscar(delta: float) -> void:
 	var x := nino.global_position.x
 	var cerca := INF
+	var visto := INF   # el que está más cerca decide si lo siguen viendo (van en grupo)
+	for p in personas:
+		if _t >= float(p.get_meta("t0")) and not p.get_meta("se_va", false):
+			visto = minf(visto, absf(x - p.global_position.x))
 	var alcanzables := 0
 	var trabados := 0
 	for p in personas:
@@ -129,7 +139,7 @@ func _buscar(delta: float) -> void:
 		elif e < 1.3 and p.nombre == "hombre_machete":
 			p.pose("llamar")
 			_decir("hombres_lejos", -14.0)
-		elif absf(x - p.global_position.x) > VISTA:
+		elif visto > maxf(VISTA, _dist0 + 150.0):   # recién entran desde fuera: todavía no lo perdieron
 			p.pose({"hombre_machete": "buscar", "hombre_viejo": "senalar"}.get(p.nombre, "quieto"))
 			trabados += 1
 		else:

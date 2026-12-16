@@ -14,7 +14,7 @@ const AVANCE := 250.0           # px hacia adelante que cuentan como avanzar
 var AVISO := 90.0
 var VIENEN := 120.0
 const RETROCESO := 1500.0       # volver tanto hacia atrás es ir a buscarlos
-const VISTA := 1300.0
+const VISTA := 950.0
 const ESPERAN := 6.0
 const PERSONAS := ["hombre_linterna", "hombre_machete", "hombre_viejo"]
 

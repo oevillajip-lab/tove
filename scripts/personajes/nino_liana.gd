@@ -6,7 +6,8 @@ extends Node
 
 const AGARRE := 55.0            # distancia de las manos a la liana para agarrarla
 const IMPULSO := 0.3           # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
-const SUAVE := 0.42             # desde acá la liana frena de a poco (no rebota contra un tope)
+const MAX_AMPLITUD := 0.46      # empujando, el vaivén no crece más que esto (no te lanza por el aire)
+const SUAVE := 0.5             # desde acá la liana frena de a poco (no rebota contra un tope)
 const TOMA := 0.55              # cuánto del envión se lleva la liana al agarrarla
 
 var nino: Nino
@@ -66,7 +67,9 @@ func _physics_process(delta: float) -> void:
 	# péndulo: la gravedad lo trae al centro; el impulso suma para el lado que empuja
 	var a := liana.angulo
 	var acel := -Liana.GRAVEDAD / _dist * sin(a)
-	if e * liana.vel_ang < 0.0:   # empuja a favor del balanceo: le da cuerda
+	var w2 := Liana.GRAVEDAD / _dist
+	var amplitud := sqrt(a * a + liana.vel_ang * liana.vel_ang / w2)   # hasta dónde llega este vaivén
+	if e * liana.vel_ang < 0.0 and amplitud < MAX_AMPLITUD:   # empuja a favor: le da cuerda, hasta un tope
 		acel -= e * IMPULSO
 	if absf(a) > SUAVE:   # más allá cuesta cada vez más: frena suave
 		acel -= signf(a) * 12.0 * (absf(a) - SUAVE)
@@ -98,7 +101,8 @@ func soltar(saltando: bool) -> void:
 	nino.animado.position.y = Nino.HUNDIR
 	nino.global_position += Vector2(0, 136.0)   # estaba tomado de las manos: los pies van abajo
 	nino.trepando = false
-	nino.velocity = v * 1.1 + (Vector2(0, -330) if saltando else Vector2.ZERO)
+	v = v.limit_length(460.0)   # soltarse nunca lanza más fuerte que un salto corriendo
+	nino.velocity = v + (Vector2(0, -260) if saltando else Vector2.ZERO)
 	if absf(nino.velocity.x) > 10.0:
 		nino.mirando = signf(nino.velocity.x)
 

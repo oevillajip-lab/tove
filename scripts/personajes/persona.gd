@@ -91,7 +91,8 @@ func _suelo(x: float) -> float:
 	var escena: Node = get_tree().get_first_node_in_group("escena")
 	if escena == null:
 		return global_position.y
-	return escena.terreno.altura_en(x, global_position.y - 250.0)
+	# antes del principio del mundo (fuera de la pantalla) se camina como si siguiera el suelo
+	return escena.terreno.altura_en(maxf(x, 12.0), global_position.y - 250.0)
 
 
 ## Avanza dx por el suelo. Si adelante hay un pozo o un escalón, salta si puede.

@@ -19,6 +19,11 @@ var _hecho := false
 static var ya_paso := false
 
 
+func nino_x() -> float:
+	var n: Node2D = get_tree().get_first_node_in_group("nino")
+	return n.global_position.x if n else -INF
+
+
 func iniciar(datos: Dictionary, esc: Escena) -> void:
 	cfg = datos
 	escena = esc
@@ -29,7 +34,8 @@ func iniciar(datos: Dictionary, esc: Escena) -> void:
 		var medio := esc.get_viewport().get_visible_rect().size.x / 2.0 / cam.zoom.x
 		_c_encuentro = minf(_c_encuentro, cam.limit_right - medio - 40.0)
 	_luna = Vector2(float(cfg.get("luna_dx", 300)), float(cfg.get("luna_dy", -330)))
-	var x := _c_encuentro + _luna.x                      # el árbol, justo debajo de la luna
+	var x := float(cfg.get("arbol_x", _c_encuentro + _luna.x))
+	_luna.x = x - _c_encuentro                           # la luna, justo encima del árbol en ese momento
 	var suelo := esc.terreno.altura_en(x)
 	var cam_y := suelo - (Camara.ALTURA_SUELO - 0.5) * 1080.0
 	var arriba := cam_y + _luna.y - 10.0                 # los pies del urutau: el cuerpo tapa el disco
@@ -51,7 +57,6 @@ func iniciar(datos: Dictionary, esc: Escena) -> void:
 	animado.cargar("res://animales/" + String(cfg.get("animal", "urutau")), Color.BLACK, float(cfg.get("tam", 1.2)))
 	add_child(animado)
 	animado.poner(String(cfg.get("quieto", "posado")))
-	_hecho = ya_paso
 
 
 func _process(_delta: float) -> void:
@@ -59,10 +64,13 @@ func _process(_delta: float) -> void:
 	if cam == null or escena.luna == null:
 		return
 	var c := cam.get_screen_center_position()
+	var vp := get_viewport()
+	var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
+	_c_encuentro = cam.limit_right - r.size.x / 2.0   # adonde llega la cámara al final (cualquier pantalla)
+	_luna.x = global_position.x - _c_encuentro
 	# la luna: casi quieta en la pantalla (se corre un poquito, como su capa)
 	escena.luna.global_position = Vector2(c.x + _luna.x - PARALAJE * (c.x - _c_encuentro), c.y + _luna.y)
-	if not _hecho and c.x > _c_encuentro - 30.0:   # el urutau tapa la luna: canta
+	if not _hecho and nino_x() > global_position.x - 60.0:   # el niño pasa por al lado: canta
 		_hecho = true
-		ya_paso = true
 		animado.poner(String(cfg.get("accion", "cantar")), -1, 0.75)
 		Ambiente.tocar(self, "urutau_canto", -6.0)

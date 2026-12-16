@@ -120,7 +120,7 @@
 	"terreno": "res://escenas/mundo_01/terreno.svg",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
-		"alto": 100,
+		"alto": 190,
 		"sin": [
 			[
 				5640,
@@ -1017,13 +1017,14 @@
 			"luna_dy": -330,
 			"animal": "urutau",
 			"tam": 1.25,
-			"arbol": "res://vegetacion/frente/arbol_seco.png"
+			"arbol": "res://vegetacion/frente/arbol_seco.png",
+			"arbol_x": 24350
 		},
 		{
 			"tipo": "arbol_cae",
 			"x": 22020,
 			"pieza": "gigante",
-			"alto": 2560,
+			"alto": 2000,
 			"pared_x": 22884,
 			"pared_y": 600,
 			"disparo_x": 19500

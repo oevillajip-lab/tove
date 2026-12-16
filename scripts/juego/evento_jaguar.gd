@@ -61,9 +61,10 @@ func _physics_process(delta: float) -> void:
 				return
 			if nx - jaguar.position.x < 900.0:   # ya se lo ve: persigue a la par
 				_vel = move_toward(_vel, 470.0, 60.0 * delta)
-			jaguar.position.x += _vel * delta
+			_avanzar(_vel * delta)
 			jaguar.mirando = 1.0
-			jaguar.poner("correr", -1, clampf(_vel / 400.0, 0.7, 1.2))
+			if _br.is_empty():
+				jaguar.poner("correr", -1, clampf(_vel / 400.0, 0.7, 1.2))
 			if nx > _jasy_x - 650.0:   # llegó al centro: aparece el Jasy Jateré, todo se detiene
 				_estado = "frena"
 				_t = 0.0
@@ -96,16 +97,18 @@ func _physics_process(delta: float) -> void:
 				_reiniciar()
 		"frena":   # frena detrás del niño, se queda un segundo mirando, y huye
 			_vel = maxf(0.0, _vel - 1100.0 * delta)
-			jaguar.position.x += _vel * delta
-			jaguar.poner("mirar_abajo" if _vel < 30.0 else "correr", 0 if _vel < 30.0 else -1)
+			_avanzar(_vel * delta)
+			if _br.is_empty():
+				jaguar.poner("mirar_abajo" if _vel < 30.0 else "correr", 0 if _vel < 30.0 else -1)
 			if _t > 1.4:
 				_estado = "huye"
 				jaguar.mirando = -1.0
 				jasy.esperar = false
 				jasy.acercarse()
 		"huye":
-			jaguar.position.x -= 520.0 * delta
-			jaguar.poner("correr")
+			_avanzar(-520.0 * delta)
+			if _br.is_empty():
+				jaguar.poner("correr")
 			if nx - jaguar.position.x > 1600.0:
 				jaguar.visible = false
 				_estado = "listo"
@@ -113,7 +116,35 @@ func _physics_process(delta: float) -> void:
 		var y := _suelo(jaguar.position.x) + (-2.0 if _estado == "mira" else 8.0)
 		if _estado == "salta":
 			y -= sin(minf(1.0, _t / 0.5) * PI) * 80.0
+		if not _br.is_empty():   # saltando un pozo
+			_br["t"] += delta
+			var f := minf(1.0, _br["t"] / _br["dur"])
+			jaguar.position.x = lerpf(_br["a"], _br["b"], f)
+			y = lerpf(_suelo(_br["a"]), _suelo(_br["b"]), f) + 8.0 - sin(f * PI) * 70.0
+			jaguar.poner("saltar", mini(3, int(f * 4.0)))
+			if f >= 1.0:
+				_br = {}
 		jaguar.position.y = y
+
+
+var _br := {}   # salto de un pozo: {a, b, t, dur}
+
+
+## Corre por el suelo; si adelante hay un pozo, lo salta (nunca cae ni pasa por el aire).
+func _avanzar(dx: float) -> void:
+	if not _br.is_empty() or dx == 0.0:
+		return
+	var x := jaguar.position.x
+	var dir := signf(dx)
+	if not is_nan(terreno.altura_en(x + dx + dir * 45.0)):
+		jaguar.position.x += dx
+		return
+	for s in range(60, 460, 20):
+		var lx := x + dir * s
+		if not is_nan(terreno.altura_en(lx)) and not is_nan(terreno.altura_en(lx + dir * 30.0)):
+			_br = {"a": x, "b": lx + dir * 40.0, "t": 0.0, "dur": clampf((s + 40.0) / maxf(absf(dx) * 60.0, 300.0), 0.3, 0.7)}
+			return
+	jaguar.position.x += dx   # no hay dónde caer (no debería pasar en el camino)
 
 
 func _jasy_se_fue() -> void:
