@@ -25,19 +25,24 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := []) -> v
 			liso.add_child(col)
 		else:
 			cuerpo.add_child(col)
-		if not p["dibujo"]:
-			continue
-		var relleno := Polygon2D.new()
-		relleno.polygon = _rugoso(p["puntos"])
-		relleno.color = Color.BLACK
-		relleno.z_index = 4
-		add_child(relleno)
-		if p["pasto"] and not pasto.is_empty():
-			for tramo in _sin_pasto(_tramos_de_arriba(p["puntos"]), pasto.get("sin", [])):
-				var l := Pasto.linea(tramo, pasto)
-				if l:
-					l.z_index = 8   # el pasto, delante del niño, los animales y el agua
-					add_child(l)
+		if p["dibujo"]:
+			dibujar(self, p, pasto)
+
+
+## Lo que se ve de un pedazo de suelo: el relleno negro con bordes rugosos y el pasto.
+## (También lo usa el editor, para mostrar el suelo igual que en el juego.)
+static func dibujar(en: Node, p: Dictionary, pasto: Dictionary) -> void:
+	var relleno := Polygon2D.new()
+	relleno.polygon = _rugoso(p["puntos"])
+	relleno.color = Color.BLACK
+	relleno.z_index = 4
+	en.add_child(relleno)
+	if p["pasto"] and not pasto.is_empty():
+		for tramo in _sin_pasto(_tramos_de_arriba(p["puntos"]), pasto.get("sin", [])):
+			var l := Pasto.linea(tramo, pasto)
+			if l:
+				l.z_index = 8   # el pasto, delante del niño, los animales y el agua
+				en.add_child(l)
 
 
 ## Oscuridad que sube desde abajo: los pozos se ven profundos, no huecos.
@@ -64,7 +69,7 @@ func _profundidad(largo: float) -> void:
 
 
 ## Borde superior del polígono, partido donde hay paredes.
-func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2Array]:
+static func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2Array]:
 	var fondo := 0.0
 	for v in puntos:
 		fondo = maxf(fondo, v.y)
@@ -89,7 +94,7 @@ func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2Array]:
 ## Paredes y bordes de abismo irregulares y porosos: solo el dibujo, la colisión sigue recta.
 ## Un desvío que deambula, más muescas sueltas; cerca del borde de arriba se achica
 ## para que el niño no parezca flotar.
-func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
+static func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	var res := PackedVector2Array()
 	for i in puntos.size():
@@ -131,7 +136,7 @@ func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 
 
 ## Corta los tramos donde no va pasto (el fondo de un charco, por ejemplo).
-func _sin_pasto(tramos: Array[PackedVector2Array], rangos: Array) -> Array[PackedVector2Array]:
+static func _sin_pasto(tramos: Array[PackedVector2Array], rangos: Array) -> Array[PackedVector2Array]:
 	var res: Array[PackedVector2Array] = []
 	for t in tramos:
 		var actual := PackedVector2Array()

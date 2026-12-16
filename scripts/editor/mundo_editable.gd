@@ -1,17 +1,60 @@
 @tool
 extends Node2D
-## La escena editable del mundo. En el editor pinta un cielo claro detrás de todo,
-## así las siluetas negras (suelo, árboles, plantas) se ven al editarlas.
-## En el juego no dibuja nada.
+## La escena editable del mundo. En el editor:
+## - pinta un cielo claro detrás de todo, así las siluetas negras se ven;
+## - si "ver_como_en_el_juego" está marcado, dibuja el suelo igual que en el juego
+##   (bordes rugosos y pasto) y lo actualiza solo cuando movés puntos.
+## En el juego no dibuja nada: ahí lo arma la Escena.
 
 const CIELO := Color("#d9cdb0")
+const JSON_ESCENA := "res://escenas/mundo_01/escena.json"
+
+@export var ver_como_en_el_juego := true:
+	set(v):
+		ver_como_en_el_juego = v
+		_firma = ""
+		if not v and is_instance_valid(_vista):
+			_vista.queue_free()
+
+var _vista: Node2D
+var _firma := ""
+var _espera := 0.0
 
 
 func _ready() -> void:
 	queue_redraw()
+	set_process(Engine.is_editor_hint())
 
 
 func _draw() -> void:
 	if Engine.is_editor_hint():
 		draw_rect(Rect2(-3000, -2500, 31000, 5500), CIELO)
 		draw_line(Vector2(-3000, 0), Vector2(28000, 0), Color(0, 0, 0, 0.15), 4.0)   # y = 0, de referencia
+
+
+## Cada medio segundo mira si cambió el suelo; si cambió, lo vuelve a dibujar.
+func _process(delta: float) -> void:
+	_espera -= delta
+	if _espera > 0.0 or not ver_como_en_el_juego or not has_node("Suelo"):
+		return
+	_espera = 0.5
+	var piezas := []
+	for p in get_node("Suelo").get_children():
+		if p is PiezaSuelo:
+			piezas.append(p.datos())
+	var firma := str(piezas).md5_text()
+	if firma == _firma:
+		return
+	_firma = firma
+	_redibujar(piezas)
+
+
+func _redibujar(piezas: Array) -> void:
+	if is_instance_valid(_vista):
+		_vista.free()
+	_vista = Node2D.new()
+	add_child(_vista, false, Node.INTERNAL_MODE_BACK)   # no se guarda en la escena ni aparece en la lista
+	var pasto: Dictionary = Carga.json(JSON_ESCENA).get("pasto", {})
+	for d in piezas:
+		if d["dibujo"]:
+			Terreno.dibujar(_vista, d, pasto)

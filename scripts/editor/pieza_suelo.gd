@@ -23,7 +23,8 @@ func _ready() -> void:
 
 
 func _pintar() -> void:
-	color = Color.BLACK if dibujo else Color(0.2, 0.6, 1.0, 0.35)
+	# medio transparente: encima se ve el suelo como en el juego (bordes y pasto)
+	color = Color(0, 0, 0, 0.35) if dibujo else Color(0.2, 0.6, 1.0, 0.35)
 	if resbala:
 		color = Color(0.45, 0.25, 0.1, 0.8 if dibujo else 0.35)
 
