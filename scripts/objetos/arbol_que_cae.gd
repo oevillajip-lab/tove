@@ -108,7 +108,10 @@ func _rampa() -> void:
 	cuerpo.add_to_group("ramas")
 	add_child(cuerpo)
 	var puntos := _corteza()
-	puntos.append(_borde + Vector2(40.0, -16.0))   # pasa un poco sobre el borde: sin escalón
+	while puntos.size() > 1 and puntos[puntos.size() - 1].x > _borde.x - 60.0:   # cerca del borde, la rampa sube derecho al borde
+		puntos.remove_at(puntos.size() - 1)
+	puntos.append(_borde + Vector2(-18.0, -4.0))   # llega a la altura del borde antes de tocarlo: sin escalón
+	puntos.append(_borde + Vector2(50.0, -6.0))
 	for i in puntos.size() - 1:
 		var seg := SegmentShape2D.new()
 		seg.a = puntos[i] - global_position
