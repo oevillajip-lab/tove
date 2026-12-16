@@ -5,6 +5,8 @@ extends RefCounted
 
 const ESTELA := 0.011            # cuánto se estira el desenfoque por px/s de velocidad
 
+var _hundir := 0.0
+var _piso_antes := false
 var nino: Nino
 var _salto := "salto_quieto"
 var _aire := false
@@ -26,7 +28,13 @@ func _apoyar() -> void:
 	if not a.tiene(a.animation):
 		return
 	var hundir := (7.0 if nino.en_rama else Nino.HUNDIR) if nino.is_on_floor() else 0.0   # los pies se apoyan dentro de la rama
-	a.position.y = hundir - a.pies_en(a.animation, a.frame)
+	# sin saltos: cuánto se hunden los pies cambia de a poco (si no, un cuadro raro hace temblar)
+	if nino.is_on_floor() and _piso_antes:   # de rama a tierra (o al revés) con los pies apoyados: de a poco
+		_hundir = move_toward(_hundir, hundir, 40.0 * nino.get_physics_process_delta_time())
+	else:   # despega o aterriza: enseguida
+		_hundir = hundir
+	_piso_antes = nino.is_on_floor()
+	a.position.y = _hundir - a.pies_en(a.animation, a.frame)
 
 
 func _elegir(delta: float) -> void:

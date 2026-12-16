@@ -143,13 +143,22 @@ func _physics_process(delta: float) -> void:
 	var rapido := absf(velocity.x) > CORRER * 0.75
 	move_and_slide()
 	_bordes.revisar(e, rapido, delta)
+	var estaba := en_rama
 	en_rama = false
+	var en_tierra := false
 	var liso: Node = null
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i).get_collider()
-		en_rama = en_rama or (c is Node and c.is_in_group("ramas"))
+		if c is Node and c.is_in_group("ramas"):
+			en_rama = true
+		elif c is Node:
+			en_tierra = true
 		if c is Node and c.is_in_group("resbaloso"):
 			liso = c
+	# en una rama inclinada hay cuadros sin choque (pero sigue parado): no deja de estar en la rama
+	# por eso, así no salta de agachado a parado ni cambia lo que se hunden los pies (el temblor)
+	if estaba and not en_rama and not en_tierra and is_on_floor():
+		en_rama = true
 	_resbalar(liso, delta)
 	_pasos(delta)
 	_suelo.caidas()
