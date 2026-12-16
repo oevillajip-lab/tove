@@ -100,3 +100,16 @@ jobs:
           files: |
             build/tove.apk
             build/tove-web.zip
+
+      - name: Publicar demo web (tove-demo)
+        env:
+          TOKEN_DEMO: ${{ secrets.TOKEN_DEMO }}
+        run: |
+          cd build/web
+          touch .nojekyll
+          git init -q -b main
+          git config user.name "Tové CI"
+          git config user.email "ci@tove"
+          git add -A
+          git commit -q -m "Demo web ${{ github.run_number }}"
+          git push -f "https://x-access-token:${TOKEN_DEMO}@github.com/oevillajip-lab/tove-demo.git" main
