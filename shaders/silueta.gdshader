@@ -31,8 +31,8 @@ void fragment() {
 		float lejos = ancla_arriba ? uv.y : 1.0 - uv.y;
 		float peso = clamp((lejos - (1.0 - copa)) / max(copa, 0.01), 0.0, 1.0);
 		float f = fase + uv.x * ondas_x * 6.2832;
-		float onda = 0.75 * sin(TIME * (1.1 + rafaga * 0.6) + f) + 0.25 * sin(TIME * 2.7 + f * 1.9);
-		onda = onda * (1.0 + rafaga * 1.6) + rafaga * 0.8;      // la ráfaga empuja hacia un lado
+		float onda = 0.75 * sin(TIME * 1.1 + f) + 0.25 * sin(TIME * 2.7 + f * 1.9);
+		onda = onda * (1.0 + rafaga * 0.6) + rafaga * 1.8;      // la ráfaga inclina todo hacia un lado (no vibra)
 		onda += sacudida * sin(TIME * 13.0) * 2.5;
 		uv.x -= onda * peso * peso * viento * TEXTURE_PIXEL_SIZE.x;
 	}

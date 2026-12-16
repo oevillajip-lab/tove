@@ -35,6 +35,25 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var beb: Array = e.get("bebedero", [0, 0])
 				m.iniciar(e, nino, escena.terreno, escena.agua_en((float(beb[0]) + float(beb[1])) / 2.0))
 				juego.registrar_manada(m)
+			"caza":
+				if escena.lejana:
+					var c := EventoCaza.new()
+					escena.lejana.animales.add_child(c)
+					c.iniciar(e, escena.lejana)
+			"tala":
+				if escena.lejana:
+					var t := EventoTala.new()
+					escena.lejana.add_child(t)
+					t.iniciar(e, escena.lejana)
+			"roca":
+				var r := RocaRodante.new()
+				juego.add_child(r)
+				r.iniciar(e, nino, escena.terreno)
+			"jaguar":
+				var j := EventoJaguar.new()
+				juego.add_child(j)
+				j.iniciar(e, nino, escena.terreno)
+				juego.registrar_jaguar(j)
 			"luna":
 				var l := EventoLuna.new()
 				juego.add_child(l)

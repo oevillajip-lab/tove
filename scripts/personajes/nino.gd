@@ -45,13 +45,15 @@ var luz_desde := Vector2.ZERO    # de dónde viene esa luz
 
 var _coyote := 0.0
 var _buffer := 0.0
-var _saltando := false          # saltó él: si las manos llegan a un borde o rama, se agarra
+var _saltando := false
+var _patina := 0.0             # corriendo sobre un tronco liso          # saltó él: si las manos llegan a un borde o rama, se agarra
 var _anim: NinoAnim
 var _suelo: NinoSuelo
 var _trepar: NinoTrepar
 var _ramas: NinoRamas
 var _bordes: NinoBordes
 var manos: NinoManos
+var _liana: NinoLiana
 
 
 func _ready() -> void:
@@ -76,7 +78,8 @@ func _ready() -> void:
 	_trepar = NinoTrepar.new()
 	_ramas = NinoRamas.new()
 	manos = NinoManos.new()
-	for m in [_trepar, _ramas, manos]:
+	_liana = NinoLiana.new()
+	for m in [_trepar, _ramas, manos, _liana]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -114,6 +117,9 @@ func _physics_process(delta: float) -> void:
 	if _saltando and (_ramas.agarrar() or _trepar.agarrar(mirando)):
 		_saltando = false
 		return
+	if not is_on_floor() and _liana.agarrar():
+		_saltando = false
+		return
 	if activo and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
 		_ramas.soltarse()
 	var tope := SIGILO if sigilo() or en_rama else CORRER
@@ -132,13 +138,30 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_bordes.revisar(e, rapido, delta)
 	en_rama = false
+	var liso: Node = null
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i).get_collider()
 		en_rama = en_rama or (c is Node and c.is_in_group("ramas"))
+		if c is Node and c.is_in_group("resbaloso"):
+			liso = c
+	_resbalar(liso, delta)
 	_suelo.caidas()
 	_suelo.pasos_en_agua(delta)
 	if global_position.y > LIMITE_CAIDA and (activo or guion != 0.0):
 		morir()
+
+
+## Sobre un tronco liso: corriendo resbala y cae; en sigilo se cruza bien.
+func _resbalar(liso: Node, delta: float) -> void:
+	if liso == null or absf(velocity.x) < SIGILO * 1.6:
+		_patina = maxf(0.0, _patina - delta)
+		return
+	_patina += delta
+	if _patina > 0.3:
+		_patina = 0.0
+		add_collision_exception_with(liso)   # se le van los pies: cae al abismo
+		lento = TRASTABILLA
+		velocity.y = -120.0
 
 
 ## Cuánto ruido hace: los animales lo oyen desde más lejos cuanto más ruido.
@@ -172,6 +195,7 @@ func morir() -> void:
 func atrapado(cae: bool) -> void:
 	_trepar.abortar()
 	_ramas.abortar()
+	_liana.abortar()
 	manos.abortar()
 	activo = false
 	velocity = Vector2.ZERO
@@ -179,6 +203,13 @@ func atrapado(cae: bool) -> void:
 
 
 func reaparecer(pos: Vector2) -> void:
+	_trepar.abortar()
+	_ramas.abortar()
+	_liana.abortar()
+	manos.abortar()
+	for c in get_collision_exceptions():
+		remove_collision_exception_with(c)
+	animado.rotation = 0.0
 	global_position = pos
 	velocity = Vector2.ZERO
 	trepando = false

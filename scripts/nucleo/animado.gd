@@ -9,6 +9,7 @@ const SHADER := preload("res://shaders/silueta.gdshader")
 var datos := {}        # animación -> anim.json
 var mirando := 1.0
 var tam := 1.0         # para que animales iguales tengan distinto tamaño
+var _pies := {}        # cuadro -> altura de los pies (medida una vez)
 
 
 static var _cache := {}       # carpeta -> [SpriteFrames, datos]: varios animales iguales comparten cuadros
@@ -104,8 +105,12 @@ func fps(nombre: String) -> float:
 
 
 ## Altura de los pies respecto del ancla en un cuadro (en píxeles de pantalla).
+## Se mide una vez por cuadro (el punto más bajo del dibujo) y se guarda.
 func pies_en(nombre: String, cuadro: int) -> float:
-	var tex := sprite_frames.get_frame_texture(nombre, cuadro)
-	var y := tex.get_image().get_used_rect().end.y
-	var a: Array = datos[nombre].get("ancla", [0, 0])
-	return (y - float(a[1])) * float(datos[nombre].get("escala", 1.0))
+	var clave := "%s/%d" % [nombre, cuadro]
+	if not _pies.has(clave):
+		var tex := sprite_frames.get_frame_texture(nombre, cuadro)
+		var y := tex.get_image().get_used_rect().end.y
+		var a: Array = datos[nombre].get("ancla", [0, 0])
+		_pies[clave] = (y - float(a[1])) * float(datos[nombre].get("escala", 1.0))
+	return _pies[clave] * tam

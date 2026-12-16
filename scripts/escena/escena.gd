@@ -17,6 +17,7 @@ var hora := 0.0
 var _fondos: Array[ShaderMaterial] = []
 var _arboles: Array[ShaderMaterial] = []
 var _nieblas: Array[ShaderMaterial] = []
+var _niebla_crece := []        # [material, [[x, fuerza], ...]]
 var _z := -40
 
 
@@ -44,14 +45,20 @@ func decorar() -> void:
 		var alto := float(d.get("alto", 80))
 		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))
 		var s := Silueta.crear(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
+		if d.has("ancho"):   # estirado a lo largo (el tronco gigante sobre el abismo)
+			s.scale.x = float(d["ancho"]) / s.texture.get_width()
 		var ancho := s.texture.get_width() * s.scale.x
-		var y := _apoyo(float(d["x"]), ancho)
+		var y := float(d["y"]) if d.has("y") else _apoyo(float(d["x"]), ancho)
 		if is_nan(y):
 			continue
 		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.1)))
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = 7   # las plantas delante del niño: entre arbustos nunca parece flotar
 		add_child(s)
+	for l in datos.get("lianas", []):
+		var liana := Liana.new()
+		add_child(liana)
+		liana.armar(l)
 	for a in datos.get("arboles", []):
 		var arbol := Arbol.new()
 		add_child(arbol)
@@ -106,6 +113,7 @@ func _capa(c: Dictionary) -> void:
 				var s := Silueta.crear(c["archivo"], tex.get_height(), Color(c.get("color", "#777777")), float(c.get("desenfoque", 0)))
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
+				s.flip_h = i % 2 == 1   # cada copia espejada: no se nota que se repite
 				var m: ShaderMaterial = s.material
 				m.set_shader_parameter("viento", float(c.get("viento", 10.0)))
 				m.set_shader_parameter("copa", 0.5)
@@ -131,6 +139,8 @@ func _capa(c: Dictionary) -> void:
 			r.material = m
 			p.add_child(r)
 			_nieblas.append(m)
+			if c.has("crece"):   # se espesa según dónde va el niño
+				_niebla_crece.append([m, c["crece"]])
 
 
 ## Se llama cada cuadro con la posición del niño y de la cámara.
@@ -146,6 +156,8 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 	for m in _nieblas:
 		m.set_shader_parameter("color_niebla", col["niebla"])
 		m.set_shader_parameter("desplazamiento", camara_x / 1920.0)
+	for nc in _niebla_crece:
+		nc[0].set_shader_parameter("fuerza", _tramo(nc[1], x_nino))
 	if lejana:
 		lejana.pintar(col["base"])
 	if luna:
@@ -156,7 +168,11 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 
 ## "hora" en el JSON: puntos [x, hora]; entre ellos la luz cambia de a poco.
 func _hora_en(x: float) -> float:
-	var puntos: Array = datos.get("hora", [[0, 0.0]])
+	return _tramo(datos.get("hora", [[0, 0.0]]), x)
+
+
+## Valor que cambia de a poco entre puntos [x, valor].
+func _tramo(puntos: Array, x: float) -> float:
 	if x <= float(puntos[0][0]):
 		return float(puntos[0][1])
 	for i in puntos.size() - 1:

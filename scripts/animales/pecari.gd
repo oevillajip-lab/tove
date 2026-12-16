@@ -3,7 +3,7 @@ extends Node2D
 ## Un pecarí de la manada. Ninguno se mueve igual: tamaño, ritmo, reacción y velocidad
 ## al azar; algunos no persiguen; las crías siguen a su madre y nunca atacan.
 
-enum Estado { LLEGA, BEBE, SE_VA, ALERTA, PERSIGUE, ESPERA, RODEA }
+enum Estado { LLEGA, BEBE, SE_VA, ALERTA, PERSIGUE, ESPERA, RODEA, HUYE }
 
 const CUERPO := 115.0          # largo de un pecarí adulto (px): la distancia se mide en cuerpos
 
@@ -61,6 +61,11 @@ func _physics_process(delta: float) -> void:
 				estado = Estado.BEBE
 		Estado.SE_VA:
 			_ir(meta_x, 110.0 * ritmo, "caminar")
+			if absf(global_position.x - meta_x) < 6.0:   # llegó a su lugar para comer
+				bebe_x = meta_x
+				estado = Estado.BEBE
+		Estado.HUYE:
+			_ir(meta_x, velocidad * ritmo * 0.9, "correr")
 		Estado.BEBE:
 			_vel = 0.0
 			_prox -= delta
@@ -145,16 +150,34 @@ func _ir(x: float, vel: float, anim: String) -> void:
 		_vel = 0.0
 		return
 	mirando = signf(d)
+	if not _en_aire and _pozo_adelante():   # nunca se cae: salta el pozo
+		_en_aire = true
+		_vy = SALTO
 	_vel = vel
 	global_position.x += mirando * minf(vel * get_physics_process_delta_time(), absf(d))
 	animado.mirando = mirando
 	animado.poner(anim, -1, ritmo)
 
 
+## Vuelve a su lugar, parado en el suelo (después de que atrapan al niño).
+func reponer(x: float) -> void:
+	global_position.x = x
+	_en_aire = false
+	_vy = 0.0
+	_mordida = -1.0
+	animado.position = Vector2.ZERO
+	var y := terreno.altura_en(x)
+	if not is_nan(y):
+		global_position.y = y + 10.0 * tam
+
+
 func _al_suelo() -> void:
 	var y := terreno.altura_en(global_position.x, global_position.y - 120.0)
 	var suelo := NAN if is_nan(y) else y + (2.0 if agua and agua.contiene(global_position.x) else 10.0) * tam
 	var dt := get_physics_process_delta_time()
+	if global_position.y > 1450.0:   # por si acaso: nunca se pierde bajo tierra
+		reponer(bebe_x)
+		return
 	if _en_aire or is_nan(suelo) or suelo - global_position.y > 12.0:   # en el aire: cae
 		_en_aire = true
 		_vy += GRAVEDAD * dt

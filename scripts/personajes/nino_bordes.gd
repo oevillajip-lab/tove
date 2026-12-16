@@ -26,6 +26,9 @@ func revisar(eje: float, iba_rapido: bool, delta: float) -> void:
 	if absf(eje) < 0.1 and absf(n.velocity.x) < 20.0 and not (_pisa(p.x, p.y) and _pisa(p.x + n.mirando * PIE, p.y)):
 		var lado := -n.mirando if _pisa(p.x - n.mirando * LADO, p.y) else (n.mirando if _pisa(p.x + n.mirando * LADO * 2.0, p.y) else 0.0)
 		n.global_position.x += lado * PASITO * delta
+	# trabado en la esquina de un borde un poco más alto (cayó justo): sube el escaloncito
+	if absf(eje) > 0.1 and absf(n.velocity.x) < 20.0 and not _pisa(p.x, p.y) and _pisa(p.x + signf(eje) * LADO * 2.0, p.y - 4.0):
+		n.global_position += Vector2(signf(eje) * 6.0, -10.0)
 	if iba_rapido and n.is_on_wall() and _espera <= 0.0:
 		var dir := n.mirando
 		var rodilla := _rayo(p + Vector2(0, -22), p + Vector2(dir * 40, -22))

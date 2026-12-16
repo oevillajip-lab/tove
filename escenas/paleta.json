@@ -3,12 +3,12 @@
 	"paradas": [
 		{
 			"hora": 0.0,
-			"cielo_arriba": "#c9c1b0",
-			"cielo_abajo": "#e6ddc9",
-			"monte": "#a39b8e",
-			"arboles": "#77716a",
-			"base": "#5b5750",
-			"niebla": "#e3ddcf",
+			"cielo_arriba": "#d6c49a",
+			"cielo_abajo": "#f1e2b8",
+			"monte": "#b09d78",
+			"arboles": "#857558",
+			"base": "#625744",
+			"niebla": "#efe0bb",
 			"luna": 0.0
 		},
 		{

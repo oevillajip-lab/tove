@@ -6,12 +6,20 @@ extends Node2D
 ##   sigilo ........... hasta 3 cuerpos de pecarí
 ##   quieto ........... solo si te pasan al lado
 ## Desde una rama, arriba de ellos, solo te notan con mucho ruido (un chapuzón).
-## Después de un rato tomando agua se van caminando hacia la izquierda (pasan por debajo).
-## cfg: {cantidad, crias, desde_x, bebedero: [x0, x1], se_van_tras: [min, max] segundos}
+## Después de un rato tomando agua se van a comer a otro lugar ("comedero", antes del
+## próximo pozo) y se quedan ahí: te tapan el regreso. Si te quedás cerca de ellos un
+## rato (CANSANCIO), se cansan: saltan los pozos y se van del juego para siempre.
+## Nunca se caen a un pozo: siempre lo saltan.
+## cfg: {cantidad, crias, desde_x, bebedero: [x0, x1], comedero: [x0, x1], se_van_tras: [min, max]}
 
 signal atrapo(captores: Array)
 
 const ARRIBA := 140.0           # el niño más alto que esto sobre ellos: no lo alcanzan
+const CANSANCIO := 30.0         # segundos con el niño cerca hasta que se van del todo
+const CERCA := 650.0
+
+var ida := false                # ya se fueron del juego (los hombres pueden volver)
+var _cerca := 0.0
 
 var nino: Nino
 var miembros: Array[Pecari] = []
@@ -78,20 +86,42 @@ func _physics_process(delta: float) -> void:
 		calmar()
 
 
-## Cuando todos tomaron agua un rato, se van por la izquierda; se borran fuera de la pantalla.
+## Cuando tomaron agua un rato se van a comer al comedero. Si el niño se queda cerca,
+## se cansan y huyen lejos (saltando pozos); se borran al quedar lejos de todo.
 func _irse() -> void:
 	if _se_van == INF and miembros.any(func(p): return p.estado == Pecari.Estado.BEBE):
 		var r: Array = cfg.get("se_van_tras", [14, 20])
 		_se_van = _t + randf_range(float(r[0]), float(r[1]))
-	if _t < _se_van or _alarma >= 0.0:
+	if _alarma >= 0.0:
 		return
+	if _t >= _se_van and cfg.has("comedero"):
+		var c: Array = cfg["comedero"]
+		for p in miembros:
+			if p.estado == Pecari.Estado.BEBE and not p.es_cria() and absf(p.bebe_x - float(c[0])) > 1.0 and p.bebe_x > float(c[1]):
+				p.estado = Pecari.Estado.SE_VA
+				p.meta_x = randf_range(float(c[0]), float(c[1]))
+	_cerca = _cerca + get_physics_process_delta_time() if _lejos() < CERCA else maxf(0.0, _cerca - get_physics_process_delta_time())
+	if _cerca > CANSANCIO:   # se cansaron: se van para siempre, lejos del niño
+		var lado := signf(_centro() - nino.global_position.x)
+		lado = lado if lado != 0.0 else -1.0
+		for p in miembros:
+			if not p.es_cria():
+				p.estado = Pecari.Estado.HUYE
+				p.meta_x = nino.global_position.x + lado * 8000.0
 	for p in miembros.duplicate():
-		if p.estado in [Pecari.Estado.BEBE, Pecari.Estado.LLEGA] and not p.es_cria():
-			p.estado = Pecari.Estado.SE_VA
-			p.meta_x = p.global_position.x - 4000.0
-		if p.global_position.x < nino.global_position.x - 2600.0:
-			miembros.erase(p)
-			p.queue_free()
+		if p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE):
+			if absf(p.global_position.x - nino.global_position.x) > 2400.0:
+				miembros.erase(p)
+				p.queue_free()
+	if miembros.is_empty() and not ida:
+		ida = true
+
+
+func _centro() -> float:
+	var x := 0.0
+	for p in miembros:
+		x += p.global_position.x
+	return x / maxf(1.0, miembros.size())
 
 
 func _lo_notan() -> bool:
@@ -127,12 +157,13 @@ func _lejos() -> float:
 func reiniciar() -> void:
 	calmar()
 	_se_van = INF
+	_cerca = 0.0
 	for p in miembros:
 		if not p.es_cria():
-			p.global_position.x = p.bebe_x
+			p.reponer(p.bebe_x)
 	for p in miembros:
 		if p.es_cria():
-			p.global_position.x = p.madre.bebe_x - 30.0
+			p.reponer(p.madre.bebe_x - 30.0)
 
 
 ## Vuelven a tomar agua como si nada.

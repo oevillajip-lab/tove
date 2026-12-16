@@ -5,7 +5,7 @@ extends Node
 ## Lo leen los shaders por el valor global "rafaga" (0 calma, 1 fuerte).
 ## También suena: un soplido hecho con ruido filtrado, más fuerte en la ráfaga.
 
-const CALMA := 0.08
+const CALMA := 0.05
 
 static var ahora := CALMA      # para quien quiera saberlo (hojas que caen en la ráfaga)
 
@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 		if _espera <= 0.0:
 			_t = 0.0
 			_dura = randf_range(3.0, 5.5)
-			_fuerza = randf_range(0.6, 1.0)
+			_fuerza = randf_range(0.35, 0.6)   # se nota, pero nunca es una tormenta
 	else:
 		_t += delta
 		if _t > _dura:
@@ -58,7 +58,7 @@ func _soplar(r: float) -> void:
 	if _gen == null:
 		return
 	var corte := 0.02 + r * 0.06
-	var vol := 0.05 + r * 0.35
+	var vol := 0.04 + r * 0.25
 	for i in _gen.get_frames_available():
 		_filtro += (randf_range(-1.0, 1.0) - _filtro) * corte
 		_filtro2 += (_filtro - _filtro2) * corte

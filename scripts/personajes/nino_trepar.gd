@@ -39,7 +39,7 @@ func _probar_subir(dir: float) -> bool:
 	var manos := p.y - Nino.MANOS
 	var frente := p.x + dir * 40.0
 	var borde := _rayo(Vector2(frente, manos - VENTANA), Vector2(frente, p.y - MIN_BORDE))
-	if borde.is_empty() or borde.normal.y > -0.7:
+	if borde.is_empty() or borde.normal.y > -0.6:
 		return false
 	var cara := _rayo(Vector2(p.x, borde.position.y + 10), Vector2(p.x + dir * 70, borde.position.y + 10))
 	if cara.is_empty() or absf(cara.normal.x) < 0.5:
@@ -49,7 +49,7 @@ func _probar_subir(dir: float) -> bool:
 	var abajo: float = suelo.position.y if not suelo.is_empty() else p.y
 	if abajo - esquina.y < MIN_BORDE:
 		return false
-	if not _rayo(esquina + Vector2(dir * 24, -4), esquina + Vector2(dir * 24, -150)).is_empty():
+	if not _rayo(esquina + Vector2(dir * 24, -40), esquina + Vector2(dir * 24, -150)).is_empty():
 		return false   # no hay lugar arriba
 	# colgado no puede tener los pies bajo tierra: empieza en el primer cuadro que entra
 	var cuadros := []

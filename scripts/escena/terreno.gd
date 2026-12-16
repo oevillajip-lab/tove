@@ -17,7 +17,15 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float) -> void:
 	for p in Svg.poligonos(ruta_svg):
 		var col := CollisionPolygon2D.new()
 		col.polygon = p["puntos"]
-		cuerpo.add_child(col)
+		if p["resbala"]:   # un tronco liso: si corrés encima, resbalás (Nino lo mira)
+			var liso := StaticBody2D.new()
+			liso.add_to_group("resbaloso")
+			add_child(liso)
+			liso.add_child(col)
+		else:
+			cuerpo.add_child(col)
+		if not p["dibujo"]:
+			continue
 		var relleno := Polygon2D.new()
 		relleno.polygon = _rugoso(p["puntos"])
 		relleno.color = Color.BLACK

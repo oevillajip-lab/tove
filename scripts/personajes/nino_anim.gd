@@ -16,6 +16,20 @@ func _init(n: Nino) -> void:
 
 
 func elegir(delta: float) -> void:
+	_elegir(delta)
+	_apoyar()
+
+
+## Los pies de cada cuadro tocan el suelo (un poco hundidos en el pasto; en una rama, apenas).
+func _apoyar() -> void:
+	var a := nino.animado
+	if not a.tiene(a.animation):
+		return
+	var hundir := (3.0 if nino.en_rama else Nino.HUNDIR) if nino.is_on_floor() else 0.0
+	a.position.y = hundir - a.pies_en(a.animation, a.frame)
+
+
+func _elegir(delta: float) -> void:
 	var a := nino.animado
 	a.mirando = nino.mirando
 	var vx := absf(nino.velocity.x)

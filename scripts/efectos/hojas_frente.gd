@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 		var s: Sprite2D = h[0]
 		var c: Dictionary = h[3]
 		h[2] += delta * 3.0
-		s.position += Vector2(c.vaiven * 2.0 * cos(h[2]), h[1]) * delta
+		s.position += Vector2(c.vaiven * 2.0 * cos(h[2]) + Viento.ahora * 520.0, h[1]) * delta   # el viento las lleva
 		s.rotation = deg_to_rad(c.giro) * sin(h[2]) + h[4] * h[2] * 0.15
 		if s.position.y > 1500.0:
 			s.queue_free()

@@ -74,8 +74,14 @@ static func paso(juego: Node, args: Dictionary) -> void:
 			_accion("apuntar", true)
 		elif _cuadros == int(args["lanzar"]) + 20:
 			_accion("apuntar", false)
-	if args.has("bajar") and _cuadros >= int(args["bajar"]):
+	if args.has("bajar") and _cuadros >= int(args["bajar"]) and _cuadros < int(args.get("bajar_hasta", "999999")):
 		Input.action_press("bajar")
+	if args.has("bajar_hasta") and _cuadros == int(args["bajar_hasta"]):
+		Input.action_release("bajar")
+	if args.has("derecha2") and _cuadros >= int(String(args["derecha2"]).split("-")[0]) and _cuadros < int(String(args["derecha2"]).split("-")[1]):
+		Input.action_press("derecha")
+	if args.has("derecha2") and _cuadros == int(String(args["derecha2"]).split("-")[1]):
+		Input.action_release("derecha")
 	if args.has("saltar") and _cuadros == int(args["saltar"]):
 		Input.action_press("saltar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]) + 1:

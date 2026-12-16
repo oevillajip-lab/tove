@@ -1,26 +1,22 @@
 {
 	"nombre": "Mundo 1: de la siesta a la noche",
-	"largo": 12800,
+	"largo": 25000,
 	"hora": [
 		[
 			0,
 			0.0
 		],
 		[
-			2500,
-			0.05
+			21000,
+			0.04
 		],
 		[
-			5200,
-			0.45
+			22600,
+			0.3
 		],
 		[
-			7300,
-			0.7
-		],
-		[
-			9300,
-			1.0
+			25000,
+			0.5
 		]
 	],
 	"inicio": [
@@ -52,7 +48,7 @@
 			"paralaje": 0.45,
 			"y": -10,
 			"desenfoque": 2.0,
-			"repetir": 2,
+			"repetir": 3,
 			"base": {
 				"y": 745,
 				"ondulacion": 14,
@@ -85,6 +81,29 @@
 				}
 			},
 			"viento": 18
+		},
+		{
+			"tipo": "niebla",
+			"fuerza": 0.0,
+			"velocidad": 0.08,
+			"crece": [
+				[
+					0,
+					0.0
+				],
+				[
+					17800,
+					0.0
+				],
+				[
+					19800,
+					0.9
+				],
+				[
+					25000,
+					0.9
+				]
+			]
 		},
 		{
 			"tipo": "niebla_baja",
@@ -231,6 +250,149 @@
 			"pieza": "res://vegetacion/plantas/helecho_arbol.png",
 			"x": 1810,
 			"alto": 165
+		},
+		{
+			"pieza": "res://vegetacion/plantas/palmito.png",
+			"x": 12551,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/arbusto.png",
+			"x": 13002,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/arbusto.png",
+			"x": 13633,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/costilla_adan.png",
+			"x": 13948,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/planta_espigas.png",
+			"x": 14323,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 14818,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_redondo.png",
+			"x": 15240,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 15540,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 15792,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
+			"x": 16109,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/arbusto.png",
+			"x": 17953,
+			"alto": 60
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 18798,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_1.png",
+			"x": 19252,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 19754,
+			"alto": 80
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_elefante.png",
+			"x": 20135,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 20737,
+			"alto": 120
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 21012,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 21380,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 21608,
+			"alto": 60
+		},
+		{
+			"pieza": "res://vegetacion/plantas/pasto_1.png",
+			"x": 21935,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hierbas.png",
+			"x": 22347,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/hojas_corazon.png",
+			"x": 22604,
+			"alto": 80
+		},
+		{
+			"pieza": "res://vegetacion/plantas/helecho_bajo.png",
+			"x": 22996,
+			"alto": 80
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 23386,
+			"alto": 95
+		},
+		{
+			"pieza": "res://vegetacion/plantas/planta_espigas.png",
+			"x": 23666,
+			"alto": 60
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia.png",
+			"x": 23937,
+			"alto": 45
+		},
+		{
+			"pieza": "res://vegetacion/plantas/bromelia_2.png",
+			"x": 24395,
+			"alto": 60
+		},
+		{
+			"pieza": "res://vegetacion/suelo/tronco_caido.png",
+			"x": 17200,
+			"alto": 380,
+			"hundir": 0.0,
+			"y": 1105,
+			"ancho": 980
 		}
 	],
 	"frente": {
@@ -358,6 +520,104 @@
 				"desde": "abajo",
 				"desenfoque": 16,
 				"viento": 4
+			},
+			{
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 20361,
+				"alto": 380,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 21737,
+				"alto": 380,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 22797,
+				"alto": 480,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 24177,
+				"alto": 560,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 25633,
+				"alto": 420,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 26546,
+				"alto": 560,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 27732,
+				"alto": 560,
+				"desde": "arriba",
+				"desenfoque": 10
+			},
+			{
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 28795,
+				"alto": 420,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 30150,
+				"alto": 420,
+				"desde": "arriba",
+				"desenfoque": 10
+			},
+			{
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 31051,
+				"alto": 420,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 32171,
+				"alto": 420,
+				"desde": "arriba",
+				"desenfoque": 10
+			},
+			{
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 33367,
+				"alto": 420,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 34819,
+				"alto": 420,
+				"desde": "abajo",
+				"desenfoque": 13
+			},
+			{
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 35920,
+				"alto": 480,
+				"desde": "abajo",
+				"desenfoque": 13
 			}
 		]
 	},
@@ -384,7 +644,7 @@
 		],
 		[
 			7350,
-			665
+			722
 		],
 		[
 			9800,
@@ -393,14 +653,41 @@
 		[
 			11350,
 			902
+		],
+		[
+			12100,
+			900
+		],
+		[
+			13000,
+			880
+		],
+		[
+			14450,
+			700
+		],
+		[
+			15600,
+			640
+		],
+		[
+			16650,
+			885
+		],
+		[
+			17750,
+			890
+		],
+		[
+			19000,
+			900
+		],
+		[
+			22700,
+			890
 		]
 	],
-	"objetos": [
-		{
-			"tipo": "vela",
-			"x": 3250
-		}
-	],
+	"objetos": [],
 	"eventos": [
 		{
 			"tipo": "apertura",
@@ -447,9 +734,13 @@
 				6260,
 				6580
 			],
+			"comedero": [
+				4480,
+				4820
+			],
 			"se_van_tras": [
-				14,
-				22
+				16,
+				24
 			]
 		},
 		{
@@ -460,12 +751,44 @@
 			"direccion": -1
 		},
 		{
-			"tipo": "luna",
-			"disparo_x": 9500,
-			"encuentro_x": 10400,
-			"animal": "urutau",
-			"arbol": "res://vegetacion/frente/arbol_seco.png",
-			"bajo_luna": 60
+			"tipo": "animal",
+			"animal": "venado",
+			"disparo_x": 12500,
+			"capa": "lejos",
+			"direccion": 1
+		},
+		{
+			"tipo": "caza",
+			"disparo_x": 9300,
+			"capa": "lejos",
+			"presa": "venado",
+			"cazador": "jaguar"
+		},
+		{
+			"tipo": "tala",
+			"disparo_x": 11000,
+			"x": 11900,
+			"pieza": "res://vegetacion/fondo/palmera.png",
+			"alto": 330
+		},
+		{
+			"tipo": "roca",
+			"disparo_x": 14750,
+			"desde_x": 14520,
+			"pared_x": 15384,
+			"radio": 62
+		},
+		{
+			"tipo": "jaguar",
+			"disparo_x": 19350,
+			"jasy_x": 21350
+		},
+		{
+			"tipo": "animal",
+			"animal": "tapir",
+			"disparo_x": 16000,
+			"capa": "lejos",
+			"direccion": -1
 		}
 	],
 	"aguas": [
@@ -489,6 +812,31 @@
 			"espejo": true,
 			"y": 940,
 			"hundir": 113
+		},
+		{
+			"pieza": "trepar_3",
+			"x": 15030,
+			"alto": 520,
+			"espejo": false
+		},
+		{
+			"pieza": "trepar_1",
+			"x": 18150,
+			"alto": 476,
+			"espejo": true
+		},
+		{
+			"pieza": "trepar_3",
+			"x": 18660,
+			"alto": 520,
+			"espejo": true
+		}
+	],
+	"lianas": [
+		{
+			"x": 18400,
+			"y": 420,
+			"largo": 390
 		}
 	]
 }

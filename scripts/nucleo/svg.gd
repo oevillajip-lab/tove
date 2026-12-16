@@ -14,7 +14,7 @@ static func textura(ruta: String, escala: float = 1.0) -> ImageTexture:
 	return ImageTexture.create_from_image(img)
 
 
-## Polígonos con data-colision="1". Devuelve [{puntos: PackedVector2Array, pasto: bool}].
+## Polígonos con data-colision="1". Devuelve [{puntos, pasto, dibujo, resbala}].
 static func poligonos(ruta: String) -> Array[Dictionary]:
 	var res: Array[Dictionary] = []
 	var texto := Carga.texto(ruta)
@@ -32,6 +32,8 @@ static func poligonos(ruta: String) -> Array[Dictionary]:
 		for i in range(0, nums.size() - 1, 2):
 			puntos.append(Vector2(nums[i].to_float(), nums[i + 1].to_float()))
 		var pasto := not p.has_attribute("data-pasto") or p.get_named_attribute_value("data-pasto") != "0"
+		var dibujo := not p.has_attribute("data-dibujo") or p.get_named_attribute_value("data-dibujo") != "0"
+		var resbala := p.has_attribute("data-resbala") and p.get_named_attribute_value("data-resbala") == "1"
 		if puntos.size() >= 3:
-			res.append({"puntos": puntos, "pasto": pasto})
+			res.append({"puntos": puntos, "pasto": pasto, "dibujo": dibujo, "resbala": resbala})
 	return res

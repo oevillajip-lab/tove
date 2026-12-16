@@ -14,6 +14,8 @@ var efectos: Efectos
 var gestos: Gestos
 var apertura: Apertura
 var manadas: Array[Manada] = []
+var jaguar: EventoJaguar
+var busqueda: Busqueda
 var post: ShaderMaterial
 var objetos: Array[Objeto] = []
 var punto_control := Vector2.ZERO
@@ -83,6 +85,11 @@ func _despues_de_la_fisica() -> void:
 		obj.position = Vector2(x, escena.terreno.altura_en(x))
 		add_child(obj)
 		objetos.append(obj)
+	if not _prueba.has("sin_eventos"):
+		busqueda = Busqueda.new()
+		add_child(busqueda)
+		busqueda.iniciar(self)
+		busqueda.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false, _empezar_de_nuevo))
 
 
 func _acciones() -> void:
@@ -158,8 +165,16 @@ func registrar_apertura(a: Apertura) -> void:
 	apertura = a
 	if _prueba.has("x"):
 		a.saltear()
-		nino.reaparecer(Vector2(float(_prueba["x"]), nino.global_position.y - 30.0))
+		var px := float(_prueba["x"])
+		nino.reaparecer(Vector2(px, escena.terreno.altura_en(px, float(_prueba.get("y", -500))) - 30.0))
 	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false))
+
+
+func registrar_jaguar(j: EventoJaguar) -> void:
+	jaguar = j
+	j.atrapo.connect(func():
+		if not _volviendo:
+			_devolver())
 
 
 func registrar_manada(m: Manada) -> void:
@@ -167,14 +182,23 @@ func registrar_manada(m: Manada) -> void:
 	m.atrapo.connect(func(captores): _capturar(captores, true, 42.0, true))
 
 
-func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool) -> void:
+func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool, al_final := Callable()) -> void:
 	if _capturado or _volviendo:
 		return
 	_capturado = true
 	var c := Captura.new()
 	add_child(c)
 	c.iniciar(nino, captores, cae, ancho, efectos, escena.agua_en(nino.global_position.x), alboroto)
-	c.termino.connect(_devolver)
+	c.termino.connect(al_final if al_final.is_valid() else _devolver)
+
+
+## Los hombres lo encontraron por quedarse quieto: todo vuelve a empezar desde el principio.
+func _empezar_de_nuevo() -> void:
+	_volviendo = true
+	var t := create_tween()
+	t.tween_property(self, "_lavado", 1.0, 1.2)
+	t.tween_interval(0.5)
+	t.tween_callback(func(): get_tree().reload_current_scene())
 
 
 ## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.

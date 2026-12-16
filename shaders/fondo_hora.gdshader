@@ -10,7 +10,7 @@ global uniform float rafaga;
 void fragment() {
 	// el monte lejano también se mece apenas: más arriba (copas), nada abajo
 	vec2 uv = UV;
-	uv.x += (sin(TIME * 0.9 + UV.x * 60.0 + UV.y * 9.0) * (1.0 + rafaga) + rafaga * 0.6) * 0.0009 * (1.0 - UV.y);
+	uv.x += (sin(TIME * 0.9 + UV.x * 60.0 + UV.y * 9.0) * (1.0 + rafaga * 0.5) + rafaga * 1.2) * 0.0008 * (1.0 - UV.y);
 	float l = dot(texture(TEXTURE, uv).rgb, vec3(0.299, 0.587, 0.114));
 	vec3 cielo = mix(cielo_arriba.rgb, cielo_abajo.rgb, clamp(SCREEN_UV.y / 0.65, 0.0, 1.0));
 	float forma = clamp((0.8 - l) / 0.36, 0.0, 1.0);

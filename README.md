@@ -77,7 +77,11 @@ Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de 
 - Al colgarse de una rama, la rama cede y la copa se sacude.
 - La linterna apunta al niño (parado) o derecho (agachado); si lo alcanza, le ilumina el borde.
 - Los pecaríes galopan con saltitos, saltan los pozos y, al alcanzarte, muerden una vez y se quedan quietos.
-- El urutau canta una sola vez en todo el juego.
+- El urutau canta una sola vez en todo el juego (ahora queda para el mundo 2, de noche).
+- Mundo 1 de 25.000 px, de siesta cálida hasta el Jasy Jateré: roca que rueda (escapar a un árbol y usarla de escalón), tronco gigante que resbala si corrés, liana para cruzar un abismo, venado cazado por el jaguar y una palmera talada a lo lejos, y al final el jaguar que te persigue hasta que aparece el Jasy Jateré.
+- Pecaríes: se van a comer a otro lugar y te tapan el regreso; si te quedás cerca 30 s se van del juego; nunca caen a un pozo.
+- Si en 2 minutos no avanzás, vuelven los hombres (a 1:30 se ve su linterna); si te atrapan, el juego empieza de nuevo.
+- Los pies de cada cuadro se apoyan exacto en el suelo o la rama (Animado.pies_en).
 - Nada flota: las plantas se apoyan en lo más bajo del suelo debajo de ellas.
 - Caídas: hasta 180 px normal; 180–420 aterriza fuerte y trastabilla; más alto, el monte lo devuelve.
 - Ruido: quieto 0, sigilo 0,35, corriendo 1, corriendo en el agua 1,4, chapuzón 3.

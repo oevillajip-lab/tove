@@ -70,7 +70,7 @@ func _process(delta: float) -> void:
 		p[1].y = minf(p[1].y + 1600.0 * delta, c.vel)     # el aire las frena según su tipo
 		p[1].x *= 0.97
 		p[5] += delta * 5.0
-		s.position += (p[1] + Vector2(c.vaiven * sin(p[5]), 0)) * delta
+		s.position += (p[1] + Vector2(c.vaiven * sin(p[5]) + Viento.ahora * 260.0, 0)) * delta   # el viento las corre
 		s.rotation += p[2] * delta * (0.3 if c.giro < 10.0 else 1.0)
 	var quedan := []
 	for p in _vivas:
