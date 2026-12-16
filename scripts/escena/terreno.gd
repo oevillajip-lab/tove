@@ -76,7 +76,7 @@ func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2Array]:
 			continue
 		if actual.size() > 0:
 			var d := v - actual[actual.size() - 1]
-			if absf(d.x) < 1.0 or absf(d.y / d.x) > PENDIENTE_MAX:
+			if d.x < 1.0 or absf(d.y / d.x) > PENDIENTE_MAX:   # solo bordes de arriba yendo a la derecha (si va al revés, el pasto saldría colgando)
 				if actual.size() > 1:
 					res.append(actual)
 				actual = PackedVector2Array()
