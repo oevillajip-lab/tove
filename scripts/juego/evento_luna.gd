@@ -17,8 +17,8 @@ var _c_encuentro := 0.0     # centro de la cámara en el encuentro
 var _luna := Vector2.ZERO   # dónde queda la luna en pantalla (desde el centro) en el encuentro
 var _hecho := false
 var _canto := -1.0
-const DURA_CANTO := 20.0   # lo que dura el canto entero
-const NOTA := 3.2          # cada cuánto vuelve a abrir el pico
+const REARME := 1500.0     # alejarse tanto hace que al volver cante de nuevo
+var _dura := 5.5           # lo que dura el canto (el sonido)
 static var ya_paso := false
 
 
@@ -73,18 +73,24 @@ func _process(_delta: float) -> void:
 	_luna.x = global_position.x - _c_encuentro
 	# la luna: casi quieta en la pantalla (se corre un poquito, como su capa)
 	escena.luna.global_position = Vector2(c.x + _luna.x - PARALAJE * (c.x - _c_encuentro), c.y + _luna.y)
-	if not _hecho and nino_x() > global_position.x - 60.0:   # el niño pasa por al lado: canta
+	var nx := nino_x()
+	if _hecho and _canto < 0.0 and nx < global_position.x - REARME:   # se alejó mucho: al volver, canta otra vez
+		_hecho = false
+	if not _hecho and nx > global_position.x - 60.0:   # el niño pasa por al lado: canta (una vez)
 		_hecho = true
 		_canto = 0.0
-		Ambiente.tocar(self, "urutau_canto", -6.0)
-	if _canto >= 0.0:   # canta todo lo que dura el sonido: abre el pico en cada nota
-		var antes := _canto
+		var p := Ambiente.tocar(self, "urutau_canto", -6.0)
+		_dura = p.stream.get_length() if p and p.stream else 5.5
+	if _canto >= 0.0:   # abre el pico, lo deja abierto todo el canto y recién al final lo cierra
 		_canto += get_process_delta_time()
-		if _canto < DURA_CANTO and fmod(antes, NOTA) > fmod(_canto, NOTA) or antes == 0.0:
-			var a := String(cfg.get("accion", "cantar"))
-			animado.poner(a, -1, 0.75)
-			animado.stop()
-			animado.play(a)   # de nuevo desde el principio: otra nota
-		if _canto >= DURA_CANTO:
+		var a := String(cfg.get("accion", "cantar"))
+		var abierto := 4   # el cuadro con el pico más abierto
+		var cuadro := mini(abierto, int(_canto * 10.0))
+		var cierra := _dura - 0.35
+		if _canto > cierra:
+			cuadro = abierto + 1 + int((_canto - cierra) * 10.0)
+		if cuadro >= animado.cantidad(a):
 			_canto = -1.0
 			animado.poner(String(cfg.get("quieto", "posado")))
+		else:
+			animado.poner(a, cuadro)
