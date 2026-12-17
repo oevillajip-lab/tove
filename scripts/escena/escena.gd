@@ -72,7 +72,8 @@ func decorar() -> void:
 		var y := float(d["y"]) if d.has("y") else _apoyo(float(d["x"]), ancho)
 		if is_nan(y):
 			continue
-		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", 0.1)))
+		var hundir := float(datos.get("hundir_solidos", 0.1)) if d.get("solido", false) else 0.1
+		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", hundir)))   # bien metido en la base
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = int(d.get("z", 7))   # las plantas delante del niño: entre arbustos nunca parece flotar
 		s.rotation = float(d.get("rotacion", 0.0))

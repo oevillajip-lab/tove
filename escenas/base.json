@@ -2,12 +2,31 @@
 	"nota": "Base general de todos los mundos: lo que un mundo no define en su escena.json lo toma de acá.",
 	"matas_camino": {
 		"nota": "matas negras delante de personajes y animales: tapan patas y buena parte del cuerpo (así no hace falta animar perfecto las patas)",
-		"carpetas": ["res://vegetacion/plantas"],
-		"sin": ["tacuara", "helecho_arbol", "palmito", "ave_paraiso", "flores_umbela", "costilla_adan", "cardo", "orquideas"],
-		"separacion": [80, 160],
-		"alto": [55, 120],
+		"carpetas": [
+			"res://vegetacion/plantas"
+		],
+		"sin": [
+			"tacuara",
+			"helecho_arbol",
+			"palmito",
+			"ave_paraiso",
+			"flores_umbela",
+			"costilla_adan",
+			"cardo",
+			"orquideas"
+		],
+		"separacion": [
+			80,
+			160
+		],
+		"alto": [
+			55,
+			120
+		],
 		"semilla": 11,
 		"hundir": 0.12,
 		"viento": 8.0
-	}
+	},
+	"hundir_solidos": 0.25,
+	"nota_hundir": "rocas, tocones y troncos sólidos: cuánto de su alto queda metido en la base (las matas tapan el resto de abajo)"
 }

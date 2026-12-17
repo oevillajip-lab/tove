@@ -29,9 +29,12 @@ const EVENTOS := [
 	[45500, "animal", {"animal": "carpincho", "capa": "frente", "direccion": 1.0}],
 ]
 
-## Lianas para cruzar los charcos con yacaré: [x, y de donde cuelga]. Cuelgan hasta el suelo,
-## como las de los pozos (2000 px), así el vaivén alcanza de un borde al otro.
-const LIANAS := [[5693.0, -1143.0], [35855.0, -1159.0]]
+## Lianas para cruzar los charcos con yacaré: [x, y de donde cuelga, largo]. Dos por charco:
+## la primera se alcanza saltando corriendo desde el borde; desde su vaivén se salta a la
+## segunda, y de esa a la otra orilla. La punta queda ~175 px sobre el suelo: colgado, los
+## pies no tocan el agua ni atraviesan la orilla.
+const LIANAS := [[5560.0, -1143.0, 1821.0], [5835.0, -1143.0, 1821.0],
+	[35730.0, -1159.0, 1821.0], [36000.0, -1159.0, 1821.0]]
 
 
 func _init() -> void:
@@ -58,7 +61,7 @@ func _init() -> void:
 		var p: Node2D = PIEZA_LIANA.new()
 		p.name = "Liana_charco_%d" % int(l[0])
 		p.position = Vector2(l[0], l[1])
-		p.largo = 2000.0
+		p.largo = l[2]
 		lianas.add_child(p)
 		p.owner = raiz
 	var empaque := PackedScene.new()

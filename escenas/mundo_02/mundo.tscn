@@ -122,24 +122,24 @@ solido = true
 [node name="roca_plana_21554" type="Sprite2D" parent="Plantas" unique_id=2131876186]
 z_index = 5
 position = Vector2(21554.049, 833.4334)
-scale = Vector2(0.483607, 0.483607)
+scale = Vector2(0.48360655, 0.48360655)
 texture = ExtResource("6_0s1vl")
 offset = Vector2(-248.5, -244)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 118.0000
+alto = 118.0
 viento = 0.0
 solido = true
 
 [node name="roca_plana_31145" type="Sprite2D" parent="Plantas" unique_id=160543105]
 z_index = 5
 position = Vector2(31145.863, 853.548)
-scale = Vector2(0.483607, 0.483607)
+scale = Vector2(0.48360655, 0.48360655)
 texture = ExtResource("6_0s1vl")
 offset = Vector2(-248.5, -244)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 118.0000
+alto = 118.0
 viento = 0.0
 solido = true
 
@@ -181,11 +181,11 @@ solido = true
 [node name="roca_plana_46143" type="Sprite2D" parent="Plantas" unique_id=1840193622]
 z_index = 5
 position = Vector2(46143.582, 889.0085)
-scale = Vector2(0.483607, 0.483607)
+scale = Vector2(0.48360655, 0.48360655)
 texture = ExtResource("6_0s1vl")
 offset = Vector2(-248.5, -244)
 script = ExtResource("4_oyvuw")
-alto = 118.0000
+alto = 118.0
 viento = 0.0
 solido = true
 
@@ -2968,19 +2968,29 @@ position = Vector2(43757.285, -1152.8629)
 script = ExtResource("38_cc11o")
 largo = 2000.0
 
-[node name="Liana_charco_5693" type="Node2D" parent="Lianas" unique_id=646210463]
-position = Vector2(5693, -1143)
+[node name="Liana_charco_5560" type="Node2D" parent="Lianas" unique_id=653904033]
+position = Vector2(5560, -1143)
 script = ExtResource("38_cc11o")
-largo = 2000.0
+largo = 1821.0
 
-[node name="Liana_charco_35855" type="Node2D" parent="Lianas" unique_id=34344536]
-position = Vector2(35855, -1159)
+[node name="Liana_charco_5835" type="Node2D" parent="Lianas" unique_id=461367196]
+position = Vector2(5835, -1143)
 script = ExtResource("38_cc11o")
-largo = 2000.0
+largo = 1821.0
+
+[node name="Liana_charco_35730" type="Node2D" parent="Lianas" unique_id=1639719693]
+position = Vector2(35730, -1159)
+script = ExtResource("38_cc11o")
+largo = 1821.0
+
+[node name="Liana_charco_36000" type="Node2D" parent="Lianas" unique_id=2123191061]
+position = Vector2(36000, -1159)
+script = ExtResource("38_cc11o")
+largo = 1821.0
 
 [node name="Eventos" type="Node2D" parent="." unique_id=1133615563]
 
-[node name="noche_buho_2000" type="Node2D" parent="Eventos" unique_id=1850748253]
+[node name="noche_buho_2000" type="Node2D" parent="Eventos" unique_id=309086970]
 position = Vector2(2000, 0)
 script = ExtResource("39_cmy45")
 tipo = "buho"
@@ -2988,7 +2998,7 @@ ajustes = {
 "x": 3473.0
 }
 
-[node name="noche_yacare_4300" type="Node2D" parent="Eventos" unique_id=758646479]
+[node name="noche_yacare_4300" type="Node2D" parent="Eventos" unique_id=1664067594]
 position = Vector2(4300, 0)
 script = ExtResource("39_cmy45")
 tipo = "yacare"
@@ -2996,7 +3006,7 @@ ajustes = {
 "agua_x": 5690.0
 }
 
-[node name="noche_animal_9700" type="Node2D" parent="Eventos" unique_id=1926706855]
+[node name="noche_animal_9700" type="Node2D" parent="Eventos" unique_id=1499477385]
 position = Vector2(9700, 0)
 script = ExtResource("39_cmy45")
 tipo = "animal"
@@ -3009,7 +3019,7 @@ ajustes = {
 "x": 11050.0
 }
 
-[node name="noche_animal_11500" type="Node2D" parent="Eventos" unique_id=1958518733]
+[node name="noche_animal_11500" type="Node2D" parent="Eventos" unique_id=480786495]
 position = Vector2(11500, 0)
 script = ExtResource("39_cmy45")
 tipo = "animal"
@@ -3019,7 +3029,7 @@ ajustes = {
 "direccion": -1.0
 }
 
-[node name="noche_murcielagos_13900" type="Node2D" parent="Eventos" unique_id=617397996]
+[node name="noche_murcielagos_13900" type="Node2D" parent="Eventos" unique_id=284804841]
 position = Vector2(13900, 0)
 script = ExtResource("39_cmy45")
 tipo = "murcielagos"
@@ -3029,7 +3039,7 @@ ajustes = {
 "zona": [14250.0, 16700.0]
 }
 
-[node name="noche_pombero_17650" type="Node2D" parent="Eventos" unique_id=1674359231]
+[node name="noche_pombero_17650" type="Node2D" parent="Eventos" unique_id=2016486295]
 position = Vector2(17650, 0)
 script = ExtResource("39_cmy45")
 tipo = "pombero"
@@ -3037,7 +3047,7 @@ ajustes = {
 "x": 18330.0
 }
 
-[node name="noche_buho_20800" type="Node2D" parent="Eventos" unique_id=1485180262]
+[node name="noche_buho_20800" type="Node2D" parent="Eventos" unique_id=1806602294]
 position = Vector2(20800, 0)
 script = ExtResource("39_cmy45")
 tipo = "buho"
@@ -3045,7 +3055,7 @@ ajustes = {
 "x": 21554.0
 }
 
-[node name="noche_manada_23400" type="Node2D" parent="Eventos" unique_id=181964449]
+[node name="noche_manada_23400" type="Node2D" parent="Eventos" unique_id=1766387542]
 position = Vector2(23400, 0)
 script = ExtResource("39_cmy45")
 tipo = "manada"
@@ -3059,7 +3069,7 @@ ajustes = {
 "se_van_tras": [45.0, 70.0]
 }
 
-[node name="noche_animal_28000" type="Node2D" parent="Eventos" unique_id=1318791587]
+[node name="noche_animal_28000" type="Node2D" parent="Eventos" unique_id=661620906]
 position = Vector2(28000, 0)
 script = ExtResource("39_cmy45")
 tipo = "animal"
@@ -3069,7 +3079,7 @@ ajustes = {
 "direccion": -1.0
 }
 
-[node name="noche_murcielagos_29700" type="Node2D" parent="Eventos" unique_id=1537254760]
+[node name="noche_murcielagos_29700" type="Node2D" parent="Eventos" unique_id=1036281189]
 position = Vector2(29700, 0)
 script = ExtResource("39_cmy45")
 tipo = "murcielagos"
@@ -3079,7 +3089,7 @@ ajustes = {
 "zona": [30050.0, 32350.0]
 }
 
-[node name="noche_buho_33300" type="Node2D" parent="Eventos" unique_id=1415283642]
+[node name="noche_buho_33300" type="Node2D" parent="Eventos" unique_id=2049196868]
 position = Vector2(33300, 0)
 script = ExtResource("39_cmy45")
 tipo = "buho"
@@ -3087,7 +3097,7 @@ ajustes = {
 "x": 34696.0
 }
 
-[node name="noche_yacare_34300" type="Node2D" parent="Eventos" unique_id=964758773]
+[node name="noche_yacare_34300" type="Node2D" parent="Eventos" unique_id=1950412001]
 position = Vector2(34300, 0)
 script = ExtResource("39_cmy45")
 tipo = "yacare"
@@ -3095,7 +3105,7 @@ ajustes = {
 "agua_x": 35855.0
 }
 
-[node name="noche_murcielagos_37000" type="Node2D" parent="Eventos" unique_id=1289211095]
+[node name="noche_murcielagos_37000" type="Node2D" parent="Eventos" unique_id=788225229]
 position = Vector2(37000, 0)
 script = ExtResource("39_cmy45")
 tipo = "murcielagos"
@@ -3105,7 +3115,7 @@ ajustes = {
 "zona": [37400.0, 40600.0]
 }
 
-[node name="noche_animal_42000" type="Node2D" parent="Eventos" unique_id=2055270842]
+[node name="noche_animal_42000" type="Node2D" parent="Eventos" unique_id=882053186]
 position = Vector2(42000, 0)
 script = ExtResource("39_cmy45")
 tipo = "animal"
@@ -3115,7 +3125,7 @@ ajustes = {
 "direccion": 1.0
 }
 
-[node name="noche_animal_45500" type="Node2D" parent="Eventos" unique_id=254152869]
+[node name="noche_animal_45500" type="Node2D" parent="Eventos" unique_id=1132838979]
 position = Vector2(45500, 0)
 script = ExtResource("39_cmy45")
 tipo = "animal"

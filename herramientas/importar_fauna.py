@@ -143,6 +143,7 @@ def yacare_agua(poses, escala):
         c = np.zeros((h, w), np.float32)
         y0 = int(agua - p.shape[0] * f)
         c[y0:y0 + p.shape[0], w - PAD - p.shape[1]:w - PAD] = p
+        c[agua + 3:] = 0          # bajo el agua no hay nada: ni patas ni panza (el agua no tapa del todo)
         return c
     ancla = [int(w - PAD - quieto.shape[1] * 0.5), agua]
     guardar("yacare", "acecho", [poner(quieto, 0.3), poner(quieto, 0.33)],

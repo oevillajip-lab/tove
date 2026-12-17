@@ -1,6 +1,7 @@
 {
 	"nombre": "Mundo 1: de la siesta a la noche",
 	"largo": 25000,
+	"hundir_solidos": 0.1,
 	"copas": {
 		"trepar_2": {
 			"fondo": [[3, 408, 210, 370, -8], [11, 294, 170, 262, -46],
