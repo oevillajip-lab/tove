@@ -27,6 +27,7 @@ func armar(cfg: Dictionary, base_y: float) -> void:
 	s.offset = Vector2(-tex.get_width() / 2.0, -tex.get_height())
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
+	m.set_shader_parameter("arbol", true)
 	m.set_shader_parameter("viento", 7.0 / k)
 	m.set_shader_parameter("copa", 0.42)          # solo se mueve la copa
 	m.set_shader_parameter("fase", float(cfg["x"]) * 0.01)

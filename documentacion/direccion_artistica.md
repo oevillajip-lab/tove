@@ -10,7 +10,7 @@
 
 2026-12-17: regla documentada en rama experimental. Referencias visuales originales pendientes de incorporar al repositorio. Sin cambios de código.
 
-## Flora · Referencia de trabajo v1
+## Flora · Referencia de trabajo v1.1
 
 Para generar árboles o sotobosque con ChatGPT o Gemini, consultar
 [la guía de flora](flora/Guia.md) y adjuntar la lámina del grupo en cada tanda.

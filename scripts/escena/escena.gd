@@ -213,6 +213,7 @@ func _capa(c: Dictionary) -> void:
 				s.flip_h = i % 2 == 1   # cada copia espejada: no se nota que se repite
 				var m: ShaderMaterial = s.material
 				m.set_shader_parameter("viento", float(c.get("viento", 10.0)))
+				m.set_shader_parameter("arbol", true)
 				m.set_shader_parameter("copa", 0.5)
 				m.set_shader_parameter("ondas_x", float(c.get("ondas", 7.0)))
 				p.add_child(s)

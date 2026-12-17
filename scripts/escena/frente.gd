@@ -14,6 +14,14 @@ func armar(f: Dictionary) -> void:
 		var arriba: bool = d.get("desde", "abajo") == "arriba"
 		(s.material as ShaderMaterial).set_shader_parameter("ancla_arriba", arriba)
 		s.position = Vector2(float(d["x"]), -260.0 if arriba else 1330.0)   # el corte de arriba, fuera de la pantalla
+		if String(d["pieza"]).get_file().begins_with("tronco_"):
+			# Son secciones de tronco. Mantener ambos cortes fuera de la cámara
+			# incluso en el extremo superior de una trepada.
+			s.position.y = 1820.0
+			s.scale.y = maxf(s.scale.y, 2450.0 / s.texture.get_height())
+			var madera := s.material as ShaderMaterial
+			madera.set_shader_parameter("arbol", true)
+			madera.set_shader_parameter("viento", 0.0)
 		s.offset = Vector2(-s.texture.get_width() / 2.0, 0.0 if arriba else -s.texture.get_height())
 		if arriba:
 			s.scale *= 1.25

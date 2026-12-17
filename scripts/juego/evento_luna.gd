@@ -54,6 +54,7 @@ func iniciar(datos: Dictionary, esc: Escena) -> void:
 	arbol.offset = -Vector2(punta[0], punta[1])
 	var m := ShaderMaterial.new()
 	m.shader = SHADER
+	m.set_shader_parameter("arbol", true)
 	arbol.material = m
 	add_child(arbol)
 	animado = Animado.new()

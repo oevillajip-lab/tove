@@ -42,6 +42,7 @@ func iniciar(cfg: Dictionary, n: Nino, suelo_y: float) -> void:
 	_sprite.offset = Vector2(-tex.get_width() / 2.0 - 16.0, -tex.get_height() + 20.0)   # el eje del tronco en el origen
 	var mat := ShaderMaterial.new()
 	mat.shader = SHADER
+	mat.set_shader_parameter("arbol", true)
 	mat.set_shader_parameter("viento", 3.0 / _sprite.scale.x)
 	mat.set_shader_parameter("copa", 0.3)
 	_sprite.material = mat

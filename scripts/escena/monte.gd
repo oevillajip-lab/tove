@@ -49,13 +49,15 @@ func _altura(x: float) -> float:
 
 func _pieza(tipo: String, id: int, x: float, alto: float, arbol: bool) -> void:
 	var ruta := _carpeta.path_join("%s_%02d.png" % [tipo, id])
-	var s := Silueta.crear(ruta, alto, Color.BLACK, 1.3, 3.0 if arbol else 5.0, x)
+	var s := Silueta.crear(ruta, alto, Color.BLACK, 0.0 if arbol else 1.3, 3.0 if arbol else 5.0, x)
 	var pie := alto * (0.08 if arbol else 0.32)
 	var y := maxf(_altura(x), maxf(_altura(x - pie), _altura(x + pie)))
 	s.position = Vector2(x, y + alto * (0.17 if arbol else 0.14))
 	s.offset = -s.texture.get_size() * Vector2(0.5, 1)
 	s.flip_h = sin(x) < 0
 	var m: ShaderMaterial = s.material
+	m.set_shader_parameter("arbol", arbol)
+	m.set_shader_parameter("sellar_tronco", arbol)
 	m.set_shader_parameter("copa", 0.37 if arbol else 1.0)
 	_materiales.append(m)
 	add_child(s)

@@ -8,6 +8,8 @@ shader_type canvas_item;
 // "estela" (píxeles de la imagen) desenfoca en la dirección del movimiento.
 
 uniform vec4 color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+uniform bool arbol = false;
+uniform bool sellar_tronco = false;
 uniform float desenfoque = 0.0;
 uniform float viento = 0.0;
 uniform bool ancla_arriba = false;
@@ -21,7 +23,19 @@ uniform vec2 luz_dir = vec2(1.0, 0.0);   // hacia dónde está la luz (en la ima
 uniform vec4 luz_color : source_color = vec4(1.0, 0.93, 0.75, 1.0);
 global uniform float rafaga;      // viento de todo el mundo: 0 calma, 1 ráfaga fuerte (Viento)
 
-#define alfa(t, uv) texture(t, uv).a
+// En fragment(), COLOR ya incluye la textura sin desplazar. Para los árboles
+// conservamos solo la modulación del nodo, también cuando se mueve la copa.
+varying float opacidad;
+
+void vertex() {
+	opacidad = COLOR.a;
+}
+
+float cobertura(float a) {
+	return arbol ? smoothstep(0.40, 0.56, a) : a;
+}
+
+#define alfa(t, uv) cobertura(texture(t, uv).a)
 
 void fragment() {
 	vec2 uv = UV;
@@ -32,9 +46,23 @@ void fragment() {
 		float onda = 0.75 * sin(TIME * 1.1 + f) + 0.25 * sin(TIME * 2.7 + f * 1.9);
 		onda = onda * (1.0 + rafaga * 0.6) + rafaga * 1.8;      // la ráfaga inclina todo hacia un lado (no vibra)
 		onda += sacudida * sin(TIME * 13.0) * 2.5;
+		// Reducir el desplazamiento en el margen de copas sin espacio lateral.
+		if (arbol) {
+			float margen = min(uv.x, 1.0 - uv.x);
+			float recorrido = 4.0 * viento * TEXTURE_PIXEL_SIZE.x;
+			onda *= smoothstep(0.0, recorrido * 2.0, margen);
+		}
 		uv.x -= onda * peso * peso * viento * TEXTURE_PIXEL_SIZE.x;
 	}
 	float a = alfa(TEXTURE, uv);
+	// Solo en los recortes de Monte, con fuste centrado. Cerrar fisuras
+	// delimitadas por madera sin tapar claros de copa ni espacios bajo las raíces.
+	if (sellar_tronco && uv.y > 0.61 && uv.y < 0.905 && abs(uv.x - 0.5) < 0.10) {
+		vec2 d = vec2(0.024, 0.0);
+		float izquierda = alfa(TEXTURE, uv - d);
+		float derecha = alfa(TEXTURE, uv + d);
+		a = max(a, min(izquierda, derecha));
+	}
 	if (desenfoque > 0.0) {
 		vec2 paso = TEXTURE_PIXEL_SIZE * desenfoque;
 		float suma = a;
@@ -63,5 +91,5 @@ void fragment() {
 		float borde = clamp(afuera / 3.0, 0.0, 1.0) * a;
 		col = mix(col, luz_color.rgb, borde * luz);
 	}
-	COLOR = vec4(col, a * color.a * COLOR.a);
+	COLOR = vec4(col, a * color.a * (arbol ? opacidad : COLOR.a));
 }
