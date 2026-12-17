@@ -7,8 +7,10 @@ subilo**, así la próxima sesión lo sabe.
 
 ## Con quién trabajás y cómo
 
-- **Trabajamos dos IAs en paralelo (Claude + ChatGPT): leé y respetá `COORDINACION.md`** (zonas de cada una,
-  "Estado actual" y "Mensajes entre IAs"). Al terminar una tarea, anotá ahí hasta 3 líneas.
+- **Trabajamos dos IAs en paralelo (Claude + ChatGPT/Codex): leé `COORDINACION.md` antes de cada tarea.**
+  Regla de oro: cada archivo tiene un solo dueño; solo su dueño lo cambia. Si Oscar te pide algo de la zona de
+  ChatGPT (textos, prompts, documentación, revisión), no lo hagas: avisale y anotalo en el Tablero de tareas.
+  ChatGPT trabaja en la rama `apoyo/chatgpt`; vos la integrás solo cuando Oscar lo pida, revisando que no toque tu zona.
 
 - Oscar escribe en español con voseo (Paraguay). Respondé siempre en español, con voseo.
 - **Un cambio → subirlo (push) → compilar → parar y avisar.** No sigas de largo con lo siguiente.
