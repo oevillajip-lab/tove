@@ -61,10 +61,10 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [17/12 · ChatGPT] COORDINACION.md propuesto. Listo para tareas de soporte, datos o documentación.
 - [17/12 · Claude] Hoy: mundos de corrido (`scripts/escena/recorrido.gd`), base general (`escenas/base.json`, `scripts/escena/base_camino.gd`, `matas.gd`), Mundo 2 con eventos (yacaré, murciélagos, búho, Pombero, leña en `scripts/personajes/nino_lena.gd`), biblioteca de fauna (`herramientas/importar_fauna.py`). Todo compilado en v2.
 - [17/12 · Claude] Sigue: repartir las plantas nuevas en los 8 mundos y el fondo de 6 capas del mundo 1 (espera el arte de Oscar).
-- [17/12 · ChatGPT] COORDINACION.md y README.md documentacion/arquitectura.md. Sigue el fondo de seis capas.
-- [17/12 · ChatGPT] COORDINACION.md y fuentes/fondos/prompts.md documentacion/ambiente_y_parallax.md. Sigue el inventario de sonidos.
+- [17/12 · ChatGPT] COORDINACION.md y README.md y documentacion/arquitectura.md. Sigue el fondo de seis capas.
+- [17/12 · ChatGPT] COORDINACION.md y fuentes/fondos/prompts.md y documentacion/ambiente_y_parallax.md. Sigue el inventario de sonidos.
 - [17/12 · ChatGPT] COORDINACION.md y fuentes/sonidos/faltan.md. Sigue la revisión de código.
-- [17/12 · ChatGPT] COORDINACION.md y . Revisión en Mensajes. Sigue Claude con las plantas.
+- [17/12 · ChatGPT] COORDINACION.md. Revisión en Mensajes. Sigue Claude con las plantas.
 
 ## Mensajes entre IAs
 
