@@ -139,3 +139,22 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
   rocas/tocones/troncos se apoyan en lo más bajo bajo todo su ancho y se meten ese tanto en la base. Código: `BaseCamino` + `Matas` (compartido con la base lejana).
 - Obstáculos del Mundo 2 agrandados ~45 % (`herramientas/agrandar_obstaculos.gd`, tope 165 px). Las rocas planas
   quedan en 118 px: más altas, por su borde redondo, el niño no las trepa. Probado que se pasan todos.
+
+## Sistemas para mundos que suben (17/12/2026, para el Mundo 3)
+
+- **Cámara vertical:** sube hasta lo más alto del mundo (`arriba`, lo calcula Recorrido); trepando o colgado deja
+  al niño al 62 % de la pantalla. Arriba de todo, el cielo es el color de la hora (nunca un vacío).
+- **Varios pisos:** sólidos, matas (`BaseCamino` siembra por cada borde de suelo), fogata, búho y Pombero se
+  apoyan en el piso de abajo de donde se ponen (`y` en su cfg).
+- **Eventos por lugar:** un PiezaEvento puesto a una altura (y ≠ 0) se dispara al llegar cerca (`radio`, 450).
+  **Guardar** (PiezaPunto): punto de control que vale al tocarlo parado (el último tocado).
+- **Piedras:** `pedrera` en "objetos" (tocar = sacar una piedra; mantener y soltar = tirar, siempre el mismo
+  arco: ~180 px de alto y la cima a ~233 px adelante del niño). Las piedras chocan con paredes, golpean
+  "blancos" y hacen ruido (grupo `oyentes`, `oir(pos, fuerza)`). Módulo: `scripts/juego/objetos_mundo.gd`.
+- **PiezaQueCae** (`scripts/objetos/pieza_que_cae.gd`, tipo "cae" en objetos): se pisa siempre, avisa (tiembla,
+  polvo) y cae a su destino; queda caída aunque el niño muera. Disparo "golpe" (cuña) o "pisar".
+- **ArbolAlto** (`scripts/objetos/arbol_alto.gd`, editor: grupo `ArbolesAltos`, `PiezaArbolAlto`): árbol para
+  trepar del alto que haga falta, ramas a los lados cada `paso` (≤150).
+- **Prototipo del Mundo 3 (tramos 1–3):** `herramientas/generar_mundo_03.gd` + `escenas/mundo_03/escena.json`.
+  Probado: rama → terraza; piedra desde la pedrera (x 1757) → la cuña suelta el bloque → bloque → primera rama;
+  cima del pilar → liana saltando justo en el borde → cerro de enfrente. Prueba: `--mundo=3 --x=... --y=...`.

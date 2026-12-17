@@ -71,6 +71,8 @@ func _process(delta: float) -> void:
 
 
 func _tocar() -> void:
+	if nino.objeto_en_mano:   # con una piedra en la mano, tocar es soltarla (ObjetosMundo)
+		return
 	if tiene:
 		nino.manos.hacer("antorcha_golpe", _golpe)
 		return

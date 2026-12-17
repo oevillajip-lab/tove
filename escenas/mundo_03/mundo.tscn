@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/editor/mundo_editable.gd" id="1_djvd2"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_suelo.gd" id="2_c3c2v"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_arbol_alto.gd" id="3_sjf74"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="4_wd4ne"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="5_2mpoc"]
+
+[node name="Mundo" type="Node2D" unique_id=578296877]
+script = ExtResource("1_djvd2")
+json_escena = "res://escenas/mundo_03/escena.json"
+
+[node name="Suelo" type="Node2D" parent="." unique_id=190792956]
+
+[node name="Suelo0" type="Polygon2D" parent="Suelo" unique_id=1733626744]
+polygon = PackedVector2Array(-300, 900, 400, 905, 820, 896, 900, 880, 930, -300, 1400, -306, 1880, -300, 2150, -296, 2150, 1500, -300, 1500)
+script = ExtResource("2_c3c2v")
+
+[node name="Suelo1" type="Polygon2D" parent="Suelo" unique_id=41370114]
+polygon = PackedVector2Array(2150, -296, 2148, -455, 1995, -462, 1990, -470, 2146, -478, 2160, -1500, 2320, -1506, 2500, -1498, 2510, 1500, 2150, 1500)
+script = ExtResource("2_c3c2v")
+
+[node name="Suelo2" type="Polygon2D" parent="Suelo" unique_id=14949213]
+polygon = PackedVector2Array(2980, -1500, 3300, -1494, 3800, -1502, 4300, -1498, 4320, 1500, 2990, 1500)
+script = ExtResource("2_c3c2v")
+
+[node name="ArbolesAltos" type="Node2D" parent="." unique_id=1941944933]
+
+[node name="ArbolAlto_620" type="Node2D" parent="ArbolesAltos" unique_id=833636260]
+position = Vector2(620, 900)
+script = ExtResource("3_sjf74")
+alto = 1100.0
+largo = 210.0
+
+[node name="ArbolAlto_1985" type="Node2D" parent="ArbolesAltos" unique_id=1403576978]
+position = Vector2(1985, -300)
+script = ExtResource("3_sjf74")
+alto = 1400.0
+primera = 280.0
+largo = 210.0
+
+[node name="Plantas" type="Node2D" parent="." unique_id=2134170112]
+
+[node name="Arboles" type="Node2D" parent="." unique_id=1103282526]
+
+[node name="Lianas" type="Node2D" parent="." unique_id=329915775]
+
+[node name="Liana_2665" type="Node2D" parent="Lianas" unique_id=257916953]
+position = Vector2(2665, -3475)
+script = ExtResource("4_wd4ne")
+largo = 1800.0
+
+[node name="Eventos" type="Node2D" parent="." unique_id=2045751957]
+
+[node name="Puntos" type="Node2D" parent="." unique_id=1152934031]
+
+[node name="Inicio" type="Node2D" parent="Puntos" unique_id=530099681]
+position = Vector2(200, 880)
+script = ExtResource("5_2mpoc")
+clase = "Inicio"
+
+[node name="Guardar_200" type="Node2D" parent="Puntos" unique_id=964274104]
+position = Vector2(200, 890)
+script = ExtResource("5_2mpoc")
+clase = "Guardar"
+
+[node name="Guardar_1150" type="Node2D" parent="Puntos" unique_id=822363225]
+position = Vector2(1150, -310)
+script = ExtResource("5_2mpoc")
+clase = "Guardar"
+
+[node name="Guardar_2330" type="Node2D" parent="Puntos" unique_id=1952236774]
+position = Vector2(2330, -1510)
+script = ExtResource("5_2mpoc")
+clase = "Guardar"
+
+[node name="Guardar_3200" type="Node2D" parent="Puntos" unique_id=1671719400]
+position = Vector2(3200, -1505)
+script = ExtResource("5_2mpoc")
+clase = "Guardar"

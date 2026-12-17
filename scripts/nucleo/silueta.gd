@@ -20,3 +20,25 @@ static func crear(ruta: String, alto: float, color := Color.BLACK, desenfoque :=
 	m.set_shader_parameter("fase", fase * 0.013)
 	s.material = m
 	return s
+
+
+## La forma que se pisa de una silueta (sus polígonos opacos), en las coordenadas del
+## padre del sprite: posición, escala, giro y espejo incluidos.
+static func formas(s: Sprite2D) -> Array[PackedVector2Array]:
+	var res: Array[PackedVector2Array] = []
+	var img := s.texture.get_image()
+	if img.is_compressed():
+		img.decompress()
+	var bm := BitMap.new()
+	bm.create_from_image_alpha(img, 0.5)
+	for forma in bm.opaque_to_polygons(Rect2i(Vector2i.ZERO, img.get_size()), 2.0):
+		if forma.size() < 3:
+			continue
+		var pts := PackedVector2Array()
+		for p in forma:
+			if s.flip_h:
+				p.x = img.get_width() - p.x
+			pts.append(s.position + ((p + s.offset) * s.scale).rotated(s.rotation))
+		res.append(pts)
+	return res
+

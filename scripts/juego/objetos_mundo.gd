@@ -1,0 +1,65 @@
+class_name ObjetosMundo
+extends RefCounted
+## Arma los objetos del mundo ("objetos" del escena.json) y maneja agarrar, soltar y sacar
+## piedras de una pedrera. Tipos: cualquier objeto agarrable (vela, piedra...), "pedrera"
+## y "cae" (PiezaQueCae). "y" (opcional) = desde qué altura buscar el suelo (varios pisos).
+
+var agarrables: Array[Objeto] = []
+var _juego: Node2D
+var _terreno: Terreno
+
+
+func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
+	_juego = juego
+	_terreno = terreno
+	for o in lista:
+		var x := float(o.get("x", 0))
+		var desde := float(o.get("y", -200.0)) - 300.0
+		match o.get("tipo", ""):
+			"pedrera":
+				var p := Pedrera.new()
+				juego.add_child(p)
+				p.armar(x, terreno, desde)
+			"cae":
+				var c := PiezaQueCae.new()
+				juego.add_child(c)
+				c.armar(o)
+			var tipo:
+				var obj := _nuevo(tipo)
+				obj.position = Vector2(x, terreno.altura_en(x, desde))
+
+
+func _nuevo(tipo: String) -> Objeto:
+	var obj := Objeto.new()
+	obj.configurar(tipo)
+	obj.z_index = 6
+	_juego.add_child(obj)
+	agarrables.append(obj)
+	return obj
+
+
+## Tocar: suelta lo que tiene en la mano, o agarra lo que tenga cerca (o una piedra de la pedrera).
+func tocar(nino: Nino) -> void:
+	if nino.lena.tiene:       # con la leña en la mano, tocar es el golpe (NinoLena)
+		return
+	if nino.objeto_en_mano:   # se agacha y lo deja en el suelo
+		var o := nino.objeto_en_mano
+		nino.manos.hacer("soltar", func():
+			nino.objeto_en_mano = null
+			var x := nino.global_position.x + nino.mirando * 30.0
+			o.global_position = Vector2(x, _terreno.altura_en(x, nino.global_position.y - 150.0)))
+		return
+	for o in agarrables:
+		if not o.volando() and o.global_position.distance_to(nino.global_position) < 110.0:
+			_agarrar(nino, o.global_position, func(): nino.objeto_en_mano = o)
+			return
+	for p in _juego.get_tree().get_nodes_in_group("pedreras"):
+		if (p as Node2D).global_position.distance_to(nino.global_position) < 120.0:
+			_agarrar(nino, p.global_position, func(): nino.objeto_en_mano = _nuevo("piedra"))
+			return
+
+
+func _agarrar(nino: Nino, donde: Vector2, al_momento: Callable) -> void:
+	if donde.x != nino.global_position.x:   # se pone de frente
+		nino.mirando = signf(donde.x - nino.global_position.x)
+	nino.manos.hacer("agarrar", al_momento)

@@ -21,7 +21,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	nino = n
 	_terreno = esc.terreno
 	var x := float(cfg.get("x", 0))
-	global_position = Vector2(x, _terreno.altura_en(x) + 10.0)
+	global_position = Vector2(x, _terreno.altura_en(x, float(cfg.get("y", -200.0)) - 300.0) + 10.0)
 	z_index = 5
 	animado = Animado.new()
 	animado.cargar("res://personajes/pombero")

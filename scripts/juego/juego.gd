@@ -3,7 +3,8 @@ extends Node2D
 ## Escena principal: arma el mundo, el niño, la cámara, los eventos, los efectos,
 ## el postproceso y los gestos. Cada parte vive en su propio script.
 
-const MUNDOS := ["res://escenas/mundo_01/escena.json", "res://escenas/mundo_02/escena.json"]
+const MUNDOS := ["res://escenas/mundo_01/escena.json", "res://escenas/mundo_02/escena.json",
+	"res://escenas/mundo_03/escena.json"]
 const SHADER_POST := preload("res://shaders/postproceso.gdshader")
 
 ## Los mundos van de corrido, sin cortes: todos forman un solo recorrido (Recorrido).
@@ -19,7 +20,7 @@ var manadas: Array[Manada] = []
 var jaguar: EventoJaguar
 var ambiente: Ambiente
 var post: ShaderMaterial
-var objetos: Array[Objeto] = []
+var objetos := ObjetosMundo.new()
 var punto_control := Vector2.ZERO
 var _oscuridad := 0.0
 var _lavado := 0.0
@@ -60,7 +61,7 @@ func _ready() -> void:
 	nino.piso_agua.connect(_piso_agua)
 	camara = Camara.new()
 	add_child(camara)
-	camara.seguir(nino, escena.largo)
+	camara.seguir(nino, escena.largo, float(escena.datos.get("arriba", -400.0)))
 	eventos = Eventos.new()
 	add_child(eventos)
 	var lista: Array = escena.datos.get("eventos", [])
@@ -91,18 +92,11 @@ func _despues_de_la_fisica() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	escena.decorar()
-	for o in escena.datos.get("objetos", []):
-		var obj := Objeto.new()
-		obj.configurar(o.get("tipo", ""))
-		obj.z_index = 6
-		var x := float(o.get("x", 0))
-		obj.position = Vector2(x, escena.terreno.altura_en(x))
-		add_child(obj)
-		objetos.append(obj)
+	objetos.armar(escena.datos.get("objetos", []), self, escena.terreno)
 	for f in escena.datos.get("fogatas", []):
 		var fogata := Fogata.new()
 		var fx := float(f.get("x", 0))
-		fogata.position = Vector2(fx, escena.terreno.altura_en(fx) + 4.0)
+		fogata.position = Vector2(fx, escena.terreno.altura_en(fx, float(f.get("y", -200.0)) - 300.0) + 4.0)
 		fogata.z_index = 9            # delante del pasto: chica, si no el pasto la tapa entera
 		add_child(fogata)
 
@@ -134,7 +128,7 @@ func _process(_delta: float) -> void:
 	post.set_shader_parameter("lavado", _lavado)
 	_puntos_de_control()
 	if nino.activo and Input.is_action_just_pressed("tocar"):
-		_agarrar_o_soltar()
+		objetos.tocar(nino)
 	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
 		var o := nino.objeto_en_mano
 		nino.manos.hacer("lanzar", func():
@@ -172,22 +166,11 @@ func _puntos_de_control() -> void:
 		var v := Vector2(p[0], p[1])
 		if nino.global_position.x >= v.x and v.x > punto_control.x and nino.is_on_floor() and nino.activo:
 			punto_control = v
-
-
-func _agarrar_o_soltar() -> void:
-	if nino.objeto_en_mano:   # se agacha y lo deja en el suelo
-		var o := nino.objeto_en_mano
-		nino.manos.hacer("soltar", func():
-			nino.objeto_en_mano = null
-			var x := nino.global_position.x + nino.mirando * 30.0
-			o.global_position = Vector2(x, escena.terreno.altura_en(x)))
-		return
-	for o in objetos:
-		if o.global_position.distance_to(nino.global_position) < 110.0:
-			if o.global_position.x != nino.global_position.x:   # se pone de frente al objeto
-				nino.mirando = signf(o.global_position.x - nino.global_position.x)
-			nino.manos.hacer("agarrar", func(): nino.objeto_en_mano = o)
-			return
+	for g in escena.datos.get("guardados", []):   # los que se tocan: vale el último tocado
+		var v := Vector2(g[0], g[1])
+		var d := nino.global_position - v
+		if absf(d.x) < 90.0 and absf(d.y) < 160.0 and nino.is_on_floor() and nino.activo:
+			punto_control = v
 
 
 # ---------- lo alcanzan: los hombres o los animales ----------

@@ -32,6 +32,8 @@ func datos() -> Dictionary:
 	var d := ajustes.duplicate(true)
 	d["tipo"] = tipo
 	d["disparo_x"] = position.x
+	if absf(position.y) > 1.0:   # puesto a una altura: se dispara al llegar cerca de ese lugar ("radio")
+		d["disparo_y"] = position.y
 	for m in get_children():
 		if m is PiezaMarca:
 			m.escribir(d, position)

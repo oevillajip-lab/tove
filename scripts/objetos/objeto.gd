@@ -1,7 +1,10 @@
 class_name Objeto
 extends Node2D
-## Objeto que el niño puede agarrar. Su dibujo es objetos/<tipo>.svg.
-## La vela además da una luz cálida que titila.
+## Objeto que el niño puede agarrar y tirar. Su dibujo es objetos/<tipo>.svg (o .png).
+## La vela además da una luz cálida que titila. Tirado, vuela con el mismo arco siempre:
+## choca con las paredes, golpea los "blancos" (una cuña: grupo "blancos", método
+## golpeado(pos) -> bool) y al caer hace ruido que oyen los animales (grupo "oyentes",
+## método oir(pos, fuerza)).
 
 var tipo := ""
 var terreno: Terreno
@@ -13,7 +16,10 @@ var _t := 0.0
 func configurar(t: String) -> void:
 	tipo = t
 	var s := Sprite2D.new()
-	s.texture = Carga.textura("res://objetos/%s.svg" % tipo)
+	var ruta := "res://objetos/%s.svg" % tipo
+	if not ResourceLoader.exists(ruta):
+		ruta = "res://objetos/%s.png" % tipo
+	s.texture = Carga.textura(ruta)
 	if s.texture:
 		s.offset = Vector2(0, -s.texture.get_height() / 2.0)
 	add_child(s)
@@ -41,15 +47,38 @@ func lanzar(v: Vector2, t: Terreno) -> void:
 	terreno = t
 
 
+func volando() -> bool:
+	return _vel != Vector2.ZERO
+
+
 func _process(delta: float) -> void:
 	if _vel != Vector2.ZERO:
-		_vel.y += 1800.0 * delta
-		position += _vel * delta
-		var y := terreno.altura_en(position.x, position.y - 60.0)
-		if not is_nan(y) and position.y >= y and _vel.y > 0.0:
-			position.y = y
-			_vel = Vector2.ZERO
+		_volar(delta)
 	if _brillo:
 		_t += delta
 		var f := 2.1 + sin(_t * 9.0) * 0.06 + sin(_t * 23.0) * 0.04
 		_brillo.scale = Vector2(f, f)
+
+
+func _volar(delta: float) -> void:
+	_vel.y += 1800.0 * delta
+	var nueva := position + _vel * delta
+	var q := PhysicsRayQueryParameters2D.create(global_position, global_position + _vel * delta)
+	var hit := get_world_2d().direct_space_state.intersect_ray(q)
+	if hit and hit.collider == terreno.cuerpo and absf(hit.normal.y) < 0.6:   # una pared: rebota y cae
+		_vel = Vector2(-_vel.x * 0.25, maxf(_vel.y, 0.0))
+		nueva = position + hit.normal * 2.0
+	for b in get_tree().get_nodes_in_group("blancos"):
+		if b.golpeado(nueva):
+			_vel = Vector2(-_vel.x * 0.2, 60.0)
+			break
+	position = nueva
+	var y := terreno.altura_en(position.x, position.y - 60.0)
+	if not is_nan(y) and position.y >= y and _vel.y > 0.0:
+		position.y = y
+		_vel = Vector2.ZERO
+		Ambiente.tocar(self, "aterrizar", -18.0, 1.7)
+		for o in get_tree().get_nodes_in_group("oyentes"):   # una piedra que cae: los animales miran
+			o.oir(global_position, 1.0)
+	elif position.y > 3000.0:
+		_vel = Vector2.ZERO

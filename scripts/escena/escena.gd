@@ -67,7 +67,7 @@ func decorar() -> void:
 		var hundir := float(d.get("hundir", 0.1))
 		if d.get("solido", false) and float(d.get("hundir_solidos", 0.1)) > 0.1:
 			# roca, tocón o tronco: apoyado en lo más bajo bajo todo su ancho y bien metido en la base
-			var suelo := _apoyo(float(d["x"]), ancho * 1.25)
+			var suelo := _apoyo(float(d["x"]), ancho * 1.25, y - alto * 0.6)   # el piso de abajo de donde está
 			y = y if is_nan(suelo) else maxf(y, suelo)
 			hundir = float(d["hundir_solidos"])
 		s.position = Vector2(float(d["x"]), y + alto * hundir)
@@ -78,6 +78,10 @@ func decorar() -> void:
 		add_child(s)
 		if d.get("solido", false):
 			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)))
+	for a in datos.get("arboles_altos", []):
+		var arbol := ArbolAlto.new()
+		add_child(arbol)
+		arbol.armar(a)
 	for l in datos.get("lianas", []):
 		var liana := Liana.new()
 		add_child(liana)
@@ -91,24 +95,12 @@ func decorar() -> void:
 
 ## Una roca o tronco sólido: la forma que se pisa sale del mismo dibujo (su silueta).
 func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
-	var img := s.texture.get_image()
-	if img.is_compressed():
-		img.decompress()
-	var bm := BitMap.new()
-	bm.create_from_image_alpha(img, 0.5)
 	var cuerpo := terreno.cuerpo
 	if resbala:   # un cuerpo aparte: el niño lo reconoce como liso (y puede caerse a través)
 		cuerpo = StaticBody2D.new()
 		cuerpo.add_to_group("resbaloso")
 		add_child(cuerpo)
-	for forma in bm.opaque_to_polygons(Rect2i(Vector2i.ZERO, img.get_size()), 2.0):
-		if forma.size() < 3:
-			continue
-		var pts := PackedVector2Array()
-		for p in forma:
-			if s.flip_h:
-				p.x = img.get_width() - p.x
-			pts.append(s.position + ((p + s.offset) * s.scale).rotated(s.rotation))
+	for pts in Silueta.formas(s):
 		var c := CollisionPolygon2D.new()
 		c.polygon = pts
 		c.one_way_collision = solo_arriba
@@ -117,10 +109,11 @@ func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
 
 ## Dónde apoyar algo de este ancho: en lo más bajo del suelo debajo de él,
 ## así en una loma no queda un lado en el aire. NAN si cae en un pozo.
-func _apoyo(x: float, ancho: float) -> float:
+## desde: la altura desde donde se busca hacia abajo (varios pisos en la misma x).
+func _apoyo(x: float, ancho: float, desde := -500.0) -> float:
 	var y := -INF
 	for f in [-0.38, -0.2, 0.0, 0.2, 0.38]:
-		var h := terreno.altura_en(x + ancho * f)
+		var h := terreno.altura_en(x + ancho * f, desde)
 		if is_nan(h):
 			return NAN
 		y = maxf(y, h)
@@ -209,6 +202,7 @@ func _capa(c: Dictionary) -> void:
 func actualizar(x_nino: float, camara_x: float) -> void:
 	hora = maxf(hora, _hora_en(x_nino))   # una vez que oscureció, no vuelve la siesta
 	var col := Paleta.en(hora)
+	RenderingServer.set_default_clear_color(col["cielo_arriba"])   # arriba de todo, subiendo: cielo, nunca un vacío
 	if _monte:
 		_monte.pintar(col, hora)
 	for m in _fondos:

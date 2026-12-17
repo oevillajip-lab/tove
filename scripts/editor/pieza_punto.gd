@@ -6,8 +6,10 @@ extends Node2D
 ##   Control: dónde reaparece el niño.     Inicio: donde empieza el juego.
 ##   Prueba: si "activo", al apretar F5 arrancás acá (salteando el principio).
 ##   Luz: desde acá la hora va llegando a "valor" (0 siesta, 1 noche).
+##   Guardar: punto de control que se activa al tocarlo parado (para mundos que suben y
+##            van y vuelven: vale el último que tocaste, no el que está más a la derecha).
 
-@export_enum("Control", "Inicio", "Prueba", "Luz") var clase := "Control":
+@export_enum("Control", "Inicio", "Prueba", "Luz", "Guardar") var clase := "Control":
 	set(v):
 		clase = v
 		queue_redraw()
@@ -31,7 +33,7 @@ func _draw() -> void:
 	if not Engine.is_editor_hint():
 		return
 	var c: Color = {"Control": Color(0.1, 0.5, 1.0), "Inicio": Color(0.1, 0.7, 0.2),
-		"Prueba": Color(0.9, 0.1, 0.9) if activo else Color(0.6, 0.4, 0.6), "Luz": Color(0.95, 0.85, 0.1)}[clase]
+		"Prueba": Color(0.9, 0.1, 0.9) if activo else Color(0.6, 0.4, 0.6), "Luz": Color(0.95, 0.85, 0.1), "Guardar": Color(0.1, 0.8, 0.8)}[clase]
 	var texto := clase if clase != "Luz" else "Luz %.2f" % valor
 	if clase == "Prueba":
 		texto = "PRUEBA (activa)" if activo else "Prueba (apagada)"

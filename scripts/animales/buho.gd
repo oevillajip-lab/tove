@@ -15,12 +15,14 @@ var _t := 0.0
 var _vel := Vector2.ZERO
 var _terreno: Terreno
 var _apoyado := false
+var _desde := -500.0                 # varios pisos: se busca el suelo desde la altura dada (cfg "y")
 
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	nino = n
 	_terreno = esc.terreno
 	global_position.x = float(cfg.get("x", 0))
+	_desde = float(cfg.get("y", -200.0)) - 300.0
 	visible = false               # se apoya cuando ya existen las rocas (decorado sólido)
 	z_index = 5
 	animado = Animado.new()
@@ -78,7 +80,7 @@ func _volar(dx: float) -> void:
 func _apoyar() -> void:
 	if _t < 0.15:
 		return
-	var y := _terreno.altura_en(global_position.x)
+	var y := _terreno.altura_en(global_position.x, _desde)
 	if is_nan(y):
 		queue_free()
 		return

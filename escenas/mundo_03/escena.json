@@ -1,0 +1,35 @@
+{
+	"nombre": "Mundo 3: entre dos cerros (prototipo tramos 1-3)",
+	"largo": 4400,
+	"nota_mundo": "Suelos, árboles altos, liana y puntos están en mundo.tscn (herramientas/generar_mundo_03.gd). La cuña, el bloque y la pedrera, acá en objetos.",
+	"pasto": {
+		"archivo": "res://vegetacion/pasto/tira.png",
+		"alto": 150,
+		"sin": []
+	},
+	"objetos": [
+		{
+			"nota": "pedrera: el lugar marcado. Desde acá la piedra tirada pasa justo por la cuña",
+			"tipo": "pedrera",
+			"x": 1757,
+			"y": -300
+		},
+		{
+			"nota": "tramo 2: el bloque sostenido por la cuña en el estante del pilar; cae derecho y queda de escalón bajo la primera rama",
+			"tipo": "cae",
+			"pieza": "res://vegetacion/suelo/roca_plana.png",
+			"alto": 130,
+			"x": 2060,
+			"y": -470,
+			"giro": 0,
+			"cuna": [
+				-72,
+				-4
+			],
+			"disparo": "golpe",
+			"destino_x": 2020,
+			"destino_y": -296,
+			"destino_giro": 2
+		}
+	]
+}

@@ -1,0 +1,126 @@
+class_name PiezaQueCae
+extends Node2D
+## Una pieza del terreno que se suelta, cae y queda (un bloque sostenido por una cuña, una
+## rama, rocas de un derrumbe). Siempre se pisa: sostenida y caída. Avisa antes de caer
+## (tiembla, polvo y piedritas) para que se vea la causa. Lo que cae queda caído aunque el
+## niño muera: el mundo cambió. Si el niño está debajo cuando cae, lo aplasta.
+## cfg: {tipo: "cae", pieza, alto, x, y (base, sostenida), giro (grados),
+##       destino_x, destino_y, destino_giro, disparo: "golpe" | "pisar", cuna: [dx, dy] (golpe)}
+## La cuña es un blanco (grupo "blancos"): una piedra tirada que la toca la suelta.
+
+const AVISO := 0.8                 # s temblando antes de caer
+const GRAVEDAD := 1600.0
+
+var cayo := false
+var _sprite: Sprite2D
+var _cuerpo: StaticBody2D
+var _cuna: Sprite2D
+var _desde := Transform2D.IDENTITY
+var _hasta := Transform2D.IDENTITY
+var _t := -1.0                     # -1 quieta; 0.. temblando y cayendo
+var _dur := 1.0
+var _disparo := "golpe"
+var _pisado := false
+
+
+func armar(cfg: Dictionary) -> void:
+	z_index = 5
+	_disparo = String(cfg.get("disparo", "golpe"))
+	var giro := deg_to_rad(float(cfg.get("giro", 0.0)))
+	_desde = Transform2D(giro, Vector2(float(cfg["x"]), float(cfg["y"])))
+	_hasta = Transform2D(deg_to_rad(float(cfg.get("destino_giro", 0.0))),
+		Vector2(float(cfg.get("destino_x", cfg["x"])), float(cfg.get("destino_y", cfg["y"]))))
+	transform = _desde
+	_sprite = Silueta.crear(String(cfg["pieza"]), float(cfg.get("alto", 140)))
+	_sprite.offset = Vector2(-_sprite.texture.get_width() / 2.0, -_sprite.texture.get_height())
+	add_child(_sprite)
+	_cuerpo = StaticBody2D.new()           # se pisa: se mueve con la pieza
+	add_child(_cuerpo)
+	for pts in Silueta.formas(_sprite):
+		var c := CollisionPolygon2D.new()
+		c.polygon = pts
+		_cuerpo.add_child(c)
+	var caida := _hasta.origin.distance_to(_desde.origin)
+	_dur = maxf(0.35, sqrt(2.0 * maxf(caida, 1.0) / GRAVEDAD))
+	if _disparo == "golpe":
+		_cuna = Silueta.crear("res://objetos/piedra.png", 30.0)
+		_cuna.offset = Vector2(-_cuna.texture.get_width() / 2.0, -_cuna.texture.get_height() / 2.0)
+		var c: Array = cfg.get("cuna", [-60, 0])
+		_cuna.position = Vector2(float(c[0]), float(c[1]))
+		_cuna.rotation = 0.6
+		add_child(_cuna)
+		add_to_group("blancos")
+
+
+## Una piedra tirada pasa por pos: si toca la cuña, se suelta todo.
+func golpeado(pos: Vector2) -> bool:
+	if cayo or _t >= 0.0 or _cuna == null:
+		return false
+	if _cuna.global_position.distance_to(pos) > 34.0:
+		return false
+	soltar()
+	return true
+
+
+func soltar() -> void:
+	if _t >= 0.0 or cayo:
+		return
+	_t = 0.0
+	Ambiente.tocar(self, "rama_cruje", -6.0, 0.6)
+	_polvo(_sprite.global_position, 0.6)
+
+
+func _physics_process(delta: float) -> void:
+	if cayo:
+		return
+	if _t < 0.0:
+		if _disparo == "pisar":
+			_mirar_pisada()
+		return
+	_t += delta
+	if _cuna:                                # la cuña sale volando primero
+		_cuna.position += Vector2(-140.0, 260.0 + _t * 900.0) * delta
+		_cuna.rotation += delta * 8.0
+	if _t < AVISO:                           # tiembla: se ve la causa antes del efecto
+		transform = _desde.translated(Vector2(randf_range(-2, 2), randf_range(-1, 1)) * (_t / AVISO))
+		return
+	var f := minf(1.0, (_t - AVISO) / _dur)
+	transform = _desde.interpolate_with(_hasta, f * f)   # cada vez más rápido
+	_aplastar()
+	if f >= 1.0:
+		_asentar()
+
+
+func _mirar_pisada() -> void:
+	var nino: Nino = get_tree().get_first_node_in_group("nino")
+	if nino == null:
+		return
+	var encima := nino.is_on_floor() and _sprite.get_rect().has_point(_sprite.to_local(nino.global_position + Vector2(0, 6)))
+	if encima and not _pisado:
+		_pisado = true
+		soltar()
+
+
+func _aplastar() -> void:
+	var nino: Nino = get_tree().get_first_node_in_group("nino")
+	if nino and nino.activo and _sprite.get_rect().has_point(_sprite.to_local(nino.global_position + Vector2(0, -60))):
+		nino.morir()
+
+
+func _asentar() -> void:
+	cayo = true
+	transform = _hasta
+	if _cuna:
+		_cuna.queue_free()
+		_cuna = null
+	Ambiente.tocar(self, "arbol_cae", -10.0, 1.4)
+	_polvo(global_position, 1.2)
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method("temblar"):
+		cam.temblar(8.0, 0.4)
+
+
+func _polvo(donde: Vector2, fuerza: float) -> void:
+	var ef := get_tree().get_first_node_in_group("efectos")
+	if ef and ef.has_method("hojitas"):
+		ef.hojitas(donde, int(6 * fuerza), 0.5 + fuerza * 0.4)

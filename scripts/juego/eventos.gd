@@ -16,7 +16,11 @@ func iniciar(lista: Array, j: Juego, capa: CanvasLayer) -> void:
 
 func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 	for e in pendientes.duplicate():
-		if x_nino < float(e.get("disparo_x", 0)):
+		if e.has("disparo_y"):   # puesto a una altura: al llegar cerca de ese lugar
+			var lugar := Vector2(float(e["disparo_x"]), float(e["disparo_y"]))
+			if nino.global_position.distance_to(lugar) > float(e.get("radio", 450)):
+				continue
+		elif x_nino < float(e.get("disparo_x", 0)):
 			continue
 		pendientes.erase(e)
 		match e.get("tipo", ""):

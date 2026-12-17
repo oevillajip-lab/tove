@@ -25,7 +25,7 @@ func unir(rutas: Array) -> Dictionary:
 		if res.is_empty():
 			res = d.duplicate(true)
 			for k in ["decorado", "arboles", "lianas", "eventos", "suelo", "aguas", "fogatas",
-					"objetos", "puntos_control", "hora", "matas_tramos"]:
+					"objetos", "puntos_control", "hora", "matas_tramos", "guardados", "arboles_altos"]:
 				res[k] = []
 			res["pasto"] = d.get("pasto", {}).duplicate(true)
 			res["pasto"]["sin"] = []
@@ -39,6 +39,13 @@ func unir(rutas: Array) -> Dictionary:
 		res["matas_tramos"].append([corrida, corrida + float(d["largo"]), d.get("matas_camino", {})])
 		corrida += float(d.get("largo", 8000))
 	res["largo"] = corrida
+	var alto := 0.0                      # hasta dónde sube la cámara: lo más alto del suelo y más
+	for p in res["suelo"]:
+		for v in p["puntos"]:
+			alto = minf(alto, v.y)
+	for a in res["arboles"] + res["arboles_altos"]:
+		alto = minf(alto, float(a.get("y", 900)) - float(a.get("alto", 500)))
+	res["arriba"] = alto - 700.0
 	return res
 
 
@@ -56,6 +63,7 @@ func _leer(ruta: String, base: Dictionary) -> Dictionary:
 	d["arboles"] = _piezas(m, "Arboles")
 	d["lianas"] = _piezas(m, "Lianas")
 	d["suelo"] = _piezas(m, "Suelo")
+	d["arboles_altos"] = _piezas(m, "ArbolesAltos")
 	if m.has_node("Eventos"):
 		d["eventos"] = _piezas(m, "Eventos")
 	_puntos(m, d)
@@ -144,6 +152,7 @@ func _puntos(m: Node, d: Dictionary) -> void:
 				if p.activo and prueba_inicio == null:
 					d["prueba"] = p.position
 			"Luz": luz.append([p.position.x, p.valor])
+			"Guardar": d.get_or_add("guardados", []).append([p.position.x, p.position.y])
 	control.sort_custom(func(a, b): return a[0] < b[0])
 	luz.sort_custom(func(a, b): return a[0] < b[0])
 	if not control.is_empty():
@@ -159,7 +168,9 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		c["x"] = float(c["x"]) + dx
 		c["hundir_solidos"] = float(d.get("hundir_solidos", 0.1))   # cada mundo con lo suyo
 		res["decorado"].append(c)
-	for k in ["arboles", "lianas", "fogatas", "objetos"]:
+	for o in d.get("objetos", []):
+		res["objetos"].append(_evento(o, dx))   # sus x (destino_x incluido) se corren
+	for k in ["arboles", "lianas", "fogatas", "arboles_altos"]:
 		for p in d.get(k, []):
 			var c: Dictionary = p.duplicate()
 			c["x"] = float(c.get("x", 0)) + dx
@@ -177,6 +188,8 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		res["eventos"].append(_evento(e, dx))
 	for p in d.get("puntos_control", []):
 		res["puntos_control"].append([float(p[0]) + dx, p[1]])
+	for g in d.get("guardados", []):
+		res["guardados"].append([float(g[0]) + dx, g[1]])
 	for h in d.get("hora", []):
 		res["hora"].append([float(h[0]) + dx, h[1]])
 	for r in d.get("pasto", {}).get("sin", []):

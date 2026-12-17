@@ -66,6 +66,8 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [ ] Don Arandú (ChatGPT): prompts completos de los recursos de arte y lista de sonidos del mundo 3 (abajo).
 
 ## Estado actual
+
+- [17/12 · Claude] Sistemas base del mundo 3 (cámara vertical, varios pisos, guardar por contacto, eventos por lugar, piedras, PiezaQueCae, ArbolAlto) y prototipo de los tramos 1–3 (`escenas/mundo_03`). Probado. Sigue: lo que diga Oscar al jugarlo.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-v2.md y .png. Propuesta ampliada para revisar con Oscar y Don Claudio.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-recorrido.png. Croquis propuesto. Falta que Oscar confirme el recorrido.
 - [17/12 · ChatGPT] COORDINACION.md. Consulta sobre el ascenso del mundo 3. Esperamos la propuesta de Don Claudio.
