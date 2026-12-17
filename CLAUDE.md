@@ -113,6 +113,8 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 - Leña: `scripts/personajes/nino_lena.gd`. Tocar junto a la fogata = encender; tocar con leña = golpe
   (espanta todo lo del grupo `miedo_fuego`); mantener y soltar = la lanza hacia arriba; tocar cerca = recogerla.
   Prueba: `--lena` arranca con la leña encendida.
-- Biblioteca de animales (siluetas de Oscar, `fuentes/animales/fauna_1.png` y `fauna_2.png`) →
-  `herramientas/importar_fauna.py`: tucán, carpincho, oso hormiguero, coatí, yacaré, murciélago, búho
-  (ñakurutú), grulla, mono, más jaguar/agachado y tapir/correr. La garza en vuelo está en `animales/garza`.
+- Biblioteca de animales (siluetas de Oscar, `fuentes/animales/fauna_1..4.png`, una fila por animal) →
+  `herramientas/importar_fauna.py` (escala y animaciones de cada uno ahí): tucán, carpincho, oso hormiguero,
+  coatí, yacaré, murciélago, búho (ñakurutú), grulla, mono, mono capuchino, picaflor, polilla, grillo, rana,
+  sapo, serpiente, águila, alacrán, araña, cascabel; más jaguar/agachado y tapir/correr. Garza en `animales/garza`.
+  Para sumar una lámina nueva: guardarla en fuentes/animales y agregar sus filas en FAUNA.

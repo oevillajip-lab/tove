@@ -1,5 +1,5 @@
 """Arma las animaciones de los animales a partir de las láminas de Oscar
-(fuentes/animales/fauna_1.png y fauna_2.png: una fila por animal, 6 poses).
+(fuentes/animales/fauna_N.png: una fila por animal, 6 poses).
 Cada animación es una carpeta animales/<animal>/<anim>/ con cuadros NN.png y anim.json.
 No pisa las animaciones hechas con Blender (jaguar/caminar, tapir/caminar...).
 
@@ -19,6 +19,7 @@ RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAD = 6
 
 # animal: (lámina, fila, escala, alto en el juego, {anim: (poses, fps, bucle, modo)})
+# escala: un número, o (medida, px en el juego, pose) para calcularla: ("ancho", 160, 1)
 # modo: "suelo" (pies abajo, alineado por el hocico) o "aire" (centrado)
 FAUNA = {
     "jaguar": ("fauna_1", 0, 0.527, None, {"agachado": ([0], 1, True, "suelo")}),
@@ -48,6 +49,32 @@ FAUNA = {
     "mono": ("fauna_2", 4, 0.53, 62, {
         "sentado": ([0], 1, True, "suelo"), "caminar": ([1, 2], 4, True, "suelo"),
         "agazapado": ([3], 1, False, "suelo"), "saltar": ([4, 5], 6, False, "aire")}),
+    "mono_capuchino": ("fauna_3", 0, ("ancho", 95, 1), 60, {
+        "sentado": ([0], 1, True, "suelo"), "caminar": ([1, 2], 4, True, "suelo"),
+        "saltar": ([3, 4], 6, False, "aire"), "colgado": ([5], 1, True, "aire")}),
+    "picaflor": ("fauna_3", 1, ("ancho", 34, 0), 26, {
+        "volar": ([0, 1, 2, 5], 14, True, "aire"), "avanzar": ([3, 4], 10, True, "aire")}),
+    "polilla": ("fauna_3", 2, ("ancho", 34, 0), 20, {
+        "posada": ([0], 1, True, "aire"), "volar": ([1, 2, 3, 4, 5], 12, True, "aire")}),
+    "grillo": ("fauna_3", 3, ("ancho", 30, 0), 14, {
+        "quieto": ([0], 1, True, "suelo"), "caminar": ([1, 2, 5], 8, True, "suelo"),
+        "saltar": ([3, 4], 6, False, "suelo")}),
+    "rana": ("fauna_3", 4, ("ancho", 34, 0), 24, {
+        "quieta": ([0, 5], 0.5, True, "suelo"), "saltar": ([1, 2, 3, 4], 10, False, "suelo")}),
+    "sapo": ("fauna_3", 5, ("ancho", 44, 0), 28, {
+        "quieto": ([0, 5], 0.4, True, "suelo"), "caminar": ([1, 2, 3, 4], 5, True, "suelo")}),
+    "serpiente": ("fauna_3", 6, ("ancho", 170, 2), 30, {
+        "enroscada": ([0], 1, True, "suelo"), "reptar": ([1, 2, 3, 4, 5], 6, True, "suelo")}),
+    "aguila": ("fauna_4", 0, ("alto", 105, 0), 105, {
+        "posada": ([0], 1, True, "suelo"), "despegar": ([1, 2], 6, False, "suelo"),
+        "volar": ([3, 4, 5], 6, True, "aire")}),
+    "alacran": ("fauna_4", 1, ("ancho", 42, 0), 26, {
+        "caminar": ([0, 1, 2, 5], 8, True, "suelo"), "atacar": ([3, 4], 6, False, "suelo")}),
+    "arana": ("fauna_4", 2, ("ancho", 44, 0), 24, {
+        "caminar": ([0, 1, 2, 4, 5], 9, True, "suelo"), "amenaza": ([3], 1, False, "suelo")}),
+    "cascabel": ("fauna_4", 3, ("ancho", 150, 0), 50, {
+        "enroscada": ([0, 1, 2], 2, True, "suelo"), "atacar": ([3], 1, False, "suelo"),
+        "reptar": ([4, 5], 4, True, "suelo")}),
 }
 DATOS = {   # animal.json de los que no existían
     "tucan": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "posado en ramas; vuela de fondo"},
@@ -59,6 +86,17 @@ DATOS = {   # animal.json de los que no existían
     "buho": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "ñakurutú: avisa ululando y se va volando"},
     "grulla": {"velocidad_caminar": 40, "velocidad_correr": 0, "nota": "camina en los esteros y se va volando"},
     "mono": {"velocidad_caminar": 80, "velocidad_correr": 0, "nota": "carayá: en las copas y el suelo"},
+    "mono_capuchino": {"velocidad_caminar": 90, "velocidad_correr": 0, "nota": "ka'i: trepa y se cuelga de la cola"},
+    "picaflor": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "mainumby: queda quieto en el aire junto a las flores"},
+    "polilla": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "vuela alrededor de la luz (fuego, luna)"},
+    "grillo": {"velocidad_caminar": 30, "velocidad_correr": 0, "nota": "en el pasto; salta si te acercás"},
+    "rana": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "junto a los charcos; salta al agua"},
+    "sapo": {"velocidad_caminar": 25, "velocidad_correr": 0, "nota": "kururu: lento, en el camino de noche"},
+    "serpiente": {"velocidad_caminar": 70, "velocidad_correr": 0, "nota": "cruza el camino"},
+    "aguila": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "harpía: posada en una rama alta; se va volando"},
+    "alacran": {"velocidad_caminar": 35, "velocidad_correr": 0, "nota": "pica si lo pisás"},
+    "arana": {"velocidad_caminar": 45, "velocidad_correr": 0, "nota": "ñandu guasu: se levanta amenazando"},
+    "cascabel": {"velocidad_caminar": 40, "velocidad_correr": 0, "nota": "mbói chini: enroscada; ataca si pasás cerca"},
 }
 
 
@@ -128,9 +166,12 @@ def buho_ulular(pose, escala):
 
 def main():
     laminas = {k: cortar(os.path.join(RAIZ, "fuentes", "animales", k + ".png"), f, 6)
-               for k, f in (("fauna_1", 6), ("fauna_2", 5))}
+               for k, f in (("fauna_1", 6), ("fauna_2", 5), ("fauna_3", 7), ("fauna_4", 4))}
     for animal, (lam, fila, escala, alto, anims) in FAUNA.items():
         poses = laminas[lam][fila]
+        if isinstance(escala, tuple):   # (medida, px en el juego, pose de referencia)
+            medida, px, ref = escala
+            escala = round(px / poses[ref].shape[1 if medida == "ancho" else 0], 4)
         for anim, (idx, fps, bucle, modo) in anims.items():
             cuadros, ancla = lienzo([poses[i] for i in idx], modo)
             guardar(animal, anim, cuadros, {"fps": fps, "bucle": bucle, "ancla": ancla, "escala": escala})
