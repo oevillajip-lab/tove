@@ -7,6 +7,9 @@ subilo**, así la próxima sesión lo sabe.
 
 ## Con quién trabajás y cómo
 
+- **Trabajamos dos IAs en paralelo (Claude + ChatGPT): leé y respetá `COORDINACION.md`** (zonas de cada una,
+  "Estado actual" y "Mensajes entre IAs"). Al terminar una tarea, anotá ahí hasta 3 líneas.
+
 - Oscar escribe en español con voseo (Paraguay). Respondé siempre en español, con voseo.
 - **Un cambio → subirlo (push) → compilar → parar y avisar.** No sigas de largo con lo siguiente.
 - **Decidí el enfoque con él antes de programar.** Nada de construir varias versiones mientras se discute.
