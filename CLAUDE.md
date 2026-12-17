@@ -1,0 +1,88 @@
+# Tové — instrucciones para Claude (leer completo antes de tocar nada)
+
+Este archivo es la memoria compartida del proyecto. Lo escribió la sesión de Claude que viene
+trabajando el juego desde el principio con Oscar (Ozz). Cualquier sesión nueva (la de la notebook,
+la web o el teléfono) arranca acá. **Si acordás algo nuevo con Oscar, agregalo a este archivo y
+subilo**, así la próxima sesión lo sabe.
+
+## Con quién trabajás y cómo
+
+- Oscar escribe en español con voseo (Paraguay). Respondé siempre en español, con voseo.
+- **Un cambio → subirlo (push) → compilar → parar y avisar.** No sigas de largo con lo siguiente.
+- **Decidí el enfoque con él antes de programar.** Nada de construir varias versiones mientras se discute.
+- Si algo falla: un intento más; si vuelve a fallar, avisá. Nunca insistas solo.
+- Si algo va a tardar, decilo y pará. No lo dejes esperando sin noticias.
+- Preguntas puntuales: respuesta corta y directa.
+- Si le pasás un texto o un prompt para usar, dáselo **completo** para copiar y pegar.
+- Si lo guiás dentro de un programa (Godot, GitHub): **un solo paso corto por mensaje**, sin saltear nada, y esperá que confirme.
+- **Antes de pedirle arte nuevo, revisá lo que ya hay** en el repo y en `fuentes/`. Se molesta (con razón) cuando se le pide algo que ya pasó.
+- Él también edita `mundo.tscn` en el editor de Godot. **Antes de editar, `git pull`**; si él tiene cambios sin subir, no los pises: pedile que los suba primero.
+- Nunca reemplaces `project.godot` por uno que venga de un ZIP suyo (le cambia el nombre al juego y le saca el renderer gl_compatibility). De sus ZIPs se toma `mundo.tscn`, y hay que revisar texturas rotas (SubResource CompressedTexture2D, scale inf).
+
+## Reglas que NUNCA se rompen (ya se discutieron mil veces)
+
+1. **Nada flota.** Toda planta, piedra, tronco, árbol y animal se apoya en el suelo real.
+   - No pongas `y` a mano en decorado ni árboles: dejá que `Escena._apoyo()` / `terreno.altura_en()` calcule el apoyo (toma lo más bajo debajo del ancho del objeto, así en una loma no queda un lado en el aire; si cae en un pozo devuelve NAN y no se pone).
+   - El pie de cada pieza se hunde un poco en el pasto (`hundir`, 0.1 del alto por defecto). Patas de animales y piernas del niño quedan tapadas por el pasto de la base 1, que va **delante** de personajes y luces.
+   - Las plantas del camino van con z delante del niño.
+   - **Verificalo mirando capturas** (ver «Cómo probar») de cada tramo nuevo antes de subir. Si no lo miraste, no está terminado.
+2. **Todo se adapta al salto real del niño.** El niño salta poco (15–20 % de su altura) y nunca salta más para trepar o agarrarse. Lo que no se alcanza con el salto no se trepa.
+3. **Nada decorativo sin sentido** (tocones, tronquitos sueltos). Si está, es obstáculo (al menos hace trastabillar) y va metido entre arbustos.
+4. **Bordes de pozos, paredes y suelo irregulares**, nunca rectos. Nunca nada que aparezca de la nada en pantalla.
+5. **Cuando un mito entra en acción, el control se desactiva**, y vuelve cuando el mito se va.
+6. Los animales aparecen de a uno; la escena no se llena. Borde del camino con pocas plantas: matitas chicas repetidas y plantas grandes solo cada tanto.
+7. Estilo: base 1 (camino), niño, decorado del camino y capas del frente **siempre negros**. Solo lo de atrás cambia con la hora (siesta cálida → tarde gris → noche azul con luna y niebla baja).
+8. Viento sutil en todo (pasto, hojas, copas, arbustos; no troncos), con ráfagas ocasionales.
+9. Código: archivos cortos (nunca más de 200–300 líneas), nada duplicado, todo reutilizable, sin parches. Cada cosa en su carpeta (personajes, animales, mitos, escenas, objetos, vegetación).
+
+## Cómo probar (obligatorio antes de subir)
+
+Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\Godot_v4.8-stable_win64.exe`.
+
+1. Importar: `godot --headless --path . --editor --quit` (sin errores).
+2. Capturas del juego en el tamaño del teléfono (780x360):
+   ```
+   godot --path . --resolution 780x360 --fixed-fps 60 -- --captura=C:/tmp/c.png --x=<x> --y=<y> --sin_eventos --cuadros=<n> --fotos=<lista>
+   ```
+   Otras opciones: `--solo=<tipo de evento>`, `--derecha`, `--izquierda`, `--desde`/`--hasta` (segundos), `--sigilo`, `--arriba=<lista>`, `--registro=N`.
+   **Mirá las imágenes**: apoyo de cada objeto, nada flotando, nada cortado.
+3. Subir: commit + push a `main`. GitHub Actions (`.github/workflows/compilar.yml`) compila en ~1–2 min:
+   - APK en **Releases** (la última «Prueba N»).
+   - Versión web en el repo público `oevillajip-lab/tove-demo` → https://oevillajip-lab.github.io/tove-demo (usa el secreto `TOKEN_DEMO`).
+   - Revisá con `gh run list -L 1` que haya salido bien.
+
+## Cómo está armado
+
+- Cada mundo es una escena **editable** en el editor: `escenas/mundo_XX/mundo.tscn`, con grupos `Suelo` (PiezaSuelo, polígonos), `Arboles`, `Plantas` (con opciones sólido / resbala / solo_arriba), `Lianas`, `Eventos` (PiezaEvento con PiezaMarca hijas) y `Puntos` (Control, Inicio, Prueba, Luz). `Escena.cargar` lee eso. Scripts del editor en `scripts/editor/`.
+- El terreno, su borde rugoso y el pasto se dibujan con `scripts/escena/terreno.gd` (también se ve en el editor).
+- Niño: `scripts/personajes/nino.gd` + módulos (NinoTrepar, NinoRamas, NinoLiana, NinoBordes, NinoSuelo, NinoAnim, NinoManos).
+- Animaciones: una carpeta por movimiento con cuadros `00.png…` y `anim.json` (fps, bucle, ancla, escala).
+- Modelos 3D (Tripo + Mixamo) → siluetas con Blender por Python (`pip install bpy`): `herramientas/render_3d.py` (niño), `render_jasy.py` (Jasy con vara), `render_antorcha.py` (niño con la leña y Pombero). Cámara de costado fija, `PX_M 240`.
+- Sonidos: `herramientas/preparar_sonidos.py` (ffmpeg: limpia, recorta silencio, normaliza) → `sonidos/*.ogg`.
+
+## Mundo 1 (terminado y pulido; no romperlo)
+
+- **Apertura:** hombres en silueta solo en la primera tierra, hasta el primer barranco (marca `retirada_x`). Nunca saltan ni trepan. Persiguen en grupo; si te alcanzan (a medio cuerpo) **no pegan**: te rodean de pie, se corta el control y **el juego reinicia desde el principio** (se pierden los puntos de control). Si saltás el barranco, se quedan en el borde mirando ~6 s, giran y salen de pantalla; si volvés a su tierra, reaparecen y persiguen. Otras muertes reaparecen en el último punto de control.
+- Charco de pecaríes: más rápidos que el niño; se pasa con sigilo, subiendo al árbol y cruzando por la rama. Si colgás bajo de la rama te alcanzan (miden por los pies del niño).
+- Árbol gigante que cae y queda de rampa; liana con balanceo chico (justo para llegar al otro borde).
+- **Final:** mientras está colgado de la liana no aparece el jaguar. Al aterrizar suena el rugido sin verse; al moverse, el jaguar salta el barranco de atrás y persigue (más rápido que el niño). Si lo alcanza salta, cae y queda echado encima tapándolo. Si llega al **Jasy Jateré**: está agachado en el pasto → silba → se levanta → el jaguar frena, mira y huye → el Jasy camina 6 pasos hacia el niño → pausa → gira y se va corriendo con una risa de niño (`sonidos/jasy_risa.ogg`, todavía no existe) → vuelve el control.
+- **Urutau** frente a la luna: canta una vez al pasar, con el pico abierto todo lo que dura el canto grabado por Oscar; vuelve a cantar solo si retrocedés más de 1500 px y volvés.
+- Una vez que oscurece, retroceder no vuelve a la siesta.
+
+## Mundo 2 (en diseño; lo acordado con Oscar)
+
+Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acordado:
+- Troncos como obstáculos, árboles frondosos para trepar, más charcos.
+- **Yacarés** (cocodrilos): el agua es mortal; se cruza saltando entre ramas o con lianas.
+- **Lianas** para cruzar (2D; lo nuevo es la animación del niño al agarrarse, de Mixamo).
+- **Escalar** = camino muy empinado: con sigilo se sube lento; si corrés o saltás, resbalás hasta abajo.
+- **Murciélagos:** si no pasás en sigilo te atacan y el niño corre solo hacia atrás hasta un punto.
+- Búhos y animales desenfocados en primer plano.
+- **La leña encendida** (NO es una antorcha con trapo: es una raja de leña de la fogata):
+  - El niño la levanta; con ella en la mano salta pero **no trepa ni se agarra de bordes**. Puede lanzarla hacia arriba, trepar sin ella y volver a tomarla.
+  - Con el golpe de la leña espanta **murciélagos y pecaríes**. Los pecaríes bloquean el paso y el jugador aprende solo que con el fuego huyen.
+  - Animaciones ya hechas en `personajes/nino/animaciones/antorcha_*` (quieto, caminar, sigilo, correr, salto, golpe, encender, lanzar). Cada `anim.json` trae `"punta"`: dónde va la llama en cada cuadro.
+- **El Pombero** junto a la fogata: está acostado; al acercarte se levanta (`levantarse`), junto al fuego hace **solo el gesto** de mostrar qué hacer, sin nada en la mano (`mostrar`), gira y se va **caminando lento**, sin correr (`caminar`), hasta salir de escena. Recién ahí vuelve el control y el niño enciende su leña en la fogata (`antorcha_encender`). Cuadros en `personajes/pombero/`, FBX en `fuentes/3d/pombero/`.
+- **Fuego:** llama con shader + chispas y humo con partículas + halo de luz que titila. Sonido: `fuentes/sonidos/fuego.mp3` (falta pasarlo a .ogg en bucle). Pendiente: Oscar todavía no decidió si el fuego va en naranja (lo único con color) o en negro.
+- Assets que se le pidieron a Oscar (prompts ya dados): árbol frondoso para trepar, tronco caído, árboles de primer plano, yacaré (8 cuadros), murciélago (6), búho (8), animales que cruzan en primer plano (carpincho, tapir, ciervo de los pantanos), fogata. Revisá `fuentes/` antes de volver a pedirlos.
+- **Ojo:** el commit 433eaca («Mundo 2 (la noche), fogata…») lo hizo otra sesión sin este contexto y Oscar no quedó conforme (objetos flotando). Revisalo con él antes de seguir encima.
