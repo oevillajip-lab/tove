@@ -25,6 +25,7 @@ func _ready() -> void:
 	g.mix_rate = 11025.0           # grave: alcanza con poco, liviano para el teléfono
 	g.buffer_length = 0.25
 	_sonido = AudioStreamPlayer.new()
+	_sonido.playback_type = AudioServer.PLAYBACK_TYPE_STREAM  # El viento se genera en vivo, incluso en Web.
 	_sonido.stream = g
 	_sonido.volume_db = -14.0
 	add_child(_sonido)

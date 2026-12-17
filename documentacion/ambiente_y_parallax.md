@@ -35,3 +35,37 @@ Agua con captura de capas seleccionadas y distorsión por shader, reflejos de ci
 5. Verificar capturas, importación, rendimiento web y Android, y mecánicas intactas.
 6. Extender al resto del recorrido.
 No publicar desde esta rama sobre la demo estable. Arte provisional reemplazable por ilustrador sin reprogramar sistemas.
+
+## Primer tramo experimental del Mundo 1
+En pruebas/mundo-1-cinematico, la apertura hasta el primer barranco incorpora
+Monte, una capa sin colisiones con su propio perfil de suelo. El relieve baja
+al salir del tramo. La física, los encuentros y mundo.tscn permanecen intactos.
+El paralaje se configura por mundo en escena.json, con paralaje en X y vertical
+en Y. El fondo combinado usa 0.12/0.035, la luna 0.025/0.015, el arbolado
+0.42/0.19, Monte 0.60/0.38 y el frente 1.65/1.12. Estos factores afectan
+todo el Mundo 1. La nueva vegetación y los haces se limitan a la apertura.
+
+Las 18 imágenes de tove_vegetacion.zip se conservan en vegetacion/monte.
+Cada árbol se define por número, X local y altura. El pie está al centro
+inferior del PNG recortado. Monte toma el apoyo más bajo bajo la base, hunde
+17 % del árbol y 14 % de las plantas, y limita el viento al 37 % superior
+en árboles. La lista de plantas usa semilla fija. Se reserva arbol_05 para
+el agua por sus raíces aéreas. Los dos tocones y los troncos caído y hueco
+con cortes internos se conservan por referencias del Mundo 2. El gigante
+del Mundo 1 tiene silueta plena. No se eliminó arte.
+
+claros.gdshader aporta rayos, bruma y motas sensibles a ráfagas detrás del
+camino. La luz se apaga con la hora. Los reflejos del agua no se tocaron.
+
+### Prueba independiente
+Con Godot 4.8, plantillas Web y Android debug y SDK configurado, ejecutar
+`bash herramientas/experimental.sh` desde la raíz. Incluir antes en el índice
+los recursos nuevos. Se copian los archivos de trabajo registrados a un
+directorio temporal. Solo ahí cambia el identificador a com.ozz.tove.cinematico.
+Resultados en build/cinematico, con web/, Tove-Cine.html y tove-cine.apk.
+No publica en GitHub Pages ni en Releases.
+
+Se revisaron capturas de 780×360 en X 637, 1200, 2160 y 3030, el avance del
+niño, el arranque WebGL 2 en Chromium por HTTP y la firma v2/v3 del APK ARM64.
+Queda probar en teléfono y recorrer el resto del mundo. El cierre automático
+de las capturas todavía informa recursos en uso, también en la versión previa.

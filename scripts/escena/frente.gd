@@ -6,7 +6,7 @@ extends Parallax2D
 
 
 func armar(f: Dictionary) -> void:
-	scroll_scale = Vector2(float(f.get("paralaje", 1.4)), 1.0)
+	scroll_scale = Vector2(float(f.get("paralaje", 1.4)), float(f.get("vertical", 1.0)))
 	z_index = 20
 	for d in f.get("piezas", []):
 		var alto := float(d.get("alto", 500))

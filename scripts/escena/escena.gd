@@ -14,6 +14,7 @@ var lejana: BaseLejana        # base 2: suelo lejano donde caminan los animales 
 var luna: Luna
 var aguas: Array[Agua] = []
 var hora := 0.0
+var _monte: Monte
 var _fondos: Array[ShaderMaterial] = []
 var _arboles: Array[ShaderMaterial] = []
 var _nieblas: Array[ShaderMaterial] = []
@@ -176,8 +177,13 @@ func _capa(c: Dictionary) -> void:
 	p.z_index = _z
 	add_child(p)
 	match c.get("tipo", ""):
+		"monte":
+			p.scroll_scale = Vector2(c["paralaje"], c["vertical"])
+			_monte = Monte.new()
+			p.add_child(_monte)
+			_monte.armar(c)
 		"fondo_total":
-			p.scroll_scale = Vector2(float(c.get("paralaje", 0.15)), 0.0)
+			p.scroll_scale = Vector2(float(c.get("paralaje", 0.15)), float(c.get("vertical", 0.0)))
 			var n := Carga.en_tiras(c["archivo"])
 			var m := ShaderMaterial.new()
 			m.shader = SHADER_FONDO
@@ -193,12 +199,12 @@ func _capa(c: Dictionary) -> void:
 				p.repeat_size = Vector2(ancho, 0.0)
 				p.repeat_times = 3
 		"luna":
-			p.scroll_scale = Vector2(float(c.get("paralaje", 0.05)), 0.0)
+			p.scroll_scale = Vector2(float(c.get("paralaje", 0.05)), float(c.get("vertical", 0.0)))
 			luna = Luna.new()
 			luna.armar(c)
 			p.add_child(luna)
 		"silueta":
-			p.scroll_scale = Vector2(float(c.get("paralaje", 0.5)), 0.0)
+			p.scroll_scale = Vector2(float(c.get("paralaje", 0.5)), float(c.get("vertical", 0.0)))
 			var tex: Texture2D = Carga.textura(c["archivo"])
 			for i in int(c.get("repetir", 1)):
 				var s := Silueta.crear(c["archivo"], tex.get_height(), Color(c.get("color", "#777777")), float(c.get("desenfoque", 0)))
@@ -238,6 +244,8 @@ func _capa(c: Dictionary) -> void:
 func actualizar(x_nino: float, camara_x: float) -> void:
 	hora = maxf(hora, _hora_en(x_nino))   # una vez que oscureció, no vuelve la siesta
 	var col := Paleta.en(hora)
+	if _monte:
+		_monte.pintar(col, hora)
 	for m in _fondos:
 		m.set_shader_parameter("cielo_arriba", col["cielo_arriba"])
 		m.set_shader_parameter("cielo_abajo", col["cielo_abajo"])

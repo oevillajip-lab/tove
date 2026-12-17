@@ -5,7 +5,7 @@
 		{
 			"tipo": "fondo_total",
 			"archivo": "res://escenas/mundo_01/fondo_total.jpg",
-			"paralaje": 0.15,
+			"paralaje": 0.12, "vertical": 0.035,
 			"y": -200
 		},
 		{
@@ -13,7 +13,7 @@
 			"x": 1450,
 			"y": 230,
 			"radio": 105,
-			"paralaje": 0.05
+			"paralaje": 0.025, "vertical": 0.015
 		},
 		{
 			"tipo": "niebla",
@@ -23,7 +23,7 @@
 		{
 			"tipo": "silueta",
 			"archivo": "res://escenas/mundo_01/arboles.png",
-			"paralaje": 0.45,
+			"paralaje": 0.42, "vertical": 0.19,
 			"y": -10,
 			"desenfoque": 2.0,
 			"repetir": 3,
@@ -59,6 +59,15 @@
 				}
 			},
 			"viento": 18
+		},
+		{
+			"tipo": "monte",
+			"paralaje": 0.60, "vertical": 0.38,
+			"carpeta": "res://vegetacion/monte",
+			"suelo": 793, "ancho": 2460,
+			"arboles": [[4, 80, 1310], [3, 386, 795], [6, 1015, 1120],
+				[1, 1540, 875], [2, 1840, 1050], [4, 2260, 735]],
+			"plantas": [6, 8, 1, 3, 4, 12, 5, 10, 2, 9, 7, 11]
 		},
 		{
 			"tipo": "niebla",
@@ -103,7 +112,7 @@
 		]
 	},
 	"frente": {
-		"paralaje": 1.4,
+		"paralaje": 1.65, "vertical": 1.12,
 		"piezas": [
 			{
 				"pieza": "res://vegetacion/frente/arbusto.png",

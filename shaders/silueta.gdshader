@@ -21,9 +21,7 @@ uniform vec2 luz_dir = vec2(1.0, 0.0);   // hacia dónde está la luz (en la ima
 uniform vec4 luz_color : source_color = vec4(1.0, 0.93, 0.75, 1.0);
 global uniform float rafaga;      // viento de todo el mundo: 0 calma, 1 ráfaga fuerte (Viento)
 
-float alfa(sampler2D t, vec2 uv) {
-	return texture(t, uv).a;
-}
+#define alfa(t, uv) texture(t, uv).a
 
 void fragment() {
 	vec2 uv = UV;
