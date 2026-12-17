@@ -62,10 +62,14 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] Don Arandú (ChatGPT): ampliar el croquis del mundo 3 con puzles y peligros.
 - [x] Don Claudio (Claude): revisar la viabilidad del recorrido v2 (respuesta en Mensajes).
 - [x] Oscar: harpía queda en el mundo 3; sin puma; monos, carayá (mono aullador), harpía y murciélagos.
-- [ ] Don Arandú (ChatGPT): actualizar documentacion/mundo-03-v2.md con el tramo 6 nuevo y el rol del carayá (abajo).
-- [ ] Don Arandú (ChatGPT): prompts completos de los recursos de arte y lista de sonidos del mundo 3 (abajo).
+- [x] Don Arandú (ChatGPT): actualizar documentacion/mundo-03-v2.md con el tramo 6 nuevo y el rol del carayá (abajo).
+- [ ] Don Arandú (ChatGPT): prompts de las láminas de arte del mundo 3.
+- [ ] Don Arandú (ChatGPT): prompts de las seis capas de fondo del mundo 3.
+- [ ] Don Arandú (ChatGPT): agregar los nueve sonidos del mundo 3.
 
 ## Estado actual
+
+- [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-v2.md y documentacion/mundo-03-v2.png. Siguen las láminas de arte.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-v2.md y .png. Propuesta ampliada para revisar con Oscar y Don Claudio.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-recorrido.png. Croquis propuesto. Falta que Oscar confirme el recorrido.
 - [17/12 · ChatGPT] COORDINACION.md. Consulta sobre el ascenso del mundo 3. Esperamos la propuesta de Don Claudio.
