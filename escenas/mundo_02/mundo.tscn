@@ -88,104 +88,104 @@ script = ExtResource("2_cmy45")
 [node name="tocon_3473" type="Sprite2D" parent="Plantas" unique_id=127412903]
 z_index = 5
 position = Vector2(3473.0103, 923.7897)
-scale = Vector2(0.37887946, 0.37887946)
+scale = Vector2(0.54937524, 0.54937524)
 texture = ExtResource("3_ay20n")
 offset = Vector2(-246, -238)
 script = ExtResource("4_oyvuw")
-alto = 90.17331
+alto = 130.7512995
 viento = 0.0
 solido = true
 
 [node name="tocon_16165" type="Sprite2D" parent="Plantas" unique_id=532522581]
 z_index = 5
 position = Vector2(16165.748, 788.7507)
-scale = Vector2(0.4058682, 0.4058682)
+scale = Vector2(0.5885089, 0.5885089)
 texture = ExtResource("3_ay20n")
 offset = Vector2(-246, -238)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 96.596634
+alto = 140.0651193
 viento = 0.0
 solido = true
 
 [node name="tronco_caido_19506" type="Sprite2D" parent="Plantas" unique_id=2142384455]
 z_index = 5
 position = Vector2(19506.717, 743.48914)
-scale = Vector2(0.35147542, 0.35147542)
+scale = Vector2(0.5096393, 0.5096393)
 texture = ExtResource("5_mwbuo")
 offset = Vector2(-271, -242)
 script = ExtResource("4_oyvuw")
-alto = 85.05705
+alto = 123.3327225
 viento = 0.0
 solido = true
 
 [node name="roca_plana_21554" type="Sprite2D" parent="Plantas" unique_id=2131876186]
 z_index = 5
 position = Vector2(21554.049, 833.4334)
-scale = Vector2(0.41174626, 0.41174626)
+scale = Vector2(0.483607, 0.483607)
 texture = ExtResource("6_0s1vl")
 offset = Vector2(-248.5, -244)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 100.46609
+alto = 118.0000
 viento = 0.0
 solido = true
 
 [node name="roca_plana_31145" type="Sprite2D" parent="Plantas" unique_id=160543105]
 z_index = 5
 position = Vector2(31145.863, 853.548)
-scale = Vector2(0.39181358, 0.39181358)
+scale = Vector2(0.483607, 0.483607)
 texture = ExtResource("6_0s1vl")
 offset = Vector2(-248.5, -244)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 95.60251
+alto = 118.0000
 viento = 0.0
 solido = true
 
 [node name="tocon_34695" type="Sprite2D" parent="Plantas" unique_id=1419614779]
 z_index = 5
 position = Vector2(34695.707, 852.91376)
-scale = Vector2(0.46455514, 0.46455514)
+scale = Vector2(0.67360497, 0.67360497)
 texture = ExtResource("3_ay20n")
 offset = Vector2(-246, -238)
 script = ExtResource("4_oyvuw")
-alto = 110.564125
+alto = 160.31798125
 viento = 0.0
 solido = true
 
 [node name="tronco_caido_37356" type="Sprite2D" parent="Plantas" unique_id=1961398757]
 z_index = 5
 position = Vector2(37356.363, 713.86786)
-scale = Vector2(0.40426463, 0.40426463)
+scale = Vector2(0.5861837, 0.5861837)
 texture = ExtResource("5_mwbuo")
 offset = Vector2(-271, -242)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 97.83204
+alto = 141.856458
 viento = 0.0
 solido = true
 
 [node name="tronco_caido_39560" type="Sprite2D" parent="Plantas" unique_id=1633014880]
 z_index = 5
 position = Vector2(39560.145, 778.89215)
-scale = Vector2(0.35177997, 0.35177997)
+scale = Vector2(0.51008093, 0.51008093)
 texture = ExtResource("5_mwbuo")
 offset = Vector2(-271, -242)
 flip_h = true
 script = ExtResource("4_oyvuw")
-alto = 85.13075
+alto = 123.4395875
 viento = 0.0
 solido = true
 
 [node name="roca_plana_46143" type="Sprite2D" parent="Plantas" unique_id=1840193622]
 z_index = 5
 position = Vector2(46143.582, 889.0085)
-scale = Vector2(0.43869513, 0.43869513)
+scale = Vector2(0.483607, 0.483607)
 texture = ExtResource("6_0s1vl")
 offset = Vector2(-248.5, -244)
 script = ExtResource("4_oyvuw")
-alto = 107.04161
+alto = 118.0000
 viento = 0.0
 solido = true
 

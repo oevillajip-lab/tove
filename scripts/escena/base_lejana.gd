@@ -27,7 +27,7 @@ func armar(cfg: Dictionary, ancho: float, pasto_cfg: Dictionary) -> void:
 	_mat_matas.set_shader_parameter("desenfoque", 1.5)
 	_mat_matas.set_shader_parameter("viento", 8.0)           # las matas lejanas también se mecen
 	_mat_matas.set_shader_parameter("ondas_x", 1.0)
-	_matas(cfg.get("matas", {}), ancho)
+	Matas.sembrar(self, cfg.get("matas", {}), -300.0, ancho + 300.0, altura_en, _mat_matas)
 	animales = Node2D.new()
 	add_child(animales)
 	var borde := PackedVector2Array()
@@ -53,40 +53,6 @@ func armar(cfg: Dictionary, ancho: float, pasto_cfg: Dictionary) -> void:
 			_mat_pasto.append(l.material)
 		i += 1
 	pintar(color)
-
-
-## Matas de 1 a 4 plantas, de tamaños distintos y espejadas al azar (semilla fija).
-func _matas(cfg: Dictionary, ancho: float) -> void:
-	var piezas := PackedStringArray()
-	for carpeta in cfg.get("carpetas", ["res://vegetacion/plantas"]):
-		for f in Carga.archivos(carpeta, ".png"):
-			if not cfg.get("sin", []).any(func(n): return n in f.get_file()):
-				piezas.append(f)
-	if piezas.is_empty():
-		return
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(cfg.get("semilla", 7))
-	var sep: Array = cfg.get("separacion", [40, 140])
-	var alto: Array = cfg.get("alto", [36, 190])
-	var x := -300.0
-	while x < ancho + 300.0:
-		for k in rng.randi_range(1, 4):
-			var s := Sprite2D.new()
-			s.texture = Carga.textura(piezas[rng.randi() % piezas.size()])
-			var h := rng.randf_range(float(alto[0]), lerpf(float(alto[0]), float(alto[1]), 0.45))
-			if rng.randf() < 0.4:
-				h = rng.randf_range(lerpf(float(alto[0]), float(alto[1]), 0.45), float(alto[1]))
-			s.scale = Vector2.ONE * h / s.texture.get_height()
-			s.flip_h = rng.randf() < 0.5
-			s.centered = false
-			s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
-			var px := x + rng.randf_range(-50, 50)
-			var w := s.texture.get_width() * s.scale.x * 0.4
-			var y := maxf(altura_en(px), maxf(altura_en(px - w), altura_en(px + w)))   # lo más bajo: no flota
-			s.position = Vector2(px, y + 10.0 + h * 0.08)
-			s.material = _mat_matas
-			add_child(s)
-		x += rng.randf_range(float(sep[0]), float(sep[1]))
 
 
 ## Un solo color para todo: suelo, matas, pasto y animales lejanos.

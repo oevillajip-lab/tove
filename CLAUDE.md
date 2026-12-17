@@ -33,7 +33,11 @@ subilo**, así la próxima sesión lo sabe.
 6. Los animales aparecen de a uno; la escena no se llena. Borde del camino con pocas plantas: matitas chicas repetidas y plantas grandes solo cada tanto.
 7. Estilo: base 1 (camino), niño, decorado del camino y capas del frente **siempre negros**. Solo lo de atrás cambia con la hora (siesta cálida → tarde gris → noche azul con luna y niebla baja).
 8. Viento sutil en todo (pasto, hojas, copas, arbustos; no troncos), con ráfagas ocasionales.
-9. Código: archivos cortos (nunca más de 200–300 líneas), nada duplicado, todo reutilizable, sin parches. Cada cosa en su carpeta (personajes, animales, mitos, escenas, objetos, vegetación).
+9. **Solo siluetas plenas**: negro macizo, sin líneas internas de detalle, grietas, anillos ni grises.
+   Para limpiar arte nuevo: `python3 herramientas/rellenar_lineas.py --macizar <carpeta>` (rocas y troncos: `--cerrar=6 --ancho=16`).
+10. Los animales se esconden en las matas: la base del camino (`escenas/base.json`, `matas_camino`) tapa
+   patas y gran parte del cuerpo, así no hace falta animar perfecto las patas. En el agua solo asoma el lomo.
+11. Código: archivos cortos (nunca más de 200–300 líneas), nada duplicado, todo reutilizable, sin parches. Cada cosa en su carpeta (personajes, animales, mitos, escenas, objetos, vegetación).
 
 ## Cómo probar (obligatorio antes de subir)
 
@@ -118,3 +122,11 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
   coatí, yacaré, murciélago, búho (ñakurutú), grulla, mono, mono capuchino, picaflor, polilla, grillo, rana,
   sapo, serpiente, águila, alacrán, araña, cascabel; más jaguar/agachado y tapir/correr. Garza en `animales/garza`.
   Para sumar una lámina nueva: guardarla en fuentes/animales y agregar sus filas en FAUNA.
+
+## Base general (17/12/2026)
+
+- `escenas/base.json`: lo que un mundo no define en su escena.json lo toma de ahí (hoy: `matas_camino`,
+  matas negras de 55–120 px delante de personajes y animales, en todo el suelo menos pozos y agua).
+  Para sacarlas en un mundo: `"matas_camino": {}` en su escena.json. Código: `BaseCamino` + `Matas` (compartido con la base lejana).
+- Obstáculos del Mundo 2 agrandados ~45 % (`herramientas/agrandar_obstaculos.gd`, tope 165 px). Las rocas planas
+  quedan en 118 px: más altas, por su borde redondo, el niño no las trepa. Probado que se pasan todos.

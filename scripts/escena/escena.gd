@@ -28,6 +28,10 @@ var _mundo: Node   # la escena editable (mundo.tscn): de ahí salen suelo, árbo
 func cargar(ruta_json: String) -> void:
 	add_to_group("escena")
 	datos = Carga.json(ruta_json)
+	var base := Carga.json("res://escenas/base.json")   # la base general: lo que el mundo no define
+	for k in base:
+		if not datos.has(k):
+			datos[k] = base[k]
 	var ruta_mundo := ruta_json.get_base_dir().path_join("mundo.tscn")
 	if ResourceLoader.exists(ruta_mundo):
 		_mundo = load(ruta_mundo).instantiate()
@@ -55,6 +59,9 @@ func cargar(ruta_json: String) -> void:
 
 ## El decorado se apoya en el suelo, así que va después de que exista la física.
 func decorar() -> void:
+	var camino := BaseCamino.new()
+	add_child(camino)
+	camino.armar(datos.get("matas_camino", {}), self)
 	for d in datos.get("decorado", []):
 		var alto := float(d.get("alto", 80))
 		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))
