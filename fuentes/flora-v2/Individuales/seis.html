@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tové · Seis variantes</title>
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:680px;background:#f7f1df;color:#133c31;font:17px/1.45 system-ui}
+h1{font:36px Georgia;margin:.5em 0}button,select,textarea{font:inherit;color:inherit;background:#fffcf2;border:1px solid #938b76;border-radius:7px;padding:10px;max-width:100%;box-sizing:border-box}
+textarea{width:100%;resize:vertical;margin:12px 0}button,select{cursor:pointer}select{width:100%;margin-bottom:8px}
+button:first-of-type{background:#164638;color:white}small{display:block;margin-top:12px}
+</style>
+<strong>TOVÉ　 /　 SIESTA</strong>
+<h1>Seis variantes por especie</h1>
+<p>Copiá el prompt y pegalo en Gemini. Si ya tenés un ejemplar de esa especie, adjuntalo como referencia. Al cambiar de especie, empezá un chat nuevo.</p>
+<select id="especie" aria-label="Especie"></select>
+<button id="copiar">Copiar prompt</button> <button id="otro">Siguiente especie</button>
+<small id="nombre"></small>
+<textarea readonly rows="16" aria-label="Prompt de seis variantes"></textarea>
+<small>Fila superior V01 · V02 · V03<br>Fila inferior V04 · V05 · V06</small>
+<script>
+const data=/*FICHAS*/[]
+const e=document.querySelector('select'), t=document.querySelector('textarea'), b=document.querySelector('#copiar')
+for(const [k,n,l] of data)e.add(new Option(k+' · '+n+' · '+l,k))
+function ver(){
+ const [k,n,l,p]=data[e.selectedIndex]
+ t.value=p
+ document.querySelector('#nombre').textContent=(e.selectedIndex+1)+' de '+data.length+' · Guardar como '+k+'.png'
+ b.textContent='Copiar prompt'
+ document.querySelector('#otro').disabled=e.selectedIndex===data.length-1
+}
+e.onchange=ver
+document.querySelector('#otro').onclick=()=>{e.selectedIndex++;ver()}
+b.onclick=async()=>{
+ try{await navigator.clipboard.writeText(t.value);b.textContent='Copiado ✓'}
+ catch{t.select();b.textContent=document.execCommand('copy')?'Copiado ✓':'Copiá el texto seleccionado'}
+}
+ver()
+</script></html>
