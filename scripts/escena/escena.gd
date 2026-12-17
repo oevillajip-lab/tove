@@ -186,6 +186,12 @@ func _capa(c: Dictionary) -> void:
 			n.position.y = float(c.get("y", 0))
 			_fondos.append(m)
 			p.add_child(n)
+			if c.get("repetir", false):   # mundo largo: el fondo se repite sin fin
+				var ancho := 0.0
+				for s in n.get_children():
+					ancho = maxf(ancho, s.position.x + s.texture.get_width())
+				p.repeat_size = Vector2(ancho, 0.0)
+				p.repeat_times = 3
 		"luna":
 			p.scroll_scale = Vector2(float(c.get("paralaje", 0.05)), 0.0)
 			luna = Luna.new()

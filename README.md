@@ -42,6 +42,8 @@ Todo se carga por nombre de archivo. Para cambiar un dibujo, se reemplaza el arc
 - `python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones`: el niño viene de un modelo 3D (Tripo) animado en Mixamo. Cada FBX ("With Skin", 30 fps) se fotografía de costado en silueta negra, siempre con la misma cámara: mismo tamaño en todas las animaciones. Qué cuadros usar y el ancla (suelo, pies o manos) están en `animaciones.json`. Necesita `pip install bpy`.
 - `python3 herramientas/igualar_tamano.py personajes/nino`: mide la cabeza en cada animación y ajusta la escala, así el personaje mide siempre lo mismo (correr, saltar, colgarse). Correrlo cada vez que se agrega una hoja nueva.
 - `python3 herramientas/rellenar_huecos.py personajes/hombre_machete`: cierra las rendijas transparentes dentro de una silueta (el borde claro del machete sobre la pierna).
+- `godot --path . --script res://herramientas/silueta_3d.gd -- <modelo.glb> <salida.png> [alto] [elevación]`: silueta negra de costado de un modelo 3D, sin Blender (así se hizo `objetos/fogata/base.png` desde `fuentes/3d/fogata/lena.glb`, alto 400, elevación 5).
+- `herramientas/prueba_fogata.tscn` (F6): la fogata de siesta y de noche. R ráfaga, E apagar/prender, A avivar.
 
 ## Luz y colores (estilo)
 
@@ -109,3 +111,11 @@ Abrí `escenas/mundo_01/mundo.tscn`. Ahí está el mundo 1 visible:
 - **Eventos**: cada uno es una línea roja con su nombre (jaguar, tala, manada...): el niño la pasa y empieza. Arrastrala. Sus marcas naranjas son los lugares que usa (dónde espera el Jasy, el árbol que cae y su pared, el árbol del urutau, el bebedero...): arrastralas. El resto de los valores, en `ajustes` en el Inspector.
 - **Puntos**: azules = puntos de control (donde reaparecés); verde = inicio; violeta = **Prueba**: marcá `activo` y al apretar F5 arrancás ahí (desmarcalo antes de subir); amarillas = luz (desde ahí la hora va llegando a `valor`: 0 siesta, 1 noche).
 Guardá (Ctrl+S) y F5: el juego usa lo que ves.
+
+## Mundo 2 (la noche)
+
+- Sigue al mundo 1: al llegar al final (después del canto del urutau) hay un fundido a negro y empieza `escenas/mundo_02/`. Para probarlo directo: `-- --captura=a.png --mundo=2 --x=1200`.
+- 110.000 px de noche (unos 10 minutos jugando): lomas, escalones para trepar, pozos para saltar, abismos con liana, charcos, piedras y troncos sólidos, árboles para trepar, puntos de control cada ~2.600 px.
+- Lo arma `godot --headless --path . --script res://herramientas/generar_mundo_02.gd` (siempre igual, semilla fija). Después se edita a mano en `escenas/mundo_02/mundo.tscn`, como el mundo 1; volver a correr el generador pisa lo editado.
+- Venados en el camino (evento `animal` con `"modo": "huir"`): pastan quietos y, cuando el niño se acerca, salen corriendo. Lo oyen desde más lejos cuanto más ruido hace: en sigilo se llega más cerca.
+- Al final, la fogata del Pombero (`"fogatas"` en `escena.json`). La escena del Pombero y agarrar la leña son la etapa siguiente.

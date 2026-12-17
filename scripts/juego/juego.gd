@@ -3,8 +3,10 @@ extends Node2D
 ## Escena principal: arma el mundo, el niño, la cámara, los eventos, los efectos,
 ## el postproceso y los gestos. Cada parte vive en su propio script.
 
-const ESCENA_INICIAL := "res://escenas/mundo_01/escena.json"
+const MUNDOS := ["res://escenas/mundo_01/escena.json", "res://escenas/mundo_02/escena.json"]
 const SHADER_POST := preload("res://shaders/postproceso.gdshader")
+
+static var mundo := 0          # cuál de MUNDOS se está jugando (sobrevive al recargar la escena)
 
 var escena: Escena
 var nino: Nino
@@ -29,9 +31,11 @@ var _prueba := {}
 func _ready() -> void:
 	_acciones()
 	_prueba = Prueba.leer_argumentos()
+	if _prueba.has("mundo"):   # pruebas: --mundo=2
+		mundo = clampi(int(_prueba["mundo"]) - 1, 0, MUNDOS.size() - 1)
 	escena = Escena.new()
 	add_child(escena)
-	escena.cargar(ESCENA_INICIAL)
+	escena.cargar(MUNDOS[mundo])
 	if escena.prueba_inicio != null and not _prueba.has("x"):   # el punto de Prueba del editor
 		_prueba["x"] = escena.prueba_inicio.x
 		_prueba["y"] = escena.prueba_inicio.y - 100.0
@@ -94,6 +98,12 @@ func _despues_de_la_fisica() -> void:
 		obj.position = Vector2(x, escena.terreno.altura_en(x))
 		add_child(obj)
 		objetos.append(obj)
+	for f in escena.datos.get("fogatas", []):
+		var fogata := Fogata.new()
+		var fx := float(f.get("x", 0))
+		fogata.position = Vector2(fx, escena.terreno.altura_en(fx) + 4.0)
+		fogata.z_index = 5            # detrás del niño
+		add_child(fogata)
 
 
 func _acciones() -> void:
@@ -122,6 +132,8 @@ func _process(_delta: float) -> void:
 	post.set_shader_parameter("oscuridad", _oscuridad)
 	post.set_shader_parameter("lavado", _lavado)
 	_puntos_de_control()
+	if x > escena.largo - 150.0 and mundo < MUNDOS.size() - 1 and not _volviendo:
+		_pasar_de_mundo()
 	if nino.activo and Input.is_action_just_pressed("tocar"):
 		_agarrar_o_soltar()
 	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
@@ -220,6 +232,17 @@ func _empezar_de_nuevo() -> void:
 	t.tween_property(self, "_lavado", 1.0, 1.2)
 	t.tween_interval(0.5)
 	t.tween_callback(func(): get_tree().reload_current_scene())
+
+
+## Llegó al final del mundo: fundido a negro y empieza el siguiente.
+func _pasar_de_mundo() -> void:
+	_volviendo = true
+	var t := create_tween()
+	t.tween_property(self, "_oscuridad", 1.0, 1.5)
+	t.tween_interval(0.6)
+	t.tween_callback(func():
+		mundo += 1
+		get_tree().reload_current_scene())
 
 
 ## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.

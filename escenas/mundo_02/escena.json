@@ -1,0 +1,838 @@
+{
+	"aguas": [
+		{
+			"x0": 37332.5935516357,
+			"x1": 38043.5200653076,
+			"y": 919.815033912659
+		},
+		{
+			"x0": 74084.3989028931,
+			"x1": 74923.3049087524,
+			"y": 905.668949127197
+		}
+	],
+	"capas": [
+		{
+			"archivo": "res://escenas/mundo_01/fondo_total.jpg",
+			"paralaje": 0.15,
+			"repetir": true,
+			"tipo": "fondo_total",
+			"y": -200.0
+		},
+		{
+			"paralaje": 0.0,
+			"radio": 105.0,
+			"tipo": "luna",
+			"x": 1500,
+			"y": 230.0
+		},
+		{
+			"fuerza": 0.25,
+			"tipo": "niebla",
+			"velocidad": 0.1
+		},
+		{
+			"archivo": "res://escenas/mundo_01/arboles.png",
+			"base": {
+				"matas": {
+					"alto": [
+						36.0,
+						190.0
+					],
+					"carpetas": [
+						"res://vegetacion/plantas",
+						"res://vegetacion/frente"
+					],
+					"semilla": 7.0,
+					"separacion": [
+						40.0,
+						140.0
+					],
+					"sin": [
+						"tronco",
+						"colgando",
+						"lianas",
+						"rama",
+						"arbol_seco"
+					]
+				},
+				"ondulacion": 14.0,
+				"pasto": [
+					128.0,
+					96.0,
+					72.0
+				],
+				"y": 745.0
+			},
+			"desenfoque": 2.0,
+			"paralaje": 0.45,
+			"repetir": 17,
+			"tipo": "silueta",
+			"viento": 18.0,
+			"y": -10.0
+		},
+		{
+			"fuerza": 0.9,
+			"tipo": "niebla",
+			"velocidad": 0.08
+		},
+		{
+			"ancho": 55.0,
+			"fuerza": 0.5,
+			"tipo": "niebla_baja",
+			"velocidad": 0.25,
+			"y": 805.0
+		}
+	],
+	"fogatas": [
+		{
+			"nota": "la fogata del Pombero (etapa 4)",
+			"x": 108500.0
+		}
+	],
+	"frente": {
+		"paralaje": 1.4,
+		"piezas": [
+			{
+				"alto": 378.839233398438,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 900.0
+			},
+			{
+				"alto": 483.960144042969,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 1796.83929443359
+			},
+			{
+				"alto": 368.293304443359,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 2721.47790527344
+			},
+			{
+				"alto": 366.962158203125,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 3593.89135742188
+			},
+			{
+				"alto": 509.849182128906,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 5070.53454589844
+			},
+			{
+				"alto": 404.781402587891,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 6203.79431152344
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 7548.91418457031
+			},
+			{
+				"alto": 457.281524658203,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 8831.54833984375
+			},
+			{
+				"alto": 435.217864990234,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 9936.00854492188
+			},
+			{
+				"alto": 402.805053710938,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 10897.0889892578
+			},
+			{
+				"alto": 531.424743652344,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 11862.0463867188
+			},
+			{
+				"alto": 428.973571777344,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 12737.6039428711
+			},
+			{
+				"alto": 354.828582763672,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 13926.254699707
+			},
+			{
+				"alto": 344.931976318359,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 14970.8174438477
+			},
+			{
+				"alto": 395.521820068359,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 16192.0525512695
+			},
+			{
+				"alto": 352.551452636719,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 17420.4647827148
+			},
+			{
+				"alto": 411.107574462891,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 18728.6608276367
+			},
+			{
+				"alto": 418.526794433594,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 20213.1659545898
+			},
+			{
+				"alto": 392.438110351563,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 21353.9000854492
+			},
+			{
+				"alto": 550.280578613281,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 22385.813659668
+			},
+			{
+				"alto": 534.56103515625,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 23594.389831543
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 24945.3416137695
+			},
+			{
+				"alto": 435.789398193359,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 26310.1734008789
+			},
+			{
+				"alto": 492.563354492188,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 27352.1328735352
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 28288.8237304688
+			},
+			{
+				"alto": 504.140563964844,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 29724.1677246094
+			},
+			{
+				"alto": 470.3330078125,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 30592.0143432617
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 31881.3710327148
+			},
+			{
+				"alto": 475.022033691406,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 32780.5352783203
+			},
+			{
+				"alto": 411.682373046875,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 34034.0714111328
+			},
+			{
+				"alto": 382.84765625,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 35516.6417236328
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 36527.1062011719
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 37457.3271484375
+			},
+			{
+				"alto": 463.125366210938,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 38956.6560058594
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 40188.5454101563
+			},
+			{
+				"alto": 417.66455078125,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 41413.4305419922
+			},
+			{
+				"alto": 356.411224365234,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 42908.1522216797
+			},
+			{
+				"alto": 507.894714355469,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 44249.9595947266
+			},
+			{
+				"alto": 340.631500244141,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 45454.2447509766
+			},
+			{
+				"alto": 332.548370361328,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 46897.3248291016
+			},
+			{
+				"alto": 442.615112304688,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 47894.6505737305
+			},
+			{
+				"alto": 511.778503417969,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 48801.3579101563
+			},
+			{
+				"alto": 438.804290771484,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 49956.7895507813
+			},
+			{
+				"alto": 331.911956787109,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 51378.3876953125
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 52826.2237548828
+			},
+			{
+				"alto": 426.675109863281,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 53792.5882568359
+			},
+			{
+				"alto": 525.528015136719,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 54975.3507080078
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 56280.3371582031
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 57652.6262207031
+			},
+			{
+				"alto": 441.473724365234,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 58805.2805175781
+			},
+			{
+				"alto": 407.621032714844,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 60037.9229736328
+			},
+			{
+				"alto": 522.899047851563,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 60912.9715576172
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
+				"viento": 4,
+				"x": 62193.0684814453
+			},
+			{
+				"alto": 428.415283203125,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 63341.2392578125
+			},
+			{
+				"alto": 394.593109130859,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 64513.6916503906
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 65897.4362792969
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
+				"viento": 4,
+				"x": 67205.7373046875
+			},
+			{
+				"alto": 405.535583496094,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 68633.0451660156
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_inclinado.png",
+				"viento": 4,
+				"x": 69547.0715332031
+			},
+			{
+				"alto": 459.128112792969,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 70582.8830566406
+			},
+			{
+				"alto": 340.222717285156,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 71713.3988037109
+			},
+			{
+				"alto": 476.842041015625,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 72768.177734375
+			},
+			{
+				"alto": 465.514495849609,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 74181.8172607422
+			},
+			{
+				"alto": 423.240600585938,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 75402.7996826172
+			},
+			{
+				"alto": 415.21826171875,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 76623.2537841797
+			},
+			{
+				"alto": 414.016052246094,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 77883.9307861328
+			},
+			{
+				"alto": 341.406890869141,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 79213.6785888672
+			},
+			{
+				"alto": 516.478637695313,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 80611.8153076172
+			},
+			{
+				"alto": 350.443786621094,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/mata_pasto.png",
+				"x": 81971.8814697266
+			},
+			{
+				"alto": 436.481903076172,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 83184.2218017578
+			},
+			{
+				"alto": 362.670043945313,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 84387.8471679688
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 85602.7169189453
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 86515.9233398438
+			},
+			{
+				"alto": 512.104919433594,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 87534.7229614258
+			},
+			{
+				"alto": 463.262634277344,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 88687.922668457
+			},
+			{
+				"alto": 381.067260742188,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/matorral.png",
+				"x": 89814.8729858398
+			},
+			{
+				"alto": 494.619384765625,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 91193.2479858398
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_1.png",
+				"viento": 4,
+				"x": 92671.5150756836
+			},
+			{
+				"alto": 532.126892089844,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 93792.7622680664
+			},
+			{
+				"alto": 423.270446777344,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 94746.2797241211
+			},
+			{
+				"alto": 518.109436035156,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 95908.5863647461
+			},
+			{
+				"alto": 485.997009277344,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 97221.127746582
+			},
+			{
+				"alto": 377.520629882813,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/arbusto.png",
+				"x": 98391.5896606445
+			},
+			{
+				"alto": 358.694183349609,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 99471.6604614258
+			},
+			{
+				"alto": 487.338989257813,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/hojas_grandes.png",
+				"x": 100859.925354004
+			},
+			{
+				"alto": 448.461120605469,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/helecho.png",
+				"x": 102005.080505371
+			},
+			{
+				"alto": 475.250671386719,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/lianas.png",
+				"x": 103232.861633301
+			},
+			{
+				"alto": 1600,
+				"desde": "abajo",
+				"desenfoque": 16,
+				"pieza": "res://vegetacion/frente/tronco_2.png",
+				"viento": 4,
+				"x": 104468.273742676
+			},
+			{
+				"alto": 513.985107421875,
+				"desde": "abajo",
+				"desenfoque": 13,
+				"pieza": "res://vegetacion/frente/tacuara.png",
+				"x": 105431.503601074
+			},
+			{
+				"alto": 434.660675048828,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 106377.615539551
+			},
+			{
+				"alto": 418.541625976563,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/hojas_colgando.png",
+				"x": 107743.152404785
+			},
+			{
+				"alto": 384.365112304688,
+				"desde": "arriba",
+				"desenfoque": 10,
+				"pieza": "res://vegetacion/frente/rama.png",
+				"x": 109241.469421387
+			}
+		]
+	},
+	"largo": 110000.0,
+	"nombre": "Mundo 2: la noche",
+	"nota_mundo": "Generado por herramientas/generar_mundo_02.gd. Suelo, plantas, árboles, lianas, eventos y puntos están en mundo.tscn: se editan en Godot.",
+	"pasto": {
+		"alto": 190.0,
+		"archivo": "res://vegetacion/pasto/tira.png",
+		"sin": [
+			[
+				9266.48291015625,
+				9326.48291015625
+			],
+			[
+				10396.3967285156,
+				10456.3967285156
+			],
+			[
+				13191.9617004395,
+				13251.9617004395
+			],
+			[
+				30107.7996063232,
+				30167.7996063232
+			],
+			[
+				32357.3826141357,
+				32417.3826141357
+			],
+			[
+				33279.9829559326,
+				33339.9829559326
+			],
+			[
+				35712.4139251709,
+				35772.4139251709
+			],
+			[
+				36465.2094573975,
+				36525.2094573975
+			],
+			[
+				37312.5935516357,
+				38063.5200653076
+			],
+			[
+				58691.9971008301,
+				58751.9971008301
+			],
+			[
+				59361.6003723145,
+				59421.6003723145
+			],
+			[
+				71978.315284729,
+				72038.315284729
+			],
+			[
+				74064.3989028931,
+				74943.3049087524
+			],
+			[
+				78078.3497695923,
+				78138.3497695923
+			],
+			[
+				79340.5746231079,
+				79400.5746231079
+			],
+			[
+				88097.037361145,
+				88157.037361145
+			],
+			[
+				100033.600578308,
+				100093.600578308
+			]
+		]
+	},
+	"terreno": ""
+}

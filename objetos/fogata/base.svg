@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="190" viewBox="0 0 400 190">
+<!-- Provisoria: montón de leña en ronda, en silueta. Se reemplaza por base.png (render del modelo 3D). -->
+<g stroke="#000" stroke-linecap="round" fill="none">
+<!-- atrás: se cruzan pasando el centro, así la copa queda redonda y no en punta -->
+<path d="M58,120 L262,84" stroke-width="20"/>
+<path d="M342,118 L140,82" stroke-width="20"/>
+<!-- medio: largos, con las puntas saliendo a los costados -->
+<path d="M14,162 L250,104" stroke-width="30"/>
+<path d="M386,160 L150,102" stroke-width="30"/>
+<path d="M40,182 L176,118" stroke-width="26"/>
+<path d="M360,180 L224,118" stroke-width="26"/>
+<!-- adelante: troncos cortos con la punta hacia el fuego, uno casi acostado -->
+<path d="M104,184 L188,126" stroke-width="28"/>
+<path d="M296,184 L212,126" stroke-width="28"/>
+<path d="M150,176 L268,160" stroke-width="22"/>
+<path d="M200,186 L196,134" stroke-width="24"/>
+</g>
+<g fill="#000">
+<ellipse cx="200" cy="178" rx="165" ry="12"/>
+<ellipse cx="200" cy="185" rx="185" ry="5"/>
+</g>
+</svg>

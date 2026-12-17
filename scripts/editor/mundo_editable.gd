@@ -7,7 +7,7 @@ extends Node2D
 ## En el juego no dibuja nada: ahí lo arma la Escena.
 
 const CIELO := Color("#d9cdb0")
-const JSON_ESCENA := "res://escenas/mundo_01/escena.json"
+@export var json_escena := "res://escenas/mundo_01/escena.json"   ## de dónde sale el pasto que se dibuja en el editor
 
 @export var ver_como_en_el_juego := true:
 	set(v):
@@ -54,7 +54,7 @@ func _redibujar(piezas: Array) -> void:
 		_vista.free()
 	_vista = Node2D.new()
 	add_child(_vista, false, Node.INTERNAL_MODE_BACK)   # no se guarda en la escena ni aparece en la lista
-	var pasto: Dictionary = Carga.json(JSON_ESCENA).get("pasto", {})
+	var pasto: Dictionary = Carga.json(json_escena).get("pasto", {})
 	for d in piezas:
 		if d["dibujo"]:
 			Terreno.dibujar(_vista, d, pasto)
