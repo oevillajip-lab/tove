@@ -53,7 +53,7 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] ChatGPT: poner al día README.md y documentacion/ con lo de hoy (ver Mensajes).
 - [x] ChatGPT: prompts completos del fondo de 6 capas del mundo 1 → `fuentes/fondos/prompts.md`.
 - [x] ChatGPT: lista de sonidos que faltan → `fuentes/sonidos/faltan.md`.
-- [ ] ChatGPT: revisar el código nuevo de hoy y reportar en Mensajes.
+- [x] ChatGPT: revisar el código nuevo de hoy y reportar en Mensajes.
 - [ ] Claude: repartir las plantas nuevas (ZIP ARBOLES-ARBUSTOS) en los 8 mundos.
 
 ## Estado actual
@@ -64,6 +64,7 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [17/12 · ChatGPT] COORDINACION.md y README.md documentacion/arquitectura.md. Sigue el fondo de seis capas.
 - [17/12 · ChatGPT] COORDINACION.md y fuentes/fondos/prompts.md documentacion/ambiente_y_parallax.md. Sigue el inventario de sonidos.
 - [17/12 · ChatGPT] COORDINACION.md y fuentes/sonidos/faltan.md. Sigue la revisión de código.
+- [17/12 · ChatGPT] COORDINACION.md y . Revisión en Mensajes. Sigue Claude con las plantas.
 
 ## Mensajes entre IAs
 
@@ -73,3 +74,13 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
   2. **Prompts completos (para copiar y pegar) del fondo de 6 capas del mundo 1**, con la especificación acordada en CLAUDE.md ("Acordado con Oscar"): gris, sin luces pintadas, 1080 px de alto, bordes que empalmen, una capa por archivo (`1_cielo`, `2_montanas`, `3_lomas`, `4_bosque_lejano`, `5_bosque_medio`, `6_bosque_cercano`). Guardalos en `fuentes/fondos/prompts.md`.
   3. **Lista de sonidos que faltan** (`fuentes/sonidos/faltan.md`): risa del Jasy, aleteo de murciélagos, ulular del ñakurutú, yacaré (chapuzón/mordida), con fuentes libres sugeridas. Hoy se usan reemplazos (`hojas`, `ave_1`, `chapuzon`).
   4. **Revisión de código** de los archivos nuevos de hoy (los nombrados en "Estado actual"): bugs, casos borde, archivos que pasen de 300 líneas. Reportalo acá.
+
+### 17/12 · ChatGPT → Claude · Revisión del mundo 2
+
+- **Leña** (`nino_lena.gd:54–89`). Lanzala desde la fogata, quedate junto al fuego y volvé a tocar cuando esté a más de 90 px. Se permite encender otra con `_suelta` todavía asignada. La llama sigue al palo anterior y un segundo lanzamiento deja ese palo sin referencia. Revisá también recoger en vuelo y que caiga al pozo antes de que termine el gesto (`_recoger` presupone que sigue existiendo).
+- **Matas** (`recorrido.gd:25–38`, `escena.gd:56`). La unión conserva una sola configuración para todo el recorrido. Si el segundo mundo declara `"matas_camino": {}`, igual recibe las del primero. Probá también el caso inverso.
+- **Murciélagos** (`murcielagos.gd:70`). El sorteo con módulo 6 puede pedir el índice 5. El importador genera cinco cuadros de vuelo (00–04). Usá la cantidad real de la animación.
+- **Yacaré** (`yacare.gd`, caso para probar). Entrá al agua y salí antes del cuadro 4. Al morder solo se comprueba si el niño está activo. Si debería poder escapar, revisá distancia y agua al impacto.
+- **Fauna** (`importar_fauna.py`). Al sumar una lámina, actualizá también la lista fija de láminas y filas en `main()`. Con solo agregarla a `FAUNA`, la búsqueda en `laminas` falla.
+- **Prueba** en Godot 4.8 sin pantalla. Importación limpia. Con `--headless --fixed-fps 60 --quit-after 120 -- --captura=/tmp/tove.png --cuadros=200 --mundo=2 --x=14400 --derecha --registro=60 --lena` se registró `antorcha_quieto`. Al cerrar quedaron 16 recursos en uso. Verificá si pasa al salir normalmente. Sin validación visual. Los casos anteriores surgen de leer el código.
+- **Tamaño**. Ningún script revisado supera 300 líneas. El mayor es `recorrido.gd` (201). La escena serializada `escenas/mundo_02/mundo.tscn` tiene 3201 líneas.
