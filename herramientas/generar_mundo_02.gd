@@ -5,14 +5,15 @@ extends SceneTree
 ## ojo: volver a correr esto pisa lo editado.
 ##
 ## Largo: el niño corre a 330 px/s; con saltos, sigilo, trepar y esperar a los animales
-## avanza en promedio a la mitad: 110.000 px son unos 10 minutos.
+## avanza en promedio a la mitad: 50.000 px son unos 5 minutos (el doble del mundo 1).
 
-const LARGO := 110000.0
+const LARGO := 50000.0      # el doble del mundo 1 (25.000)
 const CARPETA := "res://escenas/mundo_02/"
 const FONDO := 1500.0                 # hasta dónde baja el suelo
 const NIVEL_MIN := 700.0              # el camino nunca sube más que esto...
 const NIVEL_MAX := 930.0              # ...ni baja más que esto (y = 900 es el suelo normal)
 const FINAL := 4000.0                 # los últimos px: llano, para la fogata del Pombero
+const CON_ANIMALES := false          # primero el recorrido; los animales van en un paso siguiente
 
 const PLANTAS := ["arbusto", "arbusto_espinoso", "bromelia", "bromelia_2", "cardo", "costilla_adan",
 	"helecho_1", "helecho_2", "helecho_arbol", "helecho_bajo", "helecho_redondo", "hierbas",
@@ -91,6 +92,7 @@ func _armar_suelo() -> void:
 		anterior = tipo
 		match tipo:
 			"llano": _llano(rng.randf_range(900, 1900), true)
+			"corrida": _llano(rng.randf_range(2500, 3500), true)   # un tramo largo para correr
 			"loma": _loma()
 			"escalon": _escalon()
 			"pozo": _pozo(rng.randf_range(120, 165))
@@ -103,21 +105,24 @@ func _armar_suelo() -> void:
 	piezas.append(actual)
 
 
-## Nunca dos pozos seguidos ni dos lianas seguidas: siempre un respiro entre medio.
+## Se saca de una bolsa con todo lo del mundo 2, así cada tramo trae de todo (lianas, charcos,
+## saltos, corridas) y no queda al azar. Nunca dos peligros seguidos: siempre un respiro entre medio.
+const PELIGROS := ["pozo", "liana", "charco"]
+const BOLSA := ["pozo", "pozo", "liana", "liana", "charco", "charco", "escalon", "escalon",
+	"loma", "roca", "arbol", "llano", "corrida"]
+var bolsa: Array = []
+
+
 func _elegir(anterior: String) -> String:
-	var pesos := {"llano": 1.4, "loma": 2.0, "escalon": 2.2, "pozo": 2.0, "liana": 0.9,
-		"roca": 2.6, "arbol": 1.3, "charco": 1.0}
-	if anterior in ["pozo", "liana", "charco"]:
-		pesos.erase("pozo"); pesos.erase("liana"); pesos.erase("charco")
-	var total := 0.0
-	for k in pesos:
-		total += pesos[k]
-	var r := rng.randf() * total
-	for k in pesos:
-		r -= pesos[k]
-		if r <= 0.0:
-			return k
-	return "llano"
+	if bolsa.is_empty():
+		bolsa = BOLSA.duplicate()
+		for i in range(bolsa.size() - 1, 0, -1):   # mezclar con la semilla fija
+			var j := rng.randi() % (i + 1)
+			var t = bolsa[i]; bolsa[i] = bolsa[j]; bolsa[j] = t
+	for i in bolsa.size():
+		if not (anterior in PELIGROS and bolsa[i] in PELIGROS):
+			return bolsa.pop_at(i)
+	return "llano"   # solo quedan peligros: primero un respiro
 
 
 func _llano(largo: float, ondula: bool) -> void:
@@ -237,6 +242,21 @@ func altura(px: float) -> float:
 	return NAN
 
 
+## Dónde apoyar algo de este ancho (igual que Escena._apoyo): en lo más bajo del suelo debajo
+## de todo su ancho, así nada queda con un lado en el aire. NAN si una parte cae en un pozo o
+## si queda a caballo de un escalón (un lado enterrado en la pared): ahí no se pone.
+func apoyo(px: float, ancho: float, desnivel := 40.0) -> float:
+	var bajo := -INF
+	var alto := INF
+	for f in [-0.5, -0.38, -0.2, 0.0, 0.2, 0.38, 0.5]:
+		var h := altura(px + ancho * f)
+		if is_nan(h):
+			return NAN
+		bajo = maxf(bajo, h)
+		alto = minf(alto, h)
+	return NAN if bajo - alto > desnivel else bajo
+
+
 func _en_pozo(px: float, margen := 0.0) -> bool:
 	for z in pozos:
 		if px > z[0] - margen and px < z[1] + margen:
@@ -281,7 +301,10 @@ func _escena() -> Node2D:
 		s.texture = load("res://vegetacion/arboles/trepar_%d.png" % a[1])
 		s.set("alto", a[2])
 		s.set("espejo", a[3])
-		s.position = Vector2(a[0], altura(a[0]) + 6.0)
+		var pie := apoyo(a[0], s.texture.get_width() * a[2] / s.texture.get_height() * 0.25)   # el ancho del tronco
+		if is_nan(pie):
+			continue
+		s.position = Vector2(a[0], pie + 8.0)
 		_poner(grupos["Arboles"], s, mundo)
 
 	var guion_liana := load("res://scripts/editor/pieza_liana.gd")
@@ -293,7 +316,8 @@ func _escena() -> Node2D:
 		s.set("largo", 2000.0)
 		_poner(grupos["Lianas"], s, mundo)
 
-	_eventos(grupos["Eventos"], mundo)
+	if CON_ANIMALES:
+		_eventos(grupos["Eventos"], mundo)
 
 	var guion_punto := load("res://scripts/editor/pieza_punto.gd")
 	var inicio := Node2D.new()
@@ -330,19 +354,20 @@ func _poner(padre: Node, n: Node, dueno: Node) -> void:
 
 
 func _planta(padre: Node, dueno: Node, ruta: String, px: float, alto: float, z: int, solido := false, viento := -1.0) -> void:
-	var y := altura(px)
+	var tex: Texture2D = load(ruta)
+	var y := apoyo(px, tex.get_width() * alto / tex.get_height(), alto * 0.25)
 	if is_nan(y):
 		return
 	var s := Sprite2D.new()
 	s.set_script(load("res://scripts/editor/pieza_planta.gd"))
 	s.name = "%s_%d" % [ruta.get_file().get_basename(), int(px)]
-	s.texture = load(ruta)
+	s.texture = tex
 	s.set("alto", alto)
 	s.set("solido", solido)
 	s.set("viento", viento)
 	s.flip_h = rng.randf() < 0.5
 	s.z_index = z
-	s.position = Vector2(px, y + (6.0 if solido else alto * 0.08))
+	s.position = Vector2(px, y + alto * 0.1)   # el pie hundido en el pasto
 	_poner(padre, s, dueno)
 
 
