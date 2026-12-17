@@ -6,11 +6,11 @@ extends Node2D
 
 const SHADER := preload("res://shaders/silueta.gdshader")
 
-var _mat: ShaderMaterial
+var _materiales: Array[ShaderMaterial] = []
 var _sacudida := 0.0
 
 
-func armar(cfg: Dictionary, base_y: float) -> void:
+func armar(cfg: Dictionary, base_y: float, copa: Dictionary = {}) -> void:
 	var ruta := "res://vegetacion/arboles/%s" % cfg.get("pieza", "trepar_1")
 	var tex: Texture2D = Carga.textura(ruta + ".png")
 	var k := float(cfg.get("alto", 500)) / tex.get_height()
@@ -33,7 +33,8 @@ func armar(cfg: Dictionary, base_y: float) -> void:
 	m.set_shader_parameter("fase", float(cfg["x"]) * 0.01)
 	s.material = m
 	add_child(s)
-	_mat = m
+	_materiales.append(m)
+	_materiales.append_array(CopaTrepable.montar(self, copa, tex.get_size(), k, espejo))
 	if cfg.get("ramas", true):   # un árbol solo de fondo (el de la liana) no tiene ramas para pararse
 		_ramas(Carga.json(ruta + ".json").get("ramas", []), tex.get_size(), k, espejo)
 
@@ -76,4 +77,5 @@ func sacudir(punto: Vector2, fuerza := 1.0) -> void:
 func _process(delta: float) -> void:
 	if _sacudida > 0.0:
 		_sacudida = maxf(0.0, _sacudida - delta * 0.9)
-		_mat.set_shader_parameter("sacudida", _sacudida * _sacudida)
+		for mat in _materiales:
+			mat.set_shader_parameter("sacudida", _sacudida * _sacudida)

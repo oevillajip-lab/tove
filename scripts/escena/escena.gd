@@ -81,7 +81,7 @@ func decorar() -> void:
 		var arbol := Arbol.new()
 		add_child(arbol)
 		var y := float(a["y"]) if a.has("y") else terreno.altura_en(float(a["x"]))
-		arbol.armar(a, y)
+		arbol.armar(a, y, datos.get("copas", {}).get(a["pieza"], {}))
 
 
 ## Una roca o tronco sólido: la forma que se pisa sale del mismo dibujo (su silueta).

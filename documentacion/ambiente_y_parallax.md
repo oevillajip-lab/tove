@@ -85,3 +85,22 @@ tove-demo y se conserva en ambos casos. El APK experimental usa el identificador
 com.ozz.tove.cinematico. Las publicaciones simultáneas se concilian con rebase.
 Cuando se fusione el juego, main recibirá la versión fusionada y v2/ conservará
 la última prueba hasta retirar ese botón.
+
+## Copas trepables · Mundo 1
+
+CopaTrepable arma follaje negro detrás del árbol (z 1) y delante del niño
+(z 7). Cada pieza se define en copas de escena.json como [modelo vegetal,
+x, y, alto, giro en grados]. El punto de unión y el alto se expresan en
+píxeles del árbol original. Los grupos heredan espejo, escala, giro y la
+sacudida del agarre. El contacto está al 76 % del alto del recorte vegetal.
+Se reutilizan las plantas 03, 07 y 11. Las ramas físicas conservan sus JSON.
+
+Para repetir la trepada del charco en Godot 4.8, ejecutar desde la raíz
+
+```sh
+godot --resolution 780x360 --fixed-fps 60 -- --captura=/tmp/trepa.png --x=5880 --y=895 --sin_eventos --cuadros=190 --saltar=23 --fotos=20,56,118,160 --registro=15
+```
+
+Comprobar el agarre, el balanceo y la subida. La copa cubre parte de la
+cabeza en la rama y deja ver el cuerpo al salir. En el árbol inclinado,
+revisar la unión de los grupos de hojas al rotar con el tronco.
