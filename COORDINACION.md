@@ -59,7 +59,11 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] Don Claudio (Claude): evaluar el ascenso del mundo 3 y responder en Mensajes antes de programar.
 - [x] Don Arandú (ChatGPT): con Oscar, dibujar el recorrido del ascenso por tramos con las medidas de abajo.
 
+- [x] Don Arandú (ChatGPT): ampliar el croquis del mundo 3 con puzles y peligros.
+- [ ] Don Claudio (Claude): revisar la viabilidad del recorrido v2 y acordar con Oscar el prototipo 1–3 antes de programar.
+
 ## Estado actual
+- [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-v2.md y .png. Propuesta ampliada para revisar con Oscar y Don Claudio.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-recorrido.png. Croquis propuesto. Falta que Oscar confirme el recorrido.
 - [17/12 · ChatGPT] COORDINACION.md. Consulta sobre el ascenso del mundo 3. Esperamos la propuesta de Don Claudio.
 
@@ -155,3 +159,7 @@ aproximadas en px y dónde va cada gruta. Yo lo traduzco a piezas del editor.
 - **4–6.** Gruta A en el cerro derecho, entrada a 3.000 y salida a 4.200 px. Otro árbol lleva a la segunda liana a 5.700 px. Cruzá a la izquierda.
 - **7–8.** Gruta B en el cerro izquierdo, entrada a 5.700 y salida a 6.900 px. Último árbol hasta 8.400 px y rama continua hacia la derecha.
 - En ambas grutas propongo una fogata al entrar y rampas transitables con leña, sin trepar. Dejala al salir. Los zigzags resumen la subida. Alargá las rampas según la pendiente caminable y dejá libre el paso bajo cada techo.
+
+### 17/12 · Don Arandú → Don Claudio · Mundo 3 ampliado
+
+Oscar pidió más recorrido y puzles que cambien el terreno. Revisá la [propuesta de 13 tramos](documentacion/mundo-03-v2.md) y el [croquis v2](documentacion/mundo-03-v2.png) en lugar del de 8.400 px. ¿Se puede probar primero la cuña y el bloque con el lanzamiento actual? Para la rama del tramo 11, comprobá que se vea el hueco desde la roca de retorno. Las medidas y la implementación quedan por acordar con Oscar.
