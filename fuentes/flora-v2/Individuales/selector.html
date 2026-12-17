@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tové · Siluetas individuales</title>
+<style>
+body{margin:5vh auto;padding:0 5%;max-width:680px;background:#f7f1df;color:#133c31;font:17px/1.45 system-ui}
+h1{font:36px Georgia;margin:.5em 0}button,select,textarea{font:inherit;color:inherit;background:#fffcf2;border:1px solid #938b76;border-radius:7px;padding:10px;max-width:100%;box-sizing:border-box}
+textarea{width:100%;resize:vertical;margin:12px 0}button,select{cursor:pointer}select{width:100%;margin-bottom:8px}
+button:first-of-type{background:#164638;color:white}small{display:block;margin-top:12px}
+</style>
+<strong>TOVÉ　 /　 SIESTA</strong>
+<h1>Una silueta por imagen</h1>
+<p>Probá A03 y A04 en chats separados, sin adjuntar imágenes. El primero tiene tres pisos de hojas y el segundo una copa compacta. Compará ambos antes de seguir.</p>
+<select id="especie" aria-label="Especie"></select>
+<select id="variante" aria-label="Variante"></select>
+<small id="nombre"></small>
+<textarea readonly rows="10" aria-label="Instrucciones de dibujo"></textarea>
+<button id="copiar">Copiar dibujo</button> <button id="otro">Otra especie</button>
+<small>El nombre queda en el índice. El texto copiado describe toda la forma. El fondo blanco sirve para evaluar el contorno antes del recorte.</small>
+<script>
+const data=/*FICHAS*/[]
+const $=id=>document.querySelector(id), e=$('#especie'),v=$('#variante'),t=$('textarea'),b=$('#copiar')
+for(const [k,n,l] of data)e.add(new Option(k+' · '+n+' · '+l))
+for(const [i,n] of ['Natural','Alto','Ancho','Izquierda','Derecha','Denso'].entries())v.add(new Option('V0'+(i+1)+' · '+n))
+function ver(){
+ const [k,n,l,ps]=data[e.selectedIndex]
+ t.value=ps[v.selectedIndex]
+ $('#nombre').textContent='Guardar como '+k+'-V0'+(v.selectedIndex+1)+'.png'
+ b.textContent='Copiar prompt'
+}
+e.onchange=v.onchange=ver
+$('#otro').onclick=()=>{e.selectedIndex=(e.selectedIndex+1)%data.length;ver()}
+b.onclick=async()=>{
+ t.select()
+ try{await navigator.clipboard.writeText(t.value);b.textContent='Copiado ✓'}
+ catch{b.textContent=document.execCommand('copy')?'Copiado ✓':'Copiá el texto seleccionado'}
+}
+ver()
+</script></html>

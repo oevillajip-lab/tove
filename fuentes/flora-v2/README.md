@@ -1,5 +1,6 @@
 # Tové · Herbario de Siesta
 
+**Actualización para Gemini** · Usar los [prompts individuales](Individuales/README.md) para los dibujos pendientes. El formato de láminas queda como registro de la primera tanda.
 [Guía visual](../../documentacion/flora/Guia.md) · [Reparto por especie](Especies.csv) · [Prompt compartido](Plantilla.txt) · [Visor local](Herbario.html)
 
 Esta serie sustituye el reparto inicial de tandas. Para estas hojas de variación se usa una grilla vertical de tres columnas por cuatro filas. La grilla de la guía se reserva para las referencias.
