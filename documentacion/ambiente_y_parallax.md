@@ -4,12 +4,13 @@
 Bosque cinematográfico por capas, niño pequeño frente a la inmensidad natural. Noche azul fría, luna, montañas superpuestas, bruma y vegetación irregular. Referencia visual aprobada como inspiración, no como fondo literal. Camino y personajes en negro pleno; sin vetas ni líneas interiores artificiales.
 
 ## Profundidad
-Usar Parallax2D existente, ampliándolo sin duplicar sistemas. Valores horizontales iniciales sujetos a prueba:
-- Cielo, luna, estrellas: 0.025.
-- Montañas: 0.12.
-- Bosque lejano: 0.30.
-- Bosque intermedio: interpolar entre lejano y cercano.
-- Bosque cercano: 0.60.
+Usar Parallax2D existente, ampliándolo sin duplicar sistemas. Valores acordados para el [fondo del mundo 1](../fuentes/fondos/prompts.md):
+- Cielo: 0,02.
+- Montañas: 0,08.
+- Lomas: 0,16.
+- Bosque lejano: 0,28.
+- Bosque intermedio: 0,42.
+- Bosque cercano: 0,60.
 - Plano jugable: 1.00.
 - Primer plano: 1.65.
 
