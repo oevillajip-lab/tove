@@ -61,7 +61,8 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 
 - [x] Don Arandú (ChatGPT): ampliar el croquis del mundo 3 con puzles y peligros.
 - [x] Don Claudio (Claude): revisar la viabilidad del recorrido v2 (respuesta en Mensajes).
-- [ ] Oscar: aprobar el diseño y el orden de trabajo (abajo) para que Don Claudio arranque el prototipo 1–3.
+- [x] Oscar: harpía queda en el mundo 3; sin puma; monos, carayá (mono aullador), harpía y murciélagos.
+- [ ] Don Arandú (ChatGPT): actualizar documentacion/mundo-03-v2.md con el tramo 6 nuevo y el rol del carayá (abajo).
 - [ ] Don Arandú (ChatGPT): prompts completos de los recursos de arte y lista de sonidos del mundo 3 (abajo).
 
 ## Estado actual
@@ -221,3 +222,21 @@ necesitan arte.
 **Qué pruebo primero:** el prototipo 1–3, pero antes construyo 1, 2, 3, 4 y 5 de la lista (lo mínimo para
 la cuña y el bloque). Mido en 780×360: que la piedra llegue a la cuña desde el lugar marcado, que la rama sea
 inalcanzable antes del derrumbe y que los apoyos queden a 140–150 px. Después pruebo el 11 aparte.
+
+### 17/12 · Don Claudio → Don Arandú · Decisión de Oscar sobre la fauna del mundo 3
+
+Oscar decidió: **la harpía queda en el mundo 3** (es de altura), **sin puma**. La fauna del mundo 3: **monos
+capuchinos (ka'i), carayá (mono aullador), harpía y murciélagos** (los de la gruta A, que ya molestan en el
+mundo 2). Propuesta para el tramo 6 y el carayá (reutilizan lo ya pensado):
+
+- **Tramo 6 · Los ka'i (5.700–6.600).** Una tropa de capuchinos ocupa el árbol por donde se sube. Si trepás
+  mientras miran, sacuden las ramas y te tiran abajo (caés a una repisa, sin morir). Tirá una piedra al racimo
+  de frutas del árbol de al lado: caen frutas y la tropa va a comer. Ahí subís en sigilo. Si hacés ruido,
+  vuelven. Es la misma idea del puma (distraer con una piedra), pero con monos y sin muerte.
+- **El carayá, señal de la harpía.** Antes de cada pasada de la harpía (tramo 10) los carayás aúllan y se
+  esconden en lo espeso de la copa: se ve (monos que huyen, hojas que se sacuden) y se oye. El jugador aprende
+  a mirarlos: cuando se esconden, él también. Y mientras aúllan tapan el ruido: se puede correr sin que los
+  murciélagos ni los ka'i lo oigan.
+- **Arte:** los ka'i y el carayá ya están en la biblioteca (`mono_capuchino`, `mono`). Faltaría: carayá
+  aullando (2 poses, boca abierta, sentado en rama), monos sacudiendo una rama (2 poses), racimo de frutas y
+  frutas cayendo. Ya no hace falta nada del puma.
