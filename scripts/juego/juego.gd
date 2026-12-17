@@ -6,7 +6,7 @@ extends Node2D
 const MUNDOS := ["res://escenas/mundo_01/escena.json", "res://escenas/mundo_02/escena.json"]
 const SHADER_POST := preload("res://shaders/postproceso.gdshader")
 
-static var mundo := 0          # cuál de MUNDOS se está jugando (sobrevive al recargar la escena)
+## Los mundos van de corrido, sin cortes: todos forman un solo recorrido (Recorrido).
 
 var escena: Escena
 var nino: Nino
@@ -31,11 +31,12 @@ var _prueba := {}
 func _ready() -> void:
 	_acciones()
 	_prueba = Prueba.leer_argumentos()
-	if _prueba.has("mundo"):   # pruebas: --mundo=2
-		mundo = clampi(int(_prueba["mundo"]) - 1, 0, MUNDOS.size() - 1)
 	escena = Escena.new()
 	add_child(escena)
-	escena.cargar(MUNDOS[mundo])
+	escena.cargar(MUNDOS)
+	if _prueba.has("mundo") and _prueba.has("x"):   # pruebas: --mundo=2 --x=... es la x dentro de ese mundo
+		var m := clampi(int(_prueba["mundo"]) - 1, 0, MUNDOS.size() - 1)
+		_prueba["x"] = str(float(_prueba["x"]) + escena.inicios[m])
 	if escena.prueba_inicio != null and not _prueba.has("x"):   # el punto de Prueba del editor
 		_prueba["x"] = escena.prueba_inicio.x
 		_prueba["y"] = escena.prueba_inicio.y - 100.0
@@ -132,8 +133,6 @@ func _process(_delta: float) -> void:
 	post.set_shader_parameter("oscuridad", _oscuridad)
 	post.set_shader_parameter("lavado", _lavado)
 	_puntos_de_control()
-	if x > escena.largo - 150.0 and mundo < MUNDOS.size() - 1 and not _volviendo:
-		_pasar_de_mundo()
 	if nino.activo and Input.is_action_just_pressed("tocar"):
 		_agarrar_o_soltar()
 	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
@@ -232,17 +231,6 @@ func _empezar_de_nuevo() -> void:
 	t.tween_property(self, "_lavado", 1.0, 1.2)
 	t.tween_interval(0.5)
 	t.tween_callback(func(): get_tree().reload_current_scene())
-
-
-## Llegó al final del mundo: fundido a negro y empieza el siguiente.
-func _pasar_de_mundo() -> void:
-	_volviendo = true
-	var t := create_tween()
-	t.tween_property(self, "_oscuridad", 1.0, 1.5)
-	t.tween_interval(0.6)
-	t.tween_callback(func():
-		mundo += 1
-		get_tree().reload_current_scene())
 
 
 ## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.

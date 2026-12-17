@@ -1,0 +1,201 @@
+class_name Recorrido
+extends RefCounted
+## Junta varios mundos en un solo recorrido continuo: cada mundo empieza donde termina el
+## anterior (sin cortes ni fundidos). Lee el escena.json y el mundo.tscn de cada uno y corre
+## todas sus x. El fondo, la luna y las capas son las del primer mundo; la hora sigue de
+## corrido (los puntos de Luz de cada mundo, corridos). Lo que un mundo no define lo toma
+## de escenas/base.json.
+
+## Claves de los eventos que son posiciones en x (se corren con el mundo).
+const LISTAS_X := ["zona", "bebedero", "comedero"]
+
+var inicios: Array[float] = []      # dónde empieza cada mundo
+var prueba_inicio = null            # Vector2 del punto de Prueba activo (el primero que haya)
+
+
+func unir(rutas: Array) -> Dictionary:
+	var base := Carga.json("res://escenas/base.json")
+	var res := {}
+	var corrida := 0.0
+	for i in rutas.size():
+		var d := _leer(rutas[i], base)
+		_sin_pared_final(d, i < rutas.size() - 1)
+		d["largo"] = maxf(float(d.get("largo", 8000)), _fin_del_suelo(d["suelo"]))   # el suelo manda
+		inicios.append(corrida)
+		if res.is_empty():
+			res = d.duplicate(true)
+			for k in ["decorado", "arboles", "lianas", "eventos", "suelo", "aguas", "fogatas",
+					"objetos", "puntos_control", "hora"]:
+				res[k] = []
+			res["pasto"] = d.get("pasto", {}).duplicate(true)
+			res["pasto"]["sin"] = []
+			res["copas"] = d.get("copas", {}).duplicate(true)
+			res["frente"] = {"paralaje": d.get("frente", {}).get("paralaje", 1.4), "piezas": []}
+		var fin_antes := _alto_en(res["suelo"], corrida - 100.0)
+		_sumar(res, d, corrida)
+		if i > 0:
+			_rampa(res, corrida, fin_antes, _alto_en(d["suelo"], 600.0))
+		corrida += float(d.get("largo", 8000))
+	res["largo"] = corrida
+	return res
+
+
+## Un mundo: su escena.json, lo que falte de la base y las piezas de su mundo.tscn.
+func _leer(ruta: String, base: Dictionary) -> Dictionary:
+	var d := Carga.json(ruta)
+	for k in base:
+		if not d.has(k):
+			d[k] = base[k]
+	var ruta_mundo := ruta.get_base_dir().path_join("mundo.tscn")
+	if not ResourceLoader.exists(ruta_mundo):
+		return d
+	var m: Node = load(ruta_mundo).instantiate()
+	d["decorado"] = _piezas(m, "Plantas")
+	d["arboles"] = _piezas(m, "Arboles")
+	d["lianas"] = _piezas(m, "Lianas")
+	d["suelo"] = _piezas(m, "Suelo")
+	if m.has_node("Eventos"):
+		d["eventos"] = _piezas(m, "Eventos")
+	_puntos(m, d)
+	m.free()
+	return d
+
+
+## El suelo de un mundo, como lista de piezas (las del mundo.tscn o las del SVG).
+## Si no es el último, se le saca la pared que cierra el final: el recorrido sigue.
+func _sin_pared_final(d: Dictionary, sigue: bool) -> void:
+	if d.get("suelo", []).is_empty() and d.get("terreno", "") != "":
+		d["suelo"] = Svg.poligonos(d["terreno"])
+	if not sigue:
+		return
+	var largo := float(d.get("largo", 8000))
+	d["suelo"] = d["suelo"].filter(func(p):
+		var arriba := INF
+		var desde := INF
+		for v in p["puntos"]:
+			arriba = minf(arriba, v.y)
+			desde = minf(desde, v.x)
+		return not (arriba < 100.0 and desde > largo - 400.0))
+
+
+## Hasta dónde llega el suelo de un mundo (a veces pasa del "largo" del JSON).
+func _fin_del_suelo(suelo: Array) -> float:
+	var x := 0.0
+	for p in suelo:
+		for v in p["puntos"]:
+			x = maxf(x, v.x)
+	return x
+
+
+## La superficie del suelo en x: lo más alto de los bordes de las piezas que pasan por ahí.
+func _alto_en(suelo: Array, x: float) -> float:
+	var y := INF
+	for p in suelo:
+		var pts: PackedVector2Array = p["puntos"]
+		for i in pts.size():
+			var a := pts[i]
+			var b := pts[(i + 1) % pts.size()]
+			if a.x != b.x and x >= minf(a.x, b.x) and x <= maxf(a.x, b.x):
+				var h := lerpf(a.y, b.y, (x - a.x) / (b.x - a.x))
+				if h > 100.0:
+					y = minf(y, h)
+	return y
+
+
+## Entre un mundo y el siguiente, si el suelo no queda a la misma altura: una loma que
+## baja (o sube) suave, con pasto, para que el camino siga sin escalón.
+func _rampa(res: Dictionary, x: float, y_antes: float, y_despues: float) -> void:
+	if y_antes == INF or y_despues == INF or absf(y_antes - y_despues) < 20.0:
+		return
+	var largo := maxf(500.0, absf(y_despues - y_antes) * 1.8)   # pendiente que se camina (< 30°)
+	var pts := PackedVector2Array()
+	var pasos := 12
+	for k in pasos + 1:
+		var f := float(k) / pasos
+		pts.append(Vector2(x - 120.0 + largo * f, lerpf(y_antes, y_despues, smoothstep(0.0, 1.0, f))))
+	pts.append(Vector2(x - 120.0 + largo, 1500.0))
+	pts.append(Vector2(x - 120.0, 1500.0))
+	res["suelo"].append({"puntos": pts, "pasto": true, "dibujo": true, "resbala": false})
+
+
+func _piezas(m: Node, grupo: String) -> Array:
+	var res := []
+	if m.has_node(grupo):
+		for p in m.get_node(grupo).get_children():
+			if p.has_method("datos"):
+				res.append(p.datos())
+	return res
+
+
+func _puntos(m: Node, d: Dictionary) -> void:
+	if not m.has_node("Puntos"):
+		return
+	var control := []
+	var luz := []
+	for p in m.get_node("Puntos").get_children():
+		if not p is PiezaPunto:
+			continue
+		match p.clase:
+			"Control": control.append([p.position.x, p.position.y])
+			"Inicio": d["inicio"] = [p.position.x, p.position.y]
+			"Prueba":
+				if p.activo and prueba_inicio == null:
+					d["prueba"] = p.position
+			"Luz": luz.append([p.position.x, p.valor])
+	control.sort_custom(func(a, b): return a[0] < b[0])
+	luz.sort_custom(func(a, b): return a[0] < b[0])
+	if not control.is_empty():
+		d["puntos_control"] = control
+	if not luz.is_empty():
+		d["hora"] = luz
+
+
+## Agrega un mundo al recorrido, corrido en x.
+func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
+	for p in d.get("decorado", []):
+		var c: Dictionary = p.duplicate()
+		c["x"] = float(c["x"]) + dx
+		c["hundir_solidos"] = float(d.get("hundir_solidos", 0.1))   # cada mundo con lo suyo
+		res["decorado"].append(c)
+	for k in ["arboles", "lianas", "fogatas", "objetos"]:
+		for p in d.get(k, []):
+			var c: Dictionary = p.duplicate()
+			c["x"] = float(c.get("x", 0)) + dx
+			res[k].append(c)
+	for p in d.get("suelo", []):
+		var c: Dictionary = p.duplicate()
+		var pts := PackedVector2Array()
+		for v in c["puntos"]:
+			pts.append(v + Vector2(dx, 0))
+		c["puntos"] = pts
+		res["suelo"].append(c)
+	for a in d.get("aguas", []):
+		res["aguas"].append({"x0": float(a["x0"]) + dx, "x1": float(a["x1"]) + dx, "y": a["y"]})
+	for e in d.get("eventos", []):
+		res["eventos"].append(_evento(e, dx))
+	for p in d.get("puntos_control", []):
+		res["puntos_control"].append([float(p[0]) + dx, p[1]])
+	for h in d.get("hora", []):
+		res["hora"].append([float(h[0]) + dx, h[1]])
+	for r in d.get("pasto", {}).get("sin", []):
+		res["pasto"]["sin"].append([float(r[0]) + dx, float(r[1]) + dx])
+	var fr: Dictionary = d.get("frente", {})
+	var k := float(res["frente"]["paralaje"]) / float(fr.get("paralaje", res["frente"]["paralaje"]))
+	for p in fr.get("piezas", []):   # el frente se mueve con su paralaje: se corre en su espacio
+		var c: Dictionary = p.duplicate()
+		c["x"] = float(c["x"]) * k + dx * float(res["frente"]["paralaje"])
+		res["frente"]["piezas"].append(c)
+	for nombre in d.get("copas", {}):
+		res["copas"][nombre] = d["copas"][nombre]
+	if d.has("prueba") and prueba_inicio == null:
+		prueba_inicio = d["prueba"] + Vector2(dx, 0)
+
+
+func _evento(e: Dictionary, dx: float) -> Dictionary:
+	var c: Dictionary = e.duplicate(true)
+	for k in c:
+		if k == "x" or String(k).ends_with("_x"):
+			c[k] = float(c[k]) + dx
+		elif k in LISTAS_X and c[k] is Array:
+			c[k] = c[k].map(func(v): return float(v) + dx)
+	return c

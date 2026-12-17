@@ -22,31 +22,23 @@ var _niebla_crece := []        # [material, [[x, fuerza], ...]]
 var _z := -40
 
 
-var _mundo: Node   # la escena editable (mundo.tscn): de ahí salen suelo, árboles, plantas y lianas
+var inicios: Array[float] = []   # dónde empieza cada mundo dentro del recorrido
+var prueba_inicio = null          # Vector2 si en el editor hay un punto de Prueba activo
 
 
-func cargar(ruta_json: String) -> void:
+## Arma el recorrido: uno o varios mundos seguidos, sin cortes (Recorrido los junta).
+func cargar(rutas: Array) -> void:
 	add_to_group("escena")
-	datos = Carga.json(ruta_json)
-	var base := Carga.json("res://escenas/base.json")   # la base general: lo que el mundo no define
-	for k in base:
-		if not datos.has(k):
-			datos[k] = base[k]
-	var ruta_mundo := ruta_json.get_base_dir().path_join("mundo.tscn")
-	if ResourceLoader.exists(ruta_mundo):
-		_mundo = load(ruta_mundo).instantiate()
-		datos["decorado"] = _piezas("Plantas")
-		datos["arboles"] = _piezas("Arboles")
-		datos["lianas"] = _piezas("Lianas")
-		if _mundo.has_node("Eventos"):
-			datos["eventos"] = _piezas("Eventos")
-		_puntos()
+	var r := Recorrido.new()
+	datos = r.unir(rutas)
+	inicios = r.inicios
+	prueba_inicio = r.prueba_inicio
 	largo = float(datos.get("largo", 8000))
 	for capa in datos.get("capas", []):
 		_capa(capa)
 	terreno = Terreno.new()
 	add_child(terreno)
-	terreno.armar(datos.get("terreno", ""), datos.get("pasto", {}), largo, _piezas("Suelo"))
+	terreno.armar("", datos.get("pasto", {}), largo, datos.get("suelo", []))
 	for a in datos.get("aguas", []):
 		var agua := Agua.new()
 		add_child(agua)
@@ -72,8 +64,13 @@ func decorar() -> void:
 		var y := float(d["y"]) if d.has("y") else _apoyo(float(d["x"]), ancho)
 		if is_nan(y):
 			continue
-		var hundir := float(datos.get("hundir_solidos", 0.1)) if d.get("solido", false) else 0.1
-		s.position = Vector2(float(d["x"]), y + alto * float(d.get("hundir", hundir)))   # bien metido en la base
+		var hundir := float(d.get("hundir", 0.1))
+		if d.get("solido", false) and float(d.get("hundir_solidos", 0.1)) > 0.1:
+			# roca, tocón o tronco: apoyado en lo más bajo bajo todo su ancho y bien metido en la base
+			var suelo := _apoyo(float(d["x"]), ancho * 1.25)
+			y = y if is_nan(suelo) else maxf(y, suelo)
+			hundir = float(d["hundir_solidos"])
+		s.position = Vector2(float(d["x"]), y + alto * hundir)
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = int(d.get("z", 7))   # las plantas delante del niño: entre arbustos nunca parece flotar
 		s.rotation = float(d.get("rotacion", 0.0))
@@ -118,48 +115,6 @@ func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
 		cuerpo.add_child(c)
 
 
-## Los datos de cada pieza de un grupo del mundo editable (vacío si no hay).
-func _piezas(grupo: String) -> Array:
-	var res := []
-	if _mundo and _mundo.has_node(grupo):
-		for p in _mundo.get_node(grupo).get_children():
-			if p.has_method("datos"):
-				res.append(p.datos())
-	return res
-
-
-var prueba_inicio = null   # Vector2 si en el editor hay un punto de Prueba activo
-
-
-## Puntos de control, inicio, prueba y cambios de luz puestos en el editor.
-func _puntos() -> void:
-	if not _mundo.has_node("Puntos"):
-		return
-	var control := []
-	var luz := []
-	for p in _mundo.get_node("Puntos").get_children():
-		if not p is PiezaPunto:
-			continue
-		match p.clase:
-			"Control": control.append([p.position.x, p.position.y])
-			"Inicio": datos["inicio"] = [p.position.x, p.position.y]
-			"Prueba":
-				if p.activo:
-					prueba_inicio = p.position
-			"Luz": luz.append([p.position.x, p.valor])
-	if not control.is_empty():
-		control.sort_custom(func(a, b): return a[0] < b[0])
-		datos["puntos_control"] = control
-	if not luz.is_empty():
-		luz.sort_custom(func(a, b): return a[0] < b[0])
-		datos["hora"] = luz
-
-
-func _exit_tree() -> void:
-	if _mundo:
-		_mundo.free()
-
-
 ## Dónde apoyar algo de este ancho: en lo más bajo del suelo debajo de él,
 ## así en una loma no queda un lado en el aire. NAN si cae en un pozo.
 func _apoyo(x: float, ancho: float) -> float:
@@ -200,10 +155,10 @@ func _capa(c: Dictionary) -> void:
 			n.position.y = float(c.get("y", 0))
 			_fondos.append(m)
 			p.add_child(n)
-			if c.get("repetir", false):   # mundo largo: el fondo se repite sin fin
-				var ancho := 0.0
-				for s in n.get_children():
-					ancho = maxf(ancho, s.position.x + s.texture.get_width())
+			var ancho := 0.0
+			for s in n.get_children():
+				ancho = maxf(ancho, s.position.x + s.texture.get_width())
+			if c.get("repetir", false) or largo * p.scroll_scale.x > ancho - 2000.0:   # recorrido largo: se repite
 				p.repeat_size = Vector2(ancho, 0.0)
 				p.repeat_times = 3
 		"luna":
@@ -214,7 +169,8 @@ func _capa(c: Dictionary) -> void:
 		"silueta":
 			p.scroll_scale = Vector2(float(c.get("paralaje", 0.5)), float(c.get("vertical", 0.0)))
 			var tex: Texture2D = Carga.textura(c["archivo"])
-			for i in int(c.get("repetir", 1)):
+			var veces := maxi(int(c.get("repetir", 1)), ceili((largo * p.scroll_scale.x + 4000.0) / (tex.get_width() - 40.0)))
+			for i in veces:   # copias espejadas hasta cubrir todo el recorrido
 				var s := Silueta.crear(c["archivo"], tex.get_height(), Color(c.get("color", "#777777")), float(c.get("desenfoque", 0)))
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))

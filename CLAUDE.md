@@ -94,7 +94,10 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 ## Acordado con Oscar (17/12/2026, rama `pruebas/mundo-1-cinematico`)
 
 - Se trabaja en `pruebas/mundo-1-cinematico`, no en `main` (sus pushes publican en v2/ de la demo).
-- Los mundos van de corrido, sin pausa entre uno y otro; solo se sigue oscureciendo.
+- Los mundos van de corrido, sin pausa ni fundido: `Recorrido` (scripts/escena/recorrido.gd) junta todos los
+  mundos de `Juego.MUNDOS` en un solo recorrido (cada uno empieza donde termina el suelo del anterior; se saca
+  la pared final y, si las alturas no coinciden, se agrega una loma suave). Fondo y capas: las del mundo 1.
+  Pruebas: `--mundo=2 --x=5150` = x dentro del mundo 2. Para editar, cada mundo sigue en su propio mundo.tscn.
 - Fondo: 6 capas superpuestas en gris (el juego les pone el color de la hora) con bruma entre capas:
   cielo 0,02 · montañas 0,08 · lomas 0,16 · bosque lejano 0,28 · medio 0,42 · cercano 0,60.
   Siesta amarillenta, después se oscurece. Sin luces pintadas: sol/luna, rayos y niebla los hace Godot.
@@ -127,6 +130,7 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 
 - `escenas/base.json`: lo que un mundo no define en su escena.json lo toma de ahí (hoy: `matas_camino`,
   matas negras de 55–120 px delante de personajes y animales, en todo el suelo menos pozos y agua).
-  Para sacarlas en un mundo: `"matas_camino": {}` en su escena.json. Código: `BaseCamino` + `Matas` (compartido con la base lejana).
+  Para sacarlas en un mundo: `"matas_camino": {}` en su escena.json. `hundir_solidos` (0.25; el mundo 1 queda en 0.1):
+  rocas/tocones/troncos se apoyan en lo más bajo bajo todo su ancho y se meten ese tanto en la base. Código: `BaseCamino` + `Matas` (compartido con la base lejana).
 - Obstáculos del Mundo 2 agrandados ~45 % (`herramientas/agrandar_obstaculos.gd`, tope 165 px). Las rocas planas
   quedan en 118 px: más altas, por su borde redondo, el niño no las trepa. Probado que se pasan todos.
