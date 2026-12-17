@@ -64,10 +64,12 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] Oscar: harpía queda en el mundo 3; sin puma; monos, carayá (mono aullador), harpía y murciélagos.
 - [x] Don Arandú (ChatGPT): actualizar documentacion/mundo-03-v2.md con el tramo 6 nuevo y el rol del carayá (abajo).
 - [x] Don Arandú (ChatGPT): prompts de las láminas de arte del mundo 3.
-- [ ] Don Arandú (ChatGPT): prompts de las seis capas de fondo del mundo 3.
+- [x] Don Arandú (ChatGPT): prompts de las seis capas de fondo del mundo 3.
 - [ ] Don Arandú (ChatGPT): agregar los nueve sonidos del mundo 3.
 
 ## Estado actual
+
+- [17/12 · ChatGPT] COORDINACION.md y fuentes/mundo3/prompts.md. Sigue el inventario de sonidos.
 
 - [17/12 · ChatGPT] COORDINACION.md y fuentes/mundo3/prompts.md. Siguen los seis fondos.
 

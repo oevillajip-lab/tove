@@ -85,3 +85,62 @@ Cada figura es una sola masa opaca de negro puro #000000 con alfa 255. Fusioná 
 ```
 
 **Control antes de importar.** Abrí el PNG sobre blanco y sobre un color vivo. Revisá que el fondo desaparezca, que el interior siga negro y que cada pieza pueda recortarse sola. Si Gemini simula transparencia o dibuja líneas internas, descartá esa salida.
+
+# Mundo 3 · Seis capas de fondo
+
+Copiá cada bloque por separado. Usá los mismos nombres que en el mundo 1 en una carpeta propia del mundo 3. El cielo es una referencia para el cielo dinámico de Godot. Los cerros de fondo son decorativos. Don Claudio dibuja las superficies jugables en el editor.
+
+## 1_cielo.png · paralaje 0,02
+
+```text
+Generá una sola capa de fondo lateral 2D del monte paraguayo en PNG de 1920 × 1080 px. Usá exclusivamente gris plano #E6E6E6.
+Cielo uniforme de borde a borde, totalmente opaco. Dejá libre de objetos todo el lienzo, incluido el 40 % superior. Los cerros laterales van en otras capas. Sin horizonte, nubes ni estrellas.
+Los bordes laterales deben empalmar al repetir la imagen, a igual altura y pendiente. Sin márgenes. Excluí luces pintadas, sombras, degradados, sol, luna, rayos, niebla, personajes, animales, texto y marcos.
+```
+
+## 2_montanas.png · paralaje 0,08
+
+```text
+Generá una sola capa de fondo lateral 2D del monte paraguayo en PNG de 1920 × 1080 px. Usá exclusivamente gris plano #BBBBBB.
+Dos cerros paraguayos de cimas redondeadas en los laterales. Las cumbres llegan al 40 % y al 44 % del alto. Abrí entre ambas un valle ancho cuyo punto bajo llegue al 59 %. Sin picos alpinos.
+Medí desde arriba. Reservá los primeros 432 px (40 %) completamente transparentes. Dejá transparente todo el espacio exterior por encima del perfil. Rellená la silueta de forma maciza y opaca hasta el borde inferior en todo el ancho, sin huecos interiores, líneas ni texturas. Usá alfa real, sin damero ni fondo blanco.
+Los bordes laterales deben empalmar al repetir la imagen, a igual altura y pendiente. Sin márgenes. Excluí luces pintadas, sombras, degradados, sol, luna, rayos, niebla, personajes, animales, texto y marcos.
+```
+
+## 3_lomas.png · paralaje 0,16
+
+```text
+Generá una sola capa de fondo lateral 2D del monte paraguayo en PNG de 1920 × 1080 px. Usá exclusivamente gris plano #999999.
+Dibujá las lomas onduladas al pie de los cerros laterales. Empezá al 49 % del alto a los costados y bajá al 67 % en el centro. Desplazá la hondonada ligeramente a la derecha.
+Medí desde arriba. Reservá los primeros 432 px (40 %) completamente transparentes. Dejá transparente todo el espacio exterior por encima del perfil. Rellená la silueta de forma maciza y opaca hasta el borde inferior en todo el ancho, sin huecos interiores, líneas ni texturas. Usá alfa real, sin damero ni fondo blanco.
+Los bordes laterales deben empalmar al repetir la imagen, a igual altura y pendiente. Sin márgenes. Excluí luces pintadas, sombras, degradados, sol, luna, rayos, niebla, personajes, animales, texto y marcos.
+```
+
+## 4_bosque_lejano.png · paralaje 0,28
+
+```text
+Generá una sola capa de fondo lateral 2D del monte paraguayo en PNG de 1920 × 1080 px. Usá exclusivamente gris plano #777777.
+Monte distante sobre las laderas de ambos cerros. Agrupá copas minúsculas en masas desiguales. El perfil baja del 54 % del alto a los lados al 73 % en el centro. Sin troncos individuales.
+Medí desde arriba. Reservá los primeros 432 px (40 %) completamente transparentes. Dejá transparente todo el espacio exterior por encima del perfil. Rellená la silueta de forma maciza y opaca hasta el borde inferior en todo el ancho, sin huecos interiores, líneas ni texturas. Usá alfa real, sin damero ni fondo blanco.
+Los bordes laterales deben empalmar al repetir la imagen, a igual altura y pendiente. Sin márgenes. Excluí luces pintadas, sombras, degradados, sol, luna, rayos, niebla, personajes, animales, texto y marcos.
+```
+
+## 5_bosque_medio.png · paralaje 0,42
+
+```text
+Generá una sola capa de fondo lateral 2D del monte paraguayo en PNG de 1920 × 1080 px. Usá exclusivamente gris plano #555555.
+Bosque intermedio en los flancos de ambos cerros. Copas anchas de lapachos y cedros agrupadas en desniveles. Entre el 47 % y el 62 % del alto en los laterales. Abrí un claro central hasta el 79 %.
+Medí desde arriba. Reservá los primeros 432 px (40 %) completamente transparentes. Dejá transparente todo el espacio exterior por encima del perfil. Rellená la silueta de forma maciza y opaca hasta el borde inferior en todo el ancho, sin huecos interiores, líneas ni texturas. Usá alfa real, sin damero ni fondo blanco.
+Los bordes laterales deben empalmar al repetir la imagen, a igual altura y pendiente. Sin márgenes. Excluí luces pintadas, sombras, degradados, sol, luna, rayos, niebla, personajes, animales, texto y marcos.
+```
+
+## 6_bosque_cercano.png · paralaje 0,60
+
+```text
+Generá una sola capa de fondo lateral 2D del monte paraguayo en PNG de 1920 × 1080 px. Usá exclusivamente gris plano #333333.
+Bosque cercano sobre los dos costados del desfiladero. Árboles de tronco grueso y copas irregulares entre el 40 % y el 55 % del alto, unidos a las laderas. Dejá el centro despejado hasta una franja de monte bajo que empieza al 87 %. Sin ramas que crucen el valle ni plataformas jugables.
+Medí desde arriba. Reservá los primeros 432 px (40 %) completamente transparentes. Dejá transparente todo el espacio exterior por encima del perfil. Rellená la silueta de forma maciza y opaca hasta el borde inferior en todo el ancho, sin huecos interiores, líneas ni texturas. Usá alfa real, sin damero ni fondo blanco.
+Los bordes laterales deben empalmar al repetir la imagen, a igual altura y pendiente. Sin márgenes. Excluí luces pintadas, sombras, degradados, sol, luna, rayos, niebla, personajes, animales, texto y marcos.
+```
+
+**Control.** Superponé las capas en orden. Desplazá cada una por separado y juntá tres copias horizontales para revisar las uniones. Al simular el ascenso, bajá las capas 2 a 6 sobre el cielo y verificá que se abra la vista hacia arriba.
