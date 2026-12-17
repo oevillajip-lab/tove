@@ -1,11 +1,11 @@
 name: Compilar Tové
 
-# Cada push a main arma el APK de Android y la versión web.
+# Cada rama arma el APK de Android y la versión web.
 # El APK queda en la pestaña "Releases" del repositorio.
 
 on:
   push:
-    branches: [main]
+    branches: [main, pruebas/mundo-1-cinematico]
   workflow_dispatch:
 
 permissions:
@@ -16,6 +16,10 @@ env:
 
 jobs:
   compilar:
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pruebas/mundo-1-cinematico'
+    concurrency:
+      group: tove-${{ github.ref }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -73,7 +77,31 @@ jobs:
           done
 
       - name: Importar proyecto
-        run: ~/godot/godot --headless --path . --import || true
+        run: ~/godot/godot --headless --path . --import
+
+      - name: Exportar web
+        run: |
+          mkdir -p build/web
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          cd build && zip -q -r tove-web.zip web
+
+      - name: Obtener el sitio compartido
+        uses: actions/checkout@v4
+        with:
+          repository: oevillajip-lab/tove-demo
+          ref: main
+          path: .sitio
+          token: ${{ secrets.TOKEN_DEMO }}
+          fetch-depth: 0
+
+      - name: Actualizar solo la demo de esta rama
+        run: bash .github/workflows/publicar-demo.sh
+
+      - name: Identificar el APK experimental
+        if: github.ref == 'refs/heads/pruebas/mundo-1-cinematico'
+        run: |
+          sed -i 's/com.ozz.tove"/com.ozz.tove.cinematico"/;s/package\/name="Tové"/package\/name="Tové Cine"/' export_presets.cfg
+          grep -qx 'package/unique_name="com.ozz.tove.cinematico"' export_presets.cfg
 
       - name: Exportar APK
         run: |
@@ -84,32 +112,13 @@ jobs:
           ~/godot/godot --headless --path . --export-debug "Android" build/tove.apk
           ls -la build
 
-      - name: Exportar web
-        run: |
-          mkdir -p build/web
-          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
-          cd build && zip -q -r tove-web.zip web
-
       - name: Publicar prueba
         uses: softprops/action-gh-release@v2
         with:
           tag_name: prueba-${{ github.run_number }}
-          name: Prueba ${{ github.run_number }}
+          name: Prueba ${{ github.run_number }} · ${{ github.ref_name }}
           prerelease: true
           body: "APK de prueba generado automáticamente desde el commit ${{ github.sha }}."
           files: |
             build/tove.apk
             build/tove-web.zip
-
-      - name: Publicar demo web (tove-demo)
-        env:
-          TOKEN_DEMO: ${{ secrets.TOKEN_DEMO }}
-        run: |
-          cd build/web
-          touch .nojekyll
-          git init -q -b main
-          git config user.name "Tové CI"
-          git config user.email "ci@tove"
-          git add -A
-          git commit -q -m "Demo web ${{ github.run_number }}"
-          git push -f "https://x-access-token:${TOKEN_DEMO}@github.com/oevillajip-lab/tove-demo.git" main

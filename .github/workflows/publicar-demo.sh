@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Se ejecuta desde la raíz de tove. El segundo checkout contiene la portada y ambas demos.
+set -euo pipefail
+case "$GITHUB_REF" in
+  refs/heads/main) destino=.; pagina=main.html ;;
+  refs/heads/pruebas/mundo-1-cinematico) destino=v2; pagina=index.html ;;
+  *) echo "Rama sin demo asignada" >&2; exit 1 ;;
+esac
+
+sitio=.sitio
+test -s "$sitio/index.html"
+test -f "$sitio/.nojekyll"
+test -d "$sitio/.git"
+for archivo in index.html index.js index.wasm index.pck; do
+  test -s "build/web/$archivo"
+done
+
+# El HTML de Godot usa rutas relativas index.*. La portada ocupa el index.html raíz.
+mkdir -p "$sitio/$destino"
+for archivo in build/web/index.*; do
+  nombre=${archivo##*/}
+  case "$nombre" in
+    index.html) nombre=$pagina ;;
+    *.import) continue ;;
+  esac
+  cp "$archivo" "$sitio/$destino/$nombre"
+done
+
+git -C "$sitio" config user.name "Tové CI"
+git -C "$sitio" config user.email "ci@tove"
+git -C "$sitio" add -- "$destino"
+if git -C "$sitio" diff --cached --quiet; then
+  echo "La demo ya está actualizada."
+  exit 0
+fi
+git -C "$sitio" commit -m "Demo ${GITHUB_REF#refs/heads/} · ${GITHUB_SHA:0:8}"
+
+# Si la otra rama se adelantó, incorporar su actualización sin forzar el push.
+for intento in 1 2 3; do
+  actual=$(git ls-remote --exit-code origin "$GITHUB_REF" | cut -f1)
+  if [[ "$actual" != "$GITHUB_SHA" ]]; then
+    echo "Hay un commit más reciente en la rama. Se omite esta publicación."
+    exit 0
+  fi
+  if git -C "$sitio" push origin HEAD:main; then exit 0; fi
+  git -C "$sitio" fetch origin main
+  git -C "$sitio" rebase FETCH_HEAD
+done
+exit 1
