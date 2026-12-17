@@ -9,3 +9,10 @@
 - Raíces largas: preferentemente zonas inundadas; el anclaje físico es independiente del contorno de la textura.
 
 2026-12-17: regla documentada en rama experimental. Referencias visuales originales pendientes de incorporar al repositorio. Sin cambios de código.
+
+## Flora · Referencia de trabajo v1
+
+Para generar árboles o sotobosque con ChatGPT o Gemini, consultar
+[la guía de flora](flora/Guia.md) y adjuntar la lámina del grupo en cada tanda.
+[Los 15 prompts](flora/Prompts.txt) comparten el mismo criterio de dibujo.
+La selección visual queda sujeta a revisión del director creativo.
