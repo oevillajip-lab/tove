@@ -1,5 +1,6 @@
 shader_type canvas_item;
 global uniform float rafaga;
+uniform float escala_x = 1.0;
 uniform float sol = 1.0;
 
 // Luz dispersada detrás del camino. El viento desplaza las sombras de las hojas.
@@ -14,11 +15,12 @@ float polen(vec2 uv) {
 }
 
 void fragment() {
-	float x = UV.x + UV.y * 0.29 + 0.003 * sin(TIME * 0.54) + rafaga * 0.002;
+	vec2 local = UV * vec2(escala_x, 1.0);
+	float x = local.x + UV.y * 0.29 + 0.003 * sin(TIME * 0.54) + rafaga * 0.002;
 	float claros = smoothstep(0.18, 0.92, sin(31.0*x) * 0.68 + 0.32 * sin(68.0*x));
 	float hojas = 0.68 + 0.23 * sin(196.0*x + sin(TIME)) + 0.09 * cos(471.0*x);
-	float borde = smoothstep(0.0, 0.16, UV.x) * (1.0 - smoothstep(0.82, 1.0, UV.x));
+	float borde = smoothstep(0.0, 0.16, local.x) * smoothstep(0.0, 0.18, escala_x - local.x);
 	float bruma = exp(-52.0 * (UV.y - 0.69) * (UV.y - 0.69));
 	float haz = claros * hojas * (1.0 - smoothstep(0.34, 0.80, UV.y));
-	COLOR = vec4(1.0, 0.88, 0.60, sol * borde * ((0.26 + 0.75 * polen(UV)) * haz + 0.08 * bruma));
+	COLOR = vec4(1.0, 0.88, 0.60, sol * borde * ((0.26 + 0.75 * polen(local)) * haz + 0.08 * bruma));
 }

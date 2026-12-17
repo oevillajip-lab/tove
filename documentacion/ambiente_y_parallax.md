@@ -69,3 +69,19 @@ Se revisaron capturas de 780×360 en X 637, 1200, 2160 y 3030, el avance del
 niño, el arranque WebGL 2 en Chromium por HTTP y la firma v2/v3 del APK ARM64.
 Queda probar en teléfono y recorrer el resto del mundo. El cierre automático
 de las capturas todavía informa recursos en uso, también en la versión previa.
+
+## Extensión de la siesta y publicación por rama
+
+La capa Monte se extiende hasta X local 14.600 para cubrir la cámara hasta
+Luz_21500 con paralaje horizontal 0,60 y margen visible. Se desvanece la luz
+durante la transición a la tarde. Los haces y el polen usan coordenadas locales
+para mantener su tamaño al alargar el bosque. Hay 33 árboles, con el ejemplar
+05 de raíces aéreas detrás del charco. El color se actualiza por pasos de
+0,001 de hora para evitar actualizar todos los materiales en cada cuadro.
+
+GitHub Actions publica main en main.html y sus archivos index.* de la raíz,
+y pruebas/mundo-1-cinematico en v2/. La portada index.html pertenece a
+tove-demo y se conserva en ambos casos. El APK experimental usa el identificador
+com.ozz.tove.cinematico. Las publicaciones simultáneas se concilian con rebase.
+Cuando se fusione el juego, main recibirá la versión fusionada y v2/ conservará
+la última prueba hasta retirar ese botón.

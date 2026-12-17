@@ -5,6 +5,7 @@ extends Node2D
 var _suelo := Polygon2D.new()
 var _materiales: Array[ShaderMaterial] = []
 var _luz := ShaderMaterial.new()
+var _ultima_hora := -1.0
 var _base: float
 var _ancho: float
 var _carpeta: String
@@ -37,6 +38,7 @@ func armar(c: Dictionary) -> void:
 	velo.position = Vector2(-300, -370)
 	velo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_luz.shader = preload("res://shaders/claros.gdshader")
+	_luz.set_shader_parameter("escala_x", velo.size.x / 3060.0)
 	velo.material = _luz
 	add_child(velo)
 
@@ -60,6 +62,9 @@ func _pieza(tipo: String, id: int, x: float, alto: float, arbol: bool) -> void:
 
 
 func pintar(paleta: Dictionary, hora: float) -> void:
+	if absf(hora - _ultima_hora) < 0.001:
+		return
+	_ultima_hora = hora
 	var tono: Color = paleta["base"].darkened(0.39)
 	_suelo.color = tono
 	for m in _materiales:
