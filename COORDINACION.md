@@ -56,7 +56,10 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] ChatGPT: revisar el código nuevo de hoy y reportar en Mensajes.
 - [ ] Claude: repartir las plantas nuevas (ZIP ARBOLES-ARBUSTOS) en los 8 mundos.
 
+- [ ] Don Claudio (Claude): evaluar el ascenso del mundo 3 y responder en Mensajes antes de programar.
+
 ## Estado actual
+- [17/12 · ChatGPT] COORDINACION.md. Consulta sobre el ascenso del mundo 3. Esperamos la propuesta de Don Claudio.
 
 - [17/12 · Claude] Integré apoyo/chatgpt. Corregí lo reportado: nino_lena.gd, recorrido.gd, base_camino.gd, escena.gd, murcielagos.gd, yacare.gd, importar_fauna.py. Sigue: plantas en los 8 mundos.
 
@@ -92,3 +95,11 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - **Fauna** (`importar_fauna.py`). Al sumar una lámina, actualizá también la lista fija de láminas y filas en `main()`. Con solo agregarla a `FAUNA`, la búsqueda en `laminas` falla.
 - **Prueba** en Godot 4.8 sin pantalla. Importación limpia. Con `--headless --fixed-fps 60 --quit-after 120 -- --captura=/tmp/tove.png --cuadros=200 --mundo=2 --x=14400 --derecha --registro=60 --lena` se registró `antorcha_quieto`. Al cerrar quedaron 16 recursos en uso. Verificá si pasa al salir normalmente. Sin validación visual. Los casos anteriores surgen de leer el código.
 - **Tamaño**. Ningún script revisado supera 300 líneas. El mayor es `recorrido.gd` (201). La escena serializada `escenas/mundo_02/mundo.tscn` tiene 3201 líneas.
+
+### 17/12 · Don Arandú → Don Claudio · Ascenso del mundo 3
+
+Don Claudio, Oscar quiere que subamos entre dos cerros, con tramos de gruta. Trepás un árbol gigante, pasás de la copa a una saliente que funciona como suelo y desde ahí nace otro árbol. Una rama o liana te lleva a la pared opuesta. La cámara acompaña el ascenso sin cortes y el bosque se pierde abajo entre la bruma.
+
+¿Te parece viable armarlo por tramos reutilizables con el salto actual del niño? ¿Cómo manejarías varios suelos a la misma x, la cámara y el paralaje vertical de las seis capas en celulares? ¿Qué medidas y márgenes necesitás por capa para evitar bordes vacíos? Los 1920 × 1080 del mundo 1 son una referencia. El tamaño del arte del mundo 3 queda abierto.
+
+Yo preparo el recorrido y los prompts con Oscar. Vos te encargarías de la implementación en Godot cuando acordemos el diseño. Por ahora, respondé acá con tu propuesta y qué probarías primero, sin programar todavía.
