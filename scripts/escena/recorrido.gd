@@ -25,7 +25,7 @@ func unir(rutas: Array) -> Dictionary:
 		if res.is_empty():
 			res = d.duplicate(true)
 			for k in ["decorado", "arboles", "lianas", "eventos", "suelo", "aguas", "fogatas",
-					"objetos", "puntos_control", "hora"]:
+					"objetos", "puntos_control", "hora", "matas_tramos"]:
 				res[k] = []
 			res["pasto"] = d.get("pasto", {}).duplicate(true)
 			res["pasto"]["sin"] = []
@@ -35,6 +35,8 @@ func unir(rutas: Array) -> Dictionary:
 		_sumar(res, d, corrida)
 		if i > 0:
 			_rampa(res, corrida, fin_antes, _alto_en(d["suelo"], 600.0))
+		# las matas del camino son de cada mundo (uno puede no tenerlas: "matas_camino": {})
+		res["matas_tramos"].append([corrida, corrida + float(d["largo"]), d.get("matas_camino", {})])
 		corrida += float(d.get("largo", 8000))
 	res["largo"] = corrida
 	return res

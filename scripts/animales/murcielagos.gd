@@ -67,7 +67,7 @@ func _bajar() -> void:
 		a.cargar("res://animales/murcielago")
 		a.tam = randf_range(0.75, 1.15)
 		a.poner("volar", -1, randf_range(0.85, 1.2))
-		a.frame = randi() % 6
+		a.frame = randi() % maxi(1, a.cantidad("volar"))
 		add_child(a)
 		a.global_position = Vector2(nino.global_position.x + randf_range(-500, 500), arriba - randf_range(0, 200))
 		_bichos.append({"a": a, "v": Vector2.ZERO, "fase": randf() * TAU})

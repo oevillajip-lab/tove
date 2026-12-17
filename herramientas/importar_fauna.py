@@ -166,8 +166,10 @@ def buho_ulular(pose, escala):
 
 
 def main():
-    laminas = {k: cortar(os.path.join(RAIZ, "fuentes", "animales", k + ".png"), f, 6)
-               for k, f in (("fauna_1", 6), ("fauna_2", 5), ("fauna_3", 7), ("fauna_4", 4))}
+    filas = {}   # cada lámina tiene tantas filas como la última fila que usa FAUNA
+    for lam, fila, *_ in FAUNA.values():
+        filas[lam] = max(filas.get(lam, 0), fila + 1)
+    laminas = {k: cortar(os.path.join(RAIZ, "fuentes", "animales", k + ".png"), n, 6) for k, n in filas.items()}
     for animal, (lam, fila, escala, alto, anims) in FAUNA.items():
         poses = laminas[lam][fila]
         if isinstance(escala, tuple):   # (medida, px en el juego, pose de referencia)

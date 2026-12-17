@@ -53,7 +53,7 @@ func cargar(rutas: Array) -> void:
 func decorar() -> void:
 	var camino := BaseCamino.new()
 	add_child(camino)
-	camino.armar(datos.get("matas_camino", {}), self)
+	camino.armar(datos.get("matas_tramos", []), self)
 	for d in datos.get("decorado", []):
 		var alto := float(d.get("alto", 80))
 		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))

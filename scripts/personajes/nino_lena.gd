@@ -81,6 +81,7 @@ func _tocar() -> void:
 		if (f as Node2D).global_position.distance_to(nino.global_position) < 130.0:
 			nino.mirando = signf(f.global_position.x - nino.global_position.x)
 			nino.manos.hacer("antorcha_encender", func():
+				_olvidar_suelta()          # una leña nueva: la tirada se apaga y queda
 				tiene = true
 				fuego.visible = true
 				fuego.encender(true))
@@ -95,6 +96,7 @@ func _golpe() -> void:
 
 
 func _soltar_al_aire() -> void:
+	_olvidar_suelta()
 	tiene = false
 	_suelta = Line2D.new()             # el palo, negro, girando en el aire
 	_suelta.points = PackedVector2Array([Vector2(-26, 0), Vector2(26, 0)])
@@ -127,6 +129,16 @@ func _volar(delta: float) -> void:
 
 
 func _recoger() -> void:
+	if _suelta == null:            # se cayó a un pozo mientras se agachaba
+		return
 	_suelta.queue_free()
 	_suelta = null
 	tiene = true
+
+
+## La leña tirada deja de ser la del niño (se borra; la llama vuelve a la mano).
+func _olvidar_suelta() -> void:
+	if _suelta:
+		_suelta.queue_free()
+		_suelta = null
+		_vel = Vector2.ZERO

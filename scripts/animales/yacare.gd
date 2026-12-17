@@ -69,7 +69,8 @@ func _morder() -> void:
 		fx.salpicar(Vector2(p.x, agua.superficie), "grande", 1.4)
 	agua.onda(p.x, 1.6)
 	Ambiente.tocar(self, "chapuzon", -4.0, 0.8)
-	if nino.activo:
+	var cerca := absf(p.x - (global_position.x + animado.mirando * 125.0)) < 120.0
+	if nino.activo and nino.en_agua and cerca:   # si salió del agua a tiempo, se salvó
 		nino.morir()                   # primero: morir() no avisa si ya no está activo
 		nino.atrapado(false)
 		nino.animado.visible = false   # se lo lleva abajo (reaparecer lo vuelve a mostrar)
