@@ -44,6 +44,18 @@ subilo**, así la próxima sesión lo sabe.
    patas y gran parte del cuerpo, así no hace falta animar perfecto las patas. En el agua solo asoma el lomo.
 11. Código: archivos cortos (nunca más de 200–300 líneas), nada duplicado, todo reutilizable, sin parches. Cada cosa en su carpeta (personajes, animales, mitos, escenas, objetos, vegetación).
 
+## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)
+
+1. **Las lianas tienen que costar.** Nada de "saltar y listo": el niño salta poco, así que el truco es arriesgarse
+   a saltar desde el borde mismo. Mantener esa dificultad en todas.
+2. **La base manda sobre todo, también sobre el niño colgado.** Balanceándose en una liana no puede atravesar el
+   suelo ni los bordes del acantilado: si el vaivén lo lleva contra la roca, choca (frena/rebota), nunca la
+   atraviesa. No dejar que se agarre tan abajo que el vaivén lo meta en la base.
+3. **Nada recto ni cuadrado.** Ni barras, ni ramas, ni bordes, ni bloques que parezcan tablas o bases hechas a mano:
+   protuberancias, curvas, ramitas, raíces, plantas y matas que tapen lo recto. Decorar todo.
+4. **Lugares empinados** (ya acordado para el Mundo 2): con sigilo se sube lento; corriendo o saltando, resbalás
+   hasta abajo.
+
 ## Cómo probar (obligatorio antes de subir)
 
 Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\Godot_v4.8-stable_win64.exe`.
