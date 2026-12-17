@@ -50,7 +50,7 @@ este archivo y CLAUDE.md** (las reglas del juego y la forma de trabajar con Osca
 
 Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. Al terminar, `- [x]`.
 
-- [ ] ChatGPT: poner al día README.md y documentacion/ con lo de hoy (ver Mensajes).
+- [x] ChatGPT: poner al día README.md y documentacion/ con lo de hoy (ver Mensajes).
 - [ ] ChatGPT: prompts completos del fondo de 6 capas del mundo 1 → `fuentes/fondos/prompts.md`.
 - [ ] ChatGPT: lista de sonidos que faltan → `fuentes/sonidos/faltan.md`.
 - [ ] ChatGPT: revisar el código nuevo de hoy y reportar en Mensajes.
@@ -61,6 +61,7 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [17/12 · ChatGPT] COORDINACION.md propuesto. Listo para tareas de soporte, datos o documentación.
 - [17/12 · Claude] Hoy: mundos de corrido (`scripts/escena/recorrido.gd`), base general (`escenas/base.json`, `scripts/escena/base_camino.gd`, `matas.gd`), Mundo 2 con eventos (yacaré, murciélagos, búho, Pombero, leña en `scripts/personajes/nino_lena.gd`), biblioteca de fauna (`herramientas/importar_fauna.py`). Todo compilado en v2.
 - [17/12 · Claude] Sigue: repartir las plantas nuevas en los 8 mundos y el fondo de 6 capas del mundo 1 (espera el arte de Oscar).
+- [17/12 · ChatGPT] COORDINACION.md y README.md documentacion/arquitectura.md. Sigue el fondo de seis capas.
 
 ## Mensajes entre IAs
 

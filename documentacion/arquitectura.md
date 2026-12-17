@@ -1,11 +1,11 @@
 # Tové — arquitectura artística escalable
 
-Estado: decisiones acordadas; implementación pendiente. Complementa CLAUDE.md sin sustituir sus reglas.
+Estado: recorrido y base implementados. Las capas propuestas siguen en diseño. Complementa CLAUDE.md sin sustituir sus reglas.
 
 ## Principios
 - Máximo 300 líneas por archivo de código o documentación mantenido a mano; revisar formatos generados antes de dividirlos.
 - Reutilizar sistemas existentes; separar responsabilidades y organizar por función y mundo.
-- Proteger main y el Mundo 1 jugable. Trabajar en desarrollo/arte-escalable.
+- Proteger main y el Mundo 1 jugable. Consultá las ramas en [COORDINACION.md](../COORDINACION.md).
 - Un cambio por vez, validar, compilar y avisar. No publicar una demo experimental sobre la estable.
 - Completar el juego con arte IA provisional y sustituirlo posteriormente por ilustración humana.
 - Separar identidad, textura, geometría, colisiones, anclajes, animación y comportamiento.
@@ -32,7 +32,7 @@ Estado: decisiones acordadas; implementación pendiente. Complementa CLAUDE.md s
 Separar luces, niebla, partículas, reflejos y viento del arte. Paralaje horizontal y vertical. Mantener GL Compatibility y comprobar Android/web.
 
 ## Mundos
-Viaje continuo desde la siesta hasta la noche, amanecer y Yvy Marã’ẽỹ, sin fundido negro entre etapas. Cinco o seis mundos, distribución aún abierta.
+Viaje continuo desde la siesta hasta la noche, amanecer y Yvy Marã’ẽỹ, sin fundido negro entre etapas. Se planifican ocho mundos. Hoy se unen los dos primeros.
 Exploración opcional de copas, cuevas y miradores por curiosidad, sin recompensa obligatoria.
 
 ## Documentación prevista
@@ -44,3 +44,19 @@ Revisar carpetas existentes antes de mover archivos. Las paletas y referencias c
 
 ## Primer cambio
 2026-12-17: rama experimental y este documento. Sin cambios de código ni recursos gráficos. Pendiente auditar apoyos, raíces, capas y flujo de compilación experimental.
+
+## Recorrido continuo
+
+`Recorrido.unir` recorre `Juego.MUNDOS`, quita la pared final de los tramos intermedios y desplaza el suelo, los eventos, las marcas y los puntos de control. Si el desnivel alcanza 20 px, intenta unir los tramos con una loma. Se conservan el fondo, la luna y las capas del primer mundo. Para probar con `--mundo=2`, contá `--x` desde el inicio de ese mundo.
+
+### Base general
+
+`escenas/base.json` aporta las claves ausentes. Cada pieza sólida recibe el valor de `hundir_solidos` de su mundo (25 % por defecto, 10 % en el primero). Las rocas planas del segundo quedan en 118 px para que el niño pueda treparlas. Los demás obstáculos agrandados tienen un tope de 165 px.
+
+`BaseCamino` usa `Matas.sembrar` para cubrir los pies con matas negras de 55 a 120 px delante de los personajes. Evita agua y pozos. La base lejana comparte la siembra. Hoy el recorrido entero usa la configuración de matas del primer mundo.
+
+### Mundo 2 y fauna
+
+En Eventos, buscá los nodos `noche_*` de `mundo.tscn`. El ñakurutú ulula y se va, el carpincho huye y otros animales cruzan. Hay yacarés en los charcos 1 y 4, pecaríes en el 3 y tres colonias de murciélagos con una marca de retroceso. La fogata del Pombero está en x 18150. Antes de la liana de x 32525, soltá la leña mediante un lanzamiento. Si cae al pozo, se pierde. [Controles](../README.md#mundo-2-la-noche).
+
+Las láminas `fuentes/animales/fauna_1.png` a `fauna_4.png` aportan una fila por animal. La tabla `FAUNA` de `herramientas/importar_fauna.py` asocia filas, escalas y animaciones. Importar una especie la deja disponible en la biblioteca. Su aparición depende de los eventos del mundo.
