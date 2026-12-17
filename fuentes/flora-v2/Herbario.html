@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tové · Herbario de Siesta</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5eedc;color:#1e302b;font:16px system-ui}
+header{padding:20px max(4vw,16px);background:#123931;color:#f5eedc}
+h1{font:normal clamp(26px,4vw,44px) Georgia;margin:0}
+p{margin:8px 0;font-size:14px}
+nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+button,select{border:1px solid #967856;border-radius:5px;background:#fffaea;padding:9px;color:#153e32;font:inherit;max-width:100%;cursor:pointer}
+button:active{background:#dea778}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));max-width:1560px;margin:auto;gap:36px;padding:24px}
+article{border-top:1px solid #867352;padding:10px 0}
+img{display:block;width:100%;cursor:zoom-in}
+.negro img{filter:url(#negro)}
+article:has(input:checked){background:#ffdeba}
+h2{font:normal 23px Georgia;margin:0 0 8px}
+i{font:italic 15px Georgia}
+strong{font-size:13px;letter-spacing:1px}
+dialog{padding:0;background:#f5eedc;border:0;max-width:96vw;max-height:96vh}
+dialog img{width:min(1086px,96vw);cursor:zoom-out}
+dialog::backdrop{background:#061c17d9}
+</style>
+<svg width="0" height="0" style="position:absolute">
+<filter id="negro" x="0" y="0" width="100%" height="100%">
+<feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 6.25 -2.5"/>
+</filter></svg>
+<header><h1>Tové · Herbario de Siesta</h1>
+<p>Primera especie arriba, segunda abajo. Leé cada par de filas de izquierda a derecha.</p>
+<p>01 Natural · 02 Alto · 03 Ancho · 04 Hacia la izquierda · 05 Hacia la derecha · 06 Denso</p>
+<nav>
+<select id="grupo" aria-label="Grupo"><option value="">Todos los grupos</option><option value="A">Árboles grandes</option><option value="B">Arbustos</option><option value="M">Matorrales</option><option value="P">Árboles pequeños</option></select>
+<label><input type="checkbox" id="modo" checked> Negro pleno</label>
+<button id="lista">Descargar lista de retoques</button>
+</nav>
+<p>El negro pleno simula el umbral de opacidad del juego. Desmarcalo para ver el original. Tocá una lámina para ampliarla.</p>
+</header>
+<main></main>
+<dialog aria-label="Lámina ampliada"><img alt="Ampliación"></dialog>
+<script>
+const data=[["A01-A02", "<strong>A01</strong> · Cedro misionero <i>(Cedrela fissilis)</i>", "<strong>A02</strong> · Guatambú blanco <i>(Balfourodendron riedelianum)</i>"], ["A05-A06", "<strong>A05</strong> · Kurupa’y kuru <i>(Anadenanthera colubrina)</i>", "<strong>A06</strong> · Guajayví <i>(Cordia americana)</i>"], ["A09-A10", "<strong>A09</strong> · Incienso <i>(Myrocarpus frondosus)</i>", "<strong>A10</strong> · Yvyra ju <i>(Albizia niopoides)</i>"], ["A13-A14", "<strong>A13</strong> · Alecrín <i>(Holocalyx balansae)</i>", "<strong>A14</strong> · Loro blanco <i>(Bastardiopsis densiflora)</i>"], ["A17-A18", "<strong>A17</strong> · Palo lanza <i>(Phyllostylon rhamnoides)</i>", "<strong>A18</strong> · Timbó blanco <i>(Albizia inundata)</i>"], ["B01-B02", "<strong>B01</strong> · Ñangapiry <i>(Eugenia uniflora)</i>", "<strong>B02</strong> · Malvavisco <i>(Pavonia sepium)</i>"], ["B05-B06", "<strong>B05</strong> · Congorosa <i>(Monteverdia ilicifolia)</i>", "<strong>B06</strong> · Pariparoba <i>(Piper umbellatum)</i>"], ["B09-B10", "<strong>B09</strong> · Cambará <i>(Lantana camara)</i>", "<strong>B10</strong> · Cedrón del monte <i>(Aloysia gratissima)</i>"], ["B13-B14", "<strong>B13</strong> · Chirca blanca <i>(Baccharis dracunculifolia)</i>", "<strong>B14</strong> · Duraznillo negro <i>(Cestrum parqui)</i>"], ["B17-B18", "<strong>B17</strong> · Sen del campo <i>(Senna corymbosa)</i>", "<strong>B18</strong> · Café de monte <i>(Psychotria carthagenensis)</i>"], ["M01-M02", "<strong>M01</strong> · Tacuara brava <i>(Guadua chacoensis)</i>", "<strong>M02</strong> · Takuarembo <i>(Chusquea ramosissima)</i>"], ["M05-M06", "<strong>M05</strong> · Zarzamora del monte <i>(Rubus brasiliensis)</i>", "<strong>M06</strong> · Zarza criolla <i>(Rubus urticifolius)</i>"], ["M09-M10", "<strong>M09</strong> · Caraguatá de cerco <i>(Bromelia balansae)</i>", "<strong>M10</strong> · Caraguatá de monte <i>(Bromelia serra)</i>"], ["M13-M14", "<strong>M13</strong> · Paja brava <i>(Coleataenia prionitis)</i>", "<strong>M14</strong> · Cortadera <i>(Cortaderia selloana)</i>"], ["M17-M18", "<strong>M17</strong> · Chilca de campo <i>(Baccharis articulata)</i>", "<strong>M18</strong> · Chilca de monte <i>(Baccharis punctulata)</i>"], ["P01-P02", "<strong>P01</strong> · Yerba mate <i>(Ilex paraguariensis)</i>", "<strong>P02</strong> · Guabiyú <i>(Myrcianthes pungens)</i>"], ["P05-P06", "<strong>P05</strong> · Cereza del monte <i>(Eugenia involucrata)</i>", "<strong>P06</strong> · Aguaí chico <i>(Chrysophyllum marginatum)</i>"], ["P09-P10", "<strong>P09</strong> · Azota caballo de flor grande <i>(Luehea grandiflora)</i>", "<strong>P10</strong> · Lecherón <i>(Sapium haematospermum)</i>"], ["P13-P14", "<strong>P13</strong> · Palo de leche <i>(Sebastiania brasiliensis)</i>", "<strong>P14</strong> · Catiguá <i>(Trichilia catigua)</i>"], ["P17-P18", "<strong>P17</strong> · Falso café <i>(Casearia sylvestris)</i>", "<strong>P18</strong> · Arrayán <i>(Blepharocalyx salicifolius)</i>"]]
+const get=s=>document.querySelector(s)
+const main=get('main'),dlg=get('dialog'),mode=get('#modo')
+let pendientes=new Set()
+try{pendientes=new Set(JSON.parse(localStorage.toveRetoques||'[]'))}catch{}
+for(const [nombre,a,b] of data){
+ const item=document.createElement('article')
+ item.id=nombre
+ item.innerHTML='<h2>'+nombre+'</h2><p>'+a+'<br>'+b+'</p><img alt="'+nombre+'" src="ChatGPT/'+nombre+'.png"><label><input type="checkbox"> Para retocar</label>'
+ const check=item.querySelector('input')
+ check.checked=pendientes.has(nombre)
+ check.onchange=()=>{
+  if(check.checked)pendientes.add(nombre)
+  else pendientes.delete(nombre)
+  try{localStorage.toveRetoques=JSON.stringify([...pendientes])}catch{}
+ }
+ item.querySelector('img').onclick=e=>{dlg.querySelector('img').src=e.target.src;dlg.showModal();dlg.scrollTop=0}
+ main.append(item)
+}
+dlg.onclick=()=>dlg.close()
+get('#grupo').onchange=e=>{for(const item of main.children)item.hidden=!item.id.startsWith(e.target.value)}
+mode.onchange=()=>document.body.classList.toggle('negro',mode.checked)
+mode.onchange()
+get('#lista').onclick=()=>{
+ const a=document.createElement('a')
+ a.href='data:text/plain;charset=utf-8,'+encodeURIComponent([...pendientes].sort().join('\n')||'Sin marcas')
+ a.download='Tove-retoques.txt'
+ a.click()
+}
+</script>
+</html>

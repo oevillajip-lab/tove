@@ -1,0 +1,81 @@
+ID;Grupo;Nombre común;Nombre científico;Rasgo;Responsable;Lámina;Referencia
+A01;Árboles grandes;Cedro misionero;Cedrela fissilis;fuste largo, copa abierta en pisos, hojas compuestas colgantes;ChatGPT;A01-A02;Tove-Arboles.png
+A02;Árboles grandes;Guatambú blanco;Balfourodendron riedelianum;tronco recto, ramas ascendentes y copa alta compacta;ChatGPT;A01-A02;Tove-Arboles.png
+A03;Árboles grandes;Yvyra ro;Pterogyne nitens;copa irregular ligera, bifurcación inclinada y follaje fino;Gemini;A03-A04;Tove-Arboles.png
+A04;Árboles grandes;Laurel negro;Nectandra megapotamica;copa oval tupida, grupos de hojas lanceoladas en las puntas;Gemini;A03-A04;Tove-Arboles.png
+A05;Árboles grandes;Kurupa’y kuru;Anadenanthera colubrina;ramas sinuosas en abanico y follaje bipinnado muy fino;ChatGPT;A05-A06;Tove-Arboles.png
+A06;Árboles grandes;Guajayví;Cordia americana;copa ancha desigual con ramas bajas extendidas;ChatGPT;A05-A06;Tove-Arboles.png
+A07;Árboles grandes;Peterevy;Cordia trichotoma;fuste esbelto, copa alta poco profunda y penachos de hojas grandes;Gemini;A07-A08;Tove-Arboles.png
+A08;Árboles grandes;Cancharana;Cabralea canjerana;tronco robusto algo inclinado, copa densa y grandes hojas compuestas;Gemini;A07-A08;Tove-Arboles.png
+A09;Árboles grandes;Incienso;Myrocarpus frondosus;fuste elevado y copa redondeada con finos mechones separados;ChatGPT;A09-A10;Tove-Arboles.png
+A10;Árboles grandes;Yvyra ju;Albizia niopoides;gran parasol alto, ramas abiertas y plumosas;ChatGPT;A09-A10;Tove-Arboles.png
+A11;Árboles grandes;Jacarandá blanco;Jacaranda micrantha;tronco largo con horquilla alta y frondas finamente divididas;Gemini;A11-A12;Tove-Arboles.png
+A12;Árboles grandes;Grapia;Apuleia leiocarpa;base ensanchada, copa emergente amplia de contorno desparejo;Gemini;A11-A12;Tove-Arboles.png
+A13;Árboles grandes;Alecrín;Holocalyx balansae;copa globosa oscura y apretada, ramitas de hoja menuda;ChatGPT;A13-A14;Tove-Arboles.png
+A14;Árboles grandes;Loro blanco;Bastardiopsis densiflora;pionero alto de tronco delgado, copa leve con hojas anchas;ChatGPT;A13-A14;Tove-Arboles.png
+A15;Árboles grandes;Yvyra pere;Diatenopteryx sorbifolia;ramificación erguida en varios ejes y copa oblonga;Gemini;A15-A16;Tove-Arboles.png
+A16;Árboles grandes;Marmelero;Ruprechtia laxiflora;copa irregular algo caída, brotes largos a distintos niveles;Gemini;A15-A16;Tove-Arboles.png
+A17;Árboles grandes;Palo lanza;Phyllostylon rhamnoides;fuste alto con contrafuertes cortos, copa estrecha de hoja pequeña;ChatGPT;A17-A18;Tove-Arboles.png
+A18;Árboles grandes;Timbó blanco;Albizia inundata;ribera, tronco ramificado bajo y copa horizontal de encaje;ChatGPT;A17-A18;Tove-Arboles.png
+A19;Árboles grandes;Ingá grande;Inga uraguensis;ribera, ramas arqueadas sobre el agua y hojuelas anchas agrupadas;Gemini;A19-A20;Tove-Arboles.png
+A20;Árboles grandes;Azota caballo;Luehea divaricata;ribera, tronco torcido de horquilla baja y copa extendida en brazos desiguales;Gemini;A19-A20;Tove-Arboles.png
+B01;Arbustos;Ñangapiry;Eugenia uniflora;porte arbustivo, varios tallos, copa compacta de hojas opuestas pequeñas;ChatGPT;B01-B02;Tove-Sotobosque.png
+B02;Arbustos;Malvavisco;Pavonia sepium;arbusto ligero de borde de monte con hojas dentadas y flores aisladas sobre pedúnculos largos;ChatGPT;B01-B02;Tove-Sotobosque.png
+B03;Arbustos;Jazmín del Paraguay;Brunfelsia australis;arbusto de sotobosque, ramitas en zigzag y flores de cinco lóbulos;Gemini;B03-B04;Tove-Sotobosque.png
+B04;Arbustos;Arazá de campo;Psidium guineense;múltiples fustes cortos, hojas anchas en pares, perfil redondeado;Gemini;B03-B04;Tove-Sotobosque.png
+B05;Arbustos;Congorosa;Monteverdia ilicifolia;sotobosque, hojas rígidas con dientes espinosos bien marcados;ChatGPT;B05-B06;Tove-Sotobosque.png
+B06;Arbustos;Pariparoba;Piper umbellatum;hojas enormes acorazonadas sobre pecíolos altos y espigas en abanico;ChatGPT;B05-B06;Tove-Sotobosque.png
+B07;Arbustos;Matico;Piper aduncum;tallos nudosos inclinados, hojas lanceoladas y espigas curvas;Gemini;B07-B08;Tove-Sotobosque.png
+B08;Arbustos;Jaborandi;Pilocarpus pennatifolius;hojas compuestas arqueadas y racimos largos colgantes;Gemini;B07-B08;Tove-Sotobosque.png
+B09;Arbustos;Cambará;Lantana camara;matorral desordenado de ramas angulosas y pequeñas cabezuelas;ChatGPT;B09-B10;Tove-Sotobosque.png
+B10;Arbustos;Cedrón del monte;Aloysia gratissima;ramas finas abiertas, espigas ligeras y hojas estrechas;ChatGPT;B09-B10;Tove-Sotobosque.png
+B11;Arbustos;Chilca;Baccharis salicifolia;ribera, muchos vástagos erguidos con hojas de sauce;Gemini;B11-B12;Tove-Sotobosque.png
+B12;Arbustos;Carqueja;Baccharis trimera;subarbusto bajo, tallos alados verticales casi sin hojas;Gemini;B11-B12;Tove-Sotobosque.png
+B13;Arbustos;Chirca blanca;Baccharis dracunculifolia;masa alta de brotes delgados, follaje estrecho como romero;ChatGPT;B13-B14;Tove-Sotobosque.png
+B14;Arbustos;Duraznillo negro;Cestrum parqui;varas arqueadas de base común y hojas alargadas;ChatGPT;B13-B14;Tove-Sotobosque.png
+B15;Arbustos;Espina colorada;Solanum sisymbriifolium;subarbusto espinoso, hojas profundamente recortadas y frutos redondos;Gemini;B15-B16;Tove-Sotobosque.png
+B16;Arbustos;Fumo bravo;Solanum mauritianum;juvenil de claro, hojas grandes elípticas en rosetones terminales;Gemini;B15-B16;Tove-Sotobosque.png
+B17;Arbustos;Sen del campo;Senna corymbosa;ramas en arco, hojas compuestas con pocos pares y vainas largas;ChatGPT;B17-B18;Tove-Sotobosque.png
+B18;Arbustos;Café de monte;Psychotria carthagenensis;sotobosque sombrío, hojas elípticas grandes opuestas en pisos;ChatGPT;B17-B18;Tove-Sotobosque.png
+B19;Arbustos;Flor de sangre;Ruellia brevifolia;subarbusto de tallos finos erectos, hojas opuestas y flores tubulares;Gemini;B19-B20;Tove-Sotobosque.png
+B20;Arbustos;Mariposera;Austroeupatorium inulifolium;borde de claro, arbusto alto con ramilletes planos terminales;Gemini;B19-B20;Tove-Sotobosque.png
+M01;Matorrales;Tacuara brava;Guadua chacoensis;cañas altas arqueadas, entrenudos notorios, grupos de hojas lanceoladas muy estrechas;ChatGPT;M01-M02;Tove-Sotobosque.png
+M02;Matorrales;Takuarembo;Chusquea ramosissima;cañas finas enredadas con racimos de hojitas que caen en cortinas;ChatGPT;M01-M02;Tove-Sotobosque.png
+M03;Matorrales;Bambú trepador;Merostachys claussenii;ejes delgados inclinados, ramillas en abanico dispuestas a intervalos;Gemini;M03-M04;Tove-Sotobosque.png
+M04;Matorrales;Caña de la India;Canna glauca;mancha palustre de hojas lanceoladas largas, varas altas y pocas flores terminales;Gemini;M03-M04;Tove-Sotobosque.png
+M05;Matorrales;Zarzamora del monte;Rubus brasiliensis;largos arcos espinosos entrelazados, hojas compuestas de borde irregular;ChatGPT;M05-M06;Tove-Sotobosque.png
+M06;Matorrales;Zarza criolla;Rubus urticifolius;ramas rastreras con brotes ascendentes y grupos de hojas anchas dentadas;ChatGPT;M05-M06;Tove-Sotobosque.png
+M07;Matorrales;Mimosa sensitiva;Mimosa pudica;cojín bajo de tallos rastreros, hojas bipinnadas y cabezuelas esféricas;Gemini;M07-M08;Tove-Sotobosque.png
+M08;Matorrales;Mimosa de bañado;Mimosa pigra;masa ribereña alta de varas espinosas y hojas grandes de encaje;Gemini;M07-M08;Tove-Sotobosque.png
+M09;Matorrales;Caraguatá de cerco;Bromelia balansae;rosetas terrestres muy anchas con largas espadas recurvadas y espinas;ChatGPT;M09-M10;Tove-Sotobosque.png
+M10;Matorrales;Caraguatá de monte;Bromelia serra;rosetas densas bajas de hojas rígidas dentadas abiertas en estrella;ChatGPT;M09-M10;Tove-Sotobosque.png
+M11;Matorrales;Carda de campo;Eryngium horridum;macizos de rosetas angostas erizadas y escapos ramificados muy separados;Gemini;M11-M12;Tove-Sotobosque.png
+M12;Matorrales;Serrucheta;Eryngium pandanifolium;hojas en cintas largas y altas varas con pequeñas cabezas redondas;Gemini;M11-M12;Tove-Sotobosque.png
+M13;Matorrales;Paja brava;Coleataenia prionitis;macollas densas de hojas filosas en cascada y panojas verticales;ChatGPT;M13-M14;Tove-Sotobosque.png
+M14;Matorrales;Cortadera;Cortaderia selloana;grandes matas de hojas arqueadas y varios plumeros gruesos a distintas alturas;ChatGPT;M13-M14;Tove-Sotobosque.png
+M15;Matorrales;Pehuajó;Thalia geniculata;margen húmedo, hojas ovales muy grandes sobre largos pecíolos y flores en racimos angulosos;Gemini;M15-M16;Tove-Sotobosque.png
+M16;Matorrales;Papiro criollo;Cyperus giganteus;bañado, altos tallos finos rematados por estrellas de radios largos en cascada;Gemini;M15-M16;Tove-Sotobosque.png
+M17;Matorrales;Chilca de campo;Baccharis articulata;matas claras con numerosos tallos articulados alados de porte erguido;ChatGPT;M17-M18;Tove-Sotobosque.png
+M18;Matorrales;Chilca de monte;Baccharis punctulata;arbustos de borde en grupo, ramillas finas con numerosas hojas pequeñas y penachos terminales;ChatGPT;M17-M18;Tove-Sotobosque.png
+M19;Matorrales;Chilca de arroyo;Tessaria integrifolia;renuevos de ribera muy juntos con tallos rectos y grupos estrechos de hojas en las puntas;Gemini;M19-M20;Tove-Sotobosque.png
+M20;Matorrales;Sarandí blanco;Phyllanthus sellowianus;matorral ribereño con vástagos flexibles inclinados, hojas estrechas en dos filas;Gemini;M19-M20;Tove-Sotobosque.png
+P01;Árboles pequeños;Yerba mate;Ilex paraguariensis;ejemplar de sombra, eje recto y copa compacta de hojas ovaladas grandes con bordes dentados;ChatGPT;P01-P02;Tove-Arboles.png
+P02;Árboles pequeños;Guabiyú;Myrcianthes pungens;copa redonda oscura con pequeñas hojas rígidas terminadas en punta;ChatGPT;P01-P02;Tove-Arboles.png
+P03;Árboles pequeños;Jaboticaba;Plinia cauliflora;ramas tortuosas desde poca altura y pequeños frutos pegados al contorno del tronco;Gemini;P03-P04;Tove-Arboles.png
+P04;Árboles pequeños;Guabirá;Campomanesia xanthocarpa;copa abierta, ramillas opuestas en ángulos marcados y láminas elípticas;Gemini;P03-P04;Tove-Arboles.png
+P05;Árboles pequeños;Cereza del monte;Eugenia involucrata;copa estrecha, ramas delgadas con hojas largas y pequeños frutos colgantes;ChatGPT;P05-P06;Tove-Arboles.png
+P06;Árboles pequeños;Aguaí chico;Chrysophyllum marginatum;fuste sinuoso y follaje compacto de hojas cortas agrupadas alrededor de las ramitas;ChatGPT;P05-P06;Tove-Arboles.png
+P07;Árboles pequeños;Cocú;Allophylus edulis;ramificación baja, hojas trifoliadas y racimos estrechos de frutos;Gemini;P07-P08;Tove-Arboles.png
+P08;Árboles pequeños;Camboatá;Cupania vernalis;fuste corto, copa globosa con hojas compuestas grandes y rígidas agrupadas en extremos;Gemini;P07-P08;Tove-Arboles.png
+P09;Árboles pequeños;Azota caballo de flor grande;Luehea grandiflora;ejemplar joven de borde, horqueta baja y hojas anchas de contorno dentado;ChatGPT;P09-P10;Tove-Arboles.png
+P10;Árboles pequeños;Lecherón;Sapium haematospermum;ejemplar de ribera con copa irregular y largas hojas angostas que penden de las puntas;ChatGPT;P09-P10;Tove-Arboles.png
+P11;Árboles pequeños;Pata de vaca;Bauhinia forficata;ramas abiertas e irregulares con hojas claramente bilobuladas y algunas vainas largas;Gemini;P11-P12;Tove-Arboles.png
+P12;Árboles pequeños;Ceibo;Erythrina crista-galli;tronco retorcido y corto, ramas gruesas, hojas trifoliadas y racimos florales en los extremos;Gemini;P11-P12;Tove-Arboles.png
+P13;Árboles pequeños;Palo de leche;Sebastiania brasiliensis;eje sinuoso con ramas laterales bajas, hojas romboidales finamente dentadas;ChatGPT;P13-P14;Tove-Arboles.png
+P14;Árboles pequeños;Catiguá;Trichilia catigua;tronco esbelto, copa irregular alargada y hojas pinnadas relativamente finas;ChatGPT;P13-P14;Tove-Arboles.png
+P15;Árboles pequeños;Catiguá colorado;Trichilia claussenii;copa baja y redondeada de hojas compuestas en grupos colgantes;Gemini;P15-P16;Tove-Arboles.png
+P16;Árboles pequeños;Palo papel;Trema micrantha;pionero de claro, ramas largas casi horizontales con hojas pequeñas dentadas;Gemini;P15-P16;Tove-Arboles.png
+P17;Árboles pequeños;Falso café;Casearia sylvestris;arbolito de sombra con ramitas oblicuas en zigzag y hojas en dos hileras;ChatGPT;P17-P18;Tove-Arboles.png
+P18;Árboles pequeños;Arrayán;Blepharocalyx salicifolius;ramas flexibles y colgantes con pequeñas hojas opuestas lanceoladas;ChatGPT;P17-P18;Tove-Arboles.png
+P19;Árboles pequeños;Canelón;Myrsine laetevirens;tronco corto poco dividido y hojas ovaladas agrupadas en penachos terminales;Gemini;P19-P20;Tove-Arboles.png
+P20;Árboles pequeños;Aguaribay de monte;Schinus terebinthifolia;copa ancha muy ramificada con hojas compuestas y borlas colgantes de frutos;Gemini;P19-P20;Tove-Arboles.png

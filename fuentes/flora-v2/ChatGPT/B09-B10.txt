@@ -1,0 +1,9 @@
+Generá una lámina de producción de Tové, videojuego de plataformas de vista lateral ambientado en Paraguay. Mirá la referencia adjunta solo para el estilo de silueta. Formato vertical 3:4. Exactamente DOCE siluetas separadas en una grilla invisible de TRES columnas por CUATRO filas iguales. Cada celda cuadrada contiene una sola pieza completa con 10 % de aire por lado. La base centrada dentro de cada celda. Nada cortado, unido o flotando. Sin títulos, letras, números, líneas, sombras, suelo, montículos, paisaje ni adornos.
+
+Arbustos individuales de sotobosque. Cada uno nace de una sola base leñosa, con ramas desde abajo y hojas expresivas.
+Filas 1 y 2, seis variantes de Cambará (Lantana camara), matorral desordenado de ramas angulosas y pequeñas cabezuelas.
+Filas 3 y 4, seis variantes de Cedrón del monte (Aloysia gratissima), ramas finas abiertas, espigas ligeras y hojas estrechas.
+
+Para cada especie, de izquierda a derecha, primera fila de su par: V01 porte natural equilibrado, V02 alto estrecho con ejes ascendentes, V03 bajo y ancho con ramificación temprana. Segunda fila de su par: V04 inclinado a la izquierda con peso lateral, V05 extendido a derecha con un gran claro excéntrico, V06 maduro muy denso con contorno quebrado y asimétrico. Redibujá cada estructura desde la base, sin clonar, estirar ni espejar. Mantené los rasgos propios de cada especie.
+
+Negro puro #000000 opaco. Borde orgánico nítido. Troncos, ramas y tallos macizos, sin vetas, rayas claras, grises, huecos ficticios, texturas interiores ni volumen. Solo huecos naturales entre ramas, hojas o tallos. Follaje en masas con detalle fino en sus bordes, nada de humo o desenfoque. Apoyo inferior natural, raíces cortas. PNG con alfa real, sin damero ni fondo marfil. Máxima resolución.
