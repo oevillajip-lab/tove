@@ -29,6 +29,7 @@ var _t := 0.0
 
 
 func _ready() -> void:
+	add_to_group("fogatas")   # el niño enciende ahí su leña (NinoLena)
 	var ruta := BASE + ".png" if ResourceLoader.exists(BASE + ".png") else BASE + ".svg"
 	var tex := Carga.textura(ruta)
 	var alto_base := 0.0

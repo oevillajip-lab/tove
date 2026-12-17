@@ -1,0 +1,75 @@
+class_name Yacare
+extends Node2D
+## Un yacaré en un charco: solo asoman los ojos, la nariz y el lomo. Sigue despacio al
+## niño desde el agua. Si el niño mete los pies en el charco cerca, sale de golpe y lo
+## muerde: el niño se hunde y vuelve al último punto. El charco se cruza por la liana.
+## cfg: {agua_x (un punto del charco)}
+
+enum Estado { ACECHA, MUERDE }
+
+const NADA := 55.0              # px/s acechando
+const ATACA := 900.0            # px/s cuando sale
+const ALCANCE := 300.0
+
+var nino: Nino
+var agua: Agua
+var animado: Animado
+var estado := Estado.ACECHA
+var _t := 0.0
+var _mordio := false
+
+
+func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
+	nino = n
+	agua = esc.agua_en(float(cfg.get("agua_x", 0)))
+	if agua == null:
+		queue_free()
+		return
+	z_index = 5                  # detrás del agua: lo de abajo de la superficie no se ve
+	animado = Animado.new()
+	animado.cargar("res://animales/yacare")
+	add_child(animado)
+	global_position = Vector2((agua.x0 + agua.x1) / 2.0, agua.superficie + 3.0)
+	animado.poner("acecho")
+
+
+func _physics_process(delta: float) -> void:
+	if agua == null:
+		return
+	_t += delta
+	var dx := nino.global_position.x - global_position.x
+	match estado:
+		Estado.ACECHA:
+			if absf(dx) < 1200.0:
+				animado.mirando = signf(dx) if absf(dx) > 20.0 else animado.mirando
+				global_position.x = clampf(global_position.x + clampf(dx, -NADA * delta, NADA * delta), agua.x0 + 90.0, agua.x1 - 90.0)
+			animado.poner("acecho")
+			if nino.activo and nino.en_agua and absf(dx) < ALCANCE:
+				estado = Estado.MUERDE
+				_t = 0.0
+				_mordio = false
+				animado.mirando = signf(dx) if dx != 0.0 else 1.0
+				animado.poner("morder")
+				animado.play("morder")
+		Estado.MUERDE:
+			# la boca (unos 125 px adelante del ancla) va hasta el niño
+			var meta := nino.global_position.x - animado.mirando * 125.0
+			global_position.x = move_toward(global_position.x, meta, ATACA * delta)
+			if not _mordio and animado.frame >= int(animado.datos["morder"].get("momento", 4)):
+				_mordio = true
+				_morder()
+			if not animado.is_playing():
+				estado = Estado.ACECHA
+
+
+func _morder() -> void:
+	var p := nino.global_position
+	var fx: Efectos = get_tree().get_first_node_in_group("efectos")
+	if fx:
+		fx.salpicar(Vector2(p.x, agua.superficie), "grande", 1.4)
+	agua.onda(p.x, 1.6)
+	Ambiente.tocar(self, "chapuzon", -4.0, 0.8)
+	if nino.activo:
+		nino.morir()                   # primero: morir() no avisa si ya no está activo
+		nino.atrapado(false)
+		nino.animado.visible = false   # se lo lleva abajo (reaparecer lo vuelve a mostrar)

@@ -65,3 +65,12 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				else:
 					juego.add_child(a)
 				a.iniciar(e, nino, escena)
+			"murcielagos":
+				var m := Murcielagos.new()
+				juego.add_child(m)
+				m.iniciar(e, nino)
+			"yacare", "buho", "pombero":   # los que solo necesitan el niño y la escena
+				var cls: Dictionary = {"yacare": Yacare, "buho": Buho, "pombero": EventoPombero}
+				var b = cls[e["tipo"]].new()
+				juego.add_child(b)
+				b.iniciar(e, nino, escena)

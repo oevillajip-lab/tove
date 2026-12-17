@@ -1,0 +1,13 @@
+{
+	"fps": 4,
+	"bucle": true,
+	"ancla": [
+		238,
+		204
+	],
+	"escala": 0.35,
+	"duraciones": [
+		1.0,
+		1.3
+	]
+}

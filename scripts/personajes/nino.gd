@@ -57,6 +57,7 @@ var _ramas: NinoRamas
 var _bordes: NinoBordes
 var manos: NinoManos
 var _liana: NinoLiana
+var lena: NinoLena                # la leña encendida (Mundo 2)
 
 
 func _ready() -> void:
@@ -82,7 +83,8 @@ func _ready() -> void:
 	_ramas = NinoRamas.new()
 	manos = NinoManos.new()
 	_liana = NinoLiana.new()
-	for m in [_trepar, _ramas, manos, _liana]:
+	lena = NinoLena.new()
+	for m in [_trepar, _ramas, manos, _liana, lena]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -120,10 +122,10 @@ func _physics_process(delta: float) -> void:
 		_saltando = true
 	elif is_on_floor() and velocity.y >= 0.0:
 		_saltando = false
-	if _saltando and (_ramas.agarrar() or _trepar.agarrar(mirando)):
+	if _saltando and not lena.tiene and (_ramas.agarrar() or _trepar.agarrar(mirando)):   # con la leña no se agarra
 		_saltando = false
 		return
-	if not is_on_floor() and _liana.agarrar():
+	if not is_on_floor() and not lena.tiene and _liana.agarrar():
 		_saltando = false
 		return
 	if activo and not congelado and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):

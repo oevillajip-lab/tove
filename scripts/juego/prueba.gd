@@ -87,6 +87,11 @@ static func paso(juego: Node, args: Dictionary) -> void:
 	if args.has("saltar") and _cuadros == int(args["saltar"]) + 1:
 		Input.action_release("saltar")
 	var n0: Node2D = juego.get("nino")
+	if args.has("lena") and _cuadros == 2:   # empieza con la leña encendida en la mano
+		var l: NinoLena = n0.get("lena")
+		l.tiene = true
+		l.fuego.visible = true
+		l.fuego.encender(true)
 	if args.has("linterna") and _cuadros == 5:   # un hombre con linterna a la izquierda del niño
 		var p := Persona.new()
 		juego.add_child(p)

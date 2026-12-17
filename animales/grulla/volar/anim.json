@@ -2,12 +2,8 @@
 	"fps": 4,
 	"bucle": true,
 	"ancla": [
-		238,
-		204
+		102,
+		73
 	],
-	"escala": 0.35,
-	"duraciones": [
-		1.0,
-		1.3
-	]
+	"escala": 0.9
 }

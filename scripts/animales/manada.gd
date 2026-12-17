@@ -20,6 +20,7 @@ const CERCA := 650.0
 
 var ida := false                # ya se fueron del juego (los hombres pueden volver)
 var _cerca := 0.0
+var _huyen := false             # el fuego los espantó: se van para siempre
 
 var nino: Nino
 var miembros: Array[Pecari] = []
@@ -35,6 +36,7 @@ var _agua: Agua
 func iniciar(datos: Dictionary, n: Nino, t: Terreno, a: Agua) -> void:
 	cfg = datos
 	nino = n
+	add_to_group("miedo_fuego")   # la leña encendida los hace huir (NinoLena)
 	_terreno = t
 	_agua = a
 	var adultos: Array[Pecari] = []
@@ -60,6 +62,11 @@ func _nuevo(madre: Pecari, i: int) -> Pecari:
 func _physics_process(delta: float) -> void:
 	_t += delta
 	if not nino.activo:
+		return
+	if nino.lena.encendida() and _lejos_de(nino.lena.llama()) < NinoLena.MIEDO_RADIO:
+		_huir_del_fuego()
+	if _huyen:
+		_borrar_lejanos()
 		return
 	_irse()
 	_grunir(delta)
@@ -110,6 +117,10 @@ func _irse() -> void:
 			if not p.es_cria():
 				p.estado = Pecari.Estado.HUYE
 				p.meta_x = nino.global_position.x + lado * 8000.0
+	_borrar_lejanos()
+
+
+func _borrar_lejanos() -> void:
 	for p in miembros.duplicate():
 		if p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE):
 			if absf(p.global_position.x - nino.global_position.x) > 2400.0:
@@ -166,6 +177,32 @@ func _lejos() -> float:
 	var d := INF
 	for p in miembros:
 		d = minf(d, absf(p.global_position.x - nino.global_position.x))
+	return d
+
+
+## El fuego cerca: todos (las crías con su madre) huyen lejos y no vuelven.
+func _huir_del_fuego() -> void:
+	if _huyen or miembros.is_empty():
+		return
+	_huyen = true
+	Ambiente.tocar(self, "pecari_alarma", -6.0)
+	var lado := signf(_centro() - nino.global_position.x)
+	lado = lado if lado != 0.0 else 1.0
+	for p in miembros:
+		if not p.es_cria():
+			p.estado = Pecari.Estado.HUYE
+			p.meta_x = nino.global_position.x + lado * 8000.0
+
+
+func espantar(desde: Vector2, radio: float) -> void:
+	if _lejos_de(desde) < radio:
+		_huir_del_fuego()
+
+
+func _lejos_de(p: Vector2) -> float:
+	var d := INF
+	for m in miembros:
+		d = minf(d, m.global_position.distance_to(p))
 	return d
 
 

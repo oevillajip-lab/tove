@@ -100,3 +100,19 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 - Fogata normal: con la llama le llega a la rodilla al niño (~30–35 % de su alto), delante del pasto.
 - Plantas nuevas (ZIP ARBOLES-ARBUSTOS): una carpeta por especie, cada especie en un solo mundo;
   si faltan, se toman del mundo N±4 (1↔5, 2↔6, 3↔7, 4↔8). El mundo 1 conserva sus plantas.
+
+## Mundo 2: lo que ya está hecho (17/12/2026)
+
+- Eventos en `mundo.tscn` (grupo Eventos, nombres `noche_*`), puestos con `herramientas/poblar_mundo_02.gd`
+  (se puede volver a correr; después se mueven a mano): ñakurutú sobre rocas/tocones que ulula y se va
+  (`buho`), yacarés en los charcos 1 y 4 con liana encima (`yacare`), carpincho que huye, 3 colonias de
+  murciélagos (`murcielagos`: sin sigilo bajan y el niño corre solo hasta `retroceso_x`), Pombero
+  (`pombero`), pecaríes que bloquean el charco 3 y huyen del fuego, animales que cruzan.
+- La fogata se movió a x 18150 (mitad del mundo) para que la leña sirva en este mundo. La leña se pierde
+  en el pozo de la liana de 32525 (con la leña no se agarra: hay que lanzarla o dejarla).
+- Leña: `scripts/personajes/nino_lena.gd`. Tocar junto a la fogata = encender; tocar con leña = golpe
+  (espanta todo lo del grupo `miedo_fuego`); mantener y soltar = la lanza hacia arriba; tocar cerca = recogerla.
+  Prueba: `--lena` arranca con la leña encendida.
+- Biblioteca de animales (siluetas de Oscar, `fuentes/animales/fauna_1.png` y `fauna_2.png`) →
+  `herramientas/importar_fauna.py`: tucán, carpincho, oso hormiguero, coatí, yacaré, murciélago, búho
+  (ñakurutú), grulla, mono, más jaguar/agachado y tapir/correr. La garza en vuelo está en `animales/garza`.
