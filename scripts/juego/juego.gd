@@ -27,6 +27,7 @@ var _lavado := 0.0
 var _capturado := false
 var _volviendo := false       # ya está volviendo al último punto: no apilar otra vuelta
 var _prueba := {}
+var _desde_x := -INF
 
 
 func _ready() -> void:
@@ -42,6 +43,10 @@ func _ready() -> void:
 		_prueba["x"] = escena.prueba_inicio.x
 		_prueba["y"] = escena.prueba_inicio.y - 100.0
 	var ini: Array = escena.datos.get("inicio", [220, 880])
+	var m_web := _mundo_de_la_pagina()
+	if m_web > 1:   # tove-demo/v2/?mundo=3: arranca al principio de ese mundo (para probar)
+		ini = [escena.inicios[m_web - 1] + 220.0, 860.0]
+		_desde_x = escena.inicios[m_web - 1]
 	punto_control = Vector2(ini[0], ini[1])
 	nino = Nino.new()
 	nino.add_to_group("nino")
@@ -67,7 +72,8 @@ func _ready() -> void:
 	var lista: Array = escena.datos.get("eventos", [])
 	if _prueba.has("solo"):   # pruebas: un solo tipo de evento
 		lista = lista.filter(func(e): return e.get("tipo", "") == _prueba["solo"])
-	eventos.iniciar(lista, self, _capa(1))
+	# empezando en otro mundo (?mundo=N), los eventos de los mundos de atrás ya pasaron
+	eventos.iniciar(lista.filter(func(e): return float(e.get("disparo_x", 0)) >= _desde_x), self, _capa(1))
 	var r := ColorRect.new()
 	r.set_anchors_preset(Control.PRESET_FULL_RECT)
 	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -78,6 +84,17 @@ func _ready() -> void:
 	gestos = Gestos.new()
 	_capa(10).add_child(gestos)
 	_despues_de_la_fisica()
+
+
+## En la página web, "?mundo=N" elige en qué mundo empezar (0 si no hay).
+func _mundo_de_la_pagina() -> int:
+	if not OS.has_feature("web"):
+		return 0
+	var q := String(JavaScriptBridge.eval("window.location.search", true))
+	for parte in q.trim_prefix("?").split("&"):
+		if parte.begins_with("mundo="):
+			return clampi(int(parte.substr(6)), 1, MUNDOS.size())
+	return 0
 
 
 func _capa(n: int) -> CanvasLayer:
