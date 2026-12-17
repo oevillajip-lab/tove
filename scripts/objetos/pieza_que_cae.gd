@@ -5,7 +5,8 @@ extends Node2D
 ## (tiembla, polvo y piedritas) para que se vea la causa. Lo que cae queda caído aunque el
 ## niño muera: el mundo cambió. Si el niño está debajo cuando cae, lo aplasta.
 ## cfg: {tipo: "cae", pieza, alto, x, y (base, sostenida), giro (grados),
-##       destino_x, destino_y, destino_giro, disparo: "golpe" | "pisar", cuna: [dx, dy] (golpe)}
+##       destino_x, destino_y, destino_giro, disparo: "golpe" | "pisar", cuna: [dx, dy] (golpe),
+##       pieza_final (opcional: cómo queda al asentarse, p. ej. el bloque asentado)}
 ## La cuña es un blanco (grupo "blancos"): una piedra tirada que la toca la suelta.
 
 const AVISO := 0.8                 # s temblando antes de caer
@@ -21,6 +22,8 @@ var _t := -1.0                     # -1 quieta; 0.. temblando y cayendo
 var _dur := 1.0
 var _disparo := "golpe"
 var _pisado := false
+var _final := ""
+var _alto := 140.0
 
 
 func armar(cfg: Dictionary) -> void:
@@ -31,25 +34,35 @@ func armar(cfg: Dictionary) -> void:
 	_hasta = Transform2D(deg_to_rad(float(cfg.get("destino_giro", 0.0))),
 		Vector2(float(cfg.get("destino_x", cfg["x"])), float(cfg.get("destino_y", cfg["y"]))))
 	transform = _desde
-	_sprite = Silueta.crear(String(cfg["pieza"]), float(cfg.get("alto", 140)))
-	_sprite.offset = Vector2(-_sprite.texture.get_width() / 2.0, -_sprite.texture.get_height())
-	add_child(_sprite)
+	_final = String(cfg.get("pieza_final", ""))
+	_alto = float(cfg.get("alto", 140))
 	_cuerpo = StaticBody2D.new()           # se pisa: se mueve con la pieza
 	add_child(_cuerpo)
+	_dibujo(String(cfg["pieza"]))
+	var caida := _hasta.origin.distance_to(_desde.origin)
+	_dur = maxf(0.35, sqrt(2.0 * maxf(caida, 1.0) / GRAVEDAD))
+	if _disparo == "golpe":
+		_cuna = Silueta.crear("res://objetos/bloque/cuna.png", 24.0)
+		_cuna.offset = Vector2(-_cuna.texture.get_width() / 2.0, -_cuna.texture.get_height() / 2.0)
+		var c: Array = cfg.get("cuna", [-60, 0])
+		_cuna.position = Vector2(float(c[0]), float(c[1]))
+		add_child(_cuna)
+		add_to_group("blancos")
+
+
+## El dibujo y la forma que se pisa (se rehacen si al asentarse cambia de dibujo).
+func _dibujo(ruta: String) -> void:
+	if _sprite:
+		_sprite.queue_free()
+	for c in _cuerpo.get_children():
+		c.queue_free()
+	_sprite = Silueta.crear(ruta, _alto)
+	_sprite.offset = Vector2(-_sprite.texture.get_width() / 2.0, -_sprite.texture.get_height())
+	add_child(_sprite)
 	for pts in Silueta.formas(_sprite):
 		var c := CollisionPolygon2D.new()
 		c.polygon = pts
 		_cuerpo.add_child(c)
-	var caida := _hasta.origin.distance_to(_desde.origin)
-	_dur = maxf(0.35, sqrt(2.0 * maxf(caida, 1.0) / GRAVEDAD))
-	if _disparo == "golpe":
-		_cuna = Silueta.crear("res://objetos/piedra.png", 30.0)
-		_cuna.offset = Vector2(-_cuna.texture.get_width() / 2.0, -_cuna.texture.get_height() / 2.0)
-		var c: Array = cfg.get("cuna", [-60, 0])
-		_cuna.position = Vector2(float(c[0]), float(c[1]))
-		_cuna.rotation = 0.6
-		add_child(_cuna)
-		add_to_group("blancos")
 
 
 ## Una piedra tirada pasa por pos: si toca la cuña, se suelta todo.
@@ -110,6 +123,8 @@ func _aplastar() -> void:
 func _asentar() -> void:
 	cayo = true
 	transform = _hasta
+	if _final != "":
+		_dibujo(_final)
 	if _cuna:
 		_cuna.queue_free()
 		_cuna = null

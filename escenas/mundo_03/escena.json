@@ -17,19 +17,20 @@
 		{
 			"nota": "tramo 2: el bloque sostenido por la cuña en el estante del pilar; cae derecho y queda de escalón bajo la primera rama",
 			"tipo": "cae",
-			"pieza": "res://vegetacion/suelo/roca_plana.png",
+			"pieza": "res://objetos/bloque/sostenido.png",
 			"alto": 130,
 			"x": 2060,
 			"y": -470,
 			"giro": 0,
 			"cuna": [
-				-72,
+				-62,
 				-4
 			],
 			"disparo": "golpe",
 			"destino_x": 2020,
 			"destino_y": -296,
-			"destino_giro": 2
+			"destino_giro": 2,
+			"pieza_final": "res://objetos/bloque/asentado.png"
 		}
 	]
 }

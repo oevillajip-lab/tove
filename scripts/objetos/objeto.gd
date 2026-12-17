@@ -13,14 +13,24 @@ var _brillo: Sprite2D
 var _t := 0.0
 
 
+## Los que vienen en varias formas (una al azar) y su ancho en el juego.
+const VARIAS := {"piedra": ["res://objetos/piedras", 26.0]}
+
+
 func configurar(t: String) -> void:
 	tipo = t
 	var s := Sprite2D.new()
 	var ruta := "res://objetos/%s.svg" % tipo
-	if not ResourceLoader.exists(ruta):
+	if VARIAS.has(tipo):
+		var lista := Carga.archivos(VARIAS[tipo][0], ".png")
+		ruta = lista[randi() % lista.size()]
+	elif not ResourceLoader.exists(ruta):
 		ruta = "res://objetos/%s.png" % tipo
 	s.texture = Carga.textura(ruta)
 	if s.texture:
+		if VARIAS.has(tipo):
+			s.scale = Vector2.ONE * float(VARIAS[tipo][1]) / s.texture.get_width()
+			s.rotation = randf_range(-0.4, 0.4)
 		s.offset = Vector2(0, -s.texture.get_height() / 2.0)
 	add_child(s)
 	if tipo == "vela":

@@ -155,6 +155,10 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
   polvo) y cae a su destino; queda caída aunque el niño muera. Disparo "golpe" (cuña) o "pisar".
 - **ArbolAlto** (`scripts/objetos/arbol_alto.gd`, editor: grupo `ArbolesAltos`, `PiezaArbolAlto`): árbol para
   trepar del alto que haga falta, ramas a los lados cada `paso` (≤150).
+- **Arte del Mundo 3** (láminas de Oscar en `fuentes/mundo3_arte/`, una fila por lámina) → `herramientas/importar_mundo3.py`:
+  piedras (`objetos/piedras`, una al azar), cuña y bloque (`objetos/bloque`: cuna, sostenido, cayendo, asentado),
+  rama que se quiebra (`objetos/rama`), frutas (`objetos/frutas`), lianas rotas y raíces (`vegetacion/colgantes`),
+  grava (pedrera) y animaciones nuevas: `aguila/picado`, `mono_capuchino/sacudir`, `mono/aullar` (carayá).
 - **Prototipo del Mundo 3 (tramos 1–3):** `herramientas/generar_mundo_03.gd` + `escenas/mundo_03/escena.json`.
   Probado: rama → terraza; piedra desde la pedrera (x 1757) → la cuña suelta el bloque → bloque → primera rama;
   cima del pilar → liana saltando justo en el borde → cerro de enfrente. Prueba: `--mundo=3 --x=... --y=...`.
