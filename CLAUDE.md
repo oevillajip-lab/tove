@@ -86,3 +86,17 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 - **Fuego:** llama con shader + chispas y humo con partículas + halo de luz que titila. Sonido: `fuentes/sonidos/fuego.mp3` (falta pasarlo a .ogg en bucle). Pendiente: Oscar todavía no decidió si el fuego va en naranja (lo único con color) o en negro.
 - Assets que se le pidieron a Oscar (prompts ya dados): árbol frondoso para trepar, tronco caído, árboles de primer plano, yacaré (8 cuadros), murciélago (6), búho (8), animales que cruzan en primer plano (carpincho, tapir, ciervo de los pantanos), fogata. Revisá `fuentes/` antes de volver a pedirlos.
 - **Ojo:** el commit 433eaca («Mundo 2 (la noche), fogata…») lo hizo otra sesión sin este contexto y Oscar no quedó conforme (objetos flotando). Revisalo con él antes de seguir encima.
+
+## Acordado con Oscar (17/12/2026, rama `pruebas/mundo-1-cinematico`)
+
+- Se trabaja en `pruebas/mundo-1-cinematico`, no en `main` (sus pushes publican en v2/ de la demo).
+- Los mundos van de corrido, sin pausa entre uno y otro; solo se sigue oscureciendo.
+- Fondo: 6 capas superpuestas en gris (el juego les pone el color de la hora) con bruma entre capas:
+  cielo 0,02 · montañas 0,08 · lomas 0,16 · bosque lejano 0,28 · medio 0,42 · cercano 0,60.
+  Siesta amarillenta, después se oscurece. Sin luces pintadas: sol/luna, rayos y niebla los hace Godot.
+- Luz por shaders (no Light2D): sol que baja con la hora, capas más lavadas cerca del sol, rayos entre
+  capas 3–5, y **claros** (marcas en mundo.tscn) con haz al suelo; el niño adentro recibe el mismo
+  borde de luz (contraluz) que junto al fuego. De noche, luz de luna.
+- Fogata normal: con la llama le llega a la rodilla al niño (~30–35 % de su alto), delante del pasto.
+- Plantas nuevas (ZIP ARBOLES-ARBUSTOS): una carpeta por especie, cada especie en un solo mundo;
+  si faltan, se toman del mundo N±4 (1↔5, 2↔6, 3↔7, 4↔8). El mundo 1 conserva sus plantas.

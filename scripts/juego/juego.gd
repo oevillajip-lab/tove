@@ -102,7 +102,7 @@ func _despues_de_la_fisica() -> void:
 		var fogata := Fogata.new()
 		var fx := float(f.get("x", 0))
 		fogata.position = Vector2(fx, escena.terreno.altura_en(fx) + 4.0)
-		fogata.z_index = 5            # detrás del niño
+		fogata.z_index = 9            # delante del pasto: chica, si no el pasto la tapa entera
 		add_child(fogata)
 
 

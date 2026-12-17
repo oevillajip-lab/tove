@@ -14,8 +14,11 @@ const LLAMAS := [
 	[-0.06, 0.3, 0.36, true], [0.08, 0.24, 0.3, true], [-0.17, 0.2, 0.24, true],
 ]
 
-@export var ancho := 320.0            ## ancho de la base (px)
-@export var alto_llama := 190.0
+## Fogata normal: con la llama le llega a la rodilla al niño (~140 px de alto),
+## así se ve que de ahí sale una raja de leña que él puede levantar.
+@export var ancho := 56.0             ## ancho de la base (px), ~ el largo de su brazo
+@export var alto_llama := 34.0
+@export var radio_luz := 300.0        ## hasta dónde le ilumina el borde al niño
 @export var encendida := true
 
 var fuego: Fuego                       # la llama principal
@@ -42,6 +45,7 @@ func _ready() -> void:
 		f.position = Vector2(ancho * l[0], -alto_base * l[1])
 		if fuego == null:
 			fuego = f                    # la principal: resplandor, chispas, humo y luz
+			f.radio_luz = radio_luz
 		else:
 			f.solo_llama = true
 			f.con_humo = false
