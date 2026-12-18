@@ -3,9 +3,8 @@ extends Control
 ## Controles sin botones, como en Limbo. Traduce los dedos a acciones del juego
 ## (las mismas que usa el teclado), así el niño no sabe si lo manejan con gestos o teclas.
 ##   deslizar a un lado y mantener ......... correr hacia ese lado
-##   otro dedo apoyado mientras corrés ..... sigilo
+##   otro dedo apoyado mientras corrés ..... sigilo (igual con o sin objeto en la mano)
 ##   un dedo quieto apoyado ................ agacharse (sin objeto) / apuntar (con objeto, al soltar lanza)
-##   con objeto: deslizar dos veces ........ sigilo
 ##   deslizar arriba ....................... saltar, trepar o agarrarse de una rama
 ##   deslizar abajo y mantener ............. bajar
 ##   tocar ................................. agarrar o soltar
@@ -13,12 +12,10 @@ extends Control
 
 const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"
-const DOBLE := 0.45           # s entre dos deslizadas para el sigilo con objeto
 
 var con_objeto := false
 var _dedos := {}              # índice -> {ini, pos, t, rol, dir}
 var _pulsos := {}              # acción -> segundos que le quedan apretada (saltar, tocar)
-var _ultimo_desliz := {"t": -9.0, "dir": 0}
 
 
 func _ready() -> void:
@@ -46,12 +43,11 @@ func _deslizar(i: int, d: Dictionary) -> void:
 		if d.y_ref - d.pos.y > UMBRAL * 1.3:
 			_pulsar("saltar")
 			d.y_ref = d.pos.y
+	if d.rol == "sigilo" and absf(v.x) > UMBRAL * 1.5 and absf(v.x) > absf(v.y):
+		Input.action_release("sigilo")   # el dedo que se había quedado quieto ahora desliza: corre
+		d.rol = ""
 	if d.rol in ["", "mover"] and absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
 		var dir := int(signf(v.x))
-		if d.rol == "" and con_objeto and _ultimo_desliz.dir == dir \
-				and Time.get_ticks_msec() / 1000.0 - _ultimo_desliz.t < DOBLE:
-			Input.action_press("sigilo")   # dos deslizadas con objeto en la mano
-			d.sigilo = true
 		if d.dir != dir:
 			_soltar_eje(d.dir)
 			Input.action_press("derecha" if dir > 0 else "izquierda")
@@ -77,9 +73,6 @@ func _soltar(i: int) -> void:
 	match d.rol:
 		"mover":
 			_soltar_eje(d.dir)
-			_ultimo_desliz = {"t": Time.get_ticks_msec() / 1000.0, "dir": d.dir}
-			if d.get("sigilo", false):
-				Input.action_release("sigilo")
 		"sigilo", "bajar", "apuntar":
 			Input.action_release(d.rol)   # soltar "apuntar" es lanzar
 		"":

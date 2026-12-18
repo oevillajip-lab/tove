@@ -36,7 +36,8 @@ func anim(nombre: String) -> String:
 		return nombre
 	match nombre:
 		"quieto": return "antorcha_quieto"
-		"aterrizar_fuerte", "trastabillar": return "antorcha_sigilo"
+		"aterrizar_fuerte": return "antorcha_sigilo"
+		"trastabillar": return "antorcha_caminar"   # tropieza caminando, no se agacha
 		"correr": return "antorcha_correr"
 		"sigilo", "agachado_rama": return "antorcha_sigilo"
 		"salto_quieto", "salto_corriendo": return "antorcha_salto"
