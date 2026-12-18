@@ -43,6 +43,7 @@ GRUPOS = {
             "antorcha_sigilo": {"fbx": "Torch_Crouch_Walk.fbx", "paso": 1, "fps": 30},
             "antorcha_correr": {"fbx": "Torch_Run.fbx", "paso": 1, "fps": 30},
             "antorcha_salto": {"fbx": "Torch_Jump.fbx", "paso": 2, "fps": 15, "bucle": False, "ancla": "pies"},
+            "antorcha_salto_quieto": {"fbx": "Standing_Torch_Jump.fbx", "paso": 2, "fps": 15, "bucle": False, "ancla": "pies"},
             "antorcha_encender": {"fbx": "Torch_Light_From_Fire.fbx", "paso": 2, "fps": 15, "bucle": False},
             "antorcha_golpe": {"fbx": "Torch_Melee_Attack.fbx", "paso": 2, "fps": 20, "bucle": False},
             "antorcha_lanzar": {"fbx": "Torch_Throw_Up.fbx", "paso": 2, "fps": 20, "bucle": False},
