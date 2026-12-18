@@ -25,9 +25,13 @@ func caidas() -> void:
 		return
 	en_aire = false
 	var caida := n.global_position.y - _alto_max
+	# corriendo cuesta abajo: un salto normal sigue con inercia y no clava al niño en seco
+	var nrm := n.get_floor_normal()
+	var bajando := absf(n.velocity.x) > 120.0 and absf(nrm.x) > 0.12 and signf(n.velocity.x) == signf(nrm.x)
+	var limite_media := 290.0 if bajando else Nino.CAIDA_MEDIA
 	if caida > Nino.CAIDA_ALTA:
 		n.morir()
-	elif caida > Nino.CAIDA_MEDIA:
+	elif caida > limite_media:
 		n.golpe = 0.7
 		n.lento = Nino.TRASTABILLA
 		n.aterrizo.emit(n.global_position, 1.0)

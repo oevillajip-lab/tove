@@ -65,7 +65,9 @@ func _leer(ruta: String, base: Dictionary) -> Dictionary:
 	d["suelo"] = _piezas(m, "Suelo")
 	d["arboles_altos"] = _piezas(m, "ArbolesAltos")
 	if m.has_node("Eventos"):
-		d["eventos"] = _piezas(m, "Eventos")
+		var evs := _piezas(m, "Eventos")
+		if not evs.is_empty():
+			d["eventos"] = d.get("eventos", []) + evs
 	_puntos(m, d)
 	m.free()
 	return d

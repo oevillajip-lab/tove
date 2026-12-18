@@ -18,11 +18,14 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := []) -> v
 	for p in (piezas if not piezas.is_empty() else Svg.poligonos(ruta_svg)):
 		var col := CollisionPolygon2D.new()
 		col.polygon = p["puntos"]
-		if p["resbala"]:   # un tronco liso: si corrés encima, resbalás (Nino lo mira)
-			var liso := StaticBody2D.new()
-			liso.add_to_group("resbaloso")
-			add_child(liso)
-			liso.add_child(col)
+		# un tronco liso (corriendo resbalás y caés) o una cuesta empinada (corriendo resbalás
+		# hasta abajo): un cuerpo aparte, en su grupo, así Nino lo reconoce
+		var grupo := "resbaloso" if p["resbala"] else ("empinado" if p.get("empinado", false) else "")
+		if grupo != "":
+			var aparte := StaticBody2D.new()
+			aparte.add_to_group(grupo)
+			add_child(aparte)
+			aparte.add_child(col)
 		else:
 			cuerpo.add_child(col)
 		if p["dibujo"]:
@@ -157,7 +160,7 @@ static func _sin_pasto(tramos: Array[PackedVector2Array], rangos: Array) -> Arra
 func altura_en(x: float, desde := -500.0) -> float:
 	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, 3000))
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
-	while hit and hit.collider != cuerpo:   # solo el suelo, no el niño ni animales
+	while hit and hit.collider != cuerpo and not (hit.collider as Node).is_in_group("empinado"):   # solo el suelo (las cuestas también), no el niño ni animales
 		q.exclude = q.exclude + [hit.rid]
 		hit = get_world_2d().direct_space_state.intersect_ray(q)
 	return hit.position.y if hit else NAN

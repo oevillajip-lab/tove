@@ -96,8 +96,8 @@
 	],
 	"fogatas": [
 		{
-			"nota": "la fogata del Pombero: ahí el niño enciende su leña",
-			"x": 18150.0
+			"nota": "la fogata del Pombero: ahí el niño enciende su leña (el Pombero acostado en 18420, el niño frena en 17820)",
+			"x": 18260.0
 		}
 	],
 	"frente": {
@@ -268,7 +268,7 @@
 				"desenfoque": 16,
 				"pieza": "res://vegetacion/frente/tronco_2.png",
 				"viento": 4,
-				"x": 25721.9454956055
+				"x": 27940.0
 			},
 			{
 				"alto": 453.034393310547,
@@ -428,6 +428,15 @@
 		]
 	},
 	"largo": 50000.0,
+	"objetos": [
+		{
+			"alto": 270.0,
+			"ancho": 280.0,
+			"nota": "espinal: solo se pasa quemándolo con la leña (golpe); sin leña, volver a la fogata de 18260",
+			"tipo": "espinal",
+			"x": 22700.0
+		}
+	],
 	"nombre": "Mundo 2: la noche",
 	"nota_mundo": "Generado por herramientas/generar_mundo_02.gd. Suelo, plantas, árboles, lianas, eventos y puntos están en mundo.tscn: se editan en Godot.",
 	"pasto": {
@@ -457,10 +466,6 @@
 			[
 				35540.1682739258,
 				36170.7183227539
-			],
-			[
-				36904.7856445313,
-				36964.7856445313
 			],
 			[
 				42268.7646179199,

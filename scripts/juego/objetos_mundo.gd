@@ -1,8 +1,8 @@
 class_name ObjetosMundo
 extends RefCounted
 ## Arma los objetos del mundo ("objetos" del escena.json) y maneja agarrar, soltar y sacar
-## piedras de una pedrera. Tipos: cualquier objeto agarrable (vela, piedra...), "pedrera"
-## y "cae" (PiezaQueCae). "y" (opcional) = desde qué altura buscar el suelo (varios pisos).
+## piedras de una pedrera. Tipos: cualquier objeto agarrable (vela, piedra...), "pedrera",
+## "cae" (PiezaQueCae) y "espinal" (Espinal: se quema con la leña). "y" (opcional) = desde qué altura buscar el suelo (varios pisos).
 
 var agarrables: Array[Objeto] = []
 var _juego: Node2D
@@ -24,6 +24,38 @@ func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
 				var c := PiezaQueCae.new()
 				juego.add_child(c)
 				c.armar(o)
+			"espinal":   # se abre quemándolo con la leña
+				var e := Espinal.new()
+				juego.add_child(e)
+				e.armar(o, terreno)
+			"gruta":
+				var g := Gruta.new()
+				juego.add_child(g)
+				g.armar(o, juego.escena)
+			"derrumbe":
+				var d := Derrumbe.new()
+				juego.add_child(d)
+				d.iniciar(o, juego.nino)
+			"kai":
+				var k := Kai.new()
+				juego.add_child(k)
+				k.iniciar(o, juego.nino)
+			"harpia":
+				var h := Harpia.new()
+				juego.add_child(h)
+				h.iniciar(o, juego.nino)
+			"rama_partida":
+				var r := RamaPartida.new()
+				juego.add_child(r)
+				r.iniciar(o, juego.nino)
+			"liana_fragil":
+				var lf := LianaFragil.new()
+				juego.add_child(lf)
+				lf.armar(o)
+			"colonia":
+				var col := Colonia.new()
+				juego.add_child(col)
+				col.iniciar(o, juego.nino)
 			var tipo:
 				var obj := _nuevo(tipo)
 				obj.position = Vector2(x, terreno.altura_en(x, desde))

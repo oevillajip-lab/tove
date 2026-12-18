@@ -14,6 +14,10 @@ extends Polygon2D
 	set(v):
 		resbala = v
 		_pintar()
+@export var empinado := false:  ## cuesta: en sigilo se sube lento; corriendo o saltando, resbalás hasta abajo
+	set(v):
+		empinado = v
+		_pintar()
 
 
 func _ready() -> void:
@@ -27,10 +31,12 @@ func _pintar() -> void:
 	color = Color(0, 0, 0, 0.35) if dibujo else Color(0.2, 0.6, 1.0, 0.35)
 	if resbala:
 		color = Color(0.45, 0.25, 0.1, 0.8 if dibujo else 0.35)
+	elif empinado:
+		color = Color(0.55, 0.1, 0.45, 0.45)
 
 
 func datos() -> Dictionary:
 	var pts := PackedVector2Array()
 	for p in polygon:
 		pts.append(transform * p)
-	return {"puntos": pts, "pasto": pasto, "dibujo": dibujo, "resbala": resbala}
+	return {"puntos": pts, "pasto": pasto, "dibujo": dibujo, "resbala": resbala, "empinado": empinado}

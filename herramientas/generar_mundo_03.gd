@@ -1,36 +1,173 @@
 extends SceneTree
-## Arma el prototipo del Mundo 3 (tramos 1–3 del ascenso, ~1.800 px de subida) en
-## escenas/mundo_03/mundo.tscn: suelos, árboles altos, liana y puntos de guardado.
-## La cuña, el bloque y la pedrera van en escenas/mundo_03/escena.json ("objetos").
-## Después todo se mueve a mano en el editor. Se puede volver a correr (pisa el tscn).
+## Arma el Mundo 3 completo ("Teju Jagua · Los pasos ocultos") en escenas/mundo_03/mundo.tscn:
+## montículos y cerros macizos con salientes rocosas irregulares (sin paredes rectas ni
+## árboles tipo escalera), árboles orgánicos grandes (trepar_1..5), lianas firmes,
+## decorado de monte y puntos de guardado en suelo firme.
+## Los puzles, grutas, derrumbes, ka'i, harpía, rama partida y Teju Jagua van en escena.json.
 ##   godot --headless --path . --script herramientas/generar_mundo_03.gd
 
 const RUTA := "res://escenas/mundo_03/mundo.tscn"
 const PIEZA_SUELO := preload("res://scripts/editor/pieza_suelo.gd")
-const PIEZA_ALTO := preload("res://scripts/editor/pieza_arbol_alto.gd")
+const PIEZA_ARBOL := preload("res://scripts/editor/pieza_arbol.gd")
+const PIEZA_PLANTA := preload("res://scripts/editor/pieza_planta.gd")
 const PIEZA_LIANA := preload("res://scripts/editor/pieza_liana.gd")
 const PIEZA_PUNTO := preload("res://scripts/editor/pieza_punto.gd")
 const MUNDO := preload("res://scripts/editor/mundo_editable.gd")
 
-## Suelos (y hacia arriba es negativo). Bordes con algo de irregularidad.
+## Suelos macizos (siempre llegan hasta y=2200 para que nunca se vea a través de un cerro).
+## Salientes de piedra irregulares esculpidas en los flancos para alternar con los árboles.
 const SUELOS := [
-	# el valle, con la pared del cerro derecho que sube hasta la terraza
-	[[-300, 900], [400, 905], [820, 896], [900, 880], [930, -300], [1400, -306], [1880, -300],
-		[2150, -296], [2150, 1500], [-300, 1500]],
-	# el pilar de roca: de la terraza a la cima, con el estante del bloque a la izquierda
-	# (a 170 px: el bloque lo tapa entero, no hay dónde pararse)
-	[[2150, -296], [2148, -455], [1995, -462], [1990, -470], [2146, -478], [2160, -1500],
-		[2320, -1506], [2500, -1498], [2510, 1500], [2150, 1500]],
-	# el cerro de enfrente: se llega con la liana
-	[[2980, -1500], [3300, -1494], [3800, -1502], [4300, -1498], [4320, 1500], [2990, 1500]],
+	# 0: Valle de entrada + primer montículo macizo con salientes de piedra (sube de 900 a -300)
+	[
+		[-300, 900], [220, 904], [620, 896], [850, 886],
+		[910, 740], [940, 595], [1070, 588], [1085, 570],      # saliente baja
+		[960, 460], [925, 442], [1110, 434], [1135, 415],      # saliente media (desde rama de trepar_4)
+		[1040, 285], [1220, 278], [1245, 255],                 # saliente superior 1
+		[1140, 120], [1310, 112], [1335, 92],                  # saliente superior 2
+		[1180, -35], [1365, -42], [1385, -62],                 # saliente superior 3
+		[1210, -175], [1380, -182],                            # último peldaño rocoso
+		[1140, -296], [1320, -304], [1640, -298], [1890, -302], [2220, -296],
+		[2240, 2200], [-300, 2200]
+	],
+	# 1: Segundo cerro macizo (de -300 a -1350) con estante del bloque y salientes naturales
+	[
+		[2220, -296], [2205, -458], [2020, -466], [2015, -478], [2200, -486],   # estante del bloque
+		[2240, -645], [2380, -652], [2395, -672],                                # saliente 1
+		[2260, -805], [2420, -812], [2435, -832],                                # saliente 2
+		[2280, -965], [2445, -972], [2460, -992],                                # saliente 3
+		[2310, -1120], [2475, -1128], [2490, -1148],                             # saliente 4
+		[2330, -1245], [2460, -1252],
+		[2310, -1350], [2480, -1356], [2720, -1348],                             # cima del primer cruce
+		[2740, 2200], [2220, 2200]
+	],
+	# 2: Cerro derecho tras la primera liana + piso de Gruta A (sube en rampa suave de -1350 a -1850)
+	[
+		[3180, -1350], [3460, -1356], [3860, -1348], [4180, -1354],
+		[4520, -1480], [4860, -1660], [5120, -1846], [5620, -1854],
+		[5640, 2200], [3160, 2200]
+	],
+	# 3: Techo macizo de Gruta A (envuelve la cueva)
+	[
+		[3920, -2420], [5160, -2420], [5180, -2140], [4820, -2010],
+		[4450, -1840], [4080, -1720], [3920, -1710]
+	],
+	# 4: Cornisa de derrumbes (tramo 5) + aleros de refugio + ascenso a terraza de los ka'i (-1850 a -2250)
+	[
+		[5620, -1854], [5950, -1870], [6300, -1930], [6650, -2010], [6850, -2050],
+		[6870, -2140], [6960, -2248], [7280, -2254], [7680, -2246], [8060, -2252],
+		[8080, 2200], [5620, 2200]
+	],
+	# 5: Techo de roca sobre la cornisa (para el derrumbe, con aleros más bajos en los refugios)
+	[
+		[5700, -2580], [6820, -2580], [6820, -2340],
+		[6500, -2310], [6420, -2180], [6260, -2180], [6220, -2320],   # alero 2
+		[6020, -2300], [5960, -2120], [5800, -2120], [5740, -2280]    # alero 1
+	],
+	# 6: Ladera de los ka'i con salientes rocosas (sube de -2250 a -3050 junto a trepar_4)
+	[
+		[7680, -2246], [7730, -2420], [7890, -2428],
+		[7760, -2580], [7930, -2588],
+		[7790, -2740], [7960, -2748],
+		[7810, -2895], [7980, -2902],
+		[7720, -3050], [8060, -3056], [8400, -3048],
+		[8420, 2200], [7680, 2200]
+	],
+	# 7: Repisa segura debajo de la liana frágil (tramo 7) con escalones para volver a subir
+	[
+		[8400, -2780], [8580, -2784], [8740, -2776],
+		[8760, -2640], [8400, -2640]
+	],
+	# 8: Meseta alta de los carayás y el águila harpía (tramo 8, con dos hondonadas-refugio)
+	[
+		[9100, -3050], [9480, -3054], [9780, -3048],
+		[10020, -3048], [10060, -2985], [10240, -2985], [10280, -3050],   # hondonada refugio 1
+		[10520, -3052], [10560, -2985], [10740, -2985], [10780, -3052],   # hondonada refugio 2
+		[10920, -3190], [11060, -3350], [11650, -3352],
+		[11660, 2200], [9080, 2200]
+	],
+	# 9: Saliente rocosa sin salida arriba del abismo de la rama partida (unida a la entrada de la gruta, nunca flotando)
+	[
+		[12050, -3620], [12260, -3626], [12590, -3660], [12620, -3810],
+		[12550, -3540], [12260, -3520], [12060, -3530]
+	],
+	# 10: Terraza del Paso del Eco (tras cruzar el puente de la rama partida) hasta la grieta de Teju Jagua
+	[
+		[12020, -3352], [12380, -3358], [12760, -3350], [13150, -3352],
+		[13160, 2200], [12010, 2200]
+	],
+	# 11: Techo oscuro del Paso del Eco (gruta de Teju Jagua)
+	[
+		[12550, -4080], [13880, -4080], [13860, -3820], [13240, -3780], [12620, -3810]
+	],
+	# 12: Cerro final + repisa de Teju Jagua + Cima Tranquila (y = -4020)
+	[
+		[13580, -3352], [13860, -3356], [13940, -3500], [14090, -3508],
+		[13970, -3660], [14130, -3668],
+		[13990, -3825], [14160, -3832],
+		[14020, -4020], [14380, -4026], [14880, -4018],
+		[14900, 2200], [13560, 2200]
+	]
 ]
+
+## Árboles orgánicos reales (trepar_1..5), apoyados con sus raíces bien hundidas en tierra.
 const ARBOLES := [
-	# el del valle: la rama derecha de -150 queda bajo el borde de la terraza (150 más arriba)
-	{"x": 620.0, "y": 900.0, "alto": 1100.0, "paso": 150.0, "primera": 150.0, "largo": 210.0, "lado": 1},
-	# el de la terraza: la primera rama (derecha, tapada por el bloque) a 280 px: sin el bloque no se alcanza
-	{"x": 1985.0, "y": -300.0, "alto": 1400.0, "paso": 150.0, "primera": 280.0, "largo": 210.0, "lado": 1},
+	# Tramo 1: gran árbol orgánico del valle al pie del primer montículo
+	{"pieza": "trepar_4", "x": 690.0, "y": 896.0, "alto": 940.0, "espejo": false},
+	# Tramo 1: segundo árbol orgánico sobre la saliente media para coronar la terraza
+	{"pieza": "trepar_1", "x": 1030.0, "y": 438.0, "alto": 760.0, "espejo": true},
+	# Tramo 2: árbol orgánico detrás del bloque (su rama baja se alcanza al caer el bloque)
+	{"pieza": "trepar_5", "x": 2120.0, "y": -298.0, "alto": 980.0, "espejo": false},
+	# Tramo 2: copa alta que ayuda a llegar al borde del cruce
+	{"pieza": "trepar_2", "x": 2270.0, "y": -808.0, "alto": 680.0, "espejo": true},
+	# Tramo 6: árbol vigilado por los ka'i + árbol vecino con el racimo de frutas
+	{"pieza": "trepar_4", "x": 7480.0, "y": -2248.0, "alto": 960.0, "espejo": false},
+	{"pieza": "trepar_3", "x": 7920.0, "y": -2250.0, "alto": 680.0, "espejo": true},
+	# Tramo 8: árbol alto de los carayás (mirando el paso de la harpía)
+	{"pieza": "trepar_5", "x": 9680.0, "y": -3050.0, "alto": 760.0, "espejo": false},
+	# Tramo 9: árbol que sube hasta la rama partida (el puente futuro)
+	{"pieza": "trepar_2", "x": 11470.0, "y": -3352.0, "alto": 620.0, "espejo": false},
+	# Tramo 10: árbol final hacia la Cima Tranquila
+	{"pieza": "trepar_4", "x": 13810.0, "y": -3354.0, "alto": 920.0, "espejo": true},
+	# Decorativo en la cima tranquila
+	{"pieza": "trepar_5", "x": 14620.0, "y": -4020.0, "alto": 820.0, "espejo": false}
 ]
-const GUARDAR := [[200, 890], [1150, -310], [2330, -1510], [3200, -1505]]
+
+## Lianas firmes (las frágiles van en escena.json -> objetos).
+const LIANAS := [
+	# Tramo 3: cruce sobre el primer abismo (x 2720..3180)
+	{"x": 2950.0, "y": -3300.0, "largo": 1760.0},
+	# Tramo 7: cruce firme después de la liana frágil (x 8400..9100)
+	{"x": 8840.0, "y": -4980.0, "largo": 1740.0}
+]
+
+## Rocas y vegetación decorativa para que los bordes y terrazas se vean salvajes.
+const PLANTAS := [
+	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 910.0, "y": 890.0, "alto": 135.0},
+	{"pieza": "res://vegetacion/plantas/helecho_1.png", "x": 1360.0, "y": -302.0, "alto": 110.0},
+	{"pieza": "res://vegetacion/suelo/roca_plana.png", "x": 1580.0, "y": -300.0, "alto": 96.0, "solido": true},
+	{"pieza": "res://vegetacion/plantas/bromelia.png", "x": 2560.0, "y": -1350.0, "alto": 90.0},
+	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 3480.0, "y": -1352.0, "alto": 115.0},
+	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 5320.0, "y": -1852.0, "alto": 130.0},
+	{"pieza": "res://vegetacion/plantas/costilla_adan.png", "x": 7060.0, "y": -2252.0, "alto": 115.0},
+	{"pieza": "res://vegetacion/plantas/helecho_1.png", "x": 9350.0, "y": -3052.0, "alto": 110.0},
+	{"pieza": "res://vegetacion/suelo/raiz_chica.png", "x": 12260.0, "y": -3354.0, "alto": 100.0},
+	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 14340.0, "y": -4022.0, "alto": 120.0}
+]
+
+## Guardados en suelo firme antes de cada peligro y después de cada cambio irreversible.
+const GUARDAR := [
+	[200, 890],
+	[1280, -310],
+	[2480, -1360],
+	[3350, -1360],
+	[5280, -1860],
+	[7020, -2260],
+	[7850, -3060],
+	[9280, -3060],
+	[11100, -3360],
+	[12220, -3360],
+	[14250, -4030]
+]
 
 
 func _init() -> void:
@@ -45,6 +182,7 @@ func _init() -> void:
 		raiz.add_child(n)
 		n.owner = raiz
 		grupos[g] = n
+
 	for i in SUELOS.size():
 		var p: Polygon2D = PIEZA_SUELO.new()
 		p.name = "Suelo%d" % i
@@ -52,34 +190,57 @@ func _init() -> void:
 		for v in SUELOS[i]:
 			pts.append(Vector2(v[0], v[1]))
 		p.polygon = pts
+		# los techos de gruta no llevan pasto arriba
+		if i in [3, 5, 11]:
+			p.set("pasto", false)
 		_poner(grupos["Suelo"], p, raiz)
-	for a in ARBOLES:
-		var t: Node2D = PIEZA_ALTO.new()
-		t.name = "ArbolAlto_%d" % int(a["x"])
+
+	for i in ARBOLES.size():
+		var a: Dictionary = ARBOLES[i]
+		var t: Sprite2D = PIEZA_ARBOL.new()
+		t.name = "Arbol_%d_%s" % [i, a["pieza"]]
 		t.position = Vector2(a["x"], a["y"])
-		for k in ["alto", "paso", "primera", "largo", "lado"]:
-			t.set(k, a[k])
-		_poner(grupos["ArbolesAltos"], t, raiz)
-	var l: Node2D = PIEZA_LIANA.new()     # la primera liana: hueco de 480 px, punta 175 px sobre el borde
-	l.name = "Liana_2665"                 # a 165 px del borde: se alcanza saltando corriendo
-	l.position = Vector2(2665, -1500 - 175 - 1800)
-	l.largo = 1800.0
-	_poner(grupos["Lianas"], l, raiz)
+		t.texture = load("res://vegetacion/arboles/%s.png" % a["pieza"])
+		t.set("alto", a["alto"])
+		t.set("espejo", a["espejo"])
+		_poner(grupos["Arboles"], t, raiz)
+
+	for i in LIANAS.size():
+		var lcfg: Dictionary = LIANAS[i]
+		var l: Node2D = PIEZA_LIANA.new()
+		l.name = "Liana_%d" % i
+		l.position = Vector2(lcfg["x"], lcfg["y"])
+		l.largo = lcfg["largo"]
+		_poner(grupos["Lianas"], l, raiz)
+
+	for i in PLANTAS.size():
+		var pl: Dictionary = PLANTAS[i]
+		var pn: Sprite2D = PIEZA_PLANTA.new()
+		pn.name = "Planta_%d" % i
+		pn.position = Vector2(pl["x"], pl["y"])
+		pn.texture = load(pl["pieza"])
+		pn.set("alto", pl["alto"])
+		if pl.get("solido", false):
+			pn.set("solido", true)
+		_poner(grupos["Plantas"], pn, raiz)
+
 	var ini: Node2D = PIEZA_PUNTO.new()
 	ini.name = "Inicio"
 	ini.position = Vector2(200, 880)
 	ini.clase = "Inicio"
 	_poner(grupos["Puntos"], ini, raiz)
+
 	for g in GUARDAR:
 		var p: Node2D = PIEZA_PUNTO.new()
 		p.name = "Guardar_%d" % int(g[0])
 		p.position = Vector2(g[0], g[1])
 		p.clase = "Guardar"
 		_poner(grupos["Puntos"], p, raiz)
+
 	var empaque := PackedScene.new()
 	empaque.pack(raiz)
-	DirAccess.make_dir_recursive_absolute("res://escenas/mundo_03")
-	print("guardado: ", ResourceSaver.save(empaque, RUTA))
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://escenas/mundo_03"))
+	print("Mundo 3 guardado: ", ResourceSaver.save(empaque, RUTA))
 	quit()
 
 

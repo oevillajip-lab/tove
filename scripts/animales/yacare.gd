@@ -29,7 +29,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado = Animado.new()
 	animado.cargar("res://animales/yacare")
 	add_child(animado)
-	global_position = Vector2((agua.x0 + agua.x1) / 2.0, agua.superficie + 3.0)
+	global_position = Vector2((agua.x0 + agua.x1) / 2.0, agua.superficie - 2.0)
 	animado.poner("acecho")
 
 
@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 				animado.mirando = signf(dx) if absf(dx) > 20.0 else animado.mirando
 				global_position.x = clampf(global_position.x + clampf(dx, -NADA * delta, NADA * delta), agua.x0 + 90.0, agua.x1 - 90.0)
 			animado.poner("acecho")
-			if nino.activo and nino.en_agua and absf(dx) < ALCANCE:
+			if nino.activo and not nino.trepando and nino.en_agua and absf(dx) < ALCANCE:
 				estado = Estado.MUERDE
 				_t = 0.0
 				_mordio = false

@@ -160,7 +160,10 @@ func _lo_notan() -> bool:
 		var d := absf(p.global_position.x - x)
 		if _niño_arriba() and r < 2.5:
 			continue
-		var radio := 900.0 * r if r >= 0.9 else (3.0 * Pecari.CUERPO * p.tam if r > 0.0 else 1.1 * Pecari.CUERPO * p.tam)
+		var radio := minf(900.0 * r, 1050.0) if r >= 0.9 else (3.0 * Pecari.CUERPO * p.tam if r > 0.0 else 1.1 * Pecari.CUERPO * p.tam)
+		# si ya se fueron al comedero o están lejos del bebedero, no vuelven por un chapuzón fuera de vista
+		if p.estado == Pecari.Estado.SE_VA or p.estado == Pecari.Estado.HUYE:
+			radio = minf(radio, 520.0)
 		if d < radio:
 			return true
 	return false
@@ -223,7 +226,13 @@ func reiniciar() -> void:
 func calmar() -> void:
 	_alarma = -1.0
 	_arriba = 0.0
+	var ya_se_fueron := _t >= _se_van and cfg.has("comedero")
+	var com: Array = cfg.get("comedero", [0, 0])
 	for p in miembros:
-		p.estado = Pecari.Estado.LLEGA
-		p.meta_x = p.bebe_x
+		if ya_se_fueron:
+			p.estado = Pecari.Estado.SE_VA
+			p.meta_x = randf_range(float(com[0]), float(com[1]))
+		else:
+			p.estado = Pecari.Estado.LLEGA
+			p.meta_x = p.bebe_x
 		p.animado.position.x = 0.0

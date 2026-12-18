@@ -20,7 +20,7 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 			var lugar := Vector2(float(e["disparo_x"]), float(e["disparo_y"]))
 			if nino.global_position.distance_to(lugar) > float(e.get("radio", 450)):
 				continue
-		elif x_nino < float(e.get("disparo_x", 0)):
+		elif x_nino < float(e.get("disparo_x", 0)) - (1800.0 if e.get("tipo", "") in ["buho", "yacare"] else 0.0):
 			continue
 		pendientes.erase(e)
 		match e.get("tipo", ""):
@@ -73,8 +73,11 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var m := Murcielagos.new()
 				juego.add_child(m)
 				m.iniciar(e, nino)
-			"yacare", "buho", "pombero":   # los que solo necesitan el niño y la escena
-				var cls: Dictionary = {"yacare": Yacare, "buho": Buho, "pombero": EventoPombero}
+			"yacare", "buho", "pombero", "lluvia", "teju_jagua":   # los que solo necesitan el niño y la escena
+				var cls: Dictionary = {
+					"yacare": Yacare, "buho": Buho, "pombero": EventoPombero,
+					"lluvia": Lluvia, "teju_jagua": EventoTejuJagua
+				}
 				var b = cls[e["tipo"]].new()
 				juego.add_child(b)
 				b.iniciar(e, nino, escena)

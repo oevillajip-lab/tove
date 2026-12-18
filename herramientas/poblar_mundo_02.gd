@@ -16,7 +16,7 @@ const EVENTOS := [
 	[9700, "animal", {"animal": "carpincho", "capa": "carril", "modo": "huir", "x": 11050.0, "direccion": 1.0, "velocidad_huir": 420.0}],
 	[11500, "animal", {"animal": "venado", "capa": "lejos", "direccion": -1.0}],
 	[13900, "murcielagos", {"zona": [14250.0, 16700.0], "retroceso_x": 13950.0, "cantidad": 5}],
-	[17650, "pombero", {"x": 18330.0}],
+	[16500, "pombero", {"x": 18420.0, "freno_x": 17820.0}],   # acostado tras la fogata de 18260; centra y acerca la cámara
 	[20800, "buho", {"x": 21554.0}],                     # sobre la roca: avisa de los pecaríes
 	[23400, "manada", {"animal": "pecari", "bebedero": [24990.0, 25520.0], "comedero": [26900.0, 27500.0],
 		"cantidad": 6.0, "crias": 2.0, "se_van_tras": [45.0, 70.0], "desde_x": 26600.0}],

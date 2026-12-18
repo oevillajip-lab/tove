@@ -11,6 +11,16 @@ const SHADER := preload("res://shaders/silueta.gdshader")
 ## tramos: [[x0, x1, cfg], ...], uno por mundo del recorrido.
 func armar(tramos: Array, escena: Escena) -> void:
 	z_index = 8                         # como el pasto: delante del niño y los animales
+	# despejar matas delante de pedreras y obstáculos sólidos para que se vean claros
+	var claros: Array = []
+	for o in escena.datos.get("objetos", []):
+		if o.get("tipo", "") == "pedrera":
+			claros.append([float(o.get("x", 0)) - 130.0, float(o.get("x", 0)) + 130.0])
+	for d in escena.datos.get("decorado", []):
+		if d.get("solido", false) and not d.get("resbala", false):
+			var dx := float(d.get("x", 0))
+			var radio := maxf(55.0, float(d.get("alto", 80)) * 0.6)
+			claros.append([dx - radio, dx + radio])
 	var n := 0
 	for p in escena.datos.get("suelo", []):
 		if not p.get("pasto", true):
@@ -23,7 +33,12 @@ func armar(tramos: Array, escena: Escena) -> void:
 			c["semilla"] = int(cfg.get("semilla", 7)) + n   # cada borde, sus propias matas
 			n += 1
 			var altura := func(x: float) -> float:
-				return NAN if escena.agua_en(x) != null else _sobre(borde, x)
+				if escena.agua_en(x) != null:
+					return NAN
+				for cl in claros:
+					if x >= float(cl[0]) and x <= float(cl[1]):
+						return NAN
+				return _sobre(borde, x)
 			Matas.sembrar(self, c, borde[0].x, borde[borde.size() - 1].x, altura, _material(cfg),
 				float(cfg.get("hundir", 0.12)))
 

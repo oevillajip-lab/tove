@@ -78,10 +78,10 @@ func _volar(dx: float) -> void:
 
 ## Sobre lo más alto que haya en su x (roca o tocón sólido), apenas hundido.
 func _apoyar() -> void:
-	if _t < 0.15:
-		return
 	var y := _terreno.altura_en(global_position.x, _desde)
 	if is_nan(y):
+		if _t < 0.25:
+			return
 		queue_free()
 		return
 	var datos := Carga.json("res://animales/buho/animal.json")

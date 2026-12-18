@@ -55,6 +55,7 @@ var _suelo: NinoSuelo
 var _trepar: NinoTrepar
 var _ramas: NinoRamas
 var _bordes: NinoBordes
+var _empinado: NinoEmpinado       # cuestas: en sigilo se sube, corriendo resbala
 var manos: NinoManos
 var _liana: NinoLiana
 var lena: NinoLena                # la leña encendida (Mundo 2)
@@ -70,7 +71,7 @@ func _ready() -> void:
 	add_child(col)
 	collision_mask = CAPA_SUELO | CAPA_RAMAS
 
-	floor_snap_length = 14.0
+	floor_snap_length = 22.0
 	floor_max_angle = deg_to_rad(50)
 	animado = Animado.new()
 	animado.cargar("res://personajes/nino/animaciones")
@@ -79,6 +80,7 @@ func _ready() -> void:
 	_anim = NinoAnim.new(self)
 	_suelo = NinoSuelo.new(self)
 	_bordes = NinoBordes.new(self)
+	_empinado = NinoEmpinado.new(self)
 	_trepar = NinoTrepar.new()
 	_ramas = NinoRamas.new()
 	manos = NinoManos.new()
@@ -142,6 +144,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, e * tope, acel * delta)
 	if antes < 40.0 and absf(velocity.x) >= 40.0 and is_on_floor() and not sigilo():
 		arranco.emit(global_position)
+	_empinado.ajustar(delta)
 	var rapido := absf(velocity.x) > CORRER * 0.75
 	move_and_slide()
 	_bordes.revisar(e, rapido, delta)
@@ -157,6 +160,7 @@ func _physics_process(delta: float) -> void:
 			en_tierra = true
 		if c is Node and c.is_in_group("resbaloso"):
 			liso = c
+	_empinado.revisar(delta)
 	# en una rama inclinada hay cuadros sin choque (pero sigue parado): no deja de estar en la rama
 	# por eso, así no salta de agachado a parado ni cambia lo que se hunden los pies (el temblor)
 	if estaba and not en_rama and not en_tierra and is_on_floor():
@@ -252,6 +256,7 @@ func reaparecer(pos: Vector2) -> void:
 	congelado = false
 	golpe = 0.0
 	lento = 0.0
+	_empinado.reiniciar()
 	_suelo.en_aire = false
 	_saltando = false
 	activo = true

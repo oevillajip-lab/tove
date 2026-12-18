@@ -3,22 +3,32 @@ extends Node
 ## Colgarse de una liana y balancearse. En el aire, si las manos pasan cerca de una
 ## liana, se agarra. Colgado es un péndulo: deslizar hacia un lado da impulso para ese
 ## lado; deslizar arriba se suelta y sale volando; deslizar abajo se deja caer.
+## La base manda: colgado, el cuerpo nunca atraviesa el suelo ni los bordes del pozo
+## (si el vaivén lo lleva contra la roca, choca y rebota), y no se agarra tan abajo que
+## el vaivén lo meta en la base (se toma más arriba, subiendo las manos de a poco).
 
-const AGARRE := 55.0            # distancia de las manos a la liana para agarrarla
-const IMPULSO := 0.3           # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
-const MAX_AMPLITUD := 0.17      # el vaivén justo para cruzar: no te lanza lejos
-const SUAVE := 0.5             # desde acá la liana frena de a poco (no rebota contra un tope)
-const TOMA := 0.55              # cuánto del envión se lleva la liana al agarrarla
+const AGARRE := 60.0            # distancia de las manos a la liana para agarrarla
+const IMPULSO := 0.28          # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
+const MAX_AMPLITUD := 0.15     # el vaivén justo para cruzar: controlado, sin pasarse de largo
+const SUAVE := 0.45            # desde acá la liana frena de a poco (no rebota contra un tope)
+const TOMA := 0.5              # cuánto del envión se lleva la liana al agarrarla
+const PIES := 136.0            # colgado de las manos, los pies quedan acá abajo
+const REBOTE := 0.25           # cuánto del vaivén le queda al chocar contra la roca
+const SUBE := 480.0            # px/s con que sube las manos si se agarró demasiado abajo
 
 var nino: Nino
 var liana: Liana = null
 var _dist := 0.0                # dónde se agarró, desde el amarre
+var _meta := 0.0                # hasta dónde sube las manos (el vaivén no toca la base)
 var _ignorar := 0.0             # recién soltada: no la vuelve a agarrar enseguida
 var _colgado := 0.0             # cuánto hace que se agarró (al principio no se suelta)
+var _forma := CapsuleShape2D.new()
 
 
 func iniciar(n: Nino) -> void:
 	nino = n
+	_forma.radius = 13.0            # la misma cápsula del cuerpo del niño
+	_forma.height = 128.0
 
 
 func colgado() -> bool:
@@ -47,6 +57,10 @@ func _tomar(lia: Liana, c: Vector2) -> void:
 	lia.ocupada = true
 	Ambiente.tocar(nino, "liana", -12.0)
 	_dist = clampf(c.distance_to(lia.global_position), 80.0, lia.largo)
+	_meta = maxf(100.0, _limite(lia, _dist) - 24.0)
+	# nunca quedar metido en la base al agarrarse: sube directo al menos hasta librar el borde
+	if _choca(_pies(lia, _dist, lia.angulo)):
+		_dist = _meta
 	# la velocidad que traía se convierte en balanceo
 	var tangente := Vector2(-cos(lia.angulo), -sin(lia.angulo))
 	lia.vel_ang = clampf(nino.velocity.dot(tangente) * TOMA / _dist, -0.35, 0.35)
@@ -74,7 +88,7 @@ func _physics_process(delta: float) -> void:
 	if absf(a) > SUAVE:   # más allá cuesta cada vez más: frena suave
 		acel -= signf(a) * 12.0 * (absf(a) - SUAVE)
 	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.05 * delta)
-	liana.angulo += liana.vel_ang * delta
+	_mover(delta)
 	nino.global_position = liana.punto(_dist)
 	nino.animado.mirando = nino.mirando
 	nino.animado.poner("colgado", int(Time.get_ticks_msec() / 66.0) % nino.animado.cantidad("colgado"))
@@ -86,6 +100,57 @@ func _physics_process(delta: float) -> void:
 		soltar(true)
 	elif Input.is_action_pressed("bajar"):
 		soltar(false)
+
+
+## Avanza el vaivén (y sube las manos si hace falta) sin meter el cuerpo en la base:
+## si el paso lo lleva contra el suelo o la roca, no avanza y rebota para el otro lado.
+## Si ya estaba tocando (recién agarrado contra un borde), lo deja salir.
+func _mover(delta: float) -> void:
+	var angulo := liana.angulo + liana.vel_ang * delta
+	var dist := move_toward(_dist, _meta, SUBE * delta)
+	if _choca(_pies(liana, dist, angulo)):
+		# nunca atraviesa el borde: frena/rebota y sube las manos para librar la roca
+		if absf(liana.vel_ang) > 0.06:
+			Ambiente.tocar(nino, "aterrizar", -24.0, 1.3)
+		liana.vel_ang = -liana.vel_ang * REBOTE
+		_dist = maxf(100.0, _dist - SUBE * delta)
+		return
+	liana.angulo = angulo
+	_dist = dist
+
+
+## Hasta dónde puede ir agarrado: si en algún punto del vaivén los pies tocarían la base,
+## se agarra más arriba (de a 15 px), nunca por debajo de lo que el vaivén deja libre.
+func _limite(lia: Liana, dist: float) -> float:
+	var d := dist
+	while d > 120.0:
+		var libre := true
+		for k in 5:
+			if _choca(_pies(lia, d, lerpf(-MAX_AMPLITUD, MAX_AMPLITUD, k / 4.0))):
+				libre = false
+				break
+		if libre:
+			return d
+		d -= 15.0
+	return d
+
+
+## Dónde quedan los pies colgado a cierta distancia del amarre, con la liana en un ángulo.
+func _pies(lia: Liana, dist: float, angulo: float) -> Vector2:
+	return lia.global_position + Vector2(-sin(angulo), cos(angulo)) * dist + Vector2(0, PIES)
+
+
+## ¿El cuerpo, con los pies acá, se mete en la base (suelo, roca, tronco)?
+func _choca(pies: Vector2) -> bool:
+	var q := PhysicsShapeQueryParameters2D.new()
+	q.shape = _forma
+	q.transform = Transform2D(0.0, pies + Vector2(0, -64))
+	q.collision_mask = Nino.CAPA_SUELO
+	q.exclude = [nino.get_rid()]
+	for r in nino.get_world_2d().direct_space_state.intersect_shape(q, 6):
+		if r.collider is StaticBody2D:   # los animales no frenan la liana
+			return true
+	return false
 
 
 ## Se suelta: con impulso (sale con la velocidad del balanceo) o dejándose caer.
@@ -101,8 +166,8 @@ func soltar(saltando: bool) -> void:
 	nino.animado.position.y = Nino.HUNDIR
 	nino.global_position += Vector2(0, 136.0)   # estaba tomado de las manos: los pies van abajo
 	nino.trepando = false
-	v = v.limit_length(460.0)   # soltarse nunca lanza más fuerte que un salto corriendo
-	nino.velocity = v + (Vector2(0, -260) if saltando else Vector2.ZERO)
+	v = v.limit_length(430.0)   # soltarse nunca lanza más fuerte que un salto corriendo
+	nino.velocity = v + (Vector2(0, -310) if saltando else Vector2.ZERO)
 	if absf(nino.velocity.x) > 10.0:
 		nino.mirando = signf(nino.velocity.x)
 

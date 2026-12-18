@@ -46,8 +46,17 @@ func _elegir(delta: float) -> void:
 			_aire = true
 			_salto = "salto_corriendo" if vx > 150.0 else "salto_quieto"
 		var vy := nino.velocity.y
-		_poner(_salto, 1 if vy < -250.0 else (2 if vy < -80.0 else (3 if vy < 200.0 else 4)))
+		if nino.lena.tiene:
+			# antorcha_salto tiene 26 cuadros continuos: usar el arco real (cuadros 3..18)
+			var f := clampf((vy + 465.0) / 860.0, 0.0, 1.0)
+			var c := int(lerpf(3.0, 18.0, f))
+			a.poner("antorcha_salto", c)
+			a.rotation = clampf(nino.velocity.x / 330.0 * 0.08, -0.08, 0.08)
+		else:
+			a.rotation = 0.0
+			_poner(_salto, 1 if vy < -250.0 else (2 if vy < -80.0 else (3 if vy < 200.0 else 4)))
 		return
+	a.rotation = 0.0
 	if _aire:
 		_aire = false
 		_aterriza = 0.12

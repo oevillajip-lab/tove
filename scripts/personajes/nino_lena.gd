@@ -8,7 +8,7 @@ extends Node2D
 
 const GOLPE_RADIO := 280.0          # hasta dónde espanta un golpe
 const MIEDO_RADIO := 300.0          # la llama encendida cerca: los pecaríes no se acercan
-const LANZA := Vector2(240.0, -900.0)
+const LANZA := Vector2(370.0, -1060.0)
 const TOMAR := 90.0
 
 var nino: Nino
@@ -35,7 +35,8 @@ func anim(nombre: String) -> String:
 	if not tiene:
 		return nombre
 	match nombre:
-		"quieto", "aterrizar_fuerte", "trastabillar": return "antorcha_quieto"
+		"quieto": return "antorcha_quieto"
+		"aterrizar_fuerte", "trastabillar": return "antorcha_sigilo"
 		"correr": return "antorcha_correr"
 		"sigilo", "agachado_rama": return "antorcha_sigilo"
 		"salto_quieto", "salto_corriendo": return "antorcha_salto"
@@ -100,22 +101,82 @@ func _golpe() -> void:
 func _soltar_al_aire() -> void:
 	_olvidar_suelta()
 	tiene = false
-	_suelta = Line2D.new()             # el palo, negro, girando en el aire
-	_suelta.points = PackedVector2Array([Vector2(-26, 0), Vector2(26, 0)])
-	_suelta.width = 6.0
-	_suelta.default_color = Color.BLACK
-	_suelta.z_index = 9
-	get_parent().get_parent().add_child(_suelta)
-	_suelta.global_position = llama()
+	_suelta = _palo(llama())           # el palo, negro, girando en el aire
 	_vel = Vector2(LANZA.x * nino.mirando, LANZA.y)
+
+
+## El palo de leña suelto (negro), puesto en el mundo.
+func _palo(donde: Vector2) -> Line2D:
+	var p := Line2D.new()
+	p.points = PackedVector2Array([Vector2(-26, 0), Vector2(26, 0)])
+	p.width = 6.0
+	p.default_color = Color.BLACK
+	p.z_index = 9
+	get_parent().get_parent().add_child(p)
+	p.global_position = donde
+	return p
+
+
+## La lluvia la moja: chisporrotea, se apaga y el palo apagado queda en el suelo
+## (ya no sirve; para otra hay que volver a una fogata). Si está volando, espera a que caiga.
+## (La llama es hija del niño: se oculta enseguida para que no lo siga mientras se apaga.)
+func apagar() -> void:
+	if not encendida() or (_suelta and _vel != Vector2.ZERO):
+		return
+	fuego.encender(false)
+	fuego.visible = false
+	Ambiente.tocar(nino, "fuego", -16.0, 1.8)   # chisporrotea al mojarse
+	if _suelta:
+		_suelta = null                 # queda tirada donde estaba, apagada
+		return
+	tiene = false
+	var palo := _palo(llama())
+	var t: Terreno = get_tree().get_first_node_in_group("escena").terreno
+	var x := palo.global_position.x + nino.mirando * 30.0
+	var y := t.altura_en(x, nino.global_position.y - 150.0)
+	if is_nan(y):                      # sobre un pozo: se cae y se pierde
+		palo.queue_free()
+		return
+	var tw := palo.create_tween()
+	tw.tween_property(palo, "global_position", Vector2(x, y - 3.0), 0.35).set_ease(Tween.EASE_IN)
+	tw.parallel().tween_property(palo, "rotation", 0.15, 0.35)
 
 
 func _volar(delta: float) -> void:
 	if _vel != Vector2.ZERO:
+		var antes := _suelta.global_position
 		_vel.y += Nino.GRAVEDAD * delta
-		_suelta.global_position += _vel * delta
-		_suelta.rotation += delta * 9.0 * signf(_vel.x + 0.01)
-		var t: Terreno = get_tree().get_first_node_in_group("escena").terreno
+		var sig := antes + _vel * delta
+		# colisión contra paredes y techos sólidos: nunca atraviesa roca
+		var q := PhysicsRayQueryParameters2D.create(antes, sig)
+		q.collision_mask = Nino.CAPA_SUELO
+		q.exclude = [nino.get_rid()]
+		var hit := nino.get_world_2d().direct_space_state.intersect_ray(q)
+		if not hit.is_empty():
+			sig = hit.position + hit.normal * 4.0
+			if absf(hit.normal.x) > 0.5:
+				_vel.x = -_vel.x * 0.25
+			elif hit.normal.y > 0.5:
+				_vel.y = maxf(_vel.y * -0.15, 0.0)
+			else:
+				_suelta.global_position = sig
+				_suelta.rotation = 0.15
+				_vel = Vector2.ZERO
+		_suelta.global_position = sig
+		if _vel != Vector2.ZERO:
+			_suelta.rotation += delta * 9.0 * signf(_vel.x + 0.01)
+		var esc: Escena = get_tree().get_first_node_in_group("escena")
+		# si cae al agua, chisporrotea y se apaga al instante
+		var agua: Agua = esc.agua_en(_suelta.global_position.x) if esc else null
+		if agua and _suelta.global_position.y >= agua.superficie - 4.0:
+			agua.onda(_suelta.global_position.x, 0.8)
+			var fx: Efectos = get_tree().get_first_node_in_group("efectos")
+			if fx:
+				fx.salpicar(Vector2(_suelta.global_position.x, agua.superficie), "chica", 0.8)
+			_vel = Vector2.ZERO
+			apagar()
+			return
+		var t: Terreno = esc.terreno
 		var y := t.altura_en(_suelta.global_position.x, _suelta.global_position.y - 40.0)
 		if not is_nan(y) and _vel.y > 0.0 and _suelta.global_position.y >= y - 3.0:
 			_suelta.global_position.y = y - 3.0

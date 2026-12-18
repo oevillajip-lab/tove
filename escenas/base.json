@@ -27,6 +27,6 @@
 		"hundir": 0.12,
 		"viento": 8.0
 	},
-	"hundir_solidos": 0.25,
+	"hundir_solidos": 0.15,
 	"nota_hundir": "rocas, tocones y troncos sólidos: cuánto de su alto queda metido en la base (las matas tapan el resto de abajo)"
 }

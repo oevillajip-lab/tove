@@ -1,36 +1,159 @@
 {
-	"nombre": "Mundo 3: entre dos cerros (prototipo tramos 1-3)",
-	"largo": 4400,
-	"nota_mundo": "Suelos, árboles altos, liana y puntos están en mundo.tscn (herramientas/generar_mundo_03.gd). La cuña, el bloque y la pedrera, acá en objetos.",
+	"nombre": "Mundo 3: Teju Jagua · Los pasos ocultos",
+	"largo": 14900,
+	"nota_mundo": "Ascenso vertical completo con árboles orgánicos, salientes de roca, grutas, derrumbes, ka'i, harpía, rama partida y encuentro final con Teju Jagua.",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
 		"alto": 150,
 		"sin": []
 	},
+	"fogatas": [
+		{
+			"nota": "Entrada de Gruta A: permite prender leña para la colonia de murciélagos",
+			"x": 3860,
+			"y": -1350
+		}
+	],
 	"objetos": [
 		{
-			"nota": "pedrera: el lugar marcado. Desde acá la piedra tirada pasa justo por la cuña",
+			"nota": "Tramo 2 · pedrera clara para derribar la cuña del bloque",
 			"tipo": "pedrera",
-			"x": 1757,
+			"x": 1760,
 			"y": -300
 		},
 		{
-			"nota": "tramo 2: el bloque sostenido por la cuña en el estante del pilar; cae derecho y queda de escalón bajo la primera rama",
+			"nota": "Tramo 2 · bloque sostenido por cuña que cae bajo la primera rama de trepar_5",
 			"tipo": "cae",
 			"pieza": "res://objetos/bloque/sostenido.png",
-			"alto": 130,
-			"x": 2060,
-			"y": -470,
+			"alto": 135,
+			"x": 2080,
+			"y": -475,
 			"giro": 0,
-			"cuna": [
-				-62,
-				-4
-			],
+			"cuna": [-62, -4],
 			"disparo": "golpe",
-			"destino_x": 2020,
+			"destino_x": 2040,
 			"destino_y": -296,
 			"destino_giro": 2,
 			"pieza_final": "res://objetos/bloque/asentado.png"
+		},
+		{
+			"nota": "Tramo 4 · fondo oscuro de Gruta A con claro sutil detrás de los murciélagos",
+			"tipo": "gruta",
+			"x": 3950,
+			"camino": [[0, -1480], [320, -1530], [650, -1680], [1160, -1950]],
+			"luz": [520, -1650],
+			"color": "#15151b"
+		},
+		{
+			"nota": "Tramo 4 · colonia de murciélagos colgados del techo de Gruta A",
+			"tipo": "colonia",
+			"x": 4480,
+			"zona": [4220, 4880],
+			"retroceso_x": 3760,
+			"cantidad": 7,
+			"piso_y": -1550,
+			"banda": 300,
+			"techo": [[-160, -1820], [0, -1880], [170, -1960]],
+			"grava": [-220, -40]
+		},
+		{
+			"nota": "Tramo 5 · cornisa con derrumbes, dos aleros seguros y roca que queda de peldaño",
+			"tipo": "derrumbe",
+			"x": 5700,
+			"ancho": 1120,
+			"techo_y": -2320,
+			"seguro": 120,
+			"piso": [[0, -1858], [320, -1890], [640, -1940], [950, -2010], [1120, -2050]],
+			"refugios": [[100, 260], [560, 720]],
+			"roca": {"dx": 1080, "alto": 115, "piso_y": -2050}
+		},
+		{
+			"nota": "Tramo 6 · pedrera para distraer a los ka'i tirando una piedra al racimo",
+			"tipo": "pedrera",
+			"x": 7180,
+			"y": -2250
+		},
+		{
+			"nota": "Tramo 6 · tropa de monos capuchinos (ka'i) vigilando trepar_4",
+			"tipo": "kai",
+			"x": 7480,
+			"suelo_y": -2248,
+			"monos": [[-90, -2520], [85, -2640], [-50, -2760]],
+			"racimo": [420, -2540],
+			"comer": [360, 480],
+			"ancho": 260,
+			"alto": [60, 420],
+			"come": 22
+		},
+		{
+			"nota": "Tramo 7 · liana frágil que se arranca y deja caer a la repisa segura",
+			"tipo": "liana_fragil",
+			"x": 8560,
+			"y": -4780,
+			"largo": 1620,
+			"suelo": [20, -2780]
+		},
+		{
+			"nota": "Tramo 8 · águila harpía anunciada por los carayás en la copa",
+			"tipo": "harpia",
+			"x": 9750,
+			"ancho": 1120,
+			"y": -3050,
+			"banda": 360,
+			"refugios": [[270, 490, -3015], [810, 990, -3015]],
+			"carayas": {"dx": -70, "y": -3560, "cantidad": 3}
+		},
+		{
+			"nota": "Tramo 9 · rama partida: cruje al pisar la roca y cae de puente al volver a la horqueta",
+			"tipo": "rama_partida",
+			"x": 11580,
+			"y": -3620,
+			"largo": 490,
+			"roca": [470, 680],
+			"horqueta": [-240, 40, -3670, -3560],
+			"puente": [60, -3352]
+		},
+		{
+			"nota": "Tramo 10 · fondo oscuro de la caverna de Teju Jagua (Paso del Eco)",
+			"tipo": "gruta",
+			"x": 12620,
+			"camino": [[0, -3520], [560, -3520], [1160, -3520]],
+			"color": "#111116"
+		},
+		{
+			"nota": "Tramo 10 · pedrera del Paso del Eco para soltar el bloque final",
+			"tipo": "pedrera",
+			"x": 12960,
+			"y": -3352
+		},
+		{
+			"nota": "Tramo 10 · bloque final del Paso del Eco que Teju Jagua revela con su mirada",
+			"tipo": "cae",
+			"pieza": "res://objetos/bloque/sostenido.png",
+			"alto": 145,
+			"x": 13360,
+			"y": -3560,
+			"giro": 0,
+			"cuna": [-62, -4],
+			"disparo": "golpe",
+			"destino_x": 13360,
+			"destino_y": -3345,
+			"destino_giro": 0,
+			"pieza_final": "res://objetos/bloque/asentado.png"
+		}
+	],
+	"eventos": [
+		{
+			"nota": "Tramo 10 · Encuentro con el mito Teju Jagua: ilumina la cuña oculta con su mirada",
+			"tipo": "teju_jagua",
+			"disparo_x": 12860,
+			"disparo_y": -3352,
+			"radio": 260,
+			"x": 13840,
+			"y": -3354,
+			"cuna_x": 13298,
+			"cuna_y": -3564,
+			"alto": 185
 		}
 	]
 }

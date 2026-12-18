@@ -56,6 +56,13 @@ func decorar() -> void:
 	camino.armar(datos.get("matas_tramos", []), self)
 	for d in datos.get("decorado", []):
 		var alto := float(d.get("alto", 80))
+		if d.get("solido", false) and float(d.get("hundir_solidos", 0.1)) > 0.1:
+			# obstáculos pequeños más visibles (al menos +50 %; rocas planas conservan tope trepable)
+			var es_plana := "roca_plana" in String(d["pieza"])
+			if alto < 110.0 and not es_plana:
+				alto = minf(alto * 1.5, 155.0)
+			elif es_plana and alto < 95.0:
+				alto = minf(alto * 1.25, 118.0)
 		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))
 		var s := Silueta.crear(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
 		if d.has("ancho"):   # estirado a lo largo (el tronco gigante sobre el abismo)
@@ -89,8 +96,24 @@ func decorar() -> void:
 	for a in datos.get("arboles", []):
 		var arbol := Arbol.new()
 		add_child(arbol)
-		var y := float(a["y"]) if a.has("y") else terreno.altura_en(float(a["x"]))
-		arbol.armar(a, y, datos.get("copas", {}).get(a["pieza"], {}))
+		var ax := float(a["x"])
+		var alto_a := float(a.get("alto", 500))
+		var en_agua := agua_en(ax) != null
+		var desde_a := float(a["y"]) - 200.0 if a.has("y") else -500.0
+		var y: float
+		if a.has("y"):
+			var piso := _apoyo(ax, alto_a * 0.24, desde_a)
+			y = float(a["y"]) if is_nan(piso) else maxf(float(a["y"]), piso)
+		else:
+			y = terreno.altura_en(ax) if en_agua else _apoyo(ax, alto_a * 0.24)
+		if is_nan(y):
+			arbol.queue_free()
+			continue
+		var cfg_a: Dictionary = a.duplicate()
+		if not cfg_a.has("hundir") or float(cfg_a["hundir"]) <= 0.0:
+			# en tierra firme hunde las raíces para que nunca parezca flotar; en agua se ven los tallos
+			cfg_a["hundir"] = alto_a * (0.06 if en_agua else 0.16)
+		arbol.armar(cfg_a, y, datos.get("copas", {}).get(a["pieza"], {}))
 
 
 ## Una roca o tronco sólido: la forma que se pisa sale del mismo dibujo (su silueta).
