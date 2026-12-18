@@ -135,7 +135,6 @@ const LIANAS := [
 
 ## Rocas y vegetación decorativa para que los bordes y terrazas se vean salvajes.
 const PLANTAS := [
-	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 800.0, "y": 890.0, "alto": 135.0},
 	{"pieza": "res://vegetacion/plantas/bromelia.png", "x": 2560.0, "y": -1350.0, "alto": 90.0},
 	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 3480.0, "y": -1352.0, "alto": 115.0},
 	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 5320.0, "y": -1852.0, "alto": 130.0},
