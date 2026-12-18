@@ -72,5 +72,6 @@ func _morder() -> void:
 	var cerca := absf(p.x - (global_position.x + animado.mirando * 125.0)) < 120.0
 	if nino.activo and nino.en_agua and cerca:   # si salió del agua a tiempo, se salvó
 		nino.morir()                   # primero: morir() no avisa si ya no está activo
-		nino.atrapado(false)
-		nino.animado.visible = false   # se lo lleva abajo (reaparecer lo vuelve a mostrar)
+		nino.atrapado(true)            # el gesto de muerte, rápido: lo tumba
+		nino.animado.speed_scale = 1.8
+		get_tree().create_timer(0.45).timeout.connect(func(): nino.animado.visible = false)   # y se lo lleva abajo

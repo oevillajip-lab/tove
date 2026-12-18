@@ -136,6 +136,28 @@ alto = 118.0
 viento = 0.0
 solido = true
 
+[node name="roca_plana_5290" type="Sprite2D" parent="Plantas" unique_id=1700000101]
+z_index = 5
+position = Vector2(5290, 853)
+scale = Vector2(0.48360655, 0.48360655)
+texture = ExtResource("6_0s1vl")
+offset = Vector2(-248.5, -244)
+script = ExtResource("4_oyvuw")
+alto = 118.0
+viento = 0.0
+solido = true
+
+[node name="roca_plana_35460" type="Sprite2D" parent="Plantas" unique_id=1700000102]
+z_index = 5
+position = Vector2(35460, 853)
+scale = Vector2(0.48360655, 0.48360655)
+texture = ExtResource("6_0s1vl")
+offset = Vector2(-248.5, -244)
+script = ExtResource("4_oyvuw")
+alto = 118.0
+viento = 0.0
+solido = true
+
 [node name="roca_plana_31145" type="Sprite2D" parent="Plantas" unique_id=160543105]
 z_index = 5
 position = Vector2(31145.863, 853.548)
