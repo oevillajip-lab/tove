@@ -4,7 +4,7 @@ from PIL import Image
 src, dest, filas, alto_juego, ref_fila = sys.argv[1], sys.argv[2], sys.argv[3].split(','), float(sys.argv[4]), int(sys.argv[5])
 FACT = [float(v) for v in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 im = np.array(Image.open(src).convert('L'))
-m = (im < 110).astype(np.uint8)
+m = (im < int(os.environ.get("UMBRAL", "110"))).astype(np.uint8)
 n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
 big = [i for i in range(1, n) if st[i, 4] > 1500]
 small = [i for i in range(1, n) if 30 < st[i, 4] <= 1500]
