@@ -61,9 +61,12 @@ const SUELOS := [
 		[7790, -2740], [7960, -2748],
 		[7810, -2895], [7980, -2902],
 		[7720, -3050], [8060, -3056], [8400, -3048],
+		# dos peñascos para volver a subir desde la repisa de la liana frágil (~130 px cada uno)
+		[8408, -2985], [8396, -2918], [8452, -2912], [8494, -2906],
+		[8506, -2850], [8498, -2782],
 		[8420, 2200], [7680, 2200]
 	],
-	# 7: Repisa segura debajo de la liana frágil (tramo 7) con escalones para volver a subir
+	# 7: Repisa segura debajo de la liana frágil (tramo 7); se vuelve a subir por los peñascos del suelo 6
 	[
 		[8400, -2780], [8580, -2784], [8740, -2776],
 		[8762, -2730], [8650, -2620], [8520, -2520], [8410, -2380]
