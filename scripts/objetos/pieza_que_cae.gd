@@ -24,6 +24,8 @@ var _disparo := "golpe"
 var _pisado := false
 var _final := ""
 var _alto := 140.0
+var _aviso := 0.5                  # s hasta las próximas piedritas de aviso
+const CERCA := 420.0               # desde acá el niño ve que la cuña está floja
 
 
 func armar(cfg: Dictionary) -> void:
@@ -89,6 +91,8 @@ func _physics_process(delta: float) -> void:
 	if _t < 0.0:
 		if _disparo == "pisar":
 			_mirar_pisada()
+		elif _cuna:
+			_avisar(delta)
 		return
 	_t += delta
 	if _cuna:                                # la cuña sale volando primero
@@ -102,6 +106,38 @@ func _physics_process(delta: float) -> void:
 	_aplastar()
 	if f >= 1.0:
 		_asentar()
+
+
+## Con el niño cerca, cada tanto se le desprenden a la cuña unas piedritas: está floja.
+func _avisar(delta: float) -> void:
+	var nino: Nino = get_tree().get_first_node_in_group("nino")
+	if nino == null or nino.global_position.distance_to(_cuna.global_position) > CERCA:
+		return
+	_aviso -= delta
+	if _aviso > 0.0:
+		return
+	_aviso = randf_range(1.6, 3.2)
+	var tw := create_tween()                  # un temblorcito: se movió apenas
+	for k in 4:
+		tw.tween_property(self, "position", _desde.origin + Vector2(randf_range(-1.5, 1.5), randf_range(-0.8, 0.8)), 0.05)
+	tw.tween_property(self, "position", _desde.origin, 0.05)
+	var p := CPUParticles2D.new()
+	p.one_shot = true
+	p.amount = randi_range(3, 6)
+	p.lifetime = 1.1
+	p.explosiveness = 0.7
+	p.direction = Vector2(0.2, 1.0)
+	p.spread = 25.0
+	p.initial_velocity_min = 20.0
+	p.initial_velocity_max = 60.0
+	p.gravity = Vector2(0, 900)
+	p.scale_amount_min = 4.0
+	p.scale_amount_max = 6.5
+	p.color = Color.BLACK
+	p.position = _cuna.position + Vector2(0, 6)
+	p.emitting = true
+	add_child(p)
+	get_tree().create_timer(1.5).timeout.connect(p.queue_free)
 
 
 func _mirar_pisada() -> void:
