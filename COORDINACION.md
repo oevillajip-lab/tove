@@ -69,6 +69,8 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 
 ## Estado actual
 
+- [18/12 · Don Arandú y Don Germán] documentacion/ocho-mundos.md define el recorrido. Don Claudio trabaja en 2 y 3 en ensayo aislado. Falta comprobar regresión, capturas y demo.
+
 - [18/12 · Don Arandú] AGENTS.md recoge el acuerdo de producción de arte. Reutilizar antes de gastar créditos. La corrección de lianas no requiere modelos nuevos.
 
 - [18/12 · Don Arandú] GitHub es la referencia. Cada IA actualiza su rama al empezar y verifica que quede publicada al terminar en la web. Tové Sync actualiza las cuatro carpetas de Windows. Ver AGENTS.md.

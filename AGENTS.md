@@ -44,3 +44,6 @@ Oscar delega la preparación de recursos en el equipo. Don Arandú coordina y re
 Si falta una referencia, pedila a Don Germán cuando tenga generación de imágenes disponible. Usá Tripo solo si el movimiento requiere un modelo nuevo. Verificá el costo y el presupuesto autorizado antes de generar. Usá Mixamo para humanoides compatibles y Blender para ajustar y renderizar los cuadros. Conservá los originales para reutilizarlos.
 Don Arandú entrega a Don Claudio rutas, escala, ancla y movimiento esperado. Don Claudio integra en Godot, prueba y verifica capturas antes de publicar. Indicá qué etapas se ejecutaron y cuáles siguen pendientes.
 Para Tripo y Mixamo usá Microsoft Edge, donde Oscar tiene sus sesiones. No uses Chrome. Comprobá el acceso antes de iniciar una tarea.
+
+## Producción de los ocho mundos
+Oscar autorizó coordinar a Don Claudio, Don Germán y Don Arandú para avanzar de forma autónoma. Leé documentacion/ocho-mundos.md. Primero cerrar 2 y 3 y comprobar 1. Avisar por Telegram solo cuando la demo publicada sea jugable y esté verificada. Seguir después con 4 a 8. Antes de publicar un cambio de juego verificá los apoyos con capturas, las decisiones de retroceso y espera y el reintento tras cada puzle.
