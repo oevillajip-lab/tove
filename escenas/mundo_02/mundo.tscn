@@ -2973,6 +2973,14 @@ offset = Vector2(-391, -1164)
 script = ExtResource("36_2nh2n")
 alto = 623.33044
 
+[node name="Arbol_35480" type="Sprite2D" parent="Arboles" unique_id=1700000103]
+position = Vector2(35480, 842)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("35_giy27")
+offset = Vector2(-426.5, -1086)
+script = ExtResource("36_2nh2n")
+alto = 560.0
+
 [node name="Lianas" type="Node2D" parent="." unique_id=341525705]
 
 [node name="Liana_9094" type="Node2D" parent="Lianas" unique_id=20264358]
