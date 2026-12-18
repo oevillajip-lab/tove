@@ -56,6 +56,36 @@ subilo**, así la próxima sesión lo sabe.
 4. **Lugares empinados** (ya acordado para el Mundo 2): con sigilo se sube lento; corriendo o saltando, resbalás
    hasta abajo.
 
+## Lista de cambios pedida por Oscar (18/12/2026, después del commit de Don Germán; hacer de a uno, en orden)
+
+A. Lo que traba
+1. Mundo 1: pasando el árbol hasta donde baja el terreno ya no se puede volver (no alcanza la rama baja, queda trabado). Siempre se tiene que poder volver.
+2. Mundo 3: hay un punto desde el que no se puede seguir subiendo (no se agarra de nada ni del borde).
+3. Pecarí: con el niño arriba de la rama no hace daño. Solo si cuelga con los pies a su alcance, o si está sobre algo muy bajo y lo toca con la cabeza levantada.
+4. Yacaré: nunca salta; solo intenta morder levantando la cabeza.
+5. Liana sobre el yacaré: más alta, que parezca que no te alcanza por poco (hoy pasa a través del yacaré).
+
+B. Juego
+6. El tronco de la foto 2 (mundo 1) se pasa solo con sigilo, no saltando.
+7. Con la leña el sigilo se activa demasiado fácil y no deja correr: agarrar la leña no pone en sigilo.
+8. Encender la leña: el niño camina normal (sin deslizarse) hasta su lugar frente a la fogata, mirando a ella, y la punta de la leña coincide con donde nace el fuego.
+9. Pombero: se levanta, se acerca, hace el gesto agachándose, se queda quieto unos segundos mirando al niño y recién ahí gira y se va.
+14. Salto en el lugar con la leña: hoy es rígido. Armarlo en Blender con el cuerpo del salto parado normal + el brazo de la leña (el salto corriendo con leña está bien).
+15. Morir con la leña: la suelta y se usa la muerte que ya existe.
+16. Caída de muy alto: al tocar el suelo queda muerto directo, sin levantarse.
+22. Si morís en una zona que pedía la leña (espinal, pecaríes), reaparecés frente a la fogata del Pombero, sin leña. El Pombero aparece solo la primera vez.
+23. Regla de diseño: los pecaríes solo se ponen donde haya algo a qué subir para esperar que se vayan, o donde se pueda tener la leña. Nunca un obstáculo imposible.
+
+C. Cómo se ve
+10. Mundo 3: nada de bordes cuadrados ni terreno como edificio (ni bloques como tablas): cerro y monte de bordes irregulares, rocas, raíces y matas.
+11. Las matas grandes se mueven un poco cuando el niño pasa justo por ellas (todas).
+12. Espinal: un solo fuego como el de la fogata pero grande, que arranca chiquito y crece (no llamitas sueltas).
+17. Abismo: abajo oscuridad total; el niño (y la llama de la leña) se pierden en lo negro, no caen al infinito.
+18. Lluvia en dos capas: la principal cae hasta el terreno y salpica (no atraviesa nada); una capa frontal con pocas gotas grandes y desenfocadas junto a los árboles de adelante.
+19. La lluvia apaga la llama poco a poco (se achica, titila, brasa humeando), con sonido de lluvia.
+20. Leña tirada al agua: se apaga al instante, con humo.
+21. Si llovió y volvés, la fogata del Pombero está apagada y humeando; ya no se enciende. Regla: después de la lluvia no puede haber pecaríes ni espinales salvo que haya otra fogata seca más adelante.
+
 ## Cómo probar (obligatorio antes de subir)
 
 Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\Godot_v4.8-stable_win64.exe`.
