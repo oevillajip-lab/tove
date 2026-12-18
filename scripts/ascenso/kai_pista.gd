@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 			_mono.position.x += signf(dx) * minf(absf(dx), CORRE * delta)
 			var y := _terreno.altura_en(_mono.position.x, _mono.position.y - 140.0)
 			if not is_nan(y):
-				_mono.position.y = y + 4.0
+				_mono.position.y = y + 14.0       # metido en las matas del camino (van delante): no se le ven las patas
 			if absf(dx) < 2.0:
 				if paso == Paso.VA:
 					paso = Paso.JUNTA

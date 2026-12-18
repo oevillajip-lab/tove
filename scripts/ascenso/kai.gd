@@ -20,6 +20,7 @@ const SALTO := 0.55                  # s por saltito
 const CORO := 900.0                  # desde acá, la primera vez, gritan todos
 const OLVIDA := 2400.0               # si se aleja más que esto, al volver gritan otra vez
 const AULLIDO := 5.9                 # s que dura sonidos/caraya_aullido.ogg
+const HOJAS := ["res://vegetacion/monte/planta_03.png", "res://vegetacion/monte/planta_07.png", "res://vegetacion/monte/planta_11.png"]
 
 var nino: Nino
 var estado := Estado.VIGILAN
@@ -60,6 +61,7 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 		a.position = casa
 		add_child(a)
 		_monos.append(a)
+		_hojas(casa, 60.0)
 	for c in cfg.get("carayas", []):
 		var cy := Animado.new()
 		cy.cargar("res://animales/mono")
@@ -68,6 +70,7 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 		cy.position = Vector2(x + float(c[0]), float(c[1]))
 		add_child(cy)
 		_carayas.append(cy)
+		_hojas(cy.position, 75.0)
 	if _monos.size() > 0:
 		var pista := KaiPista.new()
 		add_child(pista)
@@ -107,6 +110,18 @@ func _physics_process(delta: float) -> void:
 		Estado.VUELVEN:
 			if _t > SALTO * 3.0 + 0.4:
 				estado = Estado.VIGILAN
+
+
+## Un manojo de hojas delante de donde se sienta: le tapa las patas y la cola y lo mete en
+## la copa (nunca parece flotar). Se mece con el viento; queda ahí aunque el mono se vaya.
+func _hojas(donde: Vector2, alto: float) -> void:
+	for k in [[0.0, 1.0, 0.0], [-0.45, 0.7, 1.7], [0.5, 0.75, 3.1]]:
+		var h := Silueta.crear(HOJAS[randi() % HOJAS.size()], alto * float(k[1]), Color.BLACK, 0.0, 4.0, float(k[2]))
+		h.offset = Vector2(-h.texture.get_width() / 2.0, -h.texture.get_height() * 0.55)
+		h.position = donde + Vector2(float(k[0]) * alto, 6.0)
+		h.flip_h = randf() < 0.5
+		h.z_index = 1
+		add_child(h)
 
 
 ## La primera vez que llega (o al volver de lejos), gritan todos juntos lo que dura el aullido.
