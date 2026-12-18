@@ -50,6 +50,7 @@ static func dibujar(en: Node, p: Dictionary, pasto: Dictionary) -> void:
 
 ## Oscuridad que sube desde abajo: los pozos se ven profundos, no huecos. Va delante de todo
 ## (niño, leña, animales): lo que cae en un pozo se pierde en lo negro, no cae al infinito.
+## Empieza en 950: el suelo más bajo del mundo 1 está en ~948 (nada parado queda tapado).
 func _profundidad(largo: float) -> void:
 	var g := Gradient.new()
 	g.set_color(0, Color(0, 0, 0, 0))
@@ -60,14 +61,14 @@ func _profundidad(largo: float) -> void:
 	tex.fill_to = Vector2(0, 1)
 	var r := TextureRect.new()
 	r.texture = tex
-	r.position = Vector2(-200, 895)
+	r.position = Vector2(-200, 950)
 	r.size = Vector2(largo + 400, 90)
 	r.z_as_relative = false
 	r.z_index = 40
 	add_child(r)
 	var fondo := ColorRect.new()
 	fondo.color = Color.BLACK
-	fondo.position = Vector2(-200, 983)
+	fondo.position = Vector2(-200, 1038)
 	fondo.size = Vector2(largo + 400, 800)
 	fondo.z_as_relative = false
 	fondo.z_index = 40

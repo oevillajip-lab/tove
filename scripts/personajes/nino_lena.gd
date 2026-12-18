@@ -71,7 +71,7 @@ func llama() -> Vector2:
 
 func _process(delta: float) -> void:
 	# cayendo a un pozo, la llama se pierde en la oscuridad del fondo (Terreno._profundidad)
-	fuego.modulate.a = 1.0 - smoothstep(880.0, 950.0, fuego.global_position.y)
+	fuego.modulate.a = 1.0 - smoothstep(935.0, 1000.0, fuego.global_position.y)
 	if _suelta:
 		_volar(delta)
 	elif tiene:
