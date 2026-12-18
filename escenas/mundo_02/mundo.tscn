@@ -526,35 +526,6 @@ offset = Vector2(-286, -463)
 script = ExtResource("4_oyvuw")
 alto = 116.04231
 
-[node name="pasto_3_5496" type="Sprite2D" parent="Plantas" unique_id=1119353913]
-z_index = 7
-position = Vector2(5496.2075, 894.3682)
-scale = Vector2(0.15293509, 0.15293509)
-texture = ExtResource("8_vi0g7")
-offset = Vector2(-217.5, -241)
-flip_h = true
-script = ExtResource("4_oyvuw")
-alto = 36.857357
-
-[node name="pasto_2_5650" type="Sprite2D" parent="Plantas" unique_id=1325011442]
-z_index = 5
-position = Vector2(5650.368, 898.68054)
-scale = Vector2(0.2014623, 0.2014623)
-texture = ExtResource("17_shyas")
-offset = Vector2(-280.5, -397)
-script = ExtResource("4_oyvuw")
-alto = 79.98053
-
-[node name="pasto_3_5836" type="Sprite2D" parent="Plantas" unique_id=1997886717]
-z_index = 7
-position = Vector2(5836.357, 897.14246)
-scale = Vector2(0.26804802, 0.26804802)
-texture = ExtResource("8_vi0g7")
-offset = Vector2(-217.5, -241)
-flip_h = true
-script = ExtResource("4_oyvuw")
-alto = 64.59957
-
 [node name="pasto_1_6157" type="Sprite2D" parent="Plantas" unique_id=1613152401]
 z_index = 7
 position = Vector2(6157.7095, 859.27435)
@@ -2106,44 +2077,6 @@ offset = Vector2(-248.5, -369)
 flip_h = true
 script = ExtResource("4_oyvuw")
 alto = 226.9421
-
-[node name="pasto_penacho_35603" type="Sprite2D" parent="Plantas" unique_id=1790717025]
-z_index = 7
-position = Vector2(35603.88, 880.0161)
-scale = Vector2(0.14889286, 0.14889286)
-texture = ExtResource("7_fkqeq")
-offset = Vector2(-180.5, -405)
-flip_h = true
-script = ExtResource("4_oyvuw")
-alto = 60.30161
-
-[node name="helecho_arbol_35770" type="Sprite2D" parent="Plantas" unique_id=1927405988]
-z_index = 7
-position = Vector2(35770.51, 889.17255)
-scale = Vector2(0.3996471, 0.3996471)
-texture = ExtResource("28_kmaj8")
-offset = Vector2(-253.5, -380)
-script = ExtResource("4_oyvuw")
-alto = 151.86589
-
-[node name="pasto_penacho_35975" type="Sprite2D" parent="Plantas" unique_id=1255865749]
-z_index = 7
-position = Vector2(35975.77, 879.5637)
-scale = Vector2(0.13772306, 0.13772306)
-texture = ExtResource("7_fkqeq")
-offset = Vector2(-180.5, -405)
-script = ExtResource("4_oyvuw")
-alto = 55.77784
-
-[node name="enredadera_36046" type="Sprite2D" parent="Plantas" unique_id=1595602696]
-z_index = 7
-position = Vector2(36046.47, 888.5051)
-scale = Vector2(0.51854134, 0.51854134)
-texture = ExtResource("26_fuoiq")
-offset = Vector2(-272.5, -280)
-flip_h = true
-script = ExtResource("4_oyvuw")
-alto = 145.19157
 
 [node name="pasto_2_36218" type="Sprite2D" parent="Plantas" unique_id=317114965]
 z_index = 5

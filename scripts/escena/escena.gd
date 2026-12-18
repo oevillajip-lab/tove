@@ -42,7 +42,7 @@ func cargar(rutas: Array) -> void:
 	for a in datos.get("aguas", []):
 		var agua := Agua.new()
 		add_child(agua)
-		agua.armar(a)
+		agua.armar(a, terreno)
 		aguas.append(agua)
 	var f := Frente.new()
 	add_child(f)

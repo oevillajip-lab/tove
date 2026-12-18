@@ -4,30 +4,39 @@ extends Node2D
 ## cfg: {x0, x1, y (superficie)}. El fondo del charco lo da el terreno (más bajo que la superficie).
 
 const SHADER := preload("res://shaders/agua.gdshader")
-const ALTO := 80.0
+const ALTO := 80.0             # si no se encuentra el lecho
+const HONDO := 420.0            # lo más hondo que se dibuja (más abajo lo tapa la oscuridad de los pozos)
 
 var x0 := 0.0
 var x1 := 0.0
 var superficie := 0.0
-var _rect: ColorRect
+var _rect: Polygon2D
 var _mat: ShaderMaterial
 var _ondas: Array[Vector4] = []
 var _t := 0.0
 var _i := 0
 
 
-func armar(cfg: Dictionary) -> void:
+func armar(cfg: Dictionary, terreno: Terreno = null) -> void:
 	x0 = float(cfg["x0"])
 	x1 = float(cfg["x1"])
 	superficie = float(cfg["y"])
 	z_index = 7                           # delante de los personajes, detrás del pasto
-	_rect = ColorRect.new()
+	# el agua llena todo el pozo hasta el fondo (no una caja): arriba la superficie, abajo el
+	# lecho que da el terreno; se oscurece con la profundidad
+	var puntos := PackedVector2Array([Vector2(0, 0), Vector2(x1 - x0, 0)])
+	var x := x1
+	while x > x0:
+		var y := NAN if terreno == null else terreno.altura_en(x, superficie + 3.0)
+		var fondo := ALTO if is_nan(y) else clampf(y - superficie + 6.0, 10.0, HONDO)
+		puntos.append(Vector2(x - x0, fondo))
+		x -= 12.0
+	puntos.append(Vector2(0, puntos[puntos.size() - 1].y))
+	_rect = Polygon2D.new()
+	_rect.polygon = puntos
 	_rect.position = Vector2(x0, superficie)
-	_rect.size = Vector2(x1 - x0, ALTO)
-	_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mat = ShaderMaterial.new()
 	_mat.shader = SHADER
-	_mat.set_shader_parameter("tam", _rect.size)
 	_rect.material = _mat
 	add_child(_rect)
 	_ondas.resize(8)
