@@ -9,6 +9,7 @@ extends Node2D
 
 const PIEZAS := ["res://vegetacion/plantas/arbusto_espinoso.png", "res://vegetacion/plantas/cardo.png"]
 const ARDE := 6.0               # s que tarda en consumirse
+const ANCHO_FUEGO := 2.2       # cuánto se ensancha la llama (una sola) para cubrir la mata
 const CRECE := 2.2              # s que tarda el fuego en tomar toda la mata
 
 var _ancho := 280.0
@@ -80,24 +81,19 @@ func espantar(desde: Vector2, radio: float) -> void:
 
 func _prender() -> void:
 	_t = 0.0
-	# un solo fuego, armado como el de la fogata pero grande; arranca chiquito y crece
+	# un solo fuego grande (no lenguas sueltas), DETRÁS de las matas: la base queda tapada y se
+	# entiende que arden las ramas de atrás; arranca chiquito y crece
 	_incendio = Node2D.new()
-	_incendio.position = Vector2(0, -_alto * 0.08)
+	_incendio.position = Vector2(0, -_alto * 0.12)
 	_incendio.scale = Vector2.ONE * 0.1
-	_incendio.z_index = 2
+	_incendio.z_index = -1           # detrás de las matas del espinal (y de las del camino)
 	add_child(_incendio)
-	for l in Fogata.LLAMAS:
-		var f := Fuego.new()
-		f.alto = _alto * 0.8 * float(l[2])
-		f.encendido = false
-		f.position = Vector2(_ancho * 2.4 * float(l[0]), -_alto * 0.25 * float(l[1]))
-		if _fuegos.is_empty():
-			f.radio_luz = 420.0          # la principal: resplandor, chispas, humo y luz
-		else:
-			f.solo_llama = true
-			f.con_humo = false
-		_incendio.add_child(f)
-		_fuegos.append(f)
+	var f := Fuego.new()
+	f.alto = _alto * 1.15
+	f.encendido = false
+	f.radio_luz = 420.0
+	_incendio.add_child(f)
+	_fuegos.append(f)
 	_sonido = Ambiente.tocar(self, "fuego", -4.0)
 
 
@@ -110,7 +106,8 @@ func _process(delta: float) -> void:
 	for f in _fuegos:
 		f.encender(_t < ARDE)
 	var crece := smoothstep(0.0, CRECE, _t)              # de una chispa a todo el matorral
-	_incendio.scale = Vector2.ONE * lerpf(0.1, 1.0, crece) * lerpf(1.0, 0.35, come)
+	var k := lerpf(0.1, 1.0, crece) * lerpf(1.0, 0.35, come)
+	_incendio.scale = Vector2(k * ANCHO_FUEGO, k)     # una sola llama ancha, del ancho de la mata
 	for s in _matas:
 		s.scale.y = float(s.get_meta("k")) * (1.0 - come * 0.95)
 		s.modulate.a = 1.0 - smoothstep(0.7, 1.0, come)
