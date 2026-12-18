@@ -28,9 +28,10 @@ func revisar(eje: float, iba_rapido: bool, delta: float) -> void:
 	if absf(eje) < 0.1 and absf(n.velocity.x) < 20.0 and not (_pisa(p.x, p.y) and _pisa(p.x + n.mirando * PIE, p.y)):
 		var lado := -n.mirando if _pisa(p.x - n.mirando * LADO, p.y) else (n.mirando if _pisa(p.x + n.mirando * LADO * 2.0, p.y) else 0.0)
 		n.global_position.x += lado * PASITO * delta
-	# trabado en la esquina de un borde un poco más alto (cayó justo): sube el escaloncito
-	if _subio <= 0.0 and absf(eje) > 0.1 and absf(n.velocity.x) < 20.0 and not _pisa(p.x, p.y):
-		var escalon := _rayo(Vector2(p.x + signf(eje) * LADO * 2.0, p.y - 16.0), Vector2(p.x + signf(eje) * LADO * 2.0, p.y + 2.0))
+	# trabado contra un escaloncito (una esquina del suelo de hasta ~20 px, o cayó justo en un
+	# borde un poco más alto): lo sube solo, nunca frena como una pared invisible
+	if _subio <= 0.0 and absf(eje) > 0.1 and absf(n.velocity.x) < 20.0 and (n.is_on_wall() or not _pisa(p.x, p.y)):
+		var escalon := _rayo(Vector2(p.x + signf(eje) * LADO * 2.0, p.y - 22.0), Vector2(p.x + signf(eje) * LADO * 2.0, p.y + 2.0))
 		if not escalon.is_empty() and p.y - escalon.position.y > 2.0:
 			n.global_position = Vector2(p.x + signf(eje) * 10.0, escalon.position.y - 1.0)
 			_subio = 0.4
