@@ -55,6 +55,7 @@ var _suelo: NinoSuelo
 var _trepar: NinoTrepar
 var _ramas: NinoRamas
 var _bordes: NinoBordes
+var _liso_antes := false          # pisaba algo liso el cuadro anterior
 var _empinado: NinoEmpinado       # cuestas: en sigilo se sube, corriendo resbala
 var manos: NinoManos
 var _liana: NinoLiana
@@ -189,11 +190,13 @@ func _physics_process(delta: float) -> void:
 
 ## Sobre un tronco liso: corriendo resbala y cae; en sigilo se cruza bien.
 func _resbalar(liso: Node, delta: float) -> void:
-	if liso == null or absf(velocity.x) < SIGILO * 1.6:
+	var cayo := liso != null and not _liso_antes and not sigilo() and absf(velocity.x) > SIGILO * 1.6   # caer de un salto con envión sobre lo liso: se le van los pies
+	_liso_antes = liso != null
+	if not cayo and (liso == null or absf(velocity.x) < SIGILO * 1.6):
 		_patina = maxf(0.0, _patina - delta)
 		return
 	_patina += delta
-	if _patina > 0.3:
+	if cayo or _patina > 0.3:
 		_patina = 0.0
 		add_collision_exception_with(liso)   # se le van los pies: cae al abismo
 		lento = TRASTABILLA
