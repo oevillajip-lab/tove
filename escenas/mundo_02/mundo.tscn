@@ -3017,7 +3017,7 @@ ajustes = {
 }
 
 [node name="noche_buho_20800" type="Node2D" parent="Eventos" unique_id=1806602294]
-position = Vector2(20800, 0)
+position = Vector2(19700, 0)
 script = ExtResource("39_cmy45")
 tipo = "buho"
 ajustes = {
@@ -3068,7 +3068,7 @@ ajustes = {
 }
 
 [node name="noche_buho_33300" type="Node2D" parent="Eventos" unique_id=2049196868]
-position = Vector2(33300, 0)
+position = Vector2(32850, 0)
 script = ExtResource("39_cmy45")
 tipo = "buho"
 ajustes = {
