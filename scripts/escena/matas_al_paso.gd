@@ -1,6 +1,6 @@
 class_name MatasAlPaso
 extends Node
-## Las matas por donde pasa el niño se mueven un poco (las rozó): corriendo más, en sigilo
+## Las matas y plantas (las del camino y las puestas en el mundo) por donde pasa el niño se mueven un poco (las rozó): corriendo más, en sigilo
 ## apenas. Solo las que tiene justo encima; se calman solas. Cada mata que se mueve usa un
 ## material propio mientras dura (las demás comparten uno, así el viento sigue igual).
 
@@ -13,13 +13,14 @@ var _xs: PackedFloat32Array = []
 var _moviendo := {}                # Sprite2D -> [sacudida, material compartido]
 
 
+## Toma las plantas que hay en padre: las que se mecen con el viento (las rocas y troncos no).
 func armar(padre: Node) -> void:
 	for c in padre.get_children():
-		if c is Sprite2D:
+		if c is Sprite2D and c.material is ShaderMaterial and float((c.material as ShaderMaterial).get_shader_parameter("viento")) > 0.0:
 			_matas.append(c)
-	_matas.sort_custom(func(a, b): return a.position.x < b.position.x)
+	_matas.sort_custom(func(a, b): return a.global_position.x < b.global_position.x)
 	for m in _matas:
-		_xs.append(m.position.x)
+		_xs.append(m.global_position.x)
 
 
 func _process(delta: float) -> void:

@@ -85,6 +85,9 @@ func decorar() -> void:
 		add_child(s)
 		if d.get("solido", false):
 			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)))
+	var al_paso := MatasAlPaso.new()   # las plantas que roza el niño se mueven
+	add_child(al_paso)
+	al_paso.armar(self)
 	for a in datos.get("arboles_altos", []):
 		var arbol := ArbolAlto.new()
 		add_child(arbol)
