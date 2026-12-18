@@ -85,6 +85,8 @@ C. Cómo se ve
 19. La lluvia apaga la llama poco a poco (se achica, titila, brasa humeando), con sonido de lluvia.
 20. Leña tirada al agua: se apaga al instante, con humo.
 21. Si llovió y volvés, la fogata del Pombero está apagada y humeando; ya no se enciende. Regla: después de la lluvia no puede haber pecaríes ni espinales salvo que haya otra fogata seca más adelante.
+24. Bloque que cae (mundo 3, tramos 2 y 10): al acercarte da un indicio de que está a medio caer (caen particulitas de piedra de la cuña, cada tanto).
+25. Pedreras: en un claro sin matas, bien visibles (que no se agarren por accidente). Regla para todo objeto que se usa: nunca escondido entre matas.
 
 ## Cómo probar (obligatorio antes de subir)
 
