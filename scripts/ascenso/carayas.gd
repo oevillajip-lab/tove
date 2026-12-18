@@ -10,7 +10,7 @@ const ANIM := "res://animales/mono"
 const ESCONDE := 46.0            # cuánto bajan para meterse en la copa
 
 var periodo := 0.0               # 0: los maneja otro (la harpía)
-var dura := 4.0
+var dura := 5.9                  # lo que dura sonidos/caraya_aullido.ogg
 var escondidos := false
 var _monos: Array[Animado] = []
 var _base: Array[Vector2] = []
@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 ## Aúllan y, si "esconderse", después se meten en la copa.
 func aullar(esconderse := true) -> void:
 	Aullido.sonar(dura)
-	Ambiente.tocar(self, "ave_2", -6.0, 0.45)
+	Ambiente.tocar(self, "caraya_aullido", 0.0)
 	for a in _monos:
 		a.poner("aullar")
 	if not esconderse:

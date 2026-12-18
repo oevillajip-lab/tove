@@ -43,7 +43,7 @@ func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
 			"kai":
 				var k := Kai.new()
 				juego.add_child(k)
-				k.iniciar(o, juego.nino)
+				k.iniciar(o, juego.nino, terreno)
 			"harpia":
 				var h := Harpia.new()
 				juego.add_child(h)

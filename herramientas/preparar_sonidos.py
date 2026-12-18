@@ -27,6 +27,7 @@ SUELTOS = {
     "urutau_canto": ("urutau_canto_2.m4a", "highpass=f=120,afade=t=in:d=0.05", -16, None),   # el canto que grabó Oscar, entero
     "ave_1": ("f9bd69f8-FDownload.app-967281269583615-320kbps.mp3", "highpass=f=300", -20, [0, 10]),
     "ave_2": ("08e18130-pirincho.mp3", "highpass=f=300", -20, None),
+    "caraya_aullido": ("caraya_aullido.m4a", "highpass=f=70,afade=t=in:d=0.1,afade=t=out:st=5.4:d=0.6", -15, None),   # el que mandó Oscar
     "hojas": ("5137f1af-tanweraman-leaves-rustling-2-329002.mp3", "highpass=f=150", -22, None),
 }
 FONDOS = {   # se repiten sin corte (el juego sube y baja su volumen)

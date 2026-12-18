@@ -7,17 +7,27 @@ extends Node2D
 ## en sigilo. Si hace ruido (y no aúllan los carayás) o se terminan las frutas, vuelven.
 ## Siempre el mismo ka'i (sentado, sacudir, saltar, correr, comer: misma silueta y tamaño).
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
-##       come (s), mesa (px: hasta dónde ven frutas a cada lado del tronco)}
+##       come (s), mesa (px: hasta dónde ven frutas a cada lado del tronco),
+##       carayas: [[dx, y], ...] (en la misma copa)}
+## La primera vez que el niño llega, todos gritan a la vez (los carayás aúllan con la boca
+## abierta lo que dura el aullido); vuelve a pasar solo si se aleja mucho y regresa.
+## Si tarda mucho en darse cuenta, uno baja a buscar una fruta al ñangapiry (KaiPista).
 
 enum Estado { VIGILAN, SACUDEN, BAJAN, COMEN, VUELVEN }
 
 const ANIM := "res://animales/mono_capuchino"
 const SALTO := 0.55                  # s por saltito
+const CORO := 900.0                  # desde acá, la primera vez, gritan todos
+const OLVIDA := 2400.0               # si se aleja más que esto, al volver gritan otra vez
+const AULLIDO := 5.9                 # s que dura sonidos/caraya_aullido.ogg
 
 var nino: Nino
 var estado := Estado.VIGILAN
-var _x := 0.0
-var _suelo := 0.0
+var x := 0.0
+var suelo := 0.0
+var ocupado := false                 # uno está dando la pista: los demás esperan
+var _carayas: Array[Animado] = []
+var _canto := false
 var _ancho := 260.0
 var _alto := Vector2(60.0, 380.0)
 var _come := 22.0
@@ -29,19 +39,19 @@ var _t := 0.0
 var _soltando := 0.0
 
 
-func iniciar(cfg: Dictionary, n: Nino) -> void:
+func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 	nino = n
 	process_physics_priority = -10       # antes que el niño: lo suelta en el mismo cuadro
 	z_index = 3
-	_x = float(cfg["x"])
-	_suelo = float(cfg.get("suelo_y", 0.0))
+	x = float(cfg["x"])
+	suelo = float(cfg.get("suelo_y", 0.0))
 	_ancho = float(cfg.get("ancho", 260.0))
 	var al: Array = cfg.get("alto", [60, 380])
 	_alto = Vector2(float(al[0]), float(al[1]))
 	_come = float(cfg.get("come", 22.0))
 	_mesa = float(cfg.get("mesa", 600.0))
 	for m in cfg.get("monos", []):
-		var casa := Vector2(_x + float(m[0]), float(m[1]))
+		var casa := Vector2(x + float(m[0]), float(m[1]))
 		_casas.append(casa)
 		var a := Animado.new()
 		a.cargar(ANIM)
@@ -50,11 +60,26 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 		a.position = casa
 		add_child(a)
 		_monos.append(a)
+	for c in cfg.get("carayas", []):
+		var cy := Animado.new()
+		cy.cargar("res://animales/mono")
+		cy.mirando = -1.0
+		cy.poner("sentado")
+		cy.position = Vector2(x + float(c[0]), float(c[1]))
+		add_child(cy)
+		_carayas.append(cy)
+	if _monos.size() > 0:
+		var pista := KaiPista.new()
+		add_child(pista)
+		pista.armar(self, _monos[0], _casas[0], terreno)
 
 
 func _physics_process(delta: float) -> void:
 	_soltar(delta)
+	_coro()
 	_t += delta
+	if ocupado:
+		return
 	match estado:
 		Estado.VIGILAN:
 			if _lo_ven():
@@ -75,7 +100,7 @@ func _physics_process(delta: float) -> void:
 				estado = Estado.COMEN
 				_t = 0.0
 		Estado.COMEN:
-			var oyen := nino.ruido() >= 0.9 and not Aullido.sonando() and absf(nino.global_position.x - _x) < 1100.0
+			var oyen := nino.ruido() >= 0.9 and not Aullido.sonando() and absf(nino.global_position.x - x) < 1100.0
 			var se_las_llevo := not is_instance_valid(_frutas) or _frutas == nino.objeto_en_mano
 			if _t > _come or oyen or se_las_llevo:
 				_volver()
@@ -84,11 +109,36 @@ func _physics_process(delta: float) -> void:
 				estado = Estado.VIGILAN
 
 
+## La primera vez que llega (o al volver de lejos), gritan todos juntos lo que dura el aullido.
+func _coro() -> void:
+	var d := absf(nino.global_position.x - x)
+	if d > OLVIDA:
+		_canto = false
+	if _canto or d > CORO or not nino.activo:
+		return
+	_canto = true
+	Ambiente.tocar(self, "caraya_aullido", 0.0)
+	Aullido.sonar(AULLIDO)
+	for a in _carayas:
+		a.poner("aullar")
+	var gritan: Array[Animado] = []
+	if estado == Estado.VIGILAN and not ocupado:
+		gritan = _monos.duplicate()
+		for a in gritan:
+			a.poner("sacudir")
+	get_tree().create_timer(AULLIDO).timeout.connect(func():
+		for a in _carayas:
+			a.poner("sentado")
+		for a in gritan:
+			if estado == Estado.VIGILAN and not ocupado:
+				a.poner("sentado"))
+
+
 ## Frutas tiradas en el suelo cerca del árbol (no en la mano ni volando).
 func _frutas_en_el_suelo() -> Node2D:
 	for o in get_tree().get_nodes_in_group("objetos"):
 		if o.get("tipo") == "frutas" and o != nino.objeto_en_mano and not o.volando() \
-				and absf(o.global_position.x - _x) < _mesa and absf(o.global_position.y - _suelo) < 60.0:
+				and absf(o.global_position.x - x) < _mesa and absf(o.global_position.y - suelo) < 60.0:
 			return o
 	return null
 
@@ -96,8 +146,8 @@ func _frutas_en_el_suelo() -> Node2D:
 ## Trepando en las ramas bajas, a la vista.
 func _lo_ven() -> bool:
 	var p := nino.global_position
-	var h := _suelo - p.y
-	return nino.activo and absf(p.x - _x) < _ancho and h > _alto.x and h < _alto.y and (nino.en_rama or nino.trepando)
+	var h := suelo - p.y
+	return nino.activo and absf(p.x - x) < _ancho and h > _alto.x and h < _alto.y and (nino.en_rama or nino.trepando)
 
 
 ## El más cercano se para y sacude la rama.
@@ -141,9 +191,9 @@ func _bajar(f: Node2D) -> void:
 	_frutas = f
 	Ambiente.tocar(self, "hojas", -8.0, 1.2)
 	for i in _monos.size():
-		var mesa := Vector2(f.global_position.x + (i - (_monos.size() - 1) / 2.0) * 45.0, _suelo + 6.0)
-		_ir(_monos[i], [Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)),
-			Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0), mesa], i * 0.2, "comer")
+		var mesa := Vector2(f.global_position.x + (i - (_monos.size() - 1) / 2.0) * 45.0, suelo + 6.0)
+		_ir(_monos[i], [Vector2(x + signf(_casas[i].x - x) * 30.0, lerpf(_casas[i].y, suelo, 0.5)),
+			Vector2(x + signf(_casas[i].x - x) * 30.0, suelo + 6.0), mesa], i * 0.2, "comer")
 
 
 func _volver() -> void:
@@ -154,8 +204,8 @@ func _volver() -> void:
 	_frutas = null
 	for i in _monos.size():
 		var a := _monos[i]
-		_ir(a, [Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0),
-			Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)), _casas[i]], i * 0.2, "sentado")
+		_ir(a, [Vector2(x + signf(_casas[i].x - x) * 30.0, suelo + 6.0),
+			Vector2(x + signf(_casas[i].x - x) * 30.0, lerpf(_casas[i].y, suelo, 0.5)), _casas[i]], i * 0.2, "sentado")
 
 
 ## Un mono va por esos puntos (salta para subir o bajar, corre en el suelo) y termina en "fin".

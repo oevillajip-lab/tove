@@ -142,7 +142,17 @@
 				420
 			],
 			"come": 22,
-			"mesa": 600
+			"mesa": 600,
+			"carayas": [
+				[
+					140,
+					-2700
+				],
+				[
+					-150,
+					-2610
+				]
+			]
 		},
 		{
 			"nota": "Tramo 7 · liana frágil que se arranca y deja caer a la repisa segura",
