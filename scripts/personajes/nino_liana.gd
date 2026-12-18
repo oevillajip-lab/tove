@@ -14,12 +14,10 @@ const SUAVE := 0.45            # desde acá la liana frena de a poco (no rebota 
 const TOMA := 0.5              # cuánto del envión se lleva la liana al agarrarla
 const PIES := 136.0            # colgado de las manos, los pies quedan acá abajo
 const REBOTE := 0.25           # cuánto del vaivén le queda al chocar contra la roca
-const SUBE := 480.0            # px/s con que sube las manos si se agarró demasiado abajo
 
 var nino: Nino
 var liana: Liana = null
 var _dist := 0.0                # dónde se agarró, desde el amarre
-var _meta := 0.0                # hasta dónde sube las manos (el vaivén no toca la base)
 var _ignorar := 0.0             # recién soltada: no la vuelve a agarrar enseguida
 var _colgado := 0.0             # cuánto hace que se agarró (al principio no se suelta)
 var _forma := CapsuleShape2D.new()
@@ -46,7 +44,8 @@ func agarrar() -> bool:
 		var b := lia.punto(lia.largo)
 		for punto in [manos, manos + Vector2(0, 45)]:   # las manos o el pecho la tocan: se agarra
 			var c := Geometry2D.get_closest_point_to_segment(punto, a, b)
-			if c.distance_to(punto) < AGARRE and c.distance_to(a) > 60.0:
+			var d := c.distance_to(a)
+			if c.distance_to(punto) < AGARRE and d > 60.0 and d <= _limite(lia, d) + 2.0:   # más abajo, el vaivén lo mete en la roca: no se agarra
 				_tomar(lia, c)
 				return true
 	return false
@@ -57,10 +56,6 @@ func _tomar(lia: Liana, c: Vector2) -> void:
 	lia.ocupada = true
 	Ambiente.tocar(nino, "liana", -12.0)
 	_dist = clampf(c.distance_to(lia.global_position), 80.0, lia.largo)
-	_meta = maxf(100.0, _limite(lia, _dist) - 24.0)
-	# nunca quedar metido en la base al agarrarse: sube directo al menos hasta librar el borde
-	if _choca(_pies(lia, _dist, lia.angulo)):
-		_dist = _meta
 	# la velocidad que traía se convierte en balanceo
 	var tangente := Vector2(-cos(lia.angulo), -sin(lia.angulo))
 	lia.vel_ang = clampf(nino.velocity.dot(tangente) * TOMA / _dist, -0.35, 0.35)
@@ -107,13 +102,12 @@ func _physics_process(delta: float) -> void:
 ## Si ya estaba tocando (recién agarrado contra un borde), lo deja salir.
 func _mover(delta: float) -> void:
 	var angulo := liana.angulo + liana.vel_ang * delta
-	var dist := move_toward(_dist, _meta, SUBE * delta)
-	if _choca(_pies(liana, dist, angulo)):
-		# nunca atraviesa el borde: frena/rebota y sube las manos para librar la roca
+	var dist := _dist
+	if _choca(_pies(liana, dist, angulo)) and not _choca(_pies(liana, dist, liana.angulo)):
+		# nunca atraviesa el borde: choca y rebota para el otro lado (no se estira)
 		if absf(liana.vel_ang) > 0.06:
 			Ambiente.tocar(nino, "aterrizar", -24.0, 1.3)
 		liana.vel_ang = -liana.vel_ang * REBOTE
-		_dist = maxf(100.0, _dist - SUBE * delta)
 		return
 	liana.angulo = angulo
 	_dist = dist

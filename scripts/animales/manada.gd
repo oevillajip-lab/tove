@@ -109,6 +109,10 @@ func _irse() -> void:
 			if p.estado == Pecari.Estado.BEBE and not p.es_cria() and absf(p.bebe_x - float(c[0])) > 1.0 and p.bebe_x > float(c[1]):
 				p.estado = Pecari.Estado.SE_VA
 				p.meta_x = randf_range(float(c[0]), float(c[1]))
+		for p in miembros:   # las crías se van con su madre (no quedan escondidas en el agua)
+			if p.es_cria() and p.madre.estado == Pecari.Estado.SE_VA and p.estado != Pecari.Estado.SE_VA:
+				p.estado = Pecari.Estado.SE_VA
+				p.meta_x = p.madre.meta_x - 30.0
 	_cerca = _cerca + get_physics_process_delta_time() if _lejos() < CERCA else maxf(0.0, _cerca - get_physics_process_delta_time())
 	if _cerca > CANSANCIO:   # se cansaron: se van para siempre, lejos del niño
 		var lado := signf(_centro() - nino.global_position.x)
@@ -122,8 +126,10 @@ func _irse() -> void:
 
 func _borrar_lejanos() -> void:
 	for p in miembros.duplicate():
-		if p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE):
-			if absf(p.global_position.x - nino.global_position.x) > 2400.0:
+		var huye := p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
+		var se_fue := p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
+		if huye or se_fue:
+			if absf(p.global_position.x - nino.global_position.x) > (2400.0 if huye else 1500.0):
 				miembros.erase(p)
 				p.queue_free()
 	if miembros.is_empty() and not ida:
