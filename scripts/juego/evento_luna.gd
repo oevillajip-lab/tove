@@ -92,7 +92,7 @@ func _process(_delta: float) -> void:
 	if not _hecho and nx > global_position.x - 60.0:   # el niño pasa por al lado: canta (una vez)
 		_hecho = true
 		_canto = 0.0
-		var p := Ambiente.tocar(self, "urutau_canto", -6.0)
+		var p := Ambiente.tocar(self, "urutau_canto", 4.0)   # en primer plano: fuerte, encima
 		_dura = p.stream.get_length() if p and p.stream else 5.5
 	if _canto >= 0.0:   # abre el pico, lo deja abierto todo el canto y recién al final lo cierra
 		_canto += get_process_delta_time()
