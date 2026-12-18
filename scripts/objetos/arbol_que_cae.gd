@@ -8,6 +8,7 @@ extends Node2D
 ## cfg: {x, pieza, alto, pared_x, pared_y}
 
 const SHADER := preload("res://shaders/silueta.gdshader")
+const CUEVA := 170.0           # el hueco bajo el alero de roca, al pie de la pared
 const MEDIO_ANCHO := 100.0     # medio grosor del tronco (la corteza de arriba es la rampa)
 
 var nino: Nino
@@ -47,6 +48,22 @@ func iniciar(cfg: Dictionary, n: Nino, suelo_y: float) -> void:
 	mat.set_shader_parameter("copa", 0.3)
 	_sprite.material = mat
 	add_child(_sprite)
+	_cuevita(suelo_y)
+
+
+## Al pie de la pared, un alero de roca: una cuevita. Si llega corriendo ahí, el árbol cae
+## encima del alero y no lo toca; si no llega, lo aplasta.
+func _cuevita(suelo_y: float) -> void:
+	var px := _borde.x
+	var roca := Polygon2D.new()
+	roca.color = Color.BLACK
+	roca.polygon = PackedVector2Array([Vector2(px + 10, suelo_y - 240), Vector2(px - 60, suelo_y - 205),
+		Vector2(px - 140, suelo_y - 190), Vector2(px - CUEVA - 15, suelo_y - 168), Vector2(px - CUEVA - 6, suelo_y - 152),
+		Vector2(px - CUEVA + 20, suelo_y - 156), Vector2(px - 90, suelo_y - 160), Vector2(px - 35, suelo_y - 150),
+		Vector2(px + 10, suelo_y - 120)])
+	roca.z_as_relative = false
+	roca.z_index = 7
+	get_parent().add_child.call_deferred(roca)
 
 
 func _dir() -> Vector2:
@@ -90,6 +107,8 @@ func _physics_process(delta: float) -> void:
 func _aplastar() -> void:
 	if not nino.activo:
 		return
+	if nino.global_position.x > _borde.x - CUEVA and nino.global_position.x < _borde.x + 20.0:
+		return                        # adentro de la cuevita: el alero lo cubre
 	var rel := nino.global_position - position
 	var largo := rel.dot(_dir())
 	if largo < 0.0 or largo > _alto * 0.8:
