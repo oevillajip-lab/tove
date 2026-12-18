@@ -89,7 +89,7 @@ func _avisar() -> void:
 		if not _bajo_alero(x):
 			PiedrasQueCaen.polvo(self, Vector2(x, _techo + 4.0), 90.0, 10, true)
 			if randf() < 0.4:
-				_piedras.soltar(Vector2(x + randf_range(-40, 40), _techo), _piso_en(x), 12.0)
+				_piedras.soltar(Vector2(x + randf_range(-40, 40), _techo), _piso_en(x), 12.0, false)   # piedritas de aviso: no matan
 		x += 160.0
 
 
@@ -98,7 +98,7 @@ func _soltar_piedras() -> void:
 	var x := _x0 + randf_range(20.0, 90.0)
 	while x < _x1:
 		if not _bajo_alero(x):
-			_piedras.soltar(Vector2(x, _techo + 10.0), _piso_en(x), randf_range(28.0, 46.0))
+			_piedras.soltar(Vector2(x, _techo + 10.0), _piso_en(x), randf_range(34.0, 58.0))
 		x += randf_range(70.0, 130.0)
 	if _roca and not _roca.cayo:
 		_roca.soltar()

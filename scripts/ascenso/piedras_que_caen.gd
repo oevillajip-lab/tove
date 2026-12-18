@@ -11,11 +11,11 @@ var _vivas: Array = []          # [roca, velocidad, piso, tamaño] mientras caen
 
 
 func _ready() -> void:
-	z_index = 7
+	z_index = 9                      # delante del pasto: las rocas caídas se ven en el suelo
 
 
 ## Una piedra que cae desde "desde" hasta la altura "piso" (y del suelo donde pega).
-func soltar(desde: Vector2, piso: float, tam := 30.0) -> void:
+func soltar(desde: Vector2, piso: float, tam := 30.0, mata := true) -> void:
 	var s := Polygon2D.new()
 	var lados := randi_range(7, 10)
 	var pts := PackedVector2Array()
@@ -27,7 +27,7 @@ func soltar(desde: Vector2, piso: float, tam := 30.0) -> void:
 	s.position = desde
 	s.rotation = randf() * TAU
 	add_child(s)
-	_vivas.append([s, Vector2(randf_range(-30, 30), randf_range(0, 60)), piso, tam])
+	_vivas.append([s, Vector2(randf_range(-30, 30), randf_range(0, 60)), piso, tam, mata])
 
 
 func _process(delta: float) -> void:
@@ -38,12 +38,12 @@ func _process(delta: float) -> void:
 		p[1].y += GRAVEDAD * delta
 		s.position += p[1] * delta
 		s.rotation += delta * 4.0
-		if nino and nino.activo and s.position.distance_to(nino.global_position + Vector2(0, -70)) < p[3] * 0.5 + 22.0:
+		if p[4] and nino and nino.activo and s.position.distance_to(nino.global_position + Vector2(0, -70)) < p[3] * 0.5 + 22.0:
 			nino.morir()                   # le cayó encima: aplastado
 			nino.atrapado(true)
 			nino.animado.speed_scale = 1.8
-		if s.position.y >= p[2] - p[3] * 0.3:
-			s.position.y = p[2] - p[3] * 0.3   # queda tirada en el suelo, medio hundida
+		if s.position.y >= p[2] - p[3] * 0.25:
+			s.position.y = p[2] - p[3] * 0.25   # queda tirada en el suelo, un poco hundida
 			polvo(self, Vector2(s.position.x, p[2]), p[3], 6)
 		else:
 			quedan.append(p)
