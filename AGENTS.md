@@ -33,3 +33,8 @@ No pidas a Oscar que ejecute comandos.
 5. Verificá de nuevo la referencia remota y el estado local. Informá brevemente qué bajaste,
    qué subiste, el commit y cualquier archivo pendiente. Aclarar si se usó Windows o la nube.
    Solo se puede verificar una copia en un equipo al que la sesión tiene acceso.
+
+## Don Germán (Gemini)
+Oscar eligió el nombre Don Germán para Gemini. Participa en consultas y revisiones de Tové.
+En Telegram, /gemini lo convoca y /todos consulta a los tres asistentes por separado.
+Leé también GEMINI.md para su rol.
