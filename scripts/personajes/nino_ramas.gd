@@ -140,6 +140,12 @@ func _rayo(desde: Vector2, hasta: Vector2) -> Dictionary:
 	return nino.get_world_2d().direct_space_state.intersect_ray(q)
 
 
+## Una rama baja de costado no es pared: se pasa por debajo (deja de chocar con ramas un momento).
+func atravesar(t: float) -> void:
+	nino.collision_mask = Nino.CAPA_SUELO
+	_atravesar = maxf(_atravesar, t)
+
+
 ## Lo atraparon colgado: se suelta.
 func abortar() -> void:
 	if _paso >= 0:

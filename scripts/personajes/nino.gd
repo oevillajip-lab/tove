@@ -99,6 +99,16 @@ func eje() -> float:
 	return Input.get_axis("izquierda", "derecha") if activo else 0.0
 
 
+## ¿Chocó de costado contra la punta de una rama (no la pisa desde arriba)?
+func _rama_de_costado() -> bool:
+	for i in get_slide_collision_count():
+		var k := get_slide_collision(i)
+		var c := k.get_collider()
+		if c is Node and c.is_in_group("ramas") and k.get_normal().y > -0.6:
+			return true
+	return false
+
+
 func sigilo() -> bool:
 	return activo and not congelado and Input.is_action_pressed("sigilo")
 
@@ -146,7 +156,11 @@ func _physics_process(delta: float) -> void:
 		arranco.emit(global_position)
 	_empinado.ajustar(delta)
 	var rapido := absf(velocity.x) > CORRER * 0.75
+	var vx := velocity.x
 	move_and_slide()
+	if _rama_de_costado():
+		_ramas.atravesar(0.3)
+		velocity.x = vx
 	_bordes.revisar(e, rapido, delta)
 	var estaba := en_rama
 	en_rama = false
