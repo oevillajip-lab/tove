@@ -86,6 +86,7 @@ func tocar(nino: Nino) -> void:
 			var x := nino.global_position.x + nino.mirando * 30.0
 			o.global_position = Vector2(x, _terreno.altura_en(x, nino.global_position.y - 150.0)))
 		return
+	agarrables.assign(agarrables.filter(func(o): return is_instance_valid(o)))   # las que se comieron los monos ya no están
 	for o in agarrables:
 		if not o.volando() and o.global_position.distance_to(nino.global_position) < 110.0:
 			_agarrar(nino, o.global_position, func(): nino.objeto_en_mano = o)

@@ -4,7 +4,7 @@ extends Node2D
 ## sube. Si el niño trepa a la vista, el más cercano sacude la rama y lo tira (cae al suelo,
 ## sin morir: solo vigilan las ramas bajas, "alto" sobre el suelo). Si el niño deja frutas en
 ## el suelo cerca del árbol (las junta en el ñangapiry de antes), bajan a comer y ahí se sube
-## en sigilo. Si hace ruido (y no aúllan los carayás) o se terminan las frutas, vuelven.
+## tranquilo. Cuando se terminan las frutas ("come" s) o se las vuelve a llevar, vuelven.
 ## Siempre el mismo ka'i (sentado, sacudir, saltar, correr, comer: misma silueta y tamaño).
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
 ##       come (s), mesa (px: hasta dónde ven frutas a cada lado del tronco),
@@ -103,9 +103,8 @@ func _physics_process(delta: float) -> void:
 				estado = Estado.COMEN
 				_t = 0.0
 		Estado.COMEN:
-			var oyen := nino.ruido() >= 0.9 and not Aullido.sonando() and absf(nino.global_position.x - x) < 1100.0
 			var se_las_llevo := not is_instance_valid(_frutas) or _frutas == nino.objeto_en_mano
-			if _t > _come or oyen or se_las_llevo:
+			if _t > _come or se_las_llevo:
 				_volver()
 		Estado.VUELVEN:
 			if _t > SALTO * 3.0 + 0.4:
@@ -153,7 +152,7 @@ func _coro() -> void:
 func _frutas_en_el_suelo() -> Node2D:
 	for o in get_tree().get_nodes_in_group("objetos"):
 		if o.get("tipo") == "frutas" and o != nino.objeto_en_mano and not o.volando() \
-				and absf(o.global_position.x - x) < _mesa and absf(o.global_position.y - suelo) < 60.0:
+				and absf(o.global_position.x - x) < _mesa and absf(o.global_position.y - suelo) < 200.0:
 			return o
 	return null
 
@@ -206,7 +205,7 @@ func _bajar(f: Node2D) -> void:
 	_frutas = f
 	Ambiente.tocar(self, "hojas", -8.0, 1.2)
 	for i in _monos.size():
-		var mesa := Vector2(f.global_position.x + (i - (_monos.size() - 1) / 2.0) * 45.0, suelo + 6.0)
+		var mesa := Vector2(f.global_position.x + (i - (_monos.size() - 1) / 2.0) * 45.0, f.global_position.y + 6.0)
 		_ir(_monos[i], [Vector2(x + signf(_casas[i].x - x) * 30.0, lerpf(_casas[i].y, suelo, 0.5)),
 			Vector2(x + signf(_casas[i].x - x) * 30.0, suelo + 6.0), mesa], i * 0.2, "comer")
 
