@@ -14,7 +14,7 @@ extends Node2D
 
 signal atrapo(captores: Array)
 
-const ARRIBA := 140.0           # el niño más alto que esto sobre ellos: no lo alcanzan
+const ARRIBA := 95.0            # los pies más alto que esto sobre ellos (una rama): no lo alcanzan; más bajo, con la cabeza levantada sí
 const CANSANCIO := 30.0         # segundos con el niño cerca hasta que se van del todo
 const CERCA := 650.0
 
@@ -169,11 +169,15 @@ func _lo_notan() -> bool:
 	return false
 
 
+## Se mide contra el que está más cerca del niño (no contra uno que toma agua en el fondo del charco).
 func _niño_arriba() -> bool:
-	var y := 0.0
+	var cerca: Node2D = null
 	for p in miembros:
-		y = maxf(y, p.global_position.y)
-	return nino.pies_y() < y - ARRIBA   # colgado bajo de una rama: los pies están a su alcance
+		if cerca == null or absf(p.global_position.x - nino.global_position.x) < absf(cerca.global_position.x - nino.global_position.x):
+			cerca = p
+	if cerca == null:
+		return true
+	return nino.pies_y() < cerca.global_position.y - ARRIBA   # colgado bajo de una rama: los pies están a su alcance
 
 
 func _lejos() -> float:
