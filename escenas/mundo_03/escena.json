@@ -5,7 +5,12 @@
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
 		"alto": 150,
-		"sin": []
+		"sin": [
+			[
+				6950,
+				7350
+			]
+		]
 	},
 	"fogatas": [
 		{
