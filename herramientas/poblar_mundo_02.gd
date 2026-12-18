@@ -33,8 +33,8 @@ const EVENTOS := [
 ## la primera se alcanza saltando corriendo desde el borde; desde su vaivén se salta a la
 ## segunda, y de esa a la otra orilla. La punta queda ~175 px sobre el suelo: colgado, los
 ## pies no tocan el agua ni atraviesan la orilla.
-const LIANAS := [[5560.0, -1143.0, 1821.0], [5835.0, -1143.0, 1821.0],
-	[35730.0, -1159.0, 1821.0], [36000.0, -1159.0, 1821.0]]
+const LIANAS := [[5560.0, -1143.0, 1770.0], [5835.0, -1143.0, 1770.0],
+	[35730.0, -1159.0, 1770.0], [36000.0, -1159.0, 1770.0]]
 
 
 func _init() -> void:
