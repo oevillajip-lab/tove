@@ -98,16 +98,54 @@ C. Cómo se ve
 - Saltos con leña: `antorcha_salto` (corriendo) y `antorcha_salto_quieto` (Standing Torch Jump).
 - La oscuridad de los pozos (`Terreno._profundidad`, desde y 950) va delante de todo.
 
-## Pendiente: Teju Jagua (18/12/2026, Oscar dijo "dejalo en pendientes")
+## Teju Jagua (hecho el 18/12/2026)
 
 - Los mitos nunca hacen daño: asustan y con un gesto muestran el camino o qué hacer.
-- Mundo 3, tramo 2: sacar el puzle de piedra/cuña/bloque; ahí solo árboles para trepar.
-- Ese truco pasa al Teju Jagua: aparece y empuja una roca que cae y queda trabada entre ramas y lianas de un árbol; se va,
-  vuelve el control; con piedras se termina de soltar la roca, cae al pie del árbol y sirve de escalón para trepar el árbol
-  y escalar al siguiente nivel. (Preguntar si va en el mismo lugar de hoy, la caverna del Paso del Eco, C13–C14.)
-- Modelo 3D de 7 cabezas (Tripo, GLB de 113 MB: GitHub no acepta más de 100 MB, no está en el repo; lo tiene Oscar, pedírselo o achicarlo antes de subirlo). Mixamo no sirve (solo humanoides): armarle los
-  huesos en Blender por código (columna, patas, cola, 7 cuellos), animar (aparecer, mirar con ojos de fuego, empujar, irse)
-  y pasarlo a siluetas con la cámara de siempre.
+- Está en C14–C15: el niño llega por la terraza, se corta el control, la cámara se abre, el Teju Jagua asoma en la cima,
+  mira, empuja una roca que queda trabada en el árbol alto y se va (`evento_teju_jagua.gd`). Con 2 piedras (pedrera en el
+  claro) la roca cae al pie del árbol y es el escalón a la primera rama; el paredón no se trepa. Si morís, no vuelve a aparecer.
+- Esqueleto y animaciones (asomar, mirar, empujar, irse) en `herramientas/rig_teju_jagua.py` y `animar_teju_jagua.py`,
+  cuadros en `mitos/teju_jagua/`. El modelo tiene 6 cabezas (falta la 7.ª si Oscar la pide). El GLB grande (113 MB) no está
+  en el repo; sí `fuentes/3d/teju_jagua/teju_jagua_rig_tripo.fbx` (esqueleto de Tripo, para movimientos más grandes).
+
+## Reglas y criterios acordados el 18/12/2026 (usarlos en TODOS los mundos)
+
+**Forma del mundo**
+- Nada recto ni cuadrado: paredones con bultos de roca, bordes irregulares. Nada flotando: si un techo, saliente o
+  plataforma no se apoya en algo, se saca. Nada decorativo sin sentido (si no sirve, se borra).
+- Árboles para trepar (`ArbolAlto`): nunca escalera; cada rama con su largo, curva e inclinación, ramitas y hojas
+  pegadas a lo largo (no manojos sueltos en la punta). Si hace falta precisión, `alturas` exactas.
+- Animales en los árboles: metidos entre hojas (manojo delante que tapa patas y cola), nunca flotando.
+- Todas las plantas que se mecen se mueven cuando el niño pasa (`MatasAlPaso`, camino y decorado).
+
+**Agua**
+- Charcos y estanques llenos hasta el fondo: el agua va DETRÁS de la base sólida, más ancha y honda que el pozo
+  (las orillas la recortan). En los de yacarés, al nivel de la orilla; el yacaré detrás del agua (solo asoma el lomo).
+
+**Lianas**
+- Arte de Oscar (`vegetacion/lianas`, `herramientas/cortar_lianas.py`): inicio aferrado a la rama + tramos al azar + punta.
+- Se agarran solo si las MANOS llegan al tallo que se ve (25 px, con su curva). Cerca, el niño estira los brazos
+  (`agarrarse`). Colgado, la liana se tensa (queda derecha) y las manos van sobre el tallo.
+- Toda liana tiene que alcanzarse saltando desde el borde mismo, y su vaivén llegar al otro lado. Probarlo con
+  saltar a varios cuadros y ver que se cuelga; soltar y ver dónde cae.
+- Una liana frágil (trampa) siempre tiene salida: después de caer se puede volver a subir y hay otra que sí sirve.
+
+**Puzles y objetos**
+- Lo que se usa se ve: pedreras en un claro sin matas ni pasto (±260 px), con piedritas que caen cada tanto y se amontonan.
+- Tirar apuntando: con algo en la mano, dedo apoyado y deslizado hacia el blanco: va justo ahí (`Lanzar.hacia`).
+- Ka'i (C8): sacuden la rama si trepás a la vista; se espantan a pedradas (3 pedradas y se va toda la tropa).
+  La primera vez gritan todos con los carayás (aullido de Oscar, `sonidos/caraya_aullido.ogg`, boca abierta lo que dura).
+- Nada de pistas con objetos de tamaño irreal (una fruta de 3 cm en el juego son 3–4 px: no sirve de pista).
+
+**Animales y personajes (láminas)**
+- Al cortar una lámina, cada fila se iguala por el tamaño de la CABEZA (`herramientas/cortar_lamina_animal.py`):
+  el animal mide lo mismo sentado, caminando o saltando. Un solo dibujo por especie (no mezclar láminas).
+- Pombero: 1 s "quieto" (animación Standing W Briefcase Idle) entre todos sus movimientos.
+- Eventos que aparecen sobre algo (búhos sobre troncos): tienen que estar ahí antes de que eso entre en pantalla.
+
+**Forma de trabajo con Oscar**
+- Cambio puntual: cambiar, revisar que importe y subir enseguida; probar a fondo solo lo que puede trabar el paso.
+- Si algo no se ve igual que lo que subí, puede ser la caché del navegador: decirle que recargue sin caché.
 
 ## Marcadores temporales (18/12/2026)
 
