@@ -1,9 +1,11 @@
 class_name Lluvia
 extends Node2D
-## Llovizna de noche (evento "lluvia"): gotas finas y claras que caen inclinadas con el
-## viento, unas detrás del camino y otras delante de todo. Empieza de a poco al llegar a
-## disparo_x y para pasando "hasta_x" (si volvés, vuelve a llover). Moja la leña: con la
-## lluvia ya fuerte, a los "apaga" segundos la llama se muere (en la mano o tirada).
+## Lluvia de noche (evento "lluvia"), en dos capas: la del camino (LluviaGotas), que cae
+## hasta el terreno y salpica, y unas pocas gotas grandes y desenfocadas delante de todo,
+## junto a los árboles de adelante. Empieza de a poco al llegar a disparo_x y para pasando
+## "hasta_x" (si volvés, vuelve a llover). Suena (sonidos/lluvia.ogg). Moja la leña de a
+## poco: en "apaga" segundos de lluvia fuerte la llama se achica, titila y se apaga (en la
+## mano o tirada). Las fogatas de atrás quedan apagadas y humeando: ya no se encienden.
 ## cfg: {disparo_x, hasta_x, apaga}
 
 const SUBE := 1.0               # cuánto tarda en largarse (1/s)
@@ -16,6 +18,9 @@ var _apaga := 0.5
 var _fuerza := 0.0
 var _mojada := 0.0
 var _capas: Array[CPUParticles2D] = []
+var _camino: LluviaGotas
+var _sonido: AudioStreamPlayer
+var _fogatas_mojadas := false
 static var _gota: Texture2D
 
 
@@ -23,10 +28,18 @@ func iniciar(cfg: Dictionary, n: Nino, _escena: Escena) -> void:
 	nino = n
 	_desde = float(cfg.get("disparo_x", 0.0))
 	_hasta = float(cfg.get("hasta_x", _desde + 2500.0))
-	_apaga = float(cfg.get("apaga", 0.5))
-	_capas.append(_gotas(140, 0.6, Color(0.7, 0.76, 0.86, 0.22), 2))    # lejos: detrás del suelo del camino
-	_capas.append(_gotas(70, 1.0, Color(0.78, 0.83, 0.93, 0.33), 12))   # cerca: delante del niño y el pasto
+	_apaga = maxf(1.0, float(cfg.get("apaga", 7.0)))
+	_camino = LluviaGotas.new()
+	add_child(_camino)
+	_capas.append(_gotas(14, 2.2, Color(0.8, 0.85, 0.95, 0.14), 45))   # adelante de todo: pocas, grandes, borrosas
 	_acomodar()
+	if ResourceLoader.exists("res://sonidos/lluvia.ogg"):
+		_sonido = AudioStreamPlayer.new()
+		_sonido.stream = (load("res://sonidos/lluvia.ogg") as AudioStream).duplicate()
+		_sonido.stream.set("loop", true)
+		_sonido.volume_db = -60.0
+		_sonido.bus = "Master"
+		add_child(_sonido)
 
 
 ## Una capa de gotas que cubre la pantalla (se mueve con la cámara).
@@ -37,8 +50,8 @@ func _gotas(cuantas: int, tam: float, color: Color, z: int) -> CPUParticles2D:
 		g.set_color(1, Color(1, 1, 1, 1))
 		var t := GradientTexture2D.new()
 		t.gradient = g
-		t.width = 3
-		t.height = 36
+		t.width = 8                    # gota grande, cerca de la cámara: borrosa
+		t.height = 60
 		t.fill_from = Vector2(0.5, 0.0)
 		t.fill_to = Vector2(0.5, 1.0)
 		_gota = t
@@ -86,6 +99,25 @@ func _process(delta: float) -> void:
 		p.modulate.a = _fuerza
 		p.emitting = _fuerza > 0.02
 		p.gravity = Vector2(Viento.ahora * 500.0, 0.0)   # las ráfagas las acuestan
-	_mojada = _mojada + delta if _fuerza > 0.6 else 0.0
-	if _mojada > _apaga and nino.lena.encendida():
-		nino.lena.apagar()
+	_camino.fuerza = _fuerza
+	if _sonido:
+		if _fuerza > 0.01 and not _sonido.playing:
+			_sonido.play()
+		_sonido.volume_db = linear_to_db(maxf(_fuerza, 0.001)) - 4.0
+		if _fuerza <= 0.01:
+			_sonido.stop()
+	if _fuerza > 0.6:
+		_mojada += delta
+		nino.lena.mojar(_mojada / _apaga)
+		_mojar_fogatas()
+
+
+## Con la lluvia ya fuerte, las fogatas de atrás se apagan y quedan humeando para siempre.
+func _mojar_fogatas() -> void:
+	if _fogatas_mojadas:
+		return
+	_fogatas_mojadas = true
+	for f in get_tree().get_nodes_in_group("fogatas"):
+		if (f as Node2D).global_position.x < _hasta:
+			f.encender(false)
+			Humo.en(f, (f as Node2D).global_position + Vector2(0, -8), 0.0, 1.3)

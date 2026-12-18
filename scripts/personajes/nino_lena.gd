@@ -14,6 +14,7 @@ const TOMAR := 90.0
 const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata
 var _fogata: Node2D = null       # la fogata a la que se está acomodando para encender
 var _acomodo := 0.0
+var _moja := 0.0                 # cuánto la mojó la lluvia (0..1)
 var nino: Nino
 var tiene := false
 var fuego: Fuego
@@ -72,6 +73,8 @@ func llama() -> Vector2:
 func _process(delta: float) -> void:
 	# cayendo a un pozo, la llama se pierde en la oscuridad del fondo (Terreno._profundidad)
 	fuego.modulate.a = 1.0 - smoothstep(935.0, 1000.0, fuego.global_position.y)
+	if _moja > 0.4:   # mojada: titila, a punto de apagarse
+		fuego.modulate.a *= 1.0 - randf() * (_moja - 0.4)
 	if _suelta:
 		_volar(delta)
 	elif tiene:
@@ -103,7 +106,7 @@ func _tocar() -> void:
 		nino.manos.hacer("agarrar", _recoger)
 		return
 	for f in get_tree().get_nodes_in_group("fogatas"):
-		if (f as Node2D).global_position.distance_to(nino.global_position) < 220.0:
+		if f.encendida and (f as Node2D).global_position.distance_to(nino.global_position) < 220.0:   # mojada no prende
 			_fogata = f                    # primero camina hasta su lugar frente al fuego
 			_acomodo = 0.0
 			return
@@ -178,12 +181,16 @@ func apagar() -> void:
 		return
 	fuego.encender(false)
 	fuego.visible = false
+	_moja = 0.0
+	fuego.scale = Vector2.ONE
 	Ambiente.tocar(nino, "fuego", -16.0, 1.8)   # chisporrotea al mojarse
 	if _suelta:
-		_suelta = null                 # queda tirada donde estaba, apagada
+		Humo.en(_suelta, _suelta.global_position + Vector2(24, -4).rotated(_suelta.rotation), 5.0, 0.8)
+		_suelta = null                 # queda tirada donde estaba, apagada y humeando
 		return
 	tiene = false
 	var palo := _palo(llama())
+	Humo.en(palo, palo.global_position + Vector2(24, -2), 5.0, 0.8)
 	var t: Terreno = get_tree().get_first_node_in_group("escena").terreno
 	var x := palo.global_position.x + nino.mirando * 30.0
 	var y := t.altura_en(x, nino.global_position.y - 150.0)
@@ -193,6 +200,17 @@ func apagar() -> void:
 	var tw := palo.create_tween()
 	tw.tween_property(palo, "global_position", Vector2(x, y - 3.0), 0.35).set_ease(Tween.EASE_IN)
 	tw.parallel().tween_property(palo, "rotation", 0.15, 0.35)
+
+
+## La lluvia la va mojando (0 seca, 1 empapada): la llama se achica y titila cada vez más;
+## empapada, se apaga y queda la brasa humeando.
+func mojar(f: float) -> void:
+	if not encendida():
+		return
+	_moja = f
+	fuego.scale = Vector2.ONE * lerpf(1.0, 0.3, f)
+	if f >= 1.0:
+		apagar()
 
 
 func _volar(delta: float) -> void:

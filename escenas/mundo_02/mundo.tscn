@@ -3100,7 +3100,7 @@ position = Vector2(32000, 0)
 script = ExtResource("39_cmy45")
 tipo = "lluvia"
 ajustes = {
-"apaga": 0.5,
+"apaga": 7.0,
 "hasta_x": 34400.0
 }
 
