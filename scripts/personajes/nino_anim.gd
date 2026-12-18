@@ -47,6 +47,9 @@ func _elegir(delta: float) -> void:
 			_salto = "salto_corriendo" if vx > 150.0 else "salto_quieto"
 		var vy := nino.velocity.y
 		a.rotation = 0.0
+		if nino.estira_a_liana():                # los brazos arriba hacia la liana: se ve que llega
+			_poner("agarrarse", 0)
+			return
 		_poner(_salto, 1 if vy < -250.0 else (2 if vy < -80.0 else (3 if vy < 200.0 else 4)))   # con leña, su versión
 		return
 	a.rotation = 0.0

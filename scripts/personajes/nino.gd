@@ -293,3 +293,8 @@ func _alumbrado() -> void:
 		var d := (luz_desde - (global_position + Vector2(0, -70))).normalized()
 		m.set_shader_parameter("luz_dir", Vector2(d.x * signf(animado.scale.x), d.y))
 	luz = 0.0
+
+
+## Va a agarrar una liana: estira los brazos hacia ella (NinoAnim).
+func estira_a_liana() -> bool:
+	return _liana.estirando and not is_on_floor()

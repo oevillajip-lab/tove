@@ -153,9 +153,15 @@ func _process(_delta: float) -> void:
 		objetos.tocar(nino)
 	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
 		var o := nino.objeto_en_mano
+		var v := Vector2(nino.mirando * 620.0, -520.0)        # sin apuntar: el arco de siempre
+		if Gestos.mira_valida:                                  # apuntó con el dedo: va justo ahí
+			var destino := get_viewport().get_canvas_transform().affine_inverse() * Gestos.mira
+			nino.mirando = signf(destino.x - nino.global_position.x + 0.01)
+			v = Lanzar.hacia(nino.global_position + Vector2(nino.mirando * 54.0, -101.0), destino)
+			Gestos.mira_valida = false
 		nino.manos.hacer("lanzar", func():
 			nino.objeto_en_mano = null
-			o.lanzar(Vector2(nino.mirando * 620.0, -520.0), escena.terreno))
+			o.lanzar(v, escena.terreno))
 	if not _prueba.is_empty():
 		Prueba.paso(self, _prueba)
 

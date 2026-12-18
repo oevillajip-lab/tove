@@ -73,6 +73,11 @@ static func paso(juego: Node, args: Dictionary) -> void:
 		if _cuadros == int(args["lanzar"]):
 			_accion("apuntar", true)
 		elif _cuadros == int(args["lanzar"]) + 20:
+			if args.has("mira"):   # --mira=x,y (mundo, relativo al niño): como si el dedo apuntara ahí
+				var m := String(args["mira"]).split(",")
+				var w: Vector2 = (juego.get("nino") as Node2D).global_position + Vector2(float(m[0]), float(m[1]))
+				Gestos.mira = juego.get_viewport().get_canvas_transform() * w
+				Gestos.mira_valida = true
 			_accion("apuntar", false)
 	if args.has("bajar") and _cuadros >= int(args["bajar"]) and _cuadros < int(args.get("bajar_hasta", "999999")):
 		Input.action_press("bajar")

@@ -14,7 +14,7 @@ var _t := 0.0
 
 
 ## Los que vienen en varias formas (una al azar) y su ancho en el juego.
-const VARIAS := {"piedra": ["res://objetos/piedras", 26.0], "frutas": ["res://objetos/frutas", 30.0]}
+const VARIAS := {"piedra": ["res://objetos/piedras", 26.0]}
 
 
 func configurar(t: String) -> void:

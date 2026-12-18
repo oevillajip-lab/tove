@@ -33,8 +33,13 @@ func colgado() -> bool:
 	return liana != null
 
 
+const ESTIRA := 90.0             # a esta distancia ya estira los brazos hacia la liana
+var estirando := false          # NinoAnim lo muestra con los brazos arriba (así se ve que la alcanza)
+
+
 ## En el aire: busca una liana al alcance de las manos. true si se agarró.
 func agarrar() -> bool:
+	estirando = false
 	if _ignorar > 0.0 or liana != null:
 		return false
 	var manos := nino.global_position + Vector2(nino.mirando * 8.0, -Nino.MANOS + 10.0)
@@ -43,7 +48,10 @@ func agarrar() -> bool:
 		var cerca: Array = lia.cercano(manos)
 		var c: Vector2 = cerca[0]
 		var d: float = cerca[1]
-		if c.distance_to(manos) < AGARRE and d > 60.0 and d <= _limite(lia, d) + 2.0:   # más abajo, el vaivén lo mete en la roca: no se agarra
+		var se_puede := d > 60.0 and d <= _limite(lia, d) + 2.0   # más abajo, el vaivén lo mete en la roca: no se agarra
+		if se_puede and c.distance_to(manos) < ESTIRA:
+			estirando = true
+		if c.distance_to(manos) < AGARRE and se_puede:
 			_tomar(lia, lia.punto(d))
 			return true
 	return false

@@ -4,7 +4,8 @@ extends Control
 ## (las mismas que usa el teclado), así el niño no sabe si lo manejan con gestos o teclas.
 ##   deslizar a un lado y mantener ......... correr hacia ese lado
 ##   otro dedo apoyado mientras corrés ..... sigilo (igual con o sin objeto en la mano)
-##   un dedo quieto apoyado ................ agacharse (sin objeto) / apuntar (con objeto, al soltar lanza)
+##   un dedo quieto apoyado ................ agacharse (sin objeto) / apuntar (con objeto, al soltar lanza;
+##                                           si desliza mientras apunta, la piedra va adonde lo suelta)
 ##   deslizar arriba ....................... saltar, trepar o agarrarse de una rama
 ##   deslizar abajo y mantener ............. bajar
 ##   tocar ................................. agarrar o soltar
@@ -14,6 +15,8 @@ const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"
 
 var con_objeto := false
+static var mira := Vector2.ZERO       # dónde soltó el dedo que apuntaba (pantalla)
+static var mira_valida := false       # deslizó mientras apuntaba: tirar hacia "mira"
 var _dedos := {}              # índice -> {ini, pos, t, rol, dir}
 var _pulsos := {}              # acción -> segundos que le quedan apretada (saltar, tocar)
 
@@ -38,6 +41,10 @@ func _input(e: InputEvent) -> void:
 
 func _deslizar(i: int, d: Dictionary) -> void:
 	var v: Vector2 = d.pos - d.ini
+	if d.rol == "apuntar":            # apuntando: el dedo va hacia el blanco
+		mira = d.pos
+		mira_valida = v.length() > UMBRAL
+		return
 	if d.rol == "mover":   # el mismo dedo que corre puede saltar con un tirón hacia arriba
 		d.y_ref = maxf(d.y_ref, d.pos.y)
 		if d.y_ref - d.pos.y > UMBRAL * 1.3:
