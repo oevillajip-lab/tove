@@ -15,7 +15,7 @@ enum Paso { ACOSTADO, LEVANTA, MIRA, TRES_PASOS, MUESTRA, ESPERA, SE_VA }
 
 const CAMINA := 75.0           # px/s: lento, nunca corre
 const MIRA := 1.5              # s mirando al niño después de levantarse
-const ESPERA := 2.0            # s mirándolo después del gesto
+const ESPERA := 3.5            # s quieto mirando al niño después del gesto (recién ahí gira y se va)
 const PASOS := 3.0             # pasos antes del gesto (una vuelta de "caminar" son dos pasos)
 const ENCUADRE_ADELANTE := 0.0 # el niño centrado
 const ENCUADRE_ZOOM := 1.12    # algo más cerca (en 780x360 se ven ~2090 px en vez de 2340)
