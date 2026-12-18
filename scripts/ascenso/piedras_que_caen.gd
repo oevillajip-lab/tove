@@ -1,45 +1,50 @@
 class_name PiedrasQueCaen
 extends Node2D
-## Piedras sueltas que caen (cornisa, temblores, derrumbes): siluetas de objetos/piedras
-## que caen con gravedad desde el techo de roca hasta el piso dado y ahí se deshacen en
-## polvo. Solo se ven: el daño lo decide quien las suelta. También hace el polvo que cae
-## antes de las piedras (el aviso que se ve sin sonido).
+## Piedras sueltas que caen (cornisa, temblores, derrumbes): rocas negras irregulares (cada
+## una distinta) que caen con gravedad desde el techo hasta el piso dado, levantan polvo y
+## QUEDAN ahí tiradas. Si una le cae encima al niño, lo aplasta (gesto de muerte rápido).
+## También hace el polvo que cae antes de las piedras (el aviso que se ve sin sonido).
 
-const CARPETA := "res://objetos/piedras"
 const GRAVEDAD := 1600.0
 
-var _vivas: Array = []          # [sprite, velocidad, piso]
-var _texturas: Array = []
+var _vivas: Array = []          # [roca, velocidad, piso, tamaño] mientras caen
 
 
 func _ready() -> void:
 	z_index = 7
-	for r in Carga.archivos(CARPETA, ".png"):
-		_texturas.append(r)
 
 
 ## Una piedra que cae desde "desde" hasta la altura "piso" (y del suelo donde pega).
 func soltar(desde: Vector2, piso: float, tam := 30.0) -> void:
-	if _texturas.is_empty():
-		return
-	var s := Silueta.crear(_texturas[randi() % _texturas.size()], tam)
-	s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height() / 2.0)
+	var s := Polygon2D.new()
+	var lados := randi_range(7, 10)
+	var pts := PackedVector2Array()
+	for i in lados:   # una roca irregular: radio distinto en cada punta, un poco aplastada
+		var a := TAU * i / lados + randf_range(-0.25, 0.25)
+		pts.append(Vector2(cos(a), sin(a) * 0.75) * tam * 0.5 * randf_range(0.65, 1.1))
+	s.polygon = pts
+	s.color = Color.BLACK
 	s.position = desde
 	s.rotation = randf() * TAU
 	add_child(s)
-	_vivas.append([s, Vector2(randf_range(-30, 30), randf_range(0, 60)), piso])
+	_vivas.append([s, Vector2(randf_range(-30, 30), randf_range(0, 60)), piso, tam])
 
 
 func _process(delta: float) -> void:
 	var quedan := []
+	var nino: Nino = get_tree().get_first_node_in_group("nino")
 	for p in _vivas:
-		var s: Sprite2D = p[0]
+		var s: Polygon2D = p[0]
 		p[1].y += GRAVEDAD * delta
 		s.position += p[1] * delta
 		s.rotation += delta * 4.0
-		if s.position.y >= p[2]:
-			polvo(self, Vector2(s.position.x, p[2]), 18.0, 5)
-			s.queue_free()
+		if nino and nino.activo and s.position.distance_to(nino.global_position + Vector2(0, -70)) < p[3] * 0.5 + 22.0:
+			nino.morir()                   # le cayó encima: aplastado
+			nino.atrapado(true)
+			nino.animado.speed_scale = 1.8
+		if s.position.y >= p[2] - p[3] * 0.3:
+			s.position.y = p[2] - p[3] * 0.3   # queda tirada en el suelo, medio hundida
+			polvo(self, Vector2(s.position.x, p[2]), p[3], 6)
 		else:
 			quedan.append(p)
 	_vivas = quedan

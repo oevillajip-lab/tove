@@ -10,10 +10,9 @@ extends Node2D
 ##       refugios: [[dx0, dx1], ...], seguro (dx: desde acá empieza el peligro),
 ##       roca: {dx, alto, piso_y} (la que queda de peldaño)}
 
-enum Fase { QUIETO, POLVO, PIEDRAS }
+enum Fase { QUIETO, POLVO, PIEDRAS, LISTO }
 
-const DURA := {Fase.QUIETO: 3.5, Fase.POLVO: 1.5, Fase.PIEDRAS: 1.4}
-const GOLPE := 0.75             # s desde que sueltan hasta que las piedras llegan abajo
+const DURA := {Fase.QUIETO: 1.2, Fase.POLVO: 1.5, Fase.PIEDRAS: 1.4, Fase.LISTO: INF}
 
 var nino: Nino
 var _x0 := 0.0
@@ -62,8 +61,6 @@ func _physics_process(delta: float) -> void:
 		_fase = Fase.QUIETO
 		_t = 0.0
 	_t += delta
-	if _fase == Fase.PIEDRAS and _t > GOLPE and _expuesto():
-		nino.morir()
 	if _t < DURA[_fase]:
 		return
 	_t = 0.0
@@ -78,12 +75,15 @@ func _physics_process(delta: float) -> void:
 			_fase = Fase.PIEDRAS
 			_soltar_piedras()
 		Fase.PIEDRAS:
-			_fase = Fase.QUIETO
+			_fase = Fase.LISTO        # cae una sola vez: las piedras quedan en el suelo
 
 
 ## Polvo y piedritas desde el techo, a lo largo de toda la cornisa.
 func _avisar() -> void:
 	Ambiente.tocar(self, "arbol_cae", -20.0, 0.5)
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method("temblar"):
+		cam.temblar(3.0, 1.4)        # vibra: algo se viene
 	var x := _x0 + 80.0
 	while x < _x1:
 		if not _bajo_alero(x):
@@ -113,13 +113,6 @@ func _en_cornisa() -> bool:
 	if p.x < _x0 - 60.0 or p.x > _x1 + 60.0:
 		return false
 	return absf(p.y - _piso_en(p.x)) < 260.0
-
-
-func _expuesto() -> bool:
-	var p := nino.global_position
-	if not nino.activo or p.x < _seguro or p.x > _x1:
-		return false
-	return absf(p.y - _piso_en(p.x)) < 200.0 and not _bajo_alero(p.x)
 
 
 func _bajo_alero(x: float) -> bool:
