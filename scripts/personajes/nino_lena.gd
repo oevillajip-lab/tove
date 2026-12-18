@@ -11,6 +11,9 @@ const MIEDO_RADIO := 300.0          # la llama encendida cerca: los pecaríes no
 const LANZA := Vector2(370.0, -1060.0)
 const TOMAR := 90.0
 
+const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata
+var _fogata: Node2D = null       # la fogata a la que se está acomodando para encender
+var _acomodo := 0.0
 var nino: Nino
 var tiene := false
 var fuego: Fuego
@@ -64,6 +67,9 @@ func _process(delta: float) -> void:
 			var p: Array = puntas[mini(a.frame, puntas.size() - 1)]
 			var esc := float(cfg.get("escala", 1.0)) * a.tam
 			fuego.global_position = nino.global_position + a.position + Vector2(float(p[0]) * esc * a.mirando, float(p[1]) * esc)
+	if _fogata:
+		_acomodarse(delta)
+		return
 	if not nino.activo or nino.congelado or nino.manos.ocupado():
 		return
 	if Input.is_action_just_pressed("tocar"):
@@ -82,14 +88,45 @@ func _tocar() -> void:
 		nino.manos.hacer("agarrar", _recoger)
 		return
 	for f in get_tree().get_nodes_in_group("fogatas"):
-		if (f as Node2D).global_position.distance_to(nino.global_position) < 130.0:
-			nino.mirando = signf(f.global_position.x - nino.global_position.x)
-			nino.manos.hacer("antorcha_encender", func():
-				_olvidar_suelta()          # una leña nueva: la tirada se apaga y queda
-				tiene = true
-				fuego.visible = true
-				fuego.encender(true))
+		if (f as Node2D).global_position.distance_to(nino.global_position) < 220.0:
+			_fogata = f                    # primero camina hasta su lugar frente al fuego
+			_acomodo = 0.0
 			return
+
+
+## Camina normal hasta donde, agachado, la punta de la leña llega justo a la base de la llama;
+## ahí se pone de frente al fuego y la enciende.
+func _acomodarse(delta: float) -> void:
+	_acomodo += delta
+	var fx := _fogata.global_position.x
+	var lado := signf(fx - nino.global_position.x)
+	if lado == 0.0:
+		lado = nino.mirando
+	var meta := fx - lado * _alcance()
+	var dx := meta - nino.global_position.x
+	if absf(dx) > 3.0 and _acomodo < 3.0:
+		nino.guion = signf(dx) * PASO_ACOMODO
+		return
+	nino.guion = 0.0
+	nino.velocity.x = 0.0
+	nino.mirando = lado
+	_fogata = null
+	nino.manos.hacer("antorcha_encender", func():
+		_olvidar_suelta()          # una leña nueva: la tirada se apaga y queda
+		tiene = true
+		fuego.visible = true
+		fuego.encender(true))
+
+
+## Cuánto adelante de los pies queda la punta de la leña cuando toca el fuego (el cuadro más bajo).
+func _alcance() -> float:
+	var a := nino.animado
+	var cfg: Dictionary = a.datos.get("antorcha_encender", {})
+	var mejor := [0.0, -INF]
+	for p in cfg.get("punta", []):
+		if float(p[1]) > mejor[1]:
+			mejor = [float(p[0]), float(p[1])]
+	return mejor[0] * float(cfg.get("escala", 1.0)) * a.tam
 
 
 ## Espanta lo que esté cerca (murciélagos, pecaríes): todos los del grupo "miedo_fuego".
