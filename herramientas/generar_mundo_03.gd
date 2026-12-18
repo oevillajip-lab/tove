@@ -44,7 +44,8 @@ const SUELOS := [
 	# 4: Cornisa de derrumbes (tramo 5) + aleros de refugio + ascenso a terraza de los ka'i (-1850 a -2250)
 	[
 		[5620, -1854], [5950, -1870], [6300, -1930], [6650, -2010], [6850, -2050],
-		[6870, -2140], [6960, -2248], [7280, -2254], [7680, -2246], [8060, -2252],
+		[6856, -2110], [6849, -2148], [6856, -2160], [6875, -2164], [6905, -2158], [6932, -2166],   # dos peñascos al final de la cornisa
+		[6938, -2210], [6934, -2240], [6946, -2250], [6960, -2248], [7280, -2254], [7680, -2246], [8060, -2252],
 		[8080, 2200], [5620, 2200]
 	],
 	# 5: Techo de roca sobre la cornisa (para el derrumbe, con aleros más bajos en los refugios)

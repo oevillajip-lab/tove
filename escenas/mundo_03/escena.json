@@ -16,7 +16,7 @@
 	],
 	"objetos": [
 		{
-			"nota": "Tramo 4 · fondo oscuro de Gruta A con claro sutil detrás de los murciélagos",
+			"nota": "Tramo 4 · fondo oscuro de Gruta A (oscuridad plena)",
 			"tipo": "gruta",
 			"x": 3950,
 			"camino": [
@@ -37,11 +37,7 @@
 					-1950
 				]
 			],
-			"luz": [
-				520,
-				-1650
-			],
-			"color": "#15151b"
+			"color": "#050507"
 		},
 		{
 			"nota": "Tramo 4 · colonia de murciélagos colgados del techo de Gruta A",
@@ -112,12 +108,7 @@
 					560,
 					720
 				]
-			],
-			"roca": {
-				"dx": 990,
-				"alto": 115,
-				"piso_y": -2050
-			}
+			]
 		},
 		{
 			"nota": "Tramo 6 · pedrera para distraer a los ka'i tirando una piedra al racimo",
@@ -217,7 +208,7 @@
 			]
 		},
 		{
-			"nota": "Tramo 10 · fondo oscuro de la caverna de Teju Jagua (Paso del Eco)",
+			"nota": "Tramo 10 · fondo oscuro de la caverna de Teju Jagua (Paso del Eco) (oscuridad plena)",
 			"tipo": "gruta",
 			"x": 12620,
 			"camino": [
@@ -234,7 +225,7 @@
 					-3520
 				]
 			],
-			"color": "#111116"
+			"color": "#050507"
 		},
 		{
 			"nota": "Tramo 10 · pedrera del Paso del Eco para soltar el bloque final",
