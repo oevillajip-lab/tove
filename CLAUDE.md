@@ -56,7 +56,7 @@ subilo**, así la próxima sesión lo sabe.
 4. **Lugares empinados** (ya acordado para el Mundo 2): con sigilo se sube lento; corriendo o saltando, resbalás
    hasta abajo.
 
-## Lista de cambios pedida por Oscar (18/12/2026, después del commit de Don Germán; hacer de a uno, en orden)
+## Lista de cambios pedida por Oscar (18/12/2026) — HECHA el 18/12 (cada punto en su commit; reglas que quedan abajo)
 
 A. Lo que traba
 1. Mundo 1: pasando el árbol hasta donde baja el terreno ya no se puede volver (no alcanza la rama baja, queda trabado). Siempre se tiene que poder volver.
@@ -87,6 +87,16 @@ C. Cómo se ve
 21. Si llovió y volvés, la fogata del Pombero está apagada y humeando; ya no se enciende. Regla: después de la lluvia no puede haber pecaríes ni espinales salvo que haya otra fogata seca más adelante.
 24. Bloque que cae (mundo 3, tramos 2 y 10): al acercarte da un indicio de que está a medio caer (caen particulitas de piedra de la cuña, cada tanto).
 25. Pedreras: en un claro sin matas, bien visibles (que no se agarren por accidente). Regla para todo objeto que se usa: nunca escondido entre matas.
+
+## Reglas nuevas (18/12/2026)
+
+- Una rama baja de costado no es pared: el niño pasa por debajo (`Nino._rama_de_costado`).
+- Escalones de roca que se trepan: ~130 px de alto, sin aleros (si la roca de arriba sobresale, el niño queda debajo y no se agarra).
+- Acantilados hondos: rectos solo los primeros ~280 px; después talud (`generar_mundo_03.gd` `_organico`). Techos y aleros pegados al cerro, nunca cajas flotando.
+- Fogata con `zona_lena`: muriendo ahí se reaparece frente a esa fogata. Después de la lluvia no puede haber pecaríes ni espinales salvo otra fogata seca adelante.
+- Pecaríes: miden contra el más cercano; pies a más de 95 px sobre él = a salvo.
+- Saltos con leña: `antorcha_salto` (corriendo) y `antorcha_salto_quieto` (Standing Torch Jump).
+- La oscuridad de los pozos (`Terreno._profundidad`, desde y 950) va delante de todo.
 
 ## Cómo probar (obligatorio antes de subir)
 
