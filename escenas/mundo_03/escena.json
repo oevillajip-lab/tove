@@ -16,30 +16,6 @@
 	],
 	"objetos": [
 		{
-			"nota": "Tramo 2 · pedrera clara para derribar la cuña del bloque",
-			"tipo": "pedrera",
-			"x": 1760,
-			"y": -300
-		},
-		{
-			"nota": "Tramo 2 · bloque trabado en una grieta de la primera roca, sostenido por una cuña; al caer queda de escalón para subirla",
-			"tipo": "cae",
-			"pieza": "res://objetos/bloque/sostenido.png",
-			"alto": 135,
-			"x": 2120,
-			"y": -462,
-			"giro": 0,
-			"cuna": [
-				-40,
-				8
-			],
-			"disparo": "golpe",
-			"destino_x": 2035,
-			"destino_y": -296,
-			"destino_giro": 0,
-			"pieza_final": "res://objetos/bloque/asentado.png"
-		},
-		{
 			"nota": "Tramo 4 · fondo oscuro de Gruta A con claro sutil detrás de los murciélagos",
 			"tipo": "gruta",
 			"x": 3950,

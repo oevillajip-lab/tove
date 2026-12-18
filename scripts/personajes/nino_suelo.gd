@@ -3,6 +3,8 @@ extends RefCounted
 ## Lo que pasa cuando el niño toca el suelo: de qué altura cayó (suave, fuerte o
 ## demasiado alto) y los pasos dentro del agua (salpican, hacen ruido).
 
+const CAIDA_SIN_FONDO := 650.0   # cayendo más que esto sin tocar suelo, ya no se salva
+
 var n: Nino
 var en_aire := false
 var _alto_max := 0.0
@@ -20,6 +22,8 @@ func caidas() -> void:
 			en_aire = true
 			_alto_max = n.global_position.y
 		_alto_max = minf(_alto_max, n.global_position.y)
+		if n.global_position.y - _alto_max > CAIDA_SIN_FONDO and n.activo:
+			n.morir()   # cayó a un hondo (una grieta, un valle entre cerros): no queda trabado sin morir
 		return
 	if not en_aire:
 		return
