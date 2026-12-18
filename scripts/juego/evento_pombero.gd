@@ -11,11 +11,11 @@ extends Node2D
 ## la cámara vuelve de a poco a lo normal; el Pombero ya no está.
 ## cfg: {x (donde está acostado), freno_x (donde se corta el control)}
 
-enum Paso { ACOSTADO, LEVANTA, MIRA, TRES_PASOS, MUESTRA, ESPERA, SE_VA }
+enum Paso { ACOSTADO, LEVANTA, MIRA, TRES_PASOS, VUELVE_A_MIRAR, MUESTRA, ESPERA, SE_VA }
 
 const CAMINA := 75.0           # px/s: lento, nunca corre
-const MIRA := 1.5              # s mirando al niño después de levantarse
-const ESPERA := 3.5            # s quieto mirando al niño después del gesto (recién ahí gira y se va)
+const MIRA := 1.0              # s quieto mirando al niño (después de levantarse, y antes del gesto)
+const ESPERA := 1.0            # s quieto, neutro, mirando al niño después del gesto (recién ahí gira y se va)
 const PASOS := 3.0             # pasos antes del gesto (una vuelta de "caminar" son dos pasos)
 const ENCUADRE_ADELANTE := 0.0 # el niño centrado
 const ENCUADRE_ZOOM := 1.12    # algo más cerca (en 780x360 se ven ~2090 px en vez de 2340)
@@ -59,7 +59,7 @@ func _physics_process(delta: float) -> void:
 				_fase(Paso.LEVANTA, -1.0, "levantarse")
 		Paso.LEVANTA:
 			if not animado.is_playing():
-				_fase(Paso.MIRA, -1.0, "", MIRA)
+				_fase(Paso.MIRA, -1.0, "quieto", MIRA)
 		Paso.MIRA:
 			if _t <= 0.0:
 				var vuelta := animado.cantidad("caminar") / animado.fps("caminar")
@@ -67,10 +67,13 @@ func _physics_process(delta: float) -> void:
 		Paso.TRES_PASOS:
 			_caminar(delta)
 			if _t <= 0.0:
+				_fase(Paso.VUELVE_A_MIRAR, -1.0, "quieto", MIRA)   # se da vuelta y lo mira antes del gesto
+		Paso.VUELVE_A_MIRAR:
+			if _t <= 0.0:
 				_fase(Paso.MUESTRA, -1.0, "mostrar")
 		Paso.MUESTRA:
 			if not animado.is_playing():
-				_fase(Paso.ESPERA, -1.0, "", ESPERA)
+				_fase(Paso.ESPERA, -1.0, "quieto", ESPERA)   # baja los brazos: parado, neutro
 		Paso.ESPERA:
 			if _t <= 0.0:
 				_sale = _reloj
@@ -93,7 +96,10 @@ func _fase(p: Paso, mirar: float, anim: String, dura := 0.0) -> void:
 	paso = p
 	_t = dura
 	animado.mirando = mirar
-	if anim != "":
+	if anim == "quieto":   # no hay animación "quieto": parado neutro = el último cuadro de levantarse
+		animado.poner("levantarse", animado.cantidad("levantarse") - 1)
+		animado.stop()
+	elif anim != "":
 		animado.poner(anim)
 	print("Pombero: %s a los %.2f s (x %.0f)" % [Paso.keys()[p], _reloj, global_position.x])
 
