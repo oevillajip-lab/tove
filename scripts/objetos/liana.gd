@@ -82,6 +82,23 @@ func _en(f: float) -> Vector2:
 	return _forma[i].lerp(_forma[i + 1], r)
 
 
+## El punto del tallo DIBUJADO (con su curva y su vaivén) más cercano a p, y a qué
+## distancia del amarre está (a lo largo de la liana). [punto, distancia]
+func cercano(p: Vector2) -> Array:
+	var mejor := Vector2.INF
+	var dist := 0.0
+	var andado := 0.0
+	for i in _forma.size() - 1:
+		var a := to_global(_forma[i])
+		var b := to_global(_forma[i + 1])
+		var c := Geometry2D.get_closest_point_to_segment(p, a, b)
+		if c.distance_to(p) < mejor.distance_to(p):
+			mejor = c
+			dist = andado + a.distance_to(c)
+		andado += a.distance_to(b)
+	return [mejor, dist]
+
+
 ## Dónde queda un punto de la liana a cierta distancia del amarre.
 func punto(dist: float) -> Vector2:
 	return global_position + Vector2(-sin(angulo), cos(angulo)) * dist

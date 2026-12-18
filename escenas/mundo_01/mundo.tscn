@@ -896,9 +896,9 @@ alto = 1749.9999678134918
 [node name="Lianas" type="Node2D" parent="." unique_id=2014095626]
 
 [node name="Liana_18420" type="Node2D" parent="Lianas" unique_id=507421009]
-position = Vector2(18544, -1096)
+position = Vector2(18494, -1096)
 script = ExtResource("30_hwlem")
-largo = 2000.0
+largo = 2035.0
 
 [node name="Eventos" type="Node2D" parent="." unique_id=2021343]
 

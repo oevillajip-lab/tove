@@ -73,11 +73,11 @@ const SUELOS := [
 	],
 	# 8: Meseta alta de los carayás y el águila harpía (tramo 8, con dos hondonadas-refugio)
 	[
-		[9100, -3050], [9480, -3054], [9780, -3048],
+		[8955, -3046], [9100, -3050], [9480, -3054], [9780, -3048],   # el borde, al alcance del vaivén de la liana firme
 		[10020, -3048], [10060, -2985], [10240, -2985], [10280, -3050],   # hondonada refugio 1
 		[10520, -3052], [10560, -2985], [10740, -2985], [10780, -3052],   # hondonada refugio 2
 		[10920, -3190], [11060, -3350], [11650, -3352],
-		[11660, 2200], [9080, 2200]
+		[11660, 2200], [8935, 2200]
 	],
 	# 9: Saliente rocosa sin salida arriba del abismo de la rama partida (unida a la entrada de la gruta, nunca flotando)
 	[
@@ -132,9 +132,9 @@ const ARBOLES_ALTOS := [
 ## Lianas firmes (las frágiles van en escena.json -> objetos).
 const LIANAS := [
 	# Tramo 3: cruce sobre el primer abismo (x 2720..3180)
-	{"x": 2860.0, "y": -3300.0, "largo": 1760.0},
-	# Tramo 7: cruce firme después de la liana frágil (x 8400..9100)
-	{"x": 8840.0, "y": -4980.0, "largo": 1740.0}
+	{"x": 2860.0, "y": -3300.0, "largo": 1795.0},
+	# Tramo 7: cruce firme después de la liana frágil (del borde 8400 a la meseta 8955; se alcanza saltando del borde)
+	{"x": 8620.0, "y": -4980.0, "largo": 1775.0}
 ]
 
 ## Rocas y vegetación decorativa para que los bordes y terrazas se vean salvajes.

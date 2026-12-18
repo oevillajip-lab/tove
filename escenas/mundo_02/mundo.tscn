@@ -2919,42 +2919,42 @@ alto = 560.0
 [node name="Liana_9094" type="Node2D" parent="Lianas" unique_id=20264358]
 position = Vector2(9090, -1152)
 script = ExtResource("38_cc11o")
-largo = 1850.0
+largo = 1885.0
 
 [node name="Liana_17299" type="Node2D" parent="Lianas" unique_id=941797695]
 position = Vector2(17245, -1226)
 script = ExtResource("38_cc11o")
-largo = 1850.0
+largo = 1885.0
 
 [node name="Liana_32794" type="Node2D" parent="Lianas" unique_id=1999818325]
 position = Vector2(32745, -1163)
 script = ExtResource("38_cc11o")
-largo = 1850.0
+largo = 1885.0
 
 [node name="Liana_43757" type="Node2D" parent="Lianas" unique_id=1804791426]
 position = Vector2(43708, -1162)
 script = ExtResource("38_cc11o")
-largo = 1850.0
+largo = 1885.0
 
 [node name="Liana_charco_5560" type="Node2D" parent="Lianas" unique_id=653904033]
 position = Vector2(5560, -1143)
 script = ExtResource("38_cc11o")
-largo = 1770.0
+largo = 1860.0
 
 [node name="Liana_charco_5835" type="Node2D" parent="Lianas" unique_id=461367196]
 position = Vector2(5835, -1143)
 script = ExtResource("38_cc11o")
-largo = 1770.0
+largo = 1860.0
 
 [node name="Liana_charco_35730" type="Node2D" parent="Lianas" unique_id=1639719693]
 position = Vector2(35730, -1159)
 script = ExtResource("38_cc11o")
-largo = 1770.0
+largo = 1860.0
 
 [node name="Liana_charco_36000" type="Node2D" parent="Lianas" unique_id=2123191061]
 position = Vector2(36000, -1159)
 script = ExtResource("38_cc11o")
-largo = 1770.0
+largo = 1860.0
 
 [node name="Eventos" type="Node2D" parent="." unique_id=1133615563]
 

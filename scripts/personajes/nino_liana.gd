@@ -7,7 +7,7 @@ extends Node
 ## (si el vaivén lo lleva contra la roca, choca y rebota), y no se agarra tan abajo que
 ## el vaivén lo meta en la base (se toma más arriba, subiendo las manos de a poco).
 
-const AGARRE := 60.0            # distancia de las manos a la liana para agarrarla
+const AGARRE := 25.0            # las manos tienen que llegar al tallo (el que se ve, con su curva)
 const IMPULSO := 0.28          # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
 const MAX_AMPLITUD := 0.15     # el vaivén justo para cruzar: controlado, sin pasarse de largo
 const SUAVE := 0.45            # desde acá la liana frena de a poco (no rebota contra un tope)
@@ -40,14 +40,12 @@ func agarrar() -> bool:
 	var manos := nino.global_position + Vector2(nino.mirando * 8.0, -Nino.MANOS + 10.0)
 	for l in nino.get_tree().get_nodes_in_group("lianas"):
 		var lia := l as Liana
-		var a := lia.global_position
-		var b := lia.punto(lia.largo)
-		for punto in [manos, manos + Vector2(0, 45)]:   # las manos o el pecho la tocan: se agarra
-			var c := Geometry2D.get_closest_point_to_segment(punto, a, b)
-			var d := c.distance_to(a)
-			if c.distance_to(punto) < AGARRE and d > 60.0 and d <= _limite(lia, d) + 2.0:   # más abajo, el vaivén lo mete en la roca: no se agarra
-				_tomar(lia, c)
-				return true
+		var cerca: Array = lia.cercano(manos)
+		var c: Vector2 = cerca[0]
+		var d: float = cerca[1]
+		if c.distance_to(manos) < AGARRE and d > 60.0 and d <= _limite(lia, d) + 2.0:   # más abajo, el vaivén lo mete en la roca: no se agarra
+			_tomar(lia, lia.punto(d))
+			return true
 	return false
 
 
