@@ -27,7 +27,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	if agua == null:
 		queue_free()
 		return
-	z_index = 5                  # detrás del agua: lo de abajo de la superficie no se ve
+	z_index = 2                  # detrás del agua (z 3): lo de abajo de la superficie no se ve
 	animado = Animado.new()
 	animado.cargar("res://animales/yacare")
 	add_child(animado)
