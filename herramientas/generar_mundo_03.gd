@@ -31,9 +31,9 @@ const SUELOS := [
 	],
 	# 2: Cerro derecho tras la primera liana + piso de Gruta A (sube en rampa suave de -1350 a -1850)
 	[
-		[3180, -1350], [3460, -1356], [3860, -1348], [4180, -1354],
+		[3070, -1352], [3180, -1350], [3460, -1356], [3860, -1348], [4180, -1354],
 		[4520, -1480], [4860, -1660], [5120, -1846], [5620, -1854],
-		[5640, 2200], [3160, 2200]
+		[5640, 2200], [3050, 2200]
 	],
 	# 3: Techo macizo de Gruta A (envuelve la cueva)
 	[
@@ -135,7 +135,7 @@ const LIANAS := [
 
 ## Rocas y vegetación decorativa para que los bordes y terrazas se vean salvajes.
 const PLANTAS := [
-	{"pieza": "res://vegetacion/plantas/bromelia.png", "x": 2560.0, "y": -1350.0, "alto": 90.0},
+	{"pieza": "res://vegetacion/plantas/bromelia.png", "x": 2665.0, "y": -1350.0, "alto": 90.0},
 	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 3480.0, "y": -1352.0, "alto": 115.0},
 	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 5320.0, "y": -1852.0, "alto": 130.0},
 	{"pieza": "res://vegetacion/plantas/costilla_adan.png", "x": 7060.0, "y": -2252.0, "alto": 115.0},
