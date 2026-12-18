@@ -210,6 +210,8 @@ func registrar_jaguar(j: EventoJaguar) -> void:
 	jaguar = j
 	j.atrapo.connect(func():
 		if not _volviendo:
+			nino.atrapado(true)              # el golpe lo tumba: cae como al morir, pero más rápido
+			nino.animado.speed_scale = 1.8
 			_devolver())
 
 

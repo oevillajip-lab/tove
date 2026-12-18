@@ -260,6 +260,7 @@ func atrapado(cae: bool) -> void:
 
 func reaparecer(pos: Vector2) -> void:
 	animado.visible = true
+	animado.speed_scale = 1.0
 	_trepar.abortar()
 	_ramas.abortar()
 	_liana.abortar()
