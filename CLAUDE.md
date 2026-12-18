@@ -98,6 +98,17 @@ C. Cómo se ve
 - Saltos con leña: `antorcha_salto` (corriendo) y `antorcha_salto_quieto` (Standing Torch Jump).
 - La oscuridad de los pozos (`Terreno._profundidad`, desde y 950) va delante de todo.
 
+## Pendiente: Teju Jagua (18/12/2026, Oscar dijo "dejalo en pendientes")
+
+- Los mitos nunca hacen daño: asustan y con un gesto muestran el camino o qué hacer.
+- Mundo 3, tramo 2: sacar el puzle de piedra/cuña/bloque; ahí solo árboles para trepar.
+- Ese truco pasa al Teju Jagua: aparece y empuja una roca que cae y queda trabada entre ramas y lianas de un árbol; se va,
+  vuelve el control; con piedras se termina de soltar la roca, cae al pie del árbol y sirve de escalón para trepar el árbol
+  y escalar al siguiente nivel. (Preguntar si va en el mismo lugar de hoy, la caverna del Paso del Eco, C13–C14.)
+- Modelo 3D de 7 cabezas (Tripo, GLB de 113 MB: GitHub no acepta más de 100 MB, no está en el repo; lo tiene Oscar, pedírselo o achicarlo antes de subirlo). Mixamo no sirve (solo humanoides): armarle los
+  huesos en Blender por código (columna, patas, cola, 7 cuellos), animar (aparecer, mirar con ojos de fuego, empujar, irse)
+  y pasarlo a siluetas con la cámara de siempre.
+
 ## Marcadores temporales (18/12/2026)
 
 - `scripts/juego/marcadores.gd` (`Marcadores.ACTIVOS`): carteles cada 1000 px (A = mundo 1, B = mundo 2, C = mundo 3; A1, A2…)
