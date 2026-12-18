@@ -11,6 +11,7 @@ var terreno: Terreno
 var _vel := Vector2.ZERO        # al lanzarlo vuela hasta tocar el suelo
 var _brillo: Sprite2D
 var _t := 0.0
+var _pego := false              # ya le pegó a algo en este tiro: no vuelve a pegar
 
 
 ## Los que vienen en varias formas (una al azar) y su ancho en el juego.
@@ -55,6 +56,7 @@ func configurar(t: String) -> void:
 func lanzar(v: Vector2, t: Terreno) -> void:
 	_vel = v
 	terreno = t
+	_pego = false
 
 
 func volando() -> bool:
@@ -78,16 +80,22 @@ func _volar(delta: float) -> void:
 	if hit and hit.collider == terreno.cuerpo and absf(hit.normal.y) < 0.6:   # una pared: rebota y cae
 		_vel = Vector2(-_vel.x * 0.25, maxf(_vel.y, 0.0))
 		nueva = position + hit.normal * 2.0
-	for b in get_tree().get_nodes_in_group("blancos"):
-		if b.golpeado(nueva):
-			_vel = Vector2(-_vel.x * 0.2, 60.0)
-			break
+	if not _pego:
+		for b in get_tree().get_nodes_in_group("blancos"):
+			if b.golpeado(nueva):                  # le pegó: rebota y cae (una sola vez por tiro)
+				_pego = true
+				_vel = Vector2(-_vel.x * 0.3, maxf(-_vel.y * 0.2, 40.0))
+				break
 	position = nueva
+	rotation += _vel.x * delta * 0.03                   # gira en el aire
 	var y := terreno.altura_en(position.x, position.y - 60.0)
 	if not is_nan(y) and position.y >= y and _vel.y > 0.0:
 		position.y = y
+		Ambiente.tocar(self, "aterrizar", -18.0 if _vel.y > 250.0 else -26.0, 1.7)
+		if _vel.y > 250.0:                              # rebota en el suelo y rueda un poco
+			_vel = Vector2(_vel.x * 0.45, -_vel.y * 0.3)
+			return
 		_vel = Vector2.ZERO
-		Ambiente.tocar(self, "aterrizar", -18.0, 1.7)
 		for o in get_tree().get_nodes_in_group("oyentes"):   # una piedra que cae: los animales miran
 			o.oir(global_position, 1.0)
 	elif position.y > 3000.0:

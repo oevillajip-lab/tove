@@ -27,37 +27,47 @@ func armar(x: float, terreno: Terreno, desde := -500.0) -> void:
 		add_child(p)
 
 
-## Cada tanto se desprenden piedritas de arriba: caen, rebotan, se deslizan un poco y se
-## quedan amontonándose junto a la pedrera (las más viejas se van). Llaman la atención.
-const CAEN_CADA := Vector2(1.6, 3.2)   # s entre una y otra
+## Cada tanto se desprende una piedrita de la ladera de arriba: baja rodando por la roca,
+## salta los escalones, rebota y queda amontonada junto a la pedrera (las más viejas se van).
+## Chicas y de formas distintas. Llaman la atención.
+const CAEN_CADA := Vector2(1.8, 3.4)   # s entre una y otra
 const MONTON := 9                      # cuántas quedan a la vista
+const RUEDA := 230.0                   # px/s rodando
+const FORMAS := "res://objetos/piedras"
 var _terreno: Terreno
 var _caen := 1.0
 var _sueltas: Array[Sprite2D] = []
+var _ladera := Vector2.ZERO            # de dónde vienen (local); ZERO: no hay ladera, caen de arriba
 
 
 func _process(delta: float) -> void:
 	if _terreno == null:
 		return
+	if _ladera == Vector2.ZERO:
+		_ladera = _buscar_ladera()
 	_caen -= delta
 	if _caen > 0.0:
 		return
 	_caen = randf_range(CAEN_CADA.x, CAEN_CADA.y)
-	var p := Silueta.crear(PIEDRAS, randf_range(15.0, 24.0))
-	p.offset = Vector2(-p.texture.get_width() / 2.0, -p.texture.get_height())
+	var formas := Carga.archivos(FORMAS, ".png")
+	var p := Silueta.crear(formas[randi() % formas.size()], randf_range(9.0, 16.0))
+	p.offset = Vector2(-p.texture.get_width() / 2.0, -p.texture.get_height() / 2.0)
 	p.z_index = 1
-	var x0 := randf_range(-70.0, 70.0)
-	p.position = Vector2(x0, -320.0)
 	add_child(p)
-	var x1 := x0 + randf_range(-60.0, 60.0)      # rebota y se desliza hasta acá
-	var piso0 := _piso(x0)
-	var piso1 := _piso(x1)
+	var camino := _camino(_ladera, randf_range(-60.0, 60.0))
+	p.position = camino[0]
 	var tw := create_tween()
-	tw.tween_property(p, "position", Vector2(x0, piso0), 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
-	tw.tween_property(p, "position", Vector2(lerpf(x0, x1, 0.3), piso0 - 14.0), 0.14).set_ease(Tween.EASE_OUT)
-	tw.tween_property(p, "position", Vector2(x1, piso1), 0.5).set_ease(Tween.EASE_IN_OUT)
-	tw.parallel().tween_property(p, "rotation", randf_range(-3.0, 3.0), 0.5)
-	tw.tween_callback(func(): Ambiente.tocar(self, "aterrizar", -26.0, 2.2))
+	for i in range(1, camino.size()):
+		var a: Vector2 = camino[i - 1]
+		var b: Vector2 = camino[i]
+		var cae := b.y - a.y > 25.0                  # un escalón: cae (más rápido) y rebota
+		var dura := sqrt(2.0 * (b.y - a.y) / 1600.0) if cae else a.distance_to(b) / RUEDA
+		tw.tween_property(p, "position", b, maxf(dura, 0.02)).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN if cae else Tween.EASE_IN_OUT)
+		tw.parallel().tween_property(p, "rotation", p.rotation + signf(b.x - a.x + 0.01) * a.distance_to(b) / 6.0, maxf(dura, 0.02))
+		if cae:
+			tw.tween_property(p, "position", b + Vector2(signf(b.x - a.x) * 8.0, -10.0), 0.12).set_ease(Tween.EASE_OUT)
+			tw.tween_property(p, "position", b, 0.12).set_ease(Tween.EASE_IN)
+			tw.tween_callback(func(): Ambiente.tocar(self, "aterrizar", -28.0, 2.4))
 	_sueltas.append(p)
 	if _sueltas.size() > MONTON:
 		var vieja: Sprite2D = _sueltas.pop_front()
@@ -66,6 +76,27 @@ func _process(delta: float) -> void:
 		fuera.tween_callback(vieja.queue_free)
 
 
-func _piso(dx: float) -> float:
-	var y := _terreno.altura_en(position.x + dx, position.y - 120.0)
-	return (y - position.y + 2.0) if not is_nan(y) else 0.0
+## Lo más alto de la ladera cercana (hasta 450 px a cada lado), en coordenadas locales.
+func _buscar_ladera() -> Vector2:
+	var mejor := Vector2(0.0, -320.0)
+	for dx in range(-450, 451, 30):
+		var y := _terreno.altura_en(position.x + dx, position.y - 700.0)
+		if not is_nan(y) and y - position.y < mejor.y and absf(dx) > 120:
+			mejor = Vector2(dx, y - position.y)
+	return mejor
+
+
+## El camino de la piedrita: por la superficie, desde la ladera hasta su lugar en el montón.
+func _camino(desde: Vector2, hasta_x: float) -> Array[Vector2]:
+	var pts: Array[Vector2] = [desde + Vector2(0, -6)]
+	var x := desde.x
+	var y := desde.y
+	var paso := signf(hasta_x - desde.x) * 12.0
+	while absf(hasta_x - x) > 12.0:
+		x += paso
+		var s := _terreno.altura_en(position.x + x, position.y + y - 40.0)
+		if is_nan(s):
+			break
+		y = s - position.y
+		pts.append(Vector2(x, y - 6.0))
+	return pts

@@ -109,19 +109,24 @@ func golpeado(pos: Vector2) -> bool:
 				for i in _monos.size():
 					_huir(_monos[i], 0.3 + i * 0.25)
 				_monos.clear()
+				for i in _carayas.size():              # los carayás también se van (aullando)
+					_carayas[i].poner("aullar")
+					_huir(_carayas[i], 0.8 + i * 0.4, false)
+				_carayas.clear()
 			return true
 	return false
 
 
 ## Grita (de pie, boca abierta), salta dos veces hacia arriba y afuera y se pierde en la copa.
-func _huir(a: Animado, espera: float) -> void:
+func _huir(a: Animado, espera: float, grita := true) -> void:
 	var lado := signf(a.position.x - nino.global_position.x + 0.1)
 	var tw := create_tween()
 	tw.tween_interval(espera)
-	tw.tween_callback(func():
-		a.mirando = -lado
-		a.poner("sacudir"))
-	tw.tween_interval(0.5)
+	if grita:
+		tw.tween_callback(func():
+			a.mirando = -lado
+			a.poner("sacudir"))
+		tw.tween_interval(0.5)
 	tw.tween_callback(func():
 		a.mirando = lado
 		a.poner("saltar"))
