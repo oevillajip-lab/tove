@@ -110,6 +110,10 @@ func _despues_de_la_fisica() -> void:
 	await get_tree().physics_frame
 	escena.decorar()
 	objetos.armar(escena.datos.get("objetos", []), self, escena.terreno)
+	if Marcadores.ACTIVOS:   # temporal: carteles A1, A2, B1... para ubicar problemas
+		var marcas := Marcadores.new()
+		add_child(marcas)
+		marcas.armar(escena, nino)
 	for f in escena.datos.get("fogatas", []):
 		var fogata := Fogata.new()
 		var fx := float(f.get("x", 0))

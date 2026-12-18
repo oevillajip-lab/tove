@@ -98,6 +98,12 @@ C. Cómo se ve
 - Saltos con leña: `antorcha_salto` (corriendo) y `antorcha_salto_quieto` (Standing Torch Jump).
 - La oscuridad de los pozos (`Terreno._profundidad`, desde y 950) va delante de todo.
 
+## Marcadores temporales (18/12/2026)
+
+- `scripts/juego/marcadores.gd` (`Marcadores.ACTIVOS`): carteles cada 1000 px (A = mundo 1, B = mundo 2, C = mundo 3; A1, A2…)
+  en cada piso, y arriba a la izquierda el tramo y la x/y del niño. Oscar los usa para decir dónde hay un problema
+  ("B32" = mundo 2, x 31000–32000). Sacarlos (ACTIVOS = false) cuando Oscar lo pida.
+
 ## Cómo probar (obligatorio antes de subir)
 
 Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\Godot_v4.8-stable_win64.exe`.
