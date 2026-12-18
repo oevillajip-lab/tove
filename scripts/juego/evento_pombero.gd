@@ -11,11 +11,22 @@ extends Node2D
 ## la cámara vuelve de a poco a lo normal; el Pombero ya no está.
 ## cfg: {x (donde está acostado), freno_x (donde se corta el control)}
 
-enum Paso { ACOSTADO, LEVANTA, MIRA, TRES_PASOS, VUELVE_A_MIRAR, MUESTRA, ESPERA, SE_VA }
+enum Paso { ACOSTADO, LEVANTA, GUION, SE_VA }
+
+## Lo que hace después de levantarse. Antes de cada giro y de cada movimiento queda parado,
+## neutro, un momento (nunca gira ni arranca de golpe). [qué hace, mira (-1 al niño), segundos]
+const GUION := [
+	["quieto", -1.0, 1.0],     # se levantó: quieto mirándolo
+	["quieto", 1.0, 0.5],      # gira, y quieto medio segundo
+	["caminar", 1.0, 0.0],     # camina sus pasos
+	["quieto", 1.0, 1.0],      # para: quieto
+	["quieto", -1.0, 0.5],     # gira hacia el niño: quieto medio segundo
+	["mostrar", -1.0, 0.0],    # el gesto de la llama
+	["quieto", -1.0, 1.0],     # baja los brazos: quieto mirándolo
+	["quieto", 1.0, 0.5],      # gira: quieto medio segundo, y se va caminando
+]
 
 const CAMINA := 75.0           # px/s: lento, nunca corre
-const MIRA := 1.0              # s quieto mirando al niño (después de levantarse, y antes del gesto)
-const ESPERA := 1.0            # s quieto, neutro, mirando al niño después del gesto (recién ahí gira y se va)
 const PASOS := 3.0             # pasos antes del gesto (una vuelta de "caminar" son dos pasos)
 const ENCUADRE_ADELANTE := 0.0 # el niño centrado
 const ENCUADRE_ZOOM := 1.12    # algo más cerca (en 780x360 se ven ~2090 px en vez de 2340)
@@ -23,6 +34,7 @@ const ENCUADRE_ZOOM := 1.12    # algo más cerca (en 780x360 se ven ~2090 px en 
 var nino: Nino
 var animado: Animado
 var paso := Paso.ACOSTADO
+var _i := 0                    # en qué paso del GUION va
 var _terreno: Terreno
 var _freno := 0.0
 var _t := 0.0                  # lo que falta de la espera o de los pasos
@@ -59,25 +71,18 @@ func _physics_process(delta: float) -> void:
 				_fase(Paso.LEVANTA, -1.0, "levantarse")
 		Paso.LEVANTA:
 			if not animado.is_playing():
-				_fase(Paso.MIRA, -1.0, "quieto", MIRA)
-		Paso.MIRA:
-			if _t <= 0.0:
-				var vuelta := animado.cantidad("caminar") / animado.fps("caminar")
-				_fase(Paso.TRES_PASOS, 1.0, "caminar", vuelta * PASOS / 2.0)
-		Paso.TRES_PASOS:
-			_caminar(delta)
-			if _t <= 0.0:
-				_fase(Paso.VUELVE_A_MIRAR, -1.0, "quieto", MIRA)   # se da vuelta y lo mira antes del gesto
-		Paso.VUELVE_A_MIRAR:
-			if _t <= 0.0:
-				_fase(Paso.MUESTRA, -1.0, "mostrar")
-		Paso.MUESTRA:
-			if not animado.is_playing():
-				_fase(Paso.ESPERA, -1.0, "quieto", ESPERA)   # baja los brazos: parado, neutro
-		Paso.ESPERA:
-			if _t <= 0.0:
-				_sale = _reloj
-				_fase(Paso.SE_VA, 1.0, "caminar")
+				_paso_guion(0)
+		Paso.GUION:
+			var g: Array = GUION[_i]
+			if g[0] == "caminar":
+				_caminar(delta)
+			var listo: bool = (not animado.is_playing()) if g[0] == "mostrar" else _t <= 0.0
+			if listo:
+				if _i + 1 < GUION.size():
+					_paso_guion(_i + 1)
+				else:
+					_sale = _reloj
+					_fase(Paso.SE_VA, 1.0, "caminar")
 		Paso.SE_VA:
 			_caminar(delta)
 			if _fuera_de_pantalla():
@@ -88,6 +93,16 @@ func _physics_process(delta: float) -> void:
 				if cam:
 					cam.soltar(self)   # vuelve al encuadre normal, de a poco
 				queue_free()
+
+
+## Un paso del guion: [qué hace, hacia dónde mira, segundos].
+func _paso_guion(i: int) -> void:
+	_i = i
+	var g: Array = GUION[i]
+	var dura: float = g[2]
+	if g[0] == "caminar":
+		dura = animado.cantidad("caminar") / animado.fps("caminar") * PASOS / 2.0
+	_fase(Paso.GUION, g[1], g[0], dura)
 
 
 ## Pasa a otra fase: hacia dónde mira, qué animación (vacío = queda quieto en el último
