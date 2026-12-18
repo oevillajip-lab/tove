@@ -20,7 +20,7 @@ var _t := 0.0
 var _forma := PackedVector2Array()    # el tallo, del amarre a la punta (local)
 
 const HOJAS := ["res://vegetacion/hojas/hoja_00.png", "res://vegetacion/hojas/hoja_01.png", "res://vegetacion/hojas/hoja_02.png", "res://vegetacion/hojas/hoja_03.png", "res://vegetacion/hojas/hoja_04.png"]
-const EN_HOJAS := [0.08, 0.15, 0.22, 0.3, 0.37, 0.44, 0.51, 0.58, 0.65, 0.72, 0.79, 0.86, 0.92, 0.97]
+const EN_HOJAS := []   # sin hojas sueltas: hasta tener el arte de la liana (se veían despegadas)
 const EN_NUDOS := [0.2, 0.44, 0.69]
 const EN_ZARCILLOS := [0.3, 0.57, 0.82]
 
