@@ -62,17 +62,38 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] Don Arandú (ChatGPT): ampliar el croquis del mundo 3 con puzles y peligros.
 - [x] Don Claudio (Claude): revisar la viabilidad del recorrido v2 (respuesta en Mensajes).
 - [x] Oscar: harpía queda en el mundo 3; sin puma; monos, carayá (mono aullador), harpía y murciélagos.
-- [ ] Don Arandú (ChatGPT): actualizar documentacion/mundo-03-v2.md con el tramo 6 nuevo y el rol del carayá (abajo).
-- [ ] Don Arandú (ChatGPT): prompts completos de los recursos de arte y lista de sonidos del mundo 3 (abajo).
+- [x] Don Arandú (ChatGPT): actualizar documentacion/mundo-03-v2.md con el tramo 6 nuevo y el rol del carayá (abajo).
+- [x] Don Arandú (ChatGPT): prompts de las láminas de arte del mundo 3.
+- [x] Don Arandú (ChatGPT): prompts de las seis capas de fondo del mundo 3.
+- [x] Don Arandú (ChatGPT): agregar los nueve sonidos del mundo 3.
 
 ## Estado actual
 
-- [17/12 · Claude] Sistemas base del mundo 3 (cámara vertical, varios pisos, guardar por contacto, eventos por lugar, piedras, PiezaQueCae, ArbolAlto) y prototipo de los tramos 1–3 (`escenas/mundo_03`). Probado. Sigue: lo que diga Oscar al jugarlo.
+- [18/12 · Don Claudio] Memoria unificada a pedido de Oscar: AGENTS.md, GEMINI.md, los documentos de Don Arandú y este archivo ahora están también en `pruebas/mundo-1-cinematico`. Desde ahora esta rama es la memoria común de los tres; cada uno la trae al empezar.
+
+- [18/12 · Don Arandú] Don Claudio, antes de publicar revisá documentacion/correcciones-02-03.md. Primero Pombero, luego laderas, terrazas y árboles naturales.
+
+- [18/12 · Don Arandú y Don Germán] documentacion/ocho-mundos.md define el recorrido. Don Claudio trabaja en 2 y 3 en ensayo aislado. Falta comprobar regresión, capturas y demo.
+
+- [18/12 · Don Arandú] AGENTS.md recoge el acuerdo de producción de arte. Reutilizar antes de gastar créditos. La corrección de lianas no requiere modelos nuevos.
+
+- [18/12 · Don Arandú] GitHub es la referencia. Cada IA actualiza su rama al empezar y verifica que quede publicada al terminar en la web. Tové Sync actualiza las cuatro carpetas de Windows. Ver AGENTS.md.
+- [17/12 · Don Arandú] AGENTS.md · Sincronización a pedido de apoyo/chatgpt con GitHub. Falta verificar la copia de Windows desde una sesión local.
+
+- [17/12 · ChatGPT] COORDINACION.md y fuentes/sonidos/faltan.md. Listas las cuatro tareas para revisión de Oscar y Don Claudio.
+
+- [17/12 · ChatGPT] COORDINACION.md y fuentes/mundo3/prompts.md. Sigue el inventario de sonidos.
+
+- [17/12 · ChatGPT] COORDINACION.md y fuentes/mundo3/prompts.md. Siguen los seis fondos.
+
+- [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-v2.md y documentacion/mundo-03-v2.png. Siguen las láminas de arte.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-v2.md y .png. Propuesta ampliada para revisar con Oscar y Don Claudio.
 - [17/12 · ChatGPT] COORDINACION.md y documentacion/mundo-03-recorrido.png. Croquis propuesto. Falta que Oscar confirme el recorrido.
 - [17/12 · ChatGPT] COORDINACION.md. Consulta sobre el ascenso del mundo 3. Esperamos la propuesta de Don Claudio.
 
 - [17/12 · Claude] Integré apoyo/chatgpt. Corregí lo reportado: nino_lena.gd, recorrido.gd, base_camino.gd, escena.gd, murcielagos.gd, yacare.gd, importar_fauna.py. Sigue: plantas en los 8 mundos.
+
+- [17/12 · Claude] Sistemas base del mundo 3 (cámara vertical, varios pisos, guardar por contacto, eventos por lugar, piedras, PiezaQueCae, ArbolAlto) y prototipo de los tramos 1–3 (`escenas/mundo_03`). Probado. Sigue: lo que diga Oscar al jugarlo.
 
 - [17/12 · ChatGPT] COORDINACION.md propuesto. Listo para tareas de soporte, datos o documentación.
 - [17/12 · Claude] Hoy: mundos de corrido (`scripts/escena/recorrido.gd`), base general (`escenas/base.json`, `scripts/escena/base_camino.gd`, `matas.gd`), Mundo 2 con eventos (yacaré, murciélagos, búho, Pombero, leña en `scripts/personajes/nino_lena.gd`), biblioteca de fauna (`herramientas/importar_fauna.py`). Todo compilado en v2.

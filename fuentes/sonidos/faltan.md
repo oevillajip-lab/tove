@@ -12,4 +12,22 @@ Buscá tomas limpias, sin música ni voces de fondo. Solo `jasy_risa.ogg` tiene 
 
 Los enlaces son búsquedas. Elegí grabaciones CC0 o CC BY y guardá título, autor, enlace, licencia con versión y cambios para los créditos. Descartá NC y ND. Si la ficha no aclara los permisos, buscá otra toma.
 
-Pasale los originales y sus créditos a Claude. Conservá los efectos compartidos, en especial `chapuzon`, que también usa el niño. El fuego ya tiene su propio OGG.
+Pasale los originales y sus créditos a Don Claudio. Conservá los efectos compartidos, en especial `chapuzon`, que también usa el niño. El fuego ya tiene su propio OGG.
+
+## Mundo 3 · Los pasos ocultos
+
+Nombres sugeridos. Buscá tomas aisladas con las licencias indicadas arriba. Para la fauna, verificá la especie en la ficha de la grabación.
+
+| Archivo | Cuándo suena | Qué buscar o grabar |
+|---|---|---|
+| `piedra_grava.ogg` | Al caer una piedra sobre grava | Dos o tres rebotes cada vez más suaves y un arrastre corto. |
+| `derrumbe.ogg` | Cuando ceden las rocas | Golpes irregulares de roca contra roca y un último impacto pesado al asentarse. |
+| `temblor.ogg` | Antes del derrumbe, tramos 9 y 12 | Retumbo grave creciente con vibración audible en parlantes de celular. Separalo de los impactos. |
+| `tierra_cae.ogg` | Antes de la caída de piedras o del desprendimiento de una raíz | Tierra seca que se desgrana en ráfagas cortas. |
+| `rama_quiebre.ogg` | Puente del tramo 11 | Crujido al doblarse y chasquido al partirse. Dejá una pausa para poder separar los dos momentos. |
+| `liana_arranque.ogg` | Al soltarse la liana del tramo 7 | Fibras tensas que se desgarran con un tirón corto de raíz. |
+| `caraya_aullido.ogg` | Antes de cada pasada de la harpía | Aullido profundo de carayá (Alouatta caraya). Conservá el inicio y el final claros para delimitar cuándo se ocultan los pasos. |
+| `harpia_chillido.ogg` | Después del aviso del carayá, al iniciar el picado | Llamada aguda de harpía (Harpia harpyja), distinguible del aullido. |
+| `kai_chillidos.ogg` | Cuando los ka'i sacuden las ramas o vuelven al oírte | Chillidos breves de capuchinos en grupo, separados del ruido de las hojas. |
+
+La gruta A reutiliza los murciélagos. Su aleteo ya figura en la lista general.

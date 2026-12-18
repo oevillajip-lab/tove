@@ -7,7 +7,15 @@ subilo**, así la próxima sesión lo sabe.
 
 ## Con quién trabajás y cómo
 
-- **Trabajamos dos IAs en paralelo (Claude + ChatGPT/Codex): leé `COORDINACION.md` antes de cada tarea.**
+- **Equipo (tres IAs, nombres que eligió Oscar):** vos sos **Don Claudio** (Claude: código y juego, rama
+  `pruebas/mundo-1-cinematico`); **Don Arandú** es ChatGPT/Codex (textos, prompts, documentación, revisión, coordina el
+  arte; rama `apoyo/chatgpt`, su guía es `AGENTS.md`); **Don Germán** es Gemini (solo consulta y revisión, no edita; `GEMINI.md`).
+  Oscar les da órdenes por un bot de Telegram (`/gemini` llama a Don Germán, `/todos` consulta a los tres); el bot y
+  Tové Sync viven en su Windows (carpetas `tove-claudio` y `tove-arandu`), no en este repo.
+- **Memoria común:** esta rama tiene la versión al día de `CLAUDE.md`, `COORDINACION.md`, `AGENTS.md`, `GEMINI.md` y
+  `documentacion/` (también `ocho-mundos.md` y `correcciones-02-03.md`). Al empezar, `git pull`; si Don Arandú subió
+  documentos nuevos a `apoyo/chatgpt`, traé solo esos archivos de su zona. Lo que acuerdes con Oscar, anotalo acá y subilo.
+- **Trabajamos en paralelo con Don Arandú: leé `COORDINACION.md` antes de cada tarea.**
   Regla de oro: cada archivo tiene un solo dueño; solo su dueño lo cambia. Si Oscar te pide algo de la zona de
   ChatGPT (textos, prompts, documentación, revisión), no lo hagas: avisale y anotalo en el Tablero de tareas.
   ChatGPT trabaja en la rama `apoyo/chatgpt`; vos la integrás solo cuando Oscar lo pida, revisando que no toque tu zona.
@@ -164,7 +172,7 @@ Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\G
    ```
    Otras opciones: `--solo=<tipo de evento>`, `--derecha`, `--izquierda`, `--desde`/`--hasta` (segundos), `--sigilo`, `--arriba=<lista>`, `--registro=N`.
    **Mirá las imágenes**: apoyo de cada objeto, nada flotando, nada cortado.
-3. Subir: commit + push a `main`. GitHub Actions (`.github/workflows/compilar.yml`) compila en ~1–2 min:
+3. Subir: commit + push a `pruebas/mundo-1-cinematico` (a `main` solo si Oscar lo pide). GitHub Actions (`.github/workflows/compilar.yml`) compila en ~1–2 min:
    - APK en **Releases** (la última «Prueba N»).
    - Versión web en el repo público `oevillajip-lab/tove-demo` → https://oevillajip-lab.github.io/tove-demo (usa el secreto `TOKEN_DEMO`).
    - Revisá con `gh run list -L 1` que haya salido bien.
