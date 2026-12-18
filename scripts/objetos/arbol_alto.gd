@@ -58,10 +58,20 @@ func _rama(y: float, lado: float, largo: float) -> PackedVector2Array:
 	var sube := _rng.randf_range(10.0, 40.0)        # cuánto sube hasta la punta
 	var comba := _rng.randf_range(-12.0, 14.0)      # panza hacia abajo o arriba
 	var pts := PackedVector2Array()
-	for k in 9:
-		var f := k / 8.0
-		pts.append(Vector2(lado * (16.0 + largo * f), y - sube * f + comba * sin(f * PI)))
-	add_child(_palo(pts, 11.0, 2.5))
+	var quiebre := _rng.randf_range(0.3, 0.6)       # donde la rama cambia de rumbo (un codo)
+	var desvio := _rng.randf_range(-22.0, 22.0)
+	for k in 11:
+		var f := k / 10.0
+		var codo := desvio * clampf((f - quiebre) / (1.0 - quiebre), 0.0, 1.0)
+		pts.append(Vector2(lado * (16.0 + largo * f), y - sube * f + comba * sin(f * PI) - codo
+			+ (_rng.randf_range(-4.0, 4.0) if k > 0 and k < 10 else 0.0)))
+	add_child(_palo(pts, 12.0, 2.5))
+	if _rng.randf() < 0.75:                         # una liana fina que cuelga de la rama
+		var lia := Liana.new()
+		add_child(lia)
+		var de := pts[_rng.randi_range(5, 8)]
+		lia.armar({"x": de.x, "y": de.y, "largo": _rng.randf_range(140.0, 300.0),
+			"grosor": 0.35, "agarrable": false})
 	for n in _rng.randi_range(1, 2):                  # ramitas
 		var desde := pts[_rng.randi_range(3, 6)]
 		var ramita := PackedVector2Array()

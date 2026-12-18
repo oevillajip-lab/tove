@@ -20,21 +20,24 @@ var _floja := 1.0                     # 1 colgando suelta (con curva); 0 tensa: 
 
 const ARTE := "res://vegetacion/lianas/"
 const ESCALA := 0.62                  # px del juego por px del arte (tallo de ~13 px)
+var _escala := ESCALA
 static var _piezas: Dictionary = {}   # nombre -> Image (se cargan una vez)
 static var _info: Dictionary = {}
 
 
 
-## cfg: {x, y (de dónde cuelga), largo}
+## cfg: {x, y (de dónde cuelga), largo, grosor (1), agarrable (true)}
 func armar(cfg: Dictionary) -> void:
 	position = Vector2(float(cfg["x"]), float(cfg["y"]))
 	largo = float(cfg.get("largo", 300))
 	z_index = 3
-	add_to_group("lianas")
+	_escala = ESCALA * float(cfg.get("grosor", 1.0))
+	if cfg.get("agarrable", true):          # las finitas que cuelgan de un árbol no se agarran
+		add_to_group("lianas")
 	_cuerda = Line2D.new()
 	_cuerda.texture = _tira()
 	_cuerda.texture_mode = Line2D.LINE_TEXTURE_STRETCH
-	_cuerda.width = float(_info.get("banda", 300)) * ESCALA
+	_cuerda.width = float(_info.get("banda", 300)) * _escala
 	_cuerda.joint_mode = Line2D.LINE_JOINT_ROUND
 	add_child(_cuerda)
 	_dibujar()
@@ -57,7 +60,7 @@ func _tira() -> ImageTexture:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(position.x * 7.0 + position.y)
 	var lista: Array[String] = ["inicio.png"]
-	var falta: float = largo / ESCALA - (_piezas["inicio.png"] as Image).get_width() - (_piezas["fin.png"] as Image).get_width()
+	var falta: float = largo / _escala - (_piezas["inicio.png"] as Image).get_width() - (_piezas["fin.png"] as Image).get_width()
 	while falta > 0.0:
 		var t: String = tramos[rng.randi() % tramos.size()]
 		lista.append(t)

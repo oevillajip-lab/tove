@@ -19,6 +19,8 @@ var _zoom := 1.0
 var _quien: Object = null         # el evento que pidió el encuadre (null = el normal)
 var _pide_adelante := ADELANTE
 var _pide_zoom := 1.0
+var _subir := 0.0                 # px que sube la vista por un evento (un mito en lo alto)
+var _pide_subir := 0.0
 
 
 func seguir(n: Node2D, largo: float, arriba := -400.0) -> void:
@@ -35,11 +37,13 @@ func seguir(n: Node2D, largo: float, arriba := -400.0) -> void:
 	make_current()
 
 
-## `quien` pide mirar `adelante` px hacia donde mira el niño (0 = centrado) y acercar `acercar` veces.
-func encuadrar(quien: Object, adelante: float, acercar: float) -> void:
+## `quien` pide mirar `adelante` px hacia donde mira el niño (0 = centrado), acercar `acercar`
+## veces y subir la vista `subir` px.
+func encuadrar(quien: Object, adelante: float, acercar: float, subir := 0.0) -> void:
 	_quien = quien
 	_pide_adelante = adelante
 	_pide_zoom = acercar
+	_pide_subir = subir
 
 
 func soltar(quien: Object) -> void:
@@ -52,7 +56,7 @@ func _destino() -> Vector2:
 	var sube: bool = objetivo.get("trepando") == true or objetivo.get("en_rama") == true
 	var alto := ALTURA_TREPANDO if sube else ALTURA_SUELO
 	_alto = lerpf(_alto, alto, 0.05)          # el cambio de encuadre, de a poco
-	return objetivo.global_position + Vector2(mirar * _adelante, -(_alto - 0.5) * 1080.0 / _zoom)
+	return objetivo.global_position + Vector2(mirar * _adelante, -(_alto - 0.5) * 1080.0 / _zoom - _subir)
 
 
 ## Acerca o aleja de a poco hacia el encuadre pedido (o el normal). Al llegar, queda exacto.
@@ -60,9 +64,11 @@ func _encuadre(delta: float) -> void:
 	var pedido := is_instance_valid(_quien)
 	var meta_a := _pide_adelante if pedido else ADELANTE
 	var meta_z := _pide_zoom if pedido else 1.0
+	var meta_s := _pide_subir if pedido else 0.0
 	var k := 1.0 - exp(-delta * RAPIDEZ_ENCUADRE)
 	_adelante = meta_a if absf(_adelante - meta_a) < 0.5 else lerpf(_adelante, meta_a, k)
 	_zoom = meta_z if absf(_zoom - meta_z) < 0.0005 else lerpf(_zoom, meta_z, k)
+	_subir = meta_s if absf(_subir - meta_s) < 0.5 else lerpf(_subir, meta_s, k)
 	zoom = Vector2(_zoom, _zoom)
 
 
