@@ -1,0 +1,58 @@
+{
+	"banda": 300,
+	"grosor": 21.0,
+	"piezas": [
+		[
+			"inicio.png",
+			650
+		],
+		[
+			"fin.png",
+			563
+		],
+		[
+			"tramo_00.png",
+			404
+		],
+		[
+			"tramo_01.png",
+			525
+		],
+		[
+			"tramo_02.png",
+			626
+		],
+		[
+			"tramo_03.png",
+			353
+		],
+		[
+			"tramo_04.png",
+			598
+		],
+		[
+			"tramo_05.png",
+			450
+		],
+		[
+			"tramo_06.png",
+			306
+		],
+		[
+			"tramo_07.png",
+			380
+		],
+		[
+			"tramo_08.png",
+			366
+		],
+		[
+			"tramo_09.png",
+			327
+		],
+		[
+			"tramo_10.png",
+			439
+		]
+	]
+}
