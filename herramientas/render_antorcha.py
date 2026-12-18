@@ -42,8 +42,9 @@ GRUPOS = {
             "antorcha_caminar": {"fbx": "Torch_Walk.fbx", "paso": 1, "fps": 30},
             "antorcha_sigilo": {"fbx": "Torch_Crouch_Walk.fbx", "paso": 1, "fps": 30},
             "antorcha_correr": {"fbx": "Torch_Run.fbx", "paso": 1, "fps": 30},
-            "antorcha_salto": {"fbx": "Torch_Jump.fbx", "paso": 2, "fps": 15, "bucle": False, "ancla": "pies"},
-            "antorcha_salto_quieto": {"fbx": "Standing_Torch_Jump.fbx", "paso": 2, "fps": 15, "bucle": False, "ancla": "pies"},
+            # el mismo salto del niño sin leña (Jump.fbx, los mismos cuadros), con la leña en la mano:
+            # los saltos "de antorcha" de Mixamo son un brinco parado, rígido
+            "antorcha_salto": {"fbx": "Jump.fbx", "cuadros": [3, 6, 9, 11, 14, 19], "fps": 10, "bucle": False, "ancla": "pies"},
             "antorcha_encender": {"fbx": "Torch_Light_From_Fire.fbx", "paso": 2, "fps": 15, "bucle": False},
             "antorcha_golpe": {"fbx": "Torch_Melee_Attack.fbx", "paso": 2, "fps": 20, "bucle": False},
             "antorcha_lanzar": {"fbx": "Torch_Throw_Up.fbx", "paso": 2, "fps": 20, "bucle": False},
@@ -90,7 +91,8 @@ def render(grupo, nombre, cfg, tmp):
     f0, f1 = map(int, arm.animation_data.action.frame_range)
     palo = None if cfg.get("sin") else antorcha(arm, g["mano"], sc, f0)[0]
     imgs, puntas = [], []
-    for i, f in enumerate(range(f0, f1 + 1, cfg["paso"])):
+    cuadros = cfg["cuadros"] if "cuadros" in cfg else range(f0, f1 + 1, cfg["paso"])   # como render_3d: cuadros absolutos
+    for i, f in enumerate(cuadros):
         sc.frame_set(f)
         if palo:
             m = palo.matrix_world

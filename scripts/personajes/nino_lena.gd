@@ -56,8 +56,7 @@ func anim(nombre: String) -> String:
 		"trastabillar": return "antorcha_caminar"   # tropieza caminando, no se agacha
 		"correr": return "antorcha_correr"
 		"sigilo", "agachado_rama": return "antorcha_sigilo"
-		"salto_quieto": return "antorcha_salto_quieto"
-		"salto_corriendo": return "antorcha_salto"
+		"salto_quieto", "salto_corriendo": return "antorcha_salto"   # el mismo salto, con la leña
 	return nombre
 
 
