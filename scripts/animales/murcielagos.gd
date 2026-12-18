@@ -18,6 +18,7 @@ var _retroceso := 0.0
 var _cant := 5
 var _bichos: Array[Dictionary] = []   # {a: Animado, v: Vector2, fase: float}
 var _t := 0.0
+var _tranquilo := false   # entró a la zona en sigilo: este paso no lo atacan (ni al saltar un tronco)
 
 
 func iniciar(cfg: Dictionary, n: Nino) -> void:
@@ -35,7 +36,11 @@ func _physics_process(delta: float) -> void:
 	var x := nino.global_position.x
 	match estado:
 		Estado.CUIDAN:
-			if nino.activo and x > _zona.x and x < _zona.y and nino.ruido() >= 0.9:
+			if x < _zona.x:
+				_tranquilo = false   # volvió atrás: el próximo paso cuenta de nuevo
+			elif x < _zona.y and nino.sigilo():
+				_tranquilo = true
+			if nino.activo and not _tranquilo and x > _zona.x and x < _zona.y and nino.ruido() >= 0.9:
 				_bajar()
 		Estado.BAJAN, Estado.RODEAN:
 			if _t > (2.6 if nino.lena.tiene else 1.1):
