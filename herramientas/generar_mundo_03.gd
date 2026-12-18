@@ -81,23 +81,18 @@ const SUELOS := [
 		[12050, -3620], [12260, -3626], [12590, -3660], [12620, -3810],
 		[12550, -3540], [12260, -3520], [12060, -3530]
 	],
-	# 10: Terraza del Paso del Eco (tras cruzar el puente de la rama partida) hasta la grieta de Teju Jagua
+	# 10: Terraza del Paso del Eco hasta el pie del árbol y el paredón de la Cima Tranquila
+	# (el paredón no se trepa: se sube por el árbol, desde la roca que empuja el Teju Jagua)
 	[
-		[12020, -3352], [12380, -3358], [12760, -3350], [13150, -3352],
-		[13160, 2200], [12010, 2200]
+		[12020, -3352], [12380, -3358], [12760, -3350], [13150, -3352], [13560, -3350],
+		[13900, -3354], [14000, -3356], [14030, -3480], [14012, -3620], [14044, -3760],
+		[14026, -3900], [14050, -4015], [14380, -4026], [14880, -4018],
+		[14900, 2200], [12010, 2200]
 	],
-	# 11: Techo oscuro del Paso del Eco (gruta de Teju Jagua)
+	# 11: Techo oscuro del Paso del Eco (gruta de Teju Jagua): termina antes del árbol
 	[
-		[12450, -4700], [13200, -4820], [13900, -4650], [13960, -4250],
-		[13860, -3820], [13240, -3780], [12620, -3810], [12500, -4150]
-	],
-	# 12: Cerro final + repisa de Teju Jagua + Cima Tranquila (y = -4020)
-	[
-		[13580, -3352], [13860, -3356], [13940, -3500], [14090, -3508],
-		[13970, -3660], [14130, -3668],
-		[13990, -3825], [14160, -3832],
-		[14020, -4020], [14380, -4026], [14880, -4018],
-		[14900, 2200], [13560, 2200]
+		[12450, -4700], [13100, -4800], [13380, -4500], [13420, -4100],
+		[13330, -3800], [12900, -3780], [12620, -3810], [12500, -4150]
 	]
 ]
 
@@ -120,10 +115,15 @@ const ARBOLES := [
 	{"pieza": "trepar_5", "x": 9680.0, "y": -3050.0, "alto": 760.0, "espejo": false},
 	# Tramo 9: árbol que sube hasta la rama partida (el puente futuro)
 	{"pieza": "trepar_2", "x": 11470.0, "y": -3352.0, "alto": 620.0, "espejo": false},
-	# Tramo 10: árbol final hacia la Cima Tranquila
-	{"pieza": "trepar_4", "x": 13810.0, "y": -3354.0, "alto": 920.0, "espejo": true},
 	# Decorativo en la cima tranquila
 	{"pieza": "trepar_5", "x": 14620.0, "y": -4020.0, "alto": 820.0, "espejo": false}
+]
+
+## Árboles altos para trepar (ArbolAlto): ramas cada "paso", la primera a "primera" del suelo.
+const ARBOLES_ALTOS := [
+	# Tramo 10: hacia la Cima Tranquila. La primera rama (262) solo se alcanza desde la roca
+	# que empuja el Teju Jagua; la última (661) queda a la altura de la cima, del lado del paredón.
+	{"x": 13860.0, "y": -3352.0, "alto": 800.0, "paso": 133.0, "primera": 262.0, "largo": 190.0, "lado": -1}
 ]
 
 ## Lianas firmes (las frágiles van en escena.json -> objetos).
@@ -196,6 +196,15 @@ func _init() -> void:
 		t.set("espejo", a["espejo"])
 		t.set("ramas", a.get("ramas", true))
 		_poner(grupos["Arboles"], t, raiz)
+
+	for i in ARBOLES_ALTOS.size():
+		var aa: Dictionary = ARBOLES_ALTOS[i]
+		var ta: Node2D = PiezaArbolAlto.new()
+		ta.name = "ArbolAlto_%d" % i
+		ta.position = Vector2(aa["x"], aa["y"])
+		for k in ["alto", "paso", "primera", "largo", "lado"]:
+			ta.set(k, aa[k])
+		_poner(grupos["ArbolesAltos"], ta, raiz)
 
 	for i in LIANAS.size():
 		var lcfg: Dictionary = LIANAS[i]

@@ -6,7 +6,9 @@ extends Node2D
 ## niño muera: el mundo cambió. Si el niño está debajo cuando cae, lo aplasta.
 ## cfg: {tipo: "cae", pieza, alto, x, y (base, sostenida), giro (grados),
 ##       destino_x, destino_y, destino_giro, disparo: "golpe" | "pisar", cuna: [dx, dy] (golpe),
-##       pieza_final (opcional: cómo queda al asentarse, p. ej. el bloque asentado)}
+##       pieza_final (opcional: cómo queda al asentarse, p. ej. el bloque asentado),
+##       sin_cuna (la piedra tiene que pegarle a la pieza misma), golpes (cuántos hasta soltarse),
+##       grupo (para que un evento la encuentre), oculta (no está hasta que un evento la trae: traer())}
 ## La cuña es un blanco (grupo "blancos"): una piedra tirada que la toca la suelta.
 
 const AVISO := 0.8                 # s temblando antes de caer
@@ -25,6 +27,8 @@ var _pisado := false
 var _final := ""
 var _alto := 140.0
 var _aviso := 0.5                  # s hasta las próximas piedritas de aviso
+var _sin_cuna := false
+var _golpes := 1
 const CERCA := 420.0               # desde acá el niño ve que la cuña está floja
 
 
@@ -45,13 +49,21 @@ func armar(cfg: Dictionary) -> void:
 	_dibujo(String(cfg["pieza"]))
 	var caida := _hasta.origin.distance_to(_desde.origin)
 	_dur = maxf(0.35, sqrt(2.0 * maxf(caida, 1.0) / GRAVEDAD))
-	if _disparo == "golpe":
+	_sin_cuna = bool(cfg.get("sin_cuna", false))
+	_golpes = int(cfg.get("golpes", 1))
+	if cfg.has("grupo"):
+		add_to_group(String(cfg["grupo"]))
+	if bool(cfg.get("oculta", false)):
+		visible = false
+		set_physics_process(false)
+	elif _disparo == "golpe":
+		add_to_group("blancos")
+	if _disparo == "golpe" and not _sin_cuna:
 		_cuna = Silueta.crear("res://objetos/bloque/cuna.png", 24.0)
 		_cuna.offset = Vector2(-_cuna.texture.get_width() / 2.0, -_cuna.texture.get_height() / 2.0)
 		var c: Array = cfg.get("cuna", [-60, 0])
 		_cuna.position = Vector2(float(c[0]), float(c[1]))
 		add_child(_cuna)
-		add_to_group("blancos")
 
 
 ## El dibujo y la forma que se pisa (se rehacen si al asentarse cambia de dibujo).
@@ -69,12 +81,37 @@ func _dibujo(ruta: String) -> void:
 		_cuerpo.add_child(c)
 
 
-## Una piedra tirada pasa por pos: si toca la cuña, se suelta todo.
+## Un evento la trae volando desde `desde` hasta donde queda trabada.
+func traer(desde: Vector2, dura: float) -> void:
+	visible = true
+	var hasta := _desde.origin
+	var tw := create_tween()
+	tw.tween_method(func(f: float) -> void:
+		position = desde.lerp(hasta, f) + Vector2(0, -160.0 * sin(PI * f) * (1.0 - f))
+		rotation = _desde.get_rotation() + (1.0 - f) * 6.0, 0.0, 1.0, dura)
+	tw.tween_callback(func() -> void:
+		transform = _desde
+		Ambiente.tocar(self, "rama_cruje", -4.0, 0.8)
+		_polvo(_sprite.global_position, 0.8)
+		add_to_group("blancos")
+		set_physics_process(true))
+
+
+## Una piedra tirada pasa por pos: si toca la cuña (o la pieza, sin cuña), se suelta todo.
 func golpeado(pos: Vector2) -> bool:
-	if cayo or _t >= 0.0 or _cuna == null:
+	if cayo or _t >= 0.0 or not visible:
 		return false
-	if _cuna.global_position.distance_to(pos) > 34.0:
+	if _cuna and _cuna.global_position.distance_to(pos) > 34.0:
 		return false
+	if _cuna == null and (not _sin_cuna or not _sprite.get_rect().grow(12).has_point(_sprite.to_local(pos))):
+		return false
+	_golpes -= 1
+	if _golpes > 0:                          # se movió: un golpe más y se suelta
+		Ambiente.tocar(self, "rama_cruje", -8.0, 1.1)
+		_desde = _desde.rotated_local(deg_to_rad(-4.0))
+		transform = _desde
+		_polvo(_sprite.global_position, 0.4)
+		return true
 	soltar()
 	return true
 
@@ -93,7 +130,7 @@ func _physics_process(delta: float) -> void:
 	if _t < 0.0:
 		if _disparo == "pisar":
 			_mirar_pisada()
-		elif _cuna:
+		elif _cuna or _sin_cuna:
 			_avisar(delta)
 		return
 	_t += delta
@@ -113,7 +150,8 @@ func _physics_process(delta: float) -> void:
 ## Con el niño cerca, cada tanto se le desprenden a la cuña unas piedritas: está floja.
 func _avisar(delta: float) -> void:
 	var nino: Nino = get_tree().get_first_node_in_group("nino")
-	if nino == null or nino.global_position.distance_to(_cuna.global_position) > CERCA:
+	var donde: Vector2 = _cuna.position if _cuna else _sprite.position + Vector2(0, -_alto * 0.2)
+	if nino == null or nino.global_position.distance_to(to_global(donde)) > CERCA:
 		return
 	_aviso -= delta
 	if _aviso > 0.0:
@@ -136,7 +174,7 @@ func _avisar(delta: float) -> void:
 	p.scale_amount_min = 4.0
 	p.scale_amount_max = 6.5
 	p.color = Color.BLACK
-	p.position = _cuna.position + Vector2(0, 6)
+	p.position = donde + Vector2(0, 6)
 	p.emitting = true
 	add_child(p)
 	get_tree().create_timer(1.5).timeout.connect(p.queue_free)

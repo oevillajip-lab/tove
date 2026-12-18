@@ -217,53 +217,50 @@
 					-3520
 				],
 				[
-					560,
+					400,
 					-3520
 				],
 				[
-					1160,
+					700,
 					-3520
 				]
 			],
 			"color": "#050507"
 		},
 		{
-			"nota": "Tramo 10 · pedrera del Paso del Eco para soltar el bloque final",
+			"nota": "Tramo 10 · pedrera del Paso del Eco (en el claro, bien visible) para soltar la roca del Teju Jagua",
 			"tipo": "pedrera",
-			"x": 12960,
+			"x": 13330,
 			"y": -3352
 		},
 		{
-			"nota": "Tramo 10 · bloque final del Paso del Eco que Teju Jagua revela con su mirada",
+			"nota": "Tramo 10 · roca que el Teju Jagua empuja: queda trabada en el árbol; con dos piedras cae al pie y es el escalón a la primera rama",
 			"tipo": "cae",
-			"pieza": "res://objetos/bloque/sostenido.png",
-			"alto": 145,
-			"x": 13360,
-			"y": -3560,
-			"giro": 0,
-			"cuna": [
-				-62,
-				-4
-			],
+			"pieza": "res://objetos/roca_teju.png",
+			"alto": 120,
+			"x": 13790,
+			"y": -3482,
+			"giro": -6,
 			"disparo": "golpe",
-			"destino_x": 13360,
-			"destino_y": -3345,
-			"destino_giro": 0,
-			"pieza_final": "res://objetos/bloque/asentado.png"
+			"sin_cuna": true,
+			"golpes": 2,
+			"grupo": "teju_roca",
+			"oculta": true,
+			"destino_x": 13790,
+			"destino_y": -3344,
+			"destino_giro": 0
 		}
 	],
 	"eventos": [
 		{
-			"nota": "Tramo 10 · Encuentro con el mito Teju Jagua: ilumina la cuña oculta con su mirada",
+			"nota": "Tramo 10 · Teju Jagua asoma en la cima, mira al niño, empuja la roca que queda trabada en el árbol y se va",
 			"tipo": "teju_jagua",
-			"disparo_x": 12860,
+			"disparo_x": 13420,
 			"disparo_y": -3352,
 			"radio": 260,
-			"x": 13840,
-			"y": -3354,
-			"cuna_x": 13298,
-			"cuna_y": -3564,
-			"alto": 185
+			"x": 14400,
+			"y": -4022,
+			"roca": "teju_roca"
 		}
 	]
 }
