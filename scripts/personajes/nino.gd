@@ -188,8 +188,13 @@ func _physics_process(delta: float) -> void:
 		morir()
 
 
-## Sobre un tronco liso: corriendo resbala y cae; en sigilo se cruza bien.
+## Sobre un tronco liso: corriendo resbala y cae; en sigilo se cruza bien. Las puntas
+## (PUNTA_FIRME px de cada lado) no resbalan: ahí se trepa y se pone en sigilo para cruzar.
+const PUNTA_FIRME := 200.0
 func _resbalar(liso: Node, delta: float) -> void:
+	if liso and liso.has_meta("x0") and (global_position.x < float(liso.get_meta("x0")) + PUNTA_FIRME
+			or global_position.x > float(liso.get_meta("x1")) - PUNTA_FIRME):
+		liso = null
 	var cayo := liso != null and not _liso_antes and not sigilo() and absf(velocity.x) > SIGILO * 1.6   # caer de un salto con envión sobre lo liso: se le van los pies
 	_liso_antes = liso != null
 	if not cayo and (liso == null or absf(velocity.x) < SIGILO * 1.6):

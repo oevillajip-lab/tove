@@ -122,6 +122,9 @@ func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
 	if resbala:   # un cuerpo aparte: el niño lo reconoce como liso (y puede caerse a través)
 		cuerpo = StaticBody2D.new()
 		cuerpo.add_to_group("resbaloso")
+		var r := s.get_global_transform() * s.get_rect()   # de dónde a dónde va (las puntas no resbalan)
+		cuerpo.set_meta("x0", r.position.x)
+		cuerpo.set_meta("x1", r.end.x)
 		add_child(cuerpo)
 	for pts in Silueta.formas(s):
 		var c := CollisionPolygon2D.new()
