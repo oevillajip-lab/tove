@@ -31,6 +31,18 @@ func iniciar(n: Nino) -> void:
 	add_child(fuego)
 	fuego.visible = false
 	z_index = 2                     # delante del niño: la llama tapa la punta del palo
+	n.murio.connect(_al_morir)
+
+
+## Muere con la leña en la mano: la suelta (sigue ardiendo donde cae; en el agua se apaga).
+func _al_morir() -> void:
+	_fogata = null
+	if not tiene:
+		return
+	_olvidar_suelta()
+	tiene = false
+	_suelta = _palo(llama())
+	_vel = Vector2(90.0 * nino.mirando, -220.0)
 
 
 ## La animación que corresponde con la leña en la mano.

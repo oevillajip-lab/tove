@@ -29,8 +29,12 @@ func caidas() -> void:
 	var nrm := n.get_floor_normal()
 	var bajando := absf(n.velocity.x) > 120.0 and absf(nrm.x) > 0.12 and signf(n.velocity.x) == signf(nrm.x)
 	var limite_media := 290.0 if bajando else Nino.CAIDA_MEDIA
-	if caida > Nino.CAIDA_ALTA:
+	if caida > Nino.CAIDA_ALTA:   # demasiado alto: queda tirado donde cae, no se levanta
 		n.morir()
+		n.velocity = Vector2.ZERO
+		n.trepando = true              # queda quieto donde cayó (reaparecer lo suelta)
+		n.animado.poner("caer", -1)
+		n.aterrizo.emit(n.global_position, 1.0)
 	elif caida > limite_media:
 		n.golpe = 0.7
 		n.lento = Nino.TRASTABILLA
