@@ -1,7 +1,7 @@
 class_name ObjetosMundo
 extends RefCounted
 ## Arma los objetos del mundo ("objetos" del escena.json) y maneja agarrar, soltar y sacar
-## piedras de una pedrera. Tipos: cualquier objeto agarrable (vela, piedra...), "pedrera",
+## piedras de una pedrera. Tipos: cualquier objeto agarrable (vela, piedra...), "pedrera", "frutal",
 ## "cae" (PiezaQueCae) y "espinal" (Espinal: se quema con la leña). "y" (opcional) = desde qué altura buscar el suelo (varios pisos).
 
 var agarrables: Array[Objeto] = []
@@ -20,6 +20,10 @@ func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
 				var p := Pedrera.new()
 				juego.add_child(p)
 				p.armar(x, terreno, desde)
+			"frutal":   # arbusto de frutas: tocar cerca = juntar un puñado
+				var f := ArbustoFrutas.new()
+				juego.add_child(f)
+				f.armar(o, terreno)
 			"cae":
 				var c := PiezaQueCae.new()
 				juego.add_child(c)
@@ -65,6 +69,7 @@ func _nuevo(tipo: String) -> Objeto:
 	var obj := Objeto.new()
 	obj.configurar(tipo)
 	obj.z_index = 6
+	obj.add_to_group("objetos")
 	_juego.add_child(obj)
 	agarrables.append(obj)
 	return obj
@@ -88,6 +93,10 @@ func tocar(nino: Nino) -> void:
 	for p in _juego.get_tree().get_nodes_in_group("pedreras"):
 		if (p as Node2D).global_position.distance_to(nino.global_position) < 120.0:
 			_agarrar(nino, p.global_position, func(): nino.objeto_en_mano = _nuevo("piedra"))
+			return
+	for f in _juego.get_tree().get_nodes_in_group("frutales"):
+		if (f as Node2D).global_position.distance_to(nino.global_position) < 130.0:
+			_agarrar(nino, f.global_position, func(): nino.objeto_en_mano = _nuevo("frutas"))
 			return
 
 

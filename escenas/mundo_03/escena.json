@@ -71,6 +71,13 @@
 			]
 		},
 		{
+			"nota": "Tramo 5 · ñangapiry con frutas a la salida de la gruta de los murciélagos: se juntan para hacer bajar a los ka'i",
+			"tipo": "frutal",
+			"x": 5300,
+			"y": -1860,
+			"alto": 220
+		},
+		{
 			"nota": "Tramo 5 · cornisa con derrumbes, dos aleros seguros y roca que queda de peldaño",
 			"tipo": "derrumbe",
 			"x": 5700,
@@ -111,7 +118,7 @@
 			]
 		},
 		{
-			"nota": "Tramo 6 · tropa de monos capuchinos (ka'i) en trepar_4: al llegar el niño, huyen",
+			"nota": "Tramo 6 · ka'i vigilando trepar_4: sacuden la rama si trepás a la vista; frutas del ñangapiry dejadas en el suelo cerca del árbol los hacen bajar a comer",
 			"tipo": "kai",
 			"x": 7480,
 			"suelo_y": -2248,
@@ -128,7 +135,14 @@
 					-50,
 					-2760
 				]
-			]
+			],
+			"ancho": 260,
+			"alto": [
+				60,
+				420
+			],
+			"come": 22,
+			"mesa": 600
 		},
 		{
 			"nota": "Tramo 7 · liana frágil que se arranca y deja caer a la repisa segura",

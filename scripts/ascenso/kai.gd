@@ -1,53 +1,173 @@
 class_name Kai
 extends Node2D
-## Los ka'i (monos capuchinos) del Mundo 3, tramo 6: una tropa sentada en el árbol por donde
-## se sube. Siempre la misma silueta (solo "sentado", "saltar" y "caminar"). Cuando el niño
-## llega cerca, huyen: saltan de a uno hacia arriba y afuera, entre las copas, y no vuelven.
-## El árbol se trepa libre.
-## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], cerca (px, 650)}
+## Los ka'i (monos capuchinos) del Mundo 3, tramo 6: una tropa vigila el árbol por donde se
+## sube. Si el niño trepa a la vista, el más cercano sacude la rama y lo tira (cae al suelo,
+## sin morir: solo vigilan las ramas bajas, "alto" sobre el suelo). Si el niño deja frutas en
+## el suelo cerca del árbol (las junta en el ñangapiry de antes), bajan a comer y ahí se sube
+## en sigilo. Si hace ruido (y no aúllan los carayás) o se terminan las frutas, vuelven.
+## Siempre la misma silueta ("sentado"): se mueven a saltitos, nunca cambian de dibujo.
+## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
+##       come (s), mesa (px: hasta dónde ven frutas a cada lado del tronco)}
+
+enum Estado { VIGILAN, SACUDEN, BAJAN, COMEN, VUELVEN }
 
 const ANIM := "res://animales/mono_capuchino"
+const SALTO := 0.55                  # s por saltito
 
 var nino: Nino
+var estado := Estado.VIGILAN
 var _x := 0.0
-var _cerca := 650.0
+var _suelo := 0.0
+var _ancho := 260.0
+var _alto := Vector2(60.0, 380.0)
+var _come := 22.0
+var _mesa := 600.0
 var _monos: Array[Animado] = []
-var _huyeron := false
+var _casas: Array[Vector2] = []
+var _frutas: Node2D = null           # el puñado que están comiendo
+var _t := 0.0
+var _soltando := 0.0
 
 
 func iniciar(cfg: Dictionary, n: Nino) -> void:
 	nino = n
+	process_physics_priority = -10       # antes que el niño: lo suelta en el mismo cuadro
 	z_index = 3
 	_x = float(cfg["x"])
-	_cerca = float(cfg.get("cerca", _cerca))
+	_suelo = float(cfg.get("suelo_y", 0.0))
+	_ancho = float(cfg.get("ancho", 260.0))
+	var al: Array = cfg.get("alto", [60, 380])
+	_alto = Vector2(float(al[0]), float(al[1]))
+	_come = float(cfg.get("come", 22.0))
+	_mesa = float(cfg.get("mesa", 600.0))
 	for m in cfg.get("monos", []):
+		var casa := Vector2(_x + float(m[0]), float(m[1]))
+		_casas.append(casa)
 		var a := Animado.new()
 		a.cargar(ANIM)
-		a.mirando = -1.0                  # miran hacia donde viene el niño
+		a.mirando = -1.0
 		a.poner("sentado")
-		a.position = Vector2(_x + float(m[0]), float(m[1]))
+		a.position = casa
 		add_child(a)
 		_monos.append(a)
 
 
-func _physics_process(_delta: float) -> void:
-	if _huyeron or not nino.activo or absf(nino.global_position.x - _x) > _cerca:
+func _physics_process(delta: float) -> void:
+	_soltar(delta)
+	_t += delta
+	match estado:
+		Estado.VIGILAN:
+			if _lo_ven():
+				_sacudir()
+			else:
+				var f := _frutas_en_el_suelo()
+				if f:
+					_bajar(f)
+		Estado.SACUDEN:
+			if _t > 0.45 and _soltando <= 0.0 and _t < 0.6:
+				_tirar()
+			if _t > 1.6:
+				estado = Estado.VIGILAN
+		Estado.BAJAN:
+			if _t > SALTO * 3.0 + 0.4:
+				estado = Estado.COMEN
+				_t = 0.0
+		Estado.COMEN:
+			var oyen := nino.ruido() >= 0.9 and not Aullido.sonando() and absf(nino.global_position.x - _x) < 1100.0
+			var se_las_llevo := not is_instance_valid(_frutas) or _frutas == nino.objeto_en_mano
+			if _t > _come or oyen or se_las_llevo:
+				_volver()
+		Estado.VUELVEN:
+			if _t > SALTO * 3.0 + 0.4:
+				estado = Estado.VIGILAN
+
+
+## Frutas tiradas en el suelo cerca del árbol (no en la mano ni volando).
+func _frutas_en_el_suelo() -> Node2D:
+	for o in get_tree().get_nodes_in_group("objetos"):
+		if o.get("tipo") == "frutas" and o != nino.objeto_en_mano and not o.volando() \
+				and absf(o.global_position.x - _x) < _mesa and absf(o.global_position.y - _suelo) < 60.0:
+			return o
+	return null
+
+
+## Trepando en las ramas bajas, a la vista.
+func _lo_ven() -> bool:
+	var p := nino.global_position
+	var h := _suelo - p.y
+	return nino.activo and absf(p.x - _x) < _ancho and h > _alto.x and h < _alto.y and (nino.en_rama or nino.trepando)
+
+
+## El más cercano sacude la rama: el mismo mono, sentado, se zarandea con fuerza.
+func _sacudir() -> void:
+	estado = Estado.SACUDEN
+	_t = 0.0
+	var cerca: Animado = _monos[0]
+	for a in _monos:
+		if a.position.distance_to(nino.global_position) < cerca.position.distance_to(nino.global_position):
+			cerca = a
+	cerca.mirando = signf(nino.global_position.x - cerca.position.x + 0.1)
+	var tw := create_tween()
+	for k in 6:
+		tw.tween_property(cerca, "rotation", 0.28 if k % 2 == 0 else -0.28, 0.1)
+	tw.tween_property(cerca, "rotation", 0.0, 0.1)
+	Ambiente.tocar(self, "hojas", -6.0, 0.8)
+	PiedrasQueCaen.polvo(self, cerca.position + Vector2(0, -20), 160.0, 16, true)
+
+
+## Lo sueltan de la rama: cae hasta el suelo, atravesando las ramas de abajo.
+func _tirar() -> void:
+	var r = nino.get("_ramas")
+	if r:
+		r.abortar()
+	nino.collision_mask = Nino.CAPA_SUELO
+	nino.velocity = Vector2(-nino.mirando * 60.0, -60.0)
+	_soltando = 2.0
+
+
+func _soltar(delta: float) -> void:
+	if _soltando <= 0.0:
 		return
-	_huyeron = true
-	Ambiente.tocar(self, "hojas", -6.0, 1.0)
+	_soltando -= delta
+	if _soltando <= 0.0 or (_soltando < 1.75 and nino.is_on_floor()):
+		_soltando = 0.0
+		nino.collision_mask = Nino.CAPA_SUELO | Nino.CAPA_RAMAS
+	else:
+		nino.collision_mask = Nino.CAPA_SUELO
+
+
+func _bajar(f: Node2D) -> void:
+	estado = Estado.BAJAN
+	_t = 0.0
+	_frutas = f
+	Ambiente.tocar(self, "hojas", -8.0, 1.2)
 	for i in _monos.size():
-		_huir(_monos[i], 0.25 + i * 0.35)
+		var mesa := Vector2(f.global_position.x + (i - (_monos.size() - 1) / 2.0) * 45.0, _suelo + 6.0)
+		_ir(_monos[i], [Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)),
+			Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0), mesa], i * 0.2)
 
 
-## Se asusta, salta dos veces hacia arriba y afuera (lejos del niño) y se pierde en la copa.
-func _huir(a: Animado, espera: float) -> void:
-	var lado := signf(a.position.x - nino.global_position.x + 0.1)
+func _volver() -> void:
+	estado = Estado.VUELVEN
+	_t = 0.0
+	if is_instance_valid(_frutas) and _frutas != nino.objeto_en_mano:
+		_frutas.queue_free()             # se las comieron
+	_frutas = null
+	for i in _monos.size():
+		var a := _monos[i]
+		_ir(a, [Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0),
+			Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)), _casas[i]], i * 0.2)
+
+
+## Un mono va a saltitos por esos puntos, siempre con la misma silueta.
+func _ir(a: Animado, puntos: Array, espera: float) -> void:
 	var tw := create_tween()
 	tw.tween_interval(espera)
-	tw.tween_callback(func():
-		a.mirando = lado
-		a.poner("saltar"))
-	tw.tween_property(a, "position", a.position + Vector2(lado * 160.0, -110.0), 0.45)
-	tw.tween_property(a, "position", a.position + Vector2(lado * 360.0, -260.0), 0.45)
-	tw.parallel().tween_property(a, "modulate:a", 0.0, 0.45)
-	tw.tween_callback(a.queue_free)
+	for p in puntos:
+		var destino: Vector2 = p
+		var desde := {}                  # se llena al empezar el saltito (un diccionario: lo comparten las dos funciones)
+		tw.tween_callback(func():
+			desde["p"] = a.position
+			a.mirando = signf(destino.x - a.position.x + 0.01))
+		tw.tween_method(func(f: float):
+			a.position = (desde["p"] as Vector2).lerp(destino, f) + Vector2(0, -40.0 * sin(PI * f)), 0.0, 1.0, SALTO)
