@@ -48,7 +48,7 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 		_roca = PiezaQueCae.new()
 		add_child(_roca)
 		_roca.armar({"pieza": "res://objetos/bloque/cayendo.png", "alto": alto, "x": rx,
-			"y": _techo + alto, "giro": 8, "disparo": "manual", "destino_x": rx,
+			"y": _techo + alto * 0.8, "giro": 8, "disparo": "manual", "destino_x": rx,   # metida en el techo: trabada, no flota
 			"destino_y": float(r.get("piso_y", _techo + 400)), "destino_giro": 0,
 			"pieza_final": "res://objetos/bloque/asentado.png"})
 

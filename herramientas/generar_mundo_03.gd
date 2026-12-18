@@ -41,8 +41,9 @@ const SUELOS := [
 	],
 	# 3: Techo macizo de Gruta A (envuelve la cueva)
 	[
-		[3920, -2420], [5160, -2420], [5180, -2140], [4820, -2010],
-		[4450, -1840], [4080, -1720], [3920, -1710]
+		[3840, -3350], [4300, -3480], [4900, -3420], [5420, -3300], [5600, -2700],
+		[5180, -2140], [4820, -2010],
+		[4450, -1840], [4080, -1720], [3920, -1710], [3860, -2100], [3700, -2700]
 	],
 	# 4: Cornisa de derrumbes (tramo 5) + aleros de refugio + ascenso a terraza de los ka'i (-1850 a -2250)
 	[
@@ -52,9 +53,9 @@ const SUELOS := [
 	],
 	# 5: Techo de roca sobre la cornisa (para el derrumbe, con aleros más bajos en los refugios)
 	[
-		[5700, -2580], [6820, -2580], [6820, -2340],
-		[6500, -2310], [6420, -2180], [6260, -2180], [6220, -2320],   # alero 2
-		[6020, -2300], [5960, -2120], [5800, -2120], [5740, -2280]    # alero 1
+		[5520, -3350], [6200, -3450], [6900, -3300], [7020, -2900], [6820, -2340],
+		[6500, -2310], [6455, -2215], [6400, -2170], [6330, -2158], [6262, -2182], [6232, -2250], [6215, -2320],   # alero 2
+		[6030, -2305], [5990, -2205], [5935, -2140], [5868, -2122], [5800, -2142], [5760, -2208], [5735, -2285]   # alero 1
 	],
 	# 6: Ladera de los ka'i con salientes rocosas (sube de -2250 a -3050 junto a trepar_4)
 	[
@@ -68,7 +69,7 @@ const SUELOS := [
 	# 7: Repisa segura debajo de la liana frágil (tramo 7) con escalones para volver a subir
 	[
 		[8400, -2780], [8580, -2784], [8740, -2776],
-		[8760, -2640], [8400, -2640]
+		[8762, -2730], [8650, -2620], [8520, -2520], [8410, -2380]
 	],
 	# 8: Meseta alta de los carayás y el águila harpía (tramo 8, con dos hondonadas-refugio)
 	[
@@ -90,7 +91,8 @@ const SUELOS := [
 	],
 	# 11: Techo oscuro del Paso del Eco (gruta de Teju Jagua)
 	[
-		[12550, -4080], [13880, -4080], [13860, -3820], [13240, -3780], [12620, -3810]
+		[12450, -4700], [13200, -4820], [13900, -4650], [13960, -4250],
+		[13860, -3820], [13240, -3780], [12620, -3810], [12500, -4150]
 	],
 	# 12: Cerro final + repisa de Teju Jagua + Cima Tranquila (y = -4020)
 	[
@@ -179,7 +181,7 @@ func _init() -> void:
 		var pts := PackedVector2Array()
 		for v in SUELOS[i]:
 			pts.append(Vector2(v[0], v[1]))
-		p.polygon = pts
+		p.polygon = _organico(pts, i)
 		# los techos de gruta no llevan pasto arriba
 		if i in [3, 5, 11]:
 			p.set("pasto", false)
@@ -232,6 +234,51 @@ func _init() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("res://escenas/mundo_03"))
 	print("Mundo 3 guardado: ", ResourceSaver.save(empaque, RUTA))
 	quit()
+
+
+## Nada de torres: una pared que baja hasta lo hondo (más de 700 px) queda casi recta los
+## primeros ~280 px (el acantilado que se ve y donde se cuelga una liana) y después se abre
+## de a poco, como el talud de un cerro. Lo rugoso del borde lo pone Terreno al dibujar.
+func _organico(pts: PackedVector2Array, _semilla: int) -> PackedVector2Array:
+	var res := PackedVector2Array()
+	var n := pts.size()
+	for i in n:
+		var a := pts[i]
+		var b := pts[(i + 1) % n]
+		res.append(a)
+		_techo_irregular(a, b, pts, res)
+		if absf(b.y - a.y) < 700.0 or absf(b.x - a.x) > 120.0:
+			continue
+		var baja := b.y > a.y                       # la pared se recorre hacia abajo o hacia arriba
+		var arriba := a if baja else b
+		var abajo := b if baja else a
+		var medio := (a + b) / 2.0
+		var afuera := 1.0 if not Geometry2D.is_point_in_polygon(medio + Vector2(8, 0), pts) else -1.0
+		var talud := []
+		for t in [[280.0, 0.0], [520.0, 50.0], [820.0, 150.0], [1250.0, 320.0]]:
+			if arriba.y + t[0] < abajo.y - 80.0:
+				var x: float = arriba.x + (abajo.x - arriba.x) * (float(t[0]) / (abajo.y - arriba.y))
+				talud.append(Vector2(x + afuera * float(t[1]), arriba.y + float(t[0])))
+		if not baja:
+			talud.reverse()
+		for p in talud:
+			res.append(p)
+	return res
+
+
+## La parte de abajo de un techo o un alero (casi horizontal, con el aire debajo) no es una
+## regla: cuelga en bultos irregulares de roca. Los pisos no se tocan (se caminan).
+func _techo_irregular(a: Vector2, b: Vector2, pts: PackedVector2Array, res: PackedVector2Array) -> void:
+	var d := b - a
+	if d.length() < 110.0 or absf(d.y) > absf(d.x) * 0.6:
+		return
+	var medio := (a + b) / 2.0
+	if Geometry2D.is_point_in_polygon(medio + Vector2(0, 10), pts):
+		return                     # adentro por debajo: es un piso
+	var n := int(d.length() / 42.0)
+	for k in range(1, n):
+		var p := a.lerp(b, float(k) / n)
+		res.append(p + Vector2(0, (sin(p.x * 0.09) * 0.6 + sin(p.x * 0.23 + 1.3) * 0.4) * 12.0 + 6.0))
 
 
 func _poner(grupo: Node, n: Node, raiz: Node) -> void:

@@ -8,6 +8,7 @@ extends Node2D
 
 const PASO := 30.0
 const MAX_ARRIBA := 900.0
+const BOCA := 5                  # tramos (de PASO) en que la boca se curva
 const MAX_ABAJO := 220.0        # sobre una grieta no baja al vacío: queda en el borde
 
 var _terreno: Terreno
@@ -30,6 +31,7 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 			var p := linea[i].lerp(linea[i + 1], float(k) / n)
 			techo.append(Vector2(p.x, _hasta(p, -MAX_ARRIBA) - 6.0))
 			piso.append(Vector2(p.x, _hasta(p, MAX_ABAJO) + 10.0))
+	_boca(techo, piso)
 	var fondo := PackedVector2Array(piso)
 	techo.reverse()
 	fondo.append_array(techo)
@@ -40,6 +42,17 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 	if cfg.has("luz"):
 		var l: Array = cfg["luz"]
 		_claro(Vector2(x0 + float(l[0]), float(l[1])), pared.color)
+
+
+## Las bocas de la gruta no son un corte recto: en los primeros y últimos tramos la pared del
+## fondo baja de a poco (curva) hasta el piso, como la entrada de una cueva.
+func _boca(techo: PackedVector2Array, piso: PackedVector2Array) -> void:
+	var n := techo.size()
+	var k := mini(BOCA, n / 3)
+	for i in k:
+		var f := 1.0 - sqrt(1.0 - pow(1.0 - float(i) / k, 2.0))   # cuarto de círculo
+		for j in [i, n - 1 - i]:
+			techo[j].y = lerpf(techo[j].y, piso[j].y - 20.0, f)
 
 
 ## Hasta dónde llega el terreno desde p en vertical (hacia arriba si d < 0).

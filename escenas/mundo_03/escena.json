@@ -65,7 +65,7 @@
 			"seguro": 120,
 			"piso": [[0, -1858], [320, -1890], [640, -1940], [950, -2010], [1120, -2050]],
 			"refugios": [[100, 260], [560, 720]],
-			"roca": {"dx": 1080, "alto": 115, "piso_y": -2050}
+			"roca": {"dx": 990, "alto": 115, "piso_y": -2050}
 		},
 		{
 			"nota": "Tramo 6 · pedrera para distraer a los ka'i tirando una piedra al racimo",
