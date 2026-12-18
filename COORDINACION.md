@@ -68,6 +68,8 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] Don Arandú (ChatGPT): agregar los nueve sonidos del mundo 3.
 
 ## Estado actual
+
+- [18/12 · Don Arandú] GitHub es la referencia. Cada IA actualiza su rama al empezar y verifica que quede publicada al terminar en la web. Tové Sync actualiza las cuatro carpetas de Windows. Ver AGENTS.md.
 - [17/12 · Don Arandú] AGENTS.md · Sincronización a pedido de apoyo/chatgpt con GitHub. Falta verificar la copia de Windows desde una sesión local.
 
 - [17/12 · ChatGPT] COORDINACION.md y fuentes/sonidos/faltan.md. Listas las cuatro tareas para revisión de Oscar y Don Claudio.

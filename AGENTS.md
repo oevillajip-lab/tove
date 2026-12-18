@@ -7,7 +7,14 @@ Codex trabaja en apoyo/chatgpt. Don Claudio se ocupa del juego en pruebas/mundo-
 
 Ejecutá la sincronización de la copia abierta con la misma rama de GitHub.
 Esta operación es independiente de integrar los avances de Don Claudio.
-No requiere tareas periódicas ni scripts. No pidas a Oscar que ejecute comandos.
+**Regla de oro de Oscar. GitHub es la referencia para retomar el trabajo desde cualquier equipo.**
+Al empezar, actualizá tu rama. Al terminar en la web, publicá los cambios autorizados en GitHub
+y verificá el commit remoto. Una sesión web o un borrador sin publicar no llegan a la notebook.
+En Windows, Tové Sync comprueba las cuatro ramas cada minuto mientras la sesión esté activa.
+Cada rama tiene su propia carpeta. El bot usa tove-arandu y tove-claudio. El servicio descarga
+por avance directo y sube cambios estables admitidos. Antes de apagar verificá el estado reciente.
+Si hay conflicto, preservá ambas versiones. Nunca publiques secretos, cachés ni archivos privados.
+No pidas a Oscar que ejecute comandos.
 
 1. Identificá el equipo, la carpeta, la rama y el remoto. Comprobá que origin corresponda
    a oevillajip-lab/tove y que estés en apoyo/chatgpt. No modifiques main, la rama de
