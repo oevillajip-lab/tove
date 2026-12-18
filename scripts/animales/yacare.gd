@@ -11,6 +11,7 @@ const NADA := 55.0              # px/s acechando
 const ATACA := 900.0            # px/s cuando sale
 const ALCANCE := 300.0
 
+const SUMERGE := 38.0          # px que va bajo la superficie (el agua, opaca, tapa patas y panza)
 var _girando := false          # dando la vuelta (animación "girar")
 var nino: Nino
 var agua: Agua
@@ -30,7 +31,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado = Animado.new()
 	animado.cargar("res://animales/yacare")
 	add_child(animado)
-	global_position = Vector2((agua.x0 + agua.x1) / 2.0, agua.superficie - 2.0)
+	global_position = Vector2((agua.x0 + agua.x1) / 2.0, agua.superficie + SUMERGE)   # hundido: asoman cabeza y lomo
 	animado.poner("acecho")
 
 
@@ -86,3 +87,9 @@ func _morder() -> void:
 		nino.atrapado(true)            # el gesto de muerte, rápido: lo tumba
 		nino.animado.speed_scale = 1.8
 		get_tree().create_timer(0.45).timeout.connect(func(): nino.animado.visible = false)   # y se lo lleva abajo
+		var y0 := global_position.y
+		var tw := create_tween()       # se sumerge con él: se lo comió
+		tw.tween_interval(0.5)
+		tw.tween_property(self, "global_position:y", y0 + 140.0, 1.0).set_ease(Tween.EASE_IN)
+		tw.tween_interval(2.5)
+		tw.tween_property(self, "global_position:y", y0, 1.5)

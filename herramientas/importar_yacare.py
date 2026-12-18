@@ -28,7 +28,7 @@ def guardar(nombre, cs, cfg, k=None):
         h, w = r.shape
         x = (W - w) // 2; y = BASE - h
         lienzo[max(0, y):y + h, x:x + w] = r[max(0, -y):, :]
-        lienzo[agua:, :] = 0                       # lo que está bajo el agua no se ve (patas, panza)
+        # entero: el agua (opaca, delante) tapa lo que queda debajo de la superficie
         rgba = np.zeros((H, W, 4), np.uint8); rgba[..., 3] = np.where(lienzo > 110, 255, 0)
         Image.fromarray(rgba).save(os.path.join(d, f'{i:02d}.png'))
     cfg.update({"ancla": [W // 2, agua], "escala": 1.1})
