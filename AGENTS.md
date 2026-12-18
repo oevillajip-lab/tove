@@ -38,3 +38,8 @@ No pidas a Oscar que ejecute comandos.
 Oscar eligió el nombre Don Germán para Gemini. Participa en consultas y revisiones de Tové.
 En Telegram, /gemini lo convoca y /todos consulta a los tres asistentes por separado.
 Leé también GEMINI.md para su rol.
+
+## Producción de arte y ahorro de créditos
+Oscar delega la preparación de recursos en el equipo. Don Arandú coordina y revisa primero el repositorio y fuentes/. Reutilizá modelos, esqueletos y movimientos. Priorizá una silueta clara y movimiento natural vistos de costado a 780 × 360. Evitá detalles que se pierden en negro.
+Si falta una referencia, pedila a Don Germán cuando tenga generación de imágenes disponible. Usá Tripo solo si el movimiento requiere un modelo nuevo. Verificá el costo y el presupuesto autorizado antes de generar. Usá Mixamo para humanoides compatibles y Blender para ajustar y renderizar los cuadros. Conservá los originales para reutilizarlos.
+Don Arandú entrega a Don Claudio rutas, escala, ancla y movimiento esperado. Don Claudio integra en Godot, prueba y verifica capturas antes de publicar. Indicá qué etapas se ejecutaron y cuáles siguen pendientes.
