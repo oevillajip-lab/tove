@@ -81,12 +81,13 @@ func espantar(desde: Vector2, radio: float) -> void:
 
 func _prender() -> void:
 	_t = 0.0
-	# un solo fuego grande (no lenguas sueltas), DETRÁS de las matas: la base queda tapada y se
-	# entiende que arden las ramas de atrás; arranca chiquito y crece
+	# un solo fuego grande (no lenguas sueltas): la mata queda adentro del fuego y adelante solo
+	# se ve el pasto del camino, que tapa la base; arranca chiquito y crece
 	_incendio = Node2D.new()
 	_incendio.position = Vector2(0, -_alto * 0.12)
 	_incendio.scale = Vector2.ONE * 0.1
-	_incendio.z_index = -1           # detrás de las matas del espinal (y de las del camino)
+	_incendio.z_as_relative = false
+	_incendio.z_index = 7            # delante de la mata que arde (queda adentro del fuego), detrás del pasto del camino (8)
 	add_child(_incendio)
 	var f := Fuego.new()
 	f.alto = _alto * 1.15
