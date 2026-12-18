@@ -7,7 +7,7 @@ extends RefCounted
 ## de escenas/base.json.
 
 ## Claves de los eventos que son posiciones en x (se corren con el mundo).
-const LISTAS_X := ["zona", "bebedero", "comedero"]
+const LISTAS_X := ["zona", "bebedero", "comedero", "zona_lena"]
 
 var inicios: Array[float] = []      # dónde empieza cada mundo
 var prueba_inicio = null            # Vector2 del punto de Prueba activo (el primero que haya)
@@ -172,7 +172,9 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		res["decorado"].append(c)
 	for o in d.get("objetos", []):
 		res["objetos"].append(_evento(o, dx))   # sus x (destino_x incluido) se corren
-	for k in ["arboles", "lianas", "fogatas", "arboles_altos"]:
+	for f in d.get("fogatas", []):
+		res["fogatas"].append(_evento(f, dx))   # su zona_lena también se corre
+	for k in ["arboles", "lianas", "arboles_altos"]:
 		for p in d.get(k, []):
 			var c: Dictionary = p.duplicate()
 			c["x"] = float(c.get("x", 0)) + dx

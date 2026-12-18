@@ -97,7 +97,8 @@
 	"fogatas": [
 		{
 			"nota": "la fogata del Pombero: ahí el niño enciende su leña (el Pombero acostado en 18420, el niño frena en 17820)",
-			"x": 18260.0
+			"x": 18260.0,
+			"zona_lena": [18300.0, 27600.0]
 		}
 	],
 	"frente": {

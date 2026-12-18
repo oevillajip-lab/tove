@@ -115,6 +115,7 @@ func _despues_de_la_fisica() -> void:
 		var fx := float(f.get("x", 0))
 		fogata.position = Vector2(fx, escena.terreno.altura_en(fx, float(f.get("y", -200.0)) - 300.0) + 4.0)
 		fogata.z_index = 9            # delante del pasto: chica, si no el pasto la tapa entera
+		fogata.set_meta("zona_lena", f.get("zona_lena", []))   # muriendo ahí se vuelve a esta fogata
 		add_child(fogata)
 
 
@@ -254,8 +255,19 @@ func _reaparecer() -> void:
 	if apertura and punto_control.x < apertura.retirada():   # cerca del inicio: vuelven los perseguidores
 		apertura.comenzar()
 	else:
-		nino.reaparecer(punto_control + Vector2(0, -40))
+		nino.reaparecer(_donde_reaparece() + Vector2(0, -40))
 	camara.global_position = camara._destino()      # la cámara salta con él, sin quedarse mirando el pozo
+
+
+## El último punto de control; pero si murió donde hacía falta la leña (espinal, pecaríes),
+## frente a la fogata que la enciende: sin leña no se puede seguir desde el punto de control.
+func _donde_reaparece() -> Vector2:
+	var x := nino.global_position.x
+	for f in get_tree().get_nodes_in_group("fogatas"):
+		var z: Array = f.get_meta("zona_lena", [])
+		if z.size() == 2 and x > float(z[0]) and x < float(z[1]):
+			return (f as Node2D).global_position + Vector2(-170.0, 0.0)
+	return punto_control
 
 
 ## Cae de muy alto o a un pozo: golpe seco y oscuro.
