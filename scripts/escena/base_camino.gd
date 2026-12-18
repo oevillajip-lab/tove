@@ -41,6 +41,9 @@ func armar(tramos: Array, escena: Escena) -> void:
 				return _sobre(borde, x)
 			Matas.sembrar(self, c, borde[0].x, borde[borde.size() - 1].x, altura, _material(cfg),
 				float(cfg.get("hundir", 0.12)))
+	var al_paso := MatasAlPaso.new()   # las que el niño roza al pasar se mueven
+	add_child(al_paso)
+	al_paso.armar(self)
 
 
 func _cfg_en(tramos: Array, x: float) -> Dictionary:
