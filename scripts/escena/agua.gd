@@ -21,14 +21,15 @@ func armar(cfg: Dictionary, terreno: Terreno = null) -> void:
 	x0 = float(cfg["x0"])
 	x1 = float(cfg["x1"])
 	superficie = float(cfg["y"])
-	z_index = 7                           # delante de los personajes, detrás del pasto
+	z_as_relative = false
+	z_index = 41                          # delante de todo, también de la oscuridad de los pozos: el charco se ve lleno hasta el lecho
 	# el agua llena todo el pozo hasta el fondo (no una caja): arriba la superficie, abajo el
 	# lecho que da el terreno; se oscurece con la profundidad
 	var puntos := PackedVector2Array([Vector2(0, 0), Vector2(x1 - x0, 0)])
 	var x := x1
 	while x > x0:
 		var y := NAN if terreno == null else terreno.altura_en(x, superficie + 3.0)
-		var fondo := ALTO if is_nan(y) else clampf(y - superficie + 6.0, 10.0, HONDO)
+		var fondo := HONDO if is_nan(y) else clampf(y - superficie + 6.0, 10.0, HONDO)   # pozo sin lecho: llena hasta lo hondo
 		puntos.append(Vector2(x - x0, fondo))
 		x -= 12.0
 	puntos.append(Vector2(0, puntos[puntos.size() - 1].y))

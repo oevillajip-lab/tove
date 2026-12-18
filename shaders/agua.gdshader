@@ -25,9 +25,9 @@ void fragment() {
 	r.y = 2.0 * sup_y - SCREEN_UV.y - SCREEN_PIXEL_SIZE.y * 2.0;
 	r.x += (sin(prof * 0.55 + ahora * 4.0) * 2.5 + ola * 3.0) * SCREEN_PIXEL_SIZE.x;
 	r.y += ola * 1.5 * SCREEN_PIXEL_SIZE.y;
-	vec3 col = texture(pantalla, r).rgb * mix(0.7, 0.0, clamp(prof / 46.0, 0.0, 1.0));
+	vec3 col = texture(pantalla, r).rgb * mix(0.6, 0.0, smoothstep(0.0, 22.0, prof));
 	// el cuerpo del agua: un azul muy oscuro que se hunde de a poco en lo negro (no una franja)
-	col = max(col, claro.rgb * 0.13 * (1.0 - smoothstep(0.0, 260.0, prof)));
+	col = max(col, claro.rgb * 0.15 * (1.0 - smoothstep(0.0, 320.0, prof)));
 	// destellos: la luz quebrada en la superficie, que corre con las ondulaciones
 	float banda = smoothstep(0.55, 1.0, sin(x * 0.09 + ahora * 1.3 + sin(x * 0.021 - ahora) * 3.0));
 	float luz = (1.0 - smoothstep(0.0, 3.0, prof)) * (0.26 + 0.1 * sin(x * 0.08 + ahora * 3.0));
