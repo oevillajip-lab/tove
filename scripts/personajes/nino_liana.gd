@@ -90,10 +90,11 @@ func _physics_process(delta: float) -> void:
 		acel -= signf(a) * 12.0 * (absf(a) - SUAVE)
 	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.05 * delta)
 	_mover(delta)
-	nino.global_position = liana.punto(_dist)
 	nino.animado.mirando = nino.mirando
 	nino.animado.poner("colgado", int(Time.get_ticks_msec() / 66.0) % nino.animado.cantidad("colgado"))
 	nino.animado.rotation = liana.angulo * 0.5
+	# las manos (no el ancla del dibujo) justo sobre el tallo: se ve agarrado
+	nino.global_position = liana.punto(_dist) - (nino.animado.mano() - nino.animado.position).rotated(nino.animado.rotation)
 	_colgado += delta
 	if _colgado < 0.3:
 		return

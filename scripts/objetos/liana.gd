@@ -16,6 +16,7 @@ var ocupada := false
 var _cuerda: Line2D
 var _t := 0.0
 var _forma := PackedVector2Array()    # el tallo, del amarre a la punta (local)
+var _floja := 1.0                     # 1 colgando suelta (con curva); 0 tensa: con el niño, recta hasta sus manos
 
 const ARTE := "res://vegetacion/lianas/"
 const ESCALA := 0.62                  # px del juego por px del arte (tallo de ~13 px)
@@ -106,6 +107,7 @@ func punto(dist: float) -> Vector2:
 
 func _process(delta: float) -> void:
 	_t += delta
+	_floja = move_toward(_floja, 0.0 if ocupada else 1.0, delta * (8.0 if ocupada else 1.5))
 	if not ocupada:   # suelta: vuelve a colgar derecha y se mece con el viento
 		var viento := (0.02 + Viento.ahora * 0.06) * sin(_t * 1.3)
 		vel_ang += (-GRAVEDAD / largo * sin(angulo - viento)) * delta
@@ -120,8 +122,10 @@ func _dibujar() -> void:
 		var f := float(i) / 24.0
 		var p := Vector2(-sin(angulo), cos(angulo)) * largo * f
 		# una cuerda pesada: la parte del medio se queda atrás del movimiento
-		p += Vector2(cos(angulo), sin(angulo)) * (sin(f * PI) * (6.0 * sin(_t * 0.8) + clampf(vel_ang, -0.6, 0.6) * largo * 0.05)
-			+ sin(f * TAU) * minf(largo * 0.03, 30.0))   # nunca recta: una S suave
+		# suelta, nunca recta: una S suave y el medio que se queda atrás del movimiento;
+		# con el peso del niño se tensa y queda derecha (sus manos quedan justo sobre el tallo)
+		p += Vector2(cos(angulo), sin(angulo)) * _floja * (sin(f * PI) * (6.0 * sin(_t * 0.8) + clampf(vel_ang, -0.6, 0.6) * largo * 0.05)
+			+ sin(f * TAU) * minf(largo * 0.03, 30.0))
 		puntos.append(p)
 	_cuerda.points = puntos
 	_forma = puntos

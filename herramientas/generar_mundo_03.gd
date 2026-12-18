@@ -79,23 +79,13 @@ const SUELOS := [
 		[10920, -3190], [11060, -3350], [11650, -3352],
 		[11660, 2200], [8935, 2200]
 	],
-	# 9: Saliente rocosa sin salida arriba del abismo de la rama partida (unida a la entrada de la gruta, nunca flotando)
-	[
-		[12050, -3620], [12260, -3626], [12590, -3660], [12620, -3810],
-		[12550, -3540], [12260, -3520], [12060, -3530]
-	],
-	# 10: Terraza del Paso del Eco hasta el pie del árbol y el paredón de la Cima Tranquila
+	# 9: Terraza del Paso del Eco hasta el pie del árbol y el paredón de la Cima Tranquila
 	# (el paredón no se trepa: se sube por el árbol, desde la roca que empuja el Teju Jagua)
 	[
 		[12020, -3352], [12380, -3358], [12760, -3350], [13150, -3352], [13560, -3350],
 		[13900, -3354], [14000, -3356], [14030, -3480], [14012, -3620], [14044, -3760],
 		[14026, -3900], [14050, -4015], [14380, -4026], [14880, -4018],
 		[14900, 2200], [12010, 2200]
-	],
-	# 11: Techo oscuro del Paso del Eco (gruta de Teju Jagua): termina antes del árbol
-	[
-		[12450, -4700], [13100, -4800], [13380, -4500], [13420, -4100],
-		[13330, -3800], [12900, -3780], [12620, -3810], [12500, -4150]
 	]
 ]
 
@@ -184,7 +174,7 @@ func _init() -> void:
 			pts.append(Vector2(v[0], v[1]))
 		p.polygon = _organico(pts, i)
 		# los techos de gruta no llevan pasto arriba
-		if i in [3, 5, 11]:
+		if i in [3, 5]:
 			p.set("pasto", false)
 		_poner(grupos["Suelo"], p, raiz)
 

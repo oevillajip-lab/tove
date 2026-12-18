@@ -206,14 +206,14 @@
 			}
 		},
 		{
-			"nota": "Tramo 9 · rama partida: cruje al pisar la roca y cae de puente al volver a la horqueta",
+			"nota": "Tramo 9 · rama partida: cruje al llegar a la punta y cae de puente al volver a la horqueta",
 			"tipo": "rama_partida",
 			"x": 11580,
 			"y": -3620,
 			"largo": 490,
 			"roca": [
-				470,
-				680
+				400,
+				490
 			],
 			"horqueta": [
 				-240,
@@ -225,26 +225,6 @@
 				60,
 				-3352
 			]
-		},
-		{
-			"nota": "Tramo 10 · fondo oscuro de la caverna de Teju Jagua (Paso del Eco) (oscuridad plena)",
-			"tipo": "gruta",
-			"x": 12620,
-			"camino": [
-				[
-					0,
-					-3520
-				],
-				[
-					400,
-					-3520
-				],
-				[
-					700,
-					-3520
-				]
-			],
-			"color": "#050507"
 		},
 		{
 			"nota": "Tramo 10 · pedrera del Paso del Eco (en el claro, bien visible) para soltar la roca del Teju Jagua",
