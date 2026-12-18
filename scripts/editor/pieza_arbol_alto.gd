@@ -29,6 +29,10 @@ extends Node2D
 	set(v):
 		sin = v
 		_vista()
+@export var alturas: Array[float] = []:   ## opcional: la altura exacta de cada rama (en vez de primera + paso)
+	set(v):
+		alturas = v
+		_vista()
 
 
 func _ready() -> void:
@@ -40,7 +44,7 @@ func _ready() -> void:
 
 func datos() -> Dictionary:
 	return {"x": position.x, "y": position.y, "alto": alto, "paso": paso, "primera": primera,
-		"largo": largo, "lado": lado, "sin": sin}
+		"largo": largo, "lado": lado, "sin": sin, "alturas": alturas}
 
 
 func _vista() -> void:

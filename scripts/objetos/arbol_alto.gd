@@ -1,17 +1,20 @@
 class_name ArbolAlto
 extends Node2D
-## Un árbol gigante para trepar, del alto que haga falta: tronco negro y ramas a los dos
-## lados cada "paso" px (lo que el niño alcanza: salto + manos). Cada rama es una
-## plataforma de un solo sentido (grupo "ramas"), con hojas en la punta que se mecen.
-## Se arma igual en el juego y en el editor (PiezaArbolAlto), así se ve lo que se juega.
+## Un árbol gigante para trepar, del alto que haga falta: tronco negro y ramas que se trepan
+## (lo que el niño alcanza: salto + manos, nunca más de 150 entre una y otra). Nada de
+## escalera: cada rama tiene su largo, su curva y su inclinación (al azar, siempre igual para
+## el mismo árbol), con ramitas y hojas pegadas a lo largo. Cada rama es una plataforma de un
+## solo sentido (grupo "ramas"). Se arma igual en el juego y en el editor (PiezaArbolAlto).
 ## cfg: {x, y (base), alto, paso (150), primera (a qué altura la primera rama),
-##       largo (de cada rama), lado (1 derecha / -1 izquierda: la primera), sin: [índices sin rama]}
+##       largo (de cada rama), lado (1 derecha / -1 izquierda: la primera), sin: [índices sin rama],
+##       alturas: [h, ...] (opcional: las alturas exactas de cada rama, en vez de primera + paso)}
 
 const TRONCO := "res://vegetacion/frente/tronco_2.png"
 const HOJAS := ["res://vegetacion/monte/planta_03.png", "res://vegetacion/monte/planta_07.png", "res://vegetacion/monte/planta_11.png"]
 const SHADER := preload("res://shaders/silueta.gdshader")
 
 var ramas: Array[PackedVector2Array] = []   # cada rama: de la base a la punta (coordenadas locales)
+var _rng := RandomNumberGenerator.new()
 
 
 func armar(cfg: Dictionary, con_fisica := true) -> void:
@@ -22,16 +25,18 @@ func armar(cfg: Dictionary, con_fisica := true) -> void:
 	var largo := float(cfg.get("largo", 200))
 	var lado := float(cfg.get("lado", 1))
 	var faltan: Array = cfg.get("sin", [])
+	_rng.seed = int(position.x * 3.0 + position.y)
 	_tronco(alto)
-	var y := -float(cfg.get("primera", paso))
-	var i := 0
-	while -y < alto - 40.0:
+	var alturas: Array = cfg.get("alturas", [])
+	if alturas.is_empty():
+		var h := float(cfg.get("primera", paso))
+		while h < alto - 40.0:
+			alturas.append(h)
+			h += paso * _rng.randf_range(0.82, 1.0)   # nunca iguales, nunca más de "paso"
+	for i in alturas.size():
 		if not (i in faltan):
-			var r := _rama(y, lado, largo * (1.0 + 0.15 * sin(i * 2.3)))
-			ramas.append(r)
+			ramas.append(_rama(-float(alturas[i]), lado, largo * _rng.randf_range(0.75, 1.25)))
 		lado = -lado
-		y -= paso
-		i += 1
 	_copa(alto)
 	if con_fisica:
 		_fisica()
@@ -47,27 +52,51 @@ func _tronco(alto: float) -> void:
 	add_child(s)
 
 
-## Una rama que sale del tronco, sube apenas y se afina; hojas en la punta.
+## Una rama que sale del tronco: sube, se curva y se afina, con su inclinación propia; una o
+## dos ramitas que salen hacia arriba y hojas pegadas a lo largo de la mitad de afuera.
 func _rama(y: float, lado: float, largo: float) -> PackedVector2Array:
+	var sube := _rng.randf_range(10.0, 40.0)        # cuánto sube hasta la punta
+	var comba := _rng.randf_range(-12.0, 14.0)      # panza hacia abajo o arriba
 	var pts := PackedVector2Array()
-	for k in 7:
-		var f := k / 6.0
-		pts.append(Vector2(lado * (18.0 + largo * f), y - 22.0 * f + 10.0 * f * f))
+	for k in 9:
+		var f := k / 8.0
+		pts.append(Vector2(lado * (16.0 + largo * f), y - sube * f + comba * sin(f * PI)))
+	add_child(_palo(pts, 11.0, 2.5))
+	for n in _rng.randi_range(1, 2):                  # ramitas
+		var desde := pts[_rng.randi_range(3, 6)]
+		var ramita := PackedVector2Array()
+		var ang := _rng.randf_range(0.5, 1.1)
+		var l := _rng.randf_range(45.0, 85.0)
+		for k in 5:
+			var g := k / 4.0
+			ramita.append(desde + Vector2(lado * cos(ang) * l * g, -sin(ang) * l * g - 6.0 * g * g))
+		add_child(_palo(ramita, 4.5, 1.5))
+		_hoja(ramita[ramita.size() - 1], lado, 55.0)
+	for k in [5, 7, 8]:                              # hojas pegadas a la rama, de la mitad a la punta
+		_hoja(pts[k], lado, _rng.randf_range(60.0, 90.0))
+	return pts
+
+
+## Un palo que se afina (contorno de grueso a fino a lo largo de los puntos).
+func _palo(pts: PackedVector2Array, base: float, punta: float) -> Polygon2D:
+	var n := pts.size() - 1
 	var forma := PackedVector2Array()
-	for k in pts.size():                             # contorno: grosor de 18 a 5 px
-		forma.append(pts[k] + Vector2(0, -lerpf(9.0, 2.5, k / 6.0)))
-	for k in range(pts.size() - 1, -1, -1):
-		forma.append(pts[k] + Vector2(0, lerpf(9.0, 2.5, k / 6.0)))
+	for k in pts.size():
+		forma.append(pts[k] + Vector2(0, -lerpf(base, punta, float(k) / n)))
+	for k in range(n, -1, -1):
+		forma.append(pts[k] + Vector2(0, lerpf(base, punta, float(k) / n)))
 	var p := Polygon2D.new()
 	p.polygon = forma
 	p.color = Color.BLACK
-	add_child(p)
-	var h := Silueta.crear(HOJAS[int(absf(y)) % HOJAS.size()], 95.0, Color.BLACK, 0.0, 9.0, y)
-	h.offset = Vector2(-h.texture.get_width() / 2.0, -h.texture.get_height() * 0.8)
-	h.position = pts[pts.size() - 1] + Vector2(lado * 10.0, 8.0)
+	return p
+
+
+func _hoja(donde: Vector2, lado: float, alto: float) -> void:
+	var h := Silueta.crear(HOJAS[_rng.randi() % HOJAS.size()], alto, Color.BLACK, 0.0, 7.0, donde.y)
+	h.offset = Vector2(-h.texture.get_width() / 2.0, -h.texture.get_height() * 0.62)   # el manojo envuelve la rama
+	h.position = donde
 	h.flip_h = lado < 0.0
 	add_child(h)
-	return pts
 
 
 func _copa(alto: float) -> void:

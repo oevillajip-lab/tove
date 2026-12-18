@@ -83,8 +83,9 @@ const SUELOS := [
 	# (el paredón no se trepa: se sube por el árbol, desde la roca que empuja el Teju Jagua)
 	[
 		[12020, -3352], [12380, -3358], [12760, -3350], [13150, -3352], [13560, -3350],
-		[13900, -3354], [14000, -3356], [14030, -3480], [14012, -3620], [14044, -3760],
-		[14026, -3900], [14050, -4015], [14380, -4026], [14880, -4018],
+		[13900, -3354], [13985, -3356], [14040, -3410], [14022, -3490], [14068, -3575],
+		[14036, -3655], [14080, -3735], [14048, -3820], [14086, -3895], [14058, -3962],
+		[14050, -4015], [14380, -4026], [14880, -4018],   # paredón con bultos de roca (nada recto), sin repisas
 		[14900, 2200], [12010, 2200]
 	]
 ]
@@ -116,7 +117,8 @@ const ARBOLES := [
 const ARBOLES_ALTOS := [
 	# Tramo 10: hacia la Cima Tranquila. La primera rama (262) solo se alcanza desde la roca
 	# que empuja el Teju Jagua; la última (661) queda a la altura de la cima, del lado del paredón.
-	{"x": 13860.0, "y": -3352.0, "alto": 800.0, "paso": 133.0, "primera": 262.0, "largo": 190.0, "lado": -1}
+	{"x": 13860.0, "y": -3352.0, "alto": 800.0, "paso": 133.0, "primera": 262.0, "largo": 190.0, "lado": -1,
+	 "alturas": [262.0, 386.0, 524.0, 661.0]}
 ]
 
 ## Lianas firmes (las frágiles van en escena.json -> objetos).
@@ -194,8 +196,9 @@ func _init() -> void:
 		var ta: Node2D = PiezaArbolAlto.new()
 		ta.name = "ArbolAlto_%d" % i
 		ta.position = Vector2(aa["x"], aa["y"])
-		for k in ["alto", "paso", "primera", "largo", "lado"]:
-			ta.set(k, aa[k])
+		for k in ["alto", "paso", "primera", "largo", "lado", "alturas"]:
+			if aa.has(k):
+				ta.set(k, aa[k] if k != "alturas" else Array(aa[k], TYPE_FLOAT, "", null))
 		_poner(grupos["ArbolesAltos"], ta, raiz)
 
 	for i in LIANAS.size():
