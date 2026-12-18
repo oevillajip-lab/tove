@@ -17,17 +17,10 @@ const MUNDO := preload("res://scripts/editor/mundo_editable.gd")
 ## Suelos macizos (siempre llegan hasta y=2200 para que nunca se vea a través de un cerro).
 ## Salientes de piedra irregulares esculpidas en los flancos para alternar con los árboles.
 const SUELOS := [
-	# 0: Valle de entrada + primer montículo macizo con salientes de piedra (sube de 900 a -300)
+	# 0: Valle de entrada + primer montículo: escalones de roca irregulares (sube de 886 a -298),
+	#    ~132 px cada uno (se trepan con el salto real), sin aleros ni placas rectas
 	[
-		[-300, 900], [220, 904], [620, 896], [850, 886],
-		[910, 740], [940, 595], [1070, 588], [1085, 570],      # saliente baja
-		[960, 460], [925, 442], [1110, 434], [1135, 415],      # saliente media (desde rama de trepar_4)
-		[1040, 285], [1220, 278], [1245, 255],                 # saliente superior 1
-		[1140, 120], [1310, 112], [1335, 92],                  # saliente superior 2
-		[1180, -35], [1365, -42], [1385, -62],                 # saliente superior 3
-		[1210, -175], [1380, -182],                            # último peldaño rocoso
-		[1140, -296], [1320, -304], [1640, -298], [1890, -302], [2220, -296],
-		[2240, 2200], [-300, 2200]
+		[-300, 900], [220, 904], [620, 896], [850, 886], [879, 886], [883, 840], [878, 794], [883, 766], [889, 757], [900, 754], [934, 748], [958, 758], [977, 754], [984, 708], [979, 662], [983, 635], [989, 626], [1000, 623], [1024, 621], [1060, 623], [1077, 623], [1085, 577], [1078, 531], [1083, 503], [1089, 494], [1100, 491], [1125, 486], [1158, 495], [1180, 491], [1182, 445], [1181, 399], [1183, 372], [1189, 363], [1200, 360], [1233, 354], [1260, 364], [1277, 360], [1286, 314], [1279, 268], [1283, 240], [1289, 231], [1300, 228], [1330, 222], [1360, 228], [1381, 228], [1388, 182], [1376, 136], [1383, 109], [1389, 100], [1400, 97], [1428, 94], [1459, 101], [1477, 97], [1486, 51], [1477, 5], [1483, -23], [1489, -32], [1500, -35], [1532, -40], [1558, -31], [1581, -35], [1587, -81], [1576, -127], [1583, -154], [1589, -163], [1600, -166], [1629, -172], [1665, -166], [1681, -166], [1682, -212], [1679, -258], [1683, -286], [1689, -295], [1700, -298], [1760, -300], [1890, -302], [2220, -296], [2240, 2200], [-300, 2200]
 	],
 	# 1: Segundo cerro macizo (de -300 a -1350) con estante del bloque y salientes naturales
 	[
@@ -113,8 +106,6 @@ const SUELOS := [
 const ARBOLES := [
 	# Tramo 1: gran árbol orgánico del valle al pie del primer montículo
 	{"pieza": "trepar_4", "x": 690.0, "y": 896.0, "alto": 940.0, "espejo": false},
-	# Tramo 1: segundo árbol orgánico sobre la saliente media para coronar la terraza
-	{"pieza": "trepar_1", "x": 1030.0, "y": 438.0, "alto": 760.0, "espejo": true},
 	# Tramo 2: árbol orgánico detrás del bloque (su rama baja se alcanza al caer el bloque)
 	{"pieza": "trepar_5", "x": 2120.0, "y": -298.0, "alto": 980.0, "espejo": false},
 	# Tramo 2: copa alta que ayuda a llegar al borde del cruce
@@ -142,9 +133,8 @@ const LIANAS := [
 
 ## Rocas y vegetación decorativa para que los bordes y terrazas se vean salvajes.
 const PLANTAS := [
-	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 910.0, "y": 890.0, "alto": 135.0},
-	{"pieza": "res://vegetacion/plantas/helecho_1.png", "x": 1360.0, "y": -302.0, "alto": 110.0},
-	{"pieza": "res://vegetacion/suelo/roca_plana.png", "x": 1580.0, "y": -300.0, "alto": 96.0, "solido": true},
+	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 800.0, "y": 890.0, "alto": 135.0},
+	{"pieza": "res://vegetacion/plantas/helecho_1.png", "x": 1712.0, "y": -300.0, "alto": 110.0},
 	{"pieza": "res://vegetacion/plantas/bromelia.png", "x": 2560.0, "y": -1350.0, "alto": 90.0},
 	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 3480.0, "y": -1352.0, "alto": 115.0},
 	{"pieza": "res://vegetacion/suelo/raiz_grande.png", "x": 5320.0, "y": -1852.0, "alto": 130.0},
@@ -157,7 +147,7 @@ const PLANTAS := [
 ## Guardados en suelo firme antes de cada peligro y después de cada cambio irreversible.
 const GUARDAR := [
 	[200, 890],
-	[1280, -310],
+	[1730, -310],
 	[2480, -1360],
 	[3350, -1360],
 	[5280, -1860],
