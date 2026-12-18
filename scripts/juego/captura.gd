@@ -8,6 +8,7 @@ extends Node
 signal termino
 
 const DURA := 2.8
+const LEJOS := 260.0          # el que viene más atrás que esto no camina hasta rodearlo: se queda
 
 var nino: Nino
 var efectos: Efectos
@@ -24,14 +25,16 @@ func iniciar(n: Nino, captores: Array, cae: bool, ancho: float, fx: Efectos, a: 
 	alboroto = con_alboroto
 	nino.atrapado(cae)
 	var x := nino.global_position.x
+	var cuantos := {-1.0: 0, 1.0: 0}
 	var orden := captores.duplicate()
 	orden.sort_custom(func(p, q): return absf(p.global_position.x - x) < absf(q.global_position.x - x))
-	for i in orden.size():   # uno de cada lado, cada vez más afuera
-		var lado := 1.0 if i % 2 == 0 else -1.0
-		if orden[i].global_position.x < x and i == 0:
-			lado = -1.0
-		var lugar := x + lado * ancho * (1 + i / 2)
-		orden[i].rodear(lugar, -lado)
+	for c in orden:   # cada uno se queda de su lado (nadie lo cruza): el más cerca, más cerca
+		var lado := -1.0 if c.global_position.x < x else 1.0
+		var lugar: float = x + lado * ancho * (1 + cuantos[lado])
+		cuantos[lado] += 1
+		if absf(c.global_position.x - lugar) > LEJOS:   # venía muy atrás: frena donde está, mirándolo
+			lugar = c.global_position.x
+		c.rodear(lugar, -lado)
 
 
 func _process(delta: float) -> void:
