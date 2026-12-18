@@ -126,8 +126,8 @@ func _irse() -> void:
 
 func _borrar_lejanos() -> void:
 	for p in miembros.duplicate():
-		var huye := p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
-		var se_fue := p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
+		var huye: bool = p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
+		var se_fue: bool = p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
 		if huye or se_fue:
 			if absf(p.global_position.x - nino.global_position.x) > (2400.0 if huye else 1500.0):
 				miembros.erase(p)
