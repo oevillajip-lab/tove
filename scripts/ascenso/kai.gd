@@ -5,7 +5,7 @@ extends Node2D
 ## sin morir: solo vigilan las ramas bajas, "alto" sobre el suelo). Si el niño deja frutas en
 ## el suelo cerca del árbol (las junta en el ñangapiry de antes), bajan a comer y ahí se sube
 ## en sigilo. Si hace ruido (y no aúllan los carayás) o se terminan las frutas, vuelven.
-## Siempre la misma silueta ("sentado"): se mueven a saltitos, nunca cambian de dibujo.
+## Siempre el mismo ka'i (sentado, sacudir, saltar, correr, comer: misma silueta y tamaño).
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
 ##       come (s), mesa (px: hasta dónde ven frutas a cada lado del tronco)}
 
@@ -68,6 +68,8 @@ func _physics_process(delta: float) -> void:
 				_tirar()
 			if _t > 1.6:
 				estado = Estado.VIGILAN
+				for a in _monos:
+					a.poner("sentado")
 		Estado.BAJAN:
 			if _t > SALTO * 3.0 + 0.4:
 				estado = Estado.COMEN
@@ -98,7 +100,7 @@ func _lo_ven() -> bool:
 	return nino.activo and absf(p.x - _x) < _ancho and h > _alto.x and h < _alto.y and (nino.en_rama or nino.trepando)
 
 
-## El más cercano sacude la rama: el mismo mono, sentado, se zarandea con fuerza.
+## El más cercano se para y sacude la rama.
 func _sacudir() -> void:
 	estado = Estado.SACUDEN
 	_t = 0.0
@@ -107,10 +109,7 @@ func _sacudir() -> void:
 		if a.position.distance_to(nino.global_position) < cerca.position.distance_to(nino.global_position):
 			cerca = a
 	cerca.mirando = signf(nino.global_position.x - cerca.position.x + 0.1)
-	var tw := create_tween()
-	for k in 6:
-		tw.tween_property(cerca, "rotation", 0.28 if k % 2 == 0 else -0.28, 0.1)
-	tw.tween_property(cerca, "rotation", 0.0, 0.1)
+	cerca.poner("sacudir")
 	Ambiente.tocar(self, "hojas", -6.0, 0.8)
 	PiedrasQueCaen.polvo(self, cerca.position + Vector2(0, -20), 160.0, 16, true)
 
@@ -144,7 +143,7 @@ func _bajar(f: Node2D) -> void:
 	for i in _monos.size():
 		var mesa := Vector2(f.global_position.x + (i - (_monos.size() - 1) / 2.0) * 45.0, _suelo + 6.0)
 		_ir(_monos[i], [Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)),
-			Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0), mesa], i * 0.2)
+			Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0), mesa], i * 0.2, "comer")
 
 
 func _volver() -> void:
@@ -156,11 +155,11 @@ func _volver() -> void:
 	for i in _monos.size():
 		var a := _monos[i]
 		_ir(a, [Vector2(_x + signf(_casas[i].x - _x) * 30.0, _suelo + 6.0),
-			Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)), _casas[i]], i * 0.2)
+			Vector2(_x + signf(_casas[i].x - _x) * 30.0, lerpf(_casas[i].y, _suelo, 0.5)), _casas[i]], i * 0.2, "sentado")
 
 
-## Un mono va a saltitos por esos puntos, siempre con la misma silueta.
-func _ir(a: Animado, puntos: Array, espera: float) -> void:
+## Un mono va por esos puntos (salta para subir o bajar, corre en el suelo) y termina en "fin".
+func _ir(a: Animado, puntos: Array, espera: float, fin: String) -> void:
 	var tw := create_tween()
 	tw.tween_interval(espera)
 	for p in puntos:
@@ -168,6 +167,10 @@ func _ir(a: Animado, puntos: Array, espera: float) -> void:
 		var desde := {}                  # se llena al empezar el saltito (un diccionario: lo comparten las dos funciones)
 		tw.tween_callback(func():
 			desde["p"] = a.position
-			a.mirando = signf(destino.x - a.position.x + 0.01))
+			desde["salta"] = absf(destino.y - a.position.y) > 30.0
+			a.mirando = signf(destino.x - a.position.x + 0.01)
+			a.poner("saltar" if desde["salta"] else "correr"))
 		tw.tween_method(func(f: float):
-			a.position = (desde["p"] as Vector2).lerp(destino, f) + Vector2(0, -40.0 * sin(PI * f)), 0.0, 1.0, SALTO)
+			var arco := -40.0 * sin(PI * f) if desde["salta"] else 0.0
+			a.position = (desde["p"] as Vector2).lerp(destino, f) + Vector2(0, arco), 0.0, 1.0, SALTO)
+	tw.tween_callback(func(): a.poner(fin))

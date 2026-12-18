@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcnbhdf1bggn2"
-path="res://.godot/imported/00.png-f0efb027a6cd20bc1584b22e87bb8e77.ctex"
+uid="uid://dhjml0kco8nk7"
+path="res://.godot/imported/04.png-5e6b66a521d4da6c989c2baa01822184.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://animales/mono_capuchino/colgado/00.png"
-dest_files=["res://.godot/imported/00.png-f0efb027a6cd20bc1584b22e87bb8e77.ctex"]
+source_file="res://animales/mono_capuchino/sacudir/04.png"
+dest_files=["res://.godot/imported/04.png-5e6b66a521d4da6c989c2baa01822184.ctex"]
 
 [params]
 
