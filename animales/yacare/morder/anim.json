@@ -1,19 +1,10 @@
 {
-	"fps": 10,
+	"fps": 12,
 	"bucle": false,
+	"momento": 7,
 	"ancla": [
-		117,
-		104
+		160,
+		190
 	],
-	"escala": 1.15,
-	"momento": 4,
-	"duraciones": [
-		1,
-		1,
-		1,
-		1.6,
-		1,
-		1,
-		1
-	]
+	"escala": 1.1
 }

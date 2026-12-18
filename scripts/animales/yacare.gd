@@ -11,6 +11,7 @@ const NADA := 55.0              # px/s acechando
 const ATACA := 900.0            # px/s cuando sale
 const ALCANCE := 300.0
 
+var _girando := false          # dando la vuelta (animación "girar")
 var nino: Nino
 var agua: Agua
 var animado: Animado
@@ -40,10 +41,20 @@ func _physics_process(delta: float) -> void:
 	var dx := nino.global_position.x - global_position.x
 	match estado:
 		Estado.ACECHA:
+			if _girando:                       # da la vuelta en el agua; recién después nada
+				if animado.is_playing():
+					return
+				_girando = false
+				animado.mirando = -animado.mirando
+			if absf(dx) > 40.0 and signf(dx) != animado.mirando and absf(dx) < 1200.0:
+				_girando = true
+				animado.poner("girar")
+				animado.play("girar")
+				return
+			var antes := global_position.x
 			if absf(dx) < 1200.0:
-				animado.mirando = signf(dx) if absf(dx) > 20.0 else animado.mirando
 				global_position.x = clampf(global_position.x + clampf(dx, -NADA * delta, NADA * delta), agua.x0 + 90.0, agua.x1 - 90.0)
-			animado.poner("acecho")
+			animado.poner("nadar" if absf(global_position.x - antes) > 0.2 else "acecho")
 			if nino.activo and not nino.trepando and nino.en_agua and absf(dx) < ALCANCE:
 				estado = Estado.MUERDE
 				_t = 0.0
