@@ -13,17 +13,17 @@ extends Node2D
 
 enum Paso { ACOSTADO, LEVANTA, GUION, SE_VA }
 
-## Lo que hace después de levantarse. Antes de cada giro y de cada movimiento queda parado,
-## neutro, un momento (nunca gira ni arranca de golpe). [qué hace, mira (-1 al niño), segundos]
+## Lo que hace después de levantarse. Entre cada movimiento (pararse, girar, caminar, el gesto)
+## queda 1 s parado neutro ("quieto": respira, se mueve apenas). [qué hace, mira (-1 al niño), segundos]
 const GUION := [
 	["quieto", -1.0, 1.0],     # se levantó: quieto mirándolo
-	["quieto", 1.0, 0.5],      # gira, y quieto medio segundo
+	["quieto", 1.0, 1.0],      # gira, y quieto un segundo
 	["caminar", 1.0, 0.0],     # camina sus pasos
 	["quieto", 1.0, 1.0],      # para: quieto
-	["quieto", -1.0, 0.5],     # gira hacia el niño: quieto medio segundo
+	["quieto", -1.0, 1.0],     # gira hacia el niño: quieto un segundo
 	["mostrar", -1.0, 0.0],    # el gesto de la llama
 	["quieto", -1.0, 1.0],     # baja los brazos: quieto mirándolo
-	["quieto", 1.0, 0.5],      # gira: quieto medio segundo, y se va caminando
+	["quieto", 1.0, 1.0],      # gira: quieto un segundo, y se va caminando
 ]
 
 const CAMINA := 75.0           # px/s: lento, nunca corre
@@ -111,10 +111,7 @@ func _fase(p: Paso, mirar: float, anim: String, dura := 0.0) -> void:
 	paso = p
 	_t = dura
 	animado.mirando = mirar
-	if anim == "quieto":   # no hay animación "quieto": parado neutro = el último cuadro de levantarse
-		animado.poner("levantarse", animado.cantidad("levantarse") - 1)
-		animado.stop()
-	elif anim != "":
+	if anim != "":
 		animado.poner(anim)
 	print("Pombero: %s a los %.2f s (x %.0f)" % [Paso.keys()[p], _reloj, global_position.x])
 

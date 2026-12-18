@@ -56,7 +56,8 @@ GRUPOS = {
         "anims": {
             "caminar": {"fbx": "walking.fbx", "paso": 1, "fps": 30, "sin": True},   # primero: de pie, mide hacia dónde mira
             "levantarse": {"fbx": "standing_up.fbx", "paso": 3, "fps": 15, "bucle": False, "sin": True},
-            "mostrar": {"fbx": "standing_torch.fbx", "paso": 3, "fps": 15, "bucle": False, "sin": True},   # solo el gesto, sin nada en la mano,
+            "mostrar": {"fbx": "standing_torch.fbx", "paso": 3, "fps": 15, "bucle": False, "sin": True},
+            "quieto": {"fbx": "standing_idle.fbx", "cuadros": list(range(1, 121, 3)), "fps": 10, "bucle": True, "sin": True},   # la pausa neutra entre movimientos   # solo el gesto, sin nada en la mano,
         },
     },
 }
