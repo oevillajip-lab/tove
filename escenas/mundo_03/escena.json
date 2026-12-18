@@ -111,13 +111,7 @@
 			]
 		},
 		{
-			"nota": "Tramo 6 · pedrera para distraer a los ka'i tirando una piedra al racimo",
-			"tipo": "pedrera",
-			"x": 7180,
-			"y": -2250
-		},
-		{
-			"nota": "Tramo 6 · tropa de monos capuchinos (ka'i) vigilando trepar_4",
+			"nota": "Tramo 6 · tropa de monos capuchinos (ka'i) en trepar_4: al llegar el niño, huyen",
 			"tipo": "kai",
 			"x": 7480,
 			"suelo_y": -2248,
@@ -134,21 +128,7 @@
 					-50,
 					-2760
 				]
-			],
-			"racimo": [
-				420,
-				-2540
-			],
-			"comer": [
-				360,
-				480
-			],
-			"ancho": 260,
-			"alto": [
-				60,
-				420
-			],
-			"come": 22
+			]
 		},
 		{
 			"nota": "Tramo 7 · liana frágil que se arranca y deja caer a la repisa segura",
