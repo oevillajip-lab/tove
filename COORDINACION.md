@@ -69,6 +69,8 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 
 ## Estado actual
 
+- [18/12 · Don Arandú] Don Claudio, antes de publicar revisá documentacion/correcciones-02-03.md. Primero Pombero, luego laderas, terrazas y árboles naturales.
+
 - [18/12 · Don Arandú y Don Germán] documentacion/ocho-mundos.md define el recorrido. Don Claudio trabaja en 2 y 3 en ensayo aislado. Falta comprobar regresión, capturas y demo.
 
 - [18/12 · Don Arandú] AGENTS.md recoge el acuerdo de producción de arte. Reutilizar antes de gastar créditos. La corrección de lianas no requiere modelos nuevos.

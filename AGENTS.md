@@ -47,3 +47,4 @@ Para Tripo y Mixamo usá Microsoft Edge, donde Oscar tiene sus sesiones. No uses
 
 ## Producción de los ocho mundos
 Oscar autorizó coordinar a Don Claudio, Don Germán y Don Arandú para avanzar de forma autónoma. Leé documentacion/ocho-mundos.md. Primero cerrar 2 y 3 y comprobar 1. Avisar por Telegram solo cuando la demo publicada sea jugable y esté verificada. Seguir después con 4 a 8. Antes de publicar un cambio de juego verificá los apoyos con capturas, las decisiones de retroceso y espera y el reintento tras cada puzle.
+Antes de publicar los mundos 2 y 3 aplicá documentacion/correcciones-02-03.md. Tienen prioridad el ritmo y encuadre del Pombero y el ascenso natural sin pilares ni ramas de escalera. Avisá por Telegram del consumo verificable y de bloqueos de cuota, sin inventar cifras.
