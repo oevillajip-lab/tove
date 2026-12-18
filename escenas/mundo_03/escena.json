@@ -22,39 +22,81 @@
 			"y": -300
 		},
 		{
-			"nota": "Tramo 2 · bloque sostenido por cuña que cae bajo la primera rama de trepar_5",
+			"nota": "Tramo 2 · bloque trabado en una grieta de la primera roca, sostenido por una cuña; al caer queda de escalón para subirla",
 			"tipo": "cae",
 			"pieza": "res://objetos/bloque/sostenido.png",
 			"alto": 135,
-			"x": 2080,
-			"y": -475,
+			"x": 2120,
+			"y": -462,
 			"giro": 0,
-			"cuna": [-62, -4],
+			"cuna": [
+				-40,
+				8
+			],
 			"disparo": "golpe",
-			"destino_x": 2040,
+			"destino_x": 2035,
 			"destino_y": -296,
-			"destino_giro": 2,
+			"destino_giro": 0,
 			"pieza_final": "res://objetos/bloque/asentado.png"
 		},
 		{
 			"nota": "Tramo 4 · fondo oscuro de Gruta A con claro sutil detrás de los murciélagos",
 			"tipo": "gruta",
 			"x": 3950,
-			"camino": [[0, -1480], [320, -1530], [650, -1680], [1160, -1950]],
-			"luz": [520, -1650],
+			"camino": [
+				[
+					0,
+					-1480
+				],
+				[
+					320,
+					-1530
+				],
+				[
+					650,
+					-1680
+				],
+				[
+					1160,
+					-1950
+				]
+			],
+			"luz": [
+				520,
+				-1650
+			],
 			"color": "#15151b"
 		},
 		{
 			"nota": "Tramo 4 · colonia de murciélagos colgados del techo de Gruta A",
 			"tipo": "colonia",
 			"x": 4480,
-			"zona": [4220, 4880],
+			"zona": [
+				4220,
+				4880
+			],
 			"retroceso_x": 3760,
 			"cantidad": 7,
 			"piso_y": -1550,
 			"banda": 300,
-			"techo": [[-160, -1820], [0, -1880], [170, -1960]],
-			"grava": [-220, -40]
+			"techo": [
+				[
+					-160,
+					-1820
+				],
+				[
+					0,
+					-1880
+				],
+				[
+					170,
+					-1960
+				]
+			],
+			"grava": [
+				-220,
+				-40
+			]
 		},
 		{
 			"nota": "Tramo 5 · cornisa con derrumbes, dos aleros seguros y roca que queda de peldaño",
@@ -63,9 +105,43 @@
 			"ancho": 1120,
 			"techo_y": -2320,
 			"seguro": 120,
-			"piso": [[0, -1858], [320, -1890], [640, -1940], [950, -2010], [1120, -2050]],
-			"refugios": [[100, 260], [560, 720]],
-			"roca": {"dx": 990, "alto": 115, "piso_y": -2050}
+			"piso": [
+				[
+					0,
+					-1858
+				],
+				[
+					320,
+					-1890
+				],
+				[
+					640,
+					-1940
+				],
+				[
+					950,
+					-2010
+				],
+				[
+					1120,
+					-2050
+				]
+			],
+			"refugios": [
+				[
+					100,
+					260
+				],
+				[
+					560,
+					720
+				]
+			],
+			"roca": {
+				"dx": 990,
+				"alto": 115,
+				"piso_y": -2050
+			}
 		},
 		{
 			"nota": "Tramo 6 · pedrera para distraer a los ka'i tirando una piedra al racimo",
@@ -78,11 +154,33 @@
 			"tipo": "kai",
 			"x": 7480,
 			"suelo_y": -2248,
-			"monos": [[-90, -2520], [85, -2640], [-50, -2760]],
-			"racimo": [420, -2540],
-			"comer": [360, 480],
+			"monos": [
+				[
+					-90,
+					-2520
+				],
+				[
+					85,
+					-2640
+				],
+				[
+					-50,
+					-2760
+				]
+			],
+			"racimo": [
+				420,
+				-2540
+			],
+			"comer": [
+				360,
+				480
+			],
 			"ancho": 260,
-			"alto": [60, 420],
+			"alto": [
+				60,
+				420
+			],
 			"come": 22
 		},
 		{
@@ -91,7 +189,10 @@
 			"x": 8560,
 			"y": -4780,
 			"largo": 1620,
-			"suelo": [20, -2780]
+			"suelo": [
+				20,
+				-2780
+			]
 		},
 		{
 			"nota": "Tramo 8 · águila harpía anunciada por los carayás en la copa",
@@ -100,8 +201,23 @@
 			"ancho": 1120,
 			"y": -3050,
 			"banda": 360,
-			"refugios": [[270, 490, -3015], [810, 990, -3015]],
-			"carayas": {"dx": -70, "y": -3560, "cantidad": 3}
+			"refugios": [
+				[
+					270,
+					490,
+					-3015
+				],
+				[
+					810,
+					990,
+					-3015
+				]
+			],
+			"carayas": {
+				"dx": -70,
+				"y": -3560,
+				"cantidad": 3
+			}
 		},
 		{
 			"nota": "Tramo 9 · rama partida: cruje al pisar la roca y cae de puente al volver a la horqueta",
@@ -109,15 +225,39 @@
 			"x": 11580,
 			"y": -3620,
 			"largo": 490,
-			"roca": [470, 680],
-			"horqueta": [-240, 40, -3670, -3560],
-			"puente": [60, -3352]
+			"roca": [
+				470,
+				680
+			],
+			"horqueta": [
+				-240,
+				40,
+				-3670,
+				-3560
+			],
+			"puente": [
+				60,
+				-3352
+			]
 		},
 		{
 			"nota": "Tramo 10 · fondo oscuro de la caverna de Teju Jagua (Paso del Eco)",
 			"tipo": "gruta",
 			"x": 12620,
-			"camino": [[0, -3520], [560, -3520], [1160, -3520]],
+			"camino": [
+				[
+					0,
+					-3520
+				],
+				[
+					560,
+					-3520
+				],
+				[
+					1160,
+					-3520
+				]
+			],
 			"color": "#111116"
 		},
 		{
@@ -134,7 +274,10 @@
 			"x": 13360,
 			"y": -3560,
 			"giro": 0,
-			"cuna": [-62, -4],
+			"cuna": [
+				-62,
+				-4
+			],
 			"disparo": "golpe",
 			"destino_x": 13360,
 			"destino_y": -3345,

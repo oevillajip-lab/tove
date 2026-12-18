@@ -40,6 +40,8 @@ func armar(cfg: Dictionary) -> void:
 	_alto = float(cfg.get("alto", 140))
 	_cuerpo = StaticBody2D.new()           # se pisa: se mueve con la pieza
 	add_child(_cuerpo)
+	if _disparo == "golpe":                # trabada arriba no se trepa: hay que tirarla (si no, se saltea el puzle)
+		_cuerpo.collision_layer = 0
 	_dibujo(String(cfg["pieza"]))
 	var caida := _hasta.origin.distance_to(_desde.origin)
 	_dur = maxf(0.35, sqrt(2.0 * maxf(caida, 1.0) / GRAVEDAD))
@@ -159,6 +161,7 @@ func _aplastar() -> void:
 func _asentar() -> void:
 	cayo = true
 	transform = _hasta
+	_cuerpo.collision_layer = Nino.CAPA_SUELO
 	if _final != "":
 		_dibujo(_final)
 	if _cuna:
