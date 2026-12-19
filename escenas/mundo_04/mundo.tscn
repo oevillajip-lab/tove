@@ -22,6 +22,7 @@
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="20_6b1av"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="21_w5vvr"]
 [ext_resource type="Texture2D" path="res://vegetacion/suelo/roca_plana.png" id="30_roca"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/a10_1.png" id="31_a10"]
 
 [node name="Mundo" type="Node2D" unique_id=594208308]
 script = ExtResource("1_jurqa")
@@ -42,15 +43,6 @@ polygon = PackedVector2Array(4900, -4183, 4935, -4232, 4928, -4290, 4962, -4352,
 script = ExtResource("2_w31ea")
 
 [node name="ArbolesAltos" type="Node2D" parent="." unique_id=774360593]
-
-[node name="ArbolAlto_0" type="Node2D" parent="ArbolesAltos" unique_id=514917255]
-position = Vector2(1200, -4027)
-script = ExtResource("3_w4lir")
-alto = 820.0
-paso = 140.0
-largo = 180.0
-lado = -1
-alturas = Array[float]([140.0, 280.0, 420.0, 560.0])
 
 [node name="Plantas" type="Node2D" parent="." unique_id=1222835726]
 
@@ -170,6 +162,14 @@ flip_h = true
 script = ExtResource("16_175vr")
 alto = 620.0
 espejo = true
+
+[node name="Arbol_D2_a10_1" type="Sprite2D" parent="Arboles"]
+position = Vector2(1200, -4027)
+scale = Vector2(2.1306, 2.1306)
+texture = ExtResource("31_a10")
+offset = Vector2(-159.5, -291)
+script = ExtResource("16_175vr")
+alto = 620.0
 
 [node name="Lianas" type="Node2D" parent="." unique_id=141342315]
 
