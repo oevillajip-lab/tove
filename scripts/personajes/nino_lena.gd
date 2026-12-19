@@ -214,7 +214,13 @@ func mojar(f: float) -> void:
 		return
 	_moja = f
 	fuego.scale = Vector2.ONE * lerpf(1.0, 0.3, f)
-	if f >= 1.0:
+	if f >= 1.0 and _suelta and _vel != Vector2.ZERO:   # volando (cruzó un chorro): se apaga ya y cae apagada
+		if fuego.visible:
+			fuego.encender(false)
+			fuego.visible = false
+			Ambiente.tocar(nino, "fuego", -16.0, 1.8)
+			Humo.en(_suelta, _suelta.global_position, 3.0, 0.6)
+	elif f >= 1.0:
 		apagar()
 
 

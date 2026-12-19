@@ -1,12 +1,12 @@
 class_name Chorro
 extends Node2D
-## Un chorro fino de agua que cae del labio de una roca (Mundo 3: el primer alero de la
-## cornisa). Se pasa por debajo sí o sí: la leña encendida que lo cruza se apaga al instante
-## y queda humeando (también la que se tira por el aire: se moja y se apaga al caer).
+## Una cascada pequeña: agua continua, como de un arroyito que cae por el labio de una roca (Mundo 3:
+## el primer alero de la cornisa). Se pasa por debajo sí o sí: al niño no le hace nada (lo
+## salpica), pero la leña encendida que lo cruza se apaga al instante, también la tirada por el aire.
 ## Así nadie llega con fuego a los ka'i: hay que descubrir las piedras.
 ## cfg: {tipo: "chorro", x, y (de dónde cae), ancho}
 
-const GOTAS := 14
+const GOTAS := 26
 
 var nino: Nino
 var _arriba := 0.0
@@ -14,6 +14,7 @@ var _abajo := 0.0
 var _ancho := 30.0
 var _t := 0.0
 var _salpica := 0.0
+var _moja_nino := 0.0
 var _gotas: Array[Vector2] = []      # (x relativa, avance 0..1)
 
 
@@ -40,19 +41,20 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 func _process(delta: float) -> void:
 	_t += delta
 	for i in _gotas.size():
-		_gotas[i].y += delta * randf_range(1.6, 2.2)
+		_gotas[i].y += delta * randf_range(2.6, 3.4)
 		if _gotas[i].y > 1.0:
 			_gotas[i] = Vector2(randf_range(-0.5, 0.5) * _ancho, 0.0)
 	_salpica -= delta
 	if _salpica <= 0.0:
-		_salpica = randf_range(0.12, 0.3)
+		_salpica = randf_range(0.04, 0.1)
 		var fx: Efectos = get_tree().get_first_node_in_group("efectos")
 		if fx:
-			fx.gotas(global_position + Vector2(0, _abajo - 4.0), 1, 0.35)
+			fx.gotas(global_position + Vector2(randf_range(-0.4, 0.4) * _ancho, _abajo - 4.0), 1, 0.4)
 	queue_redraw()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	_salpicar_nino(delta)
 	var lena := nino.lena
 	if lena == null or not lena.encendida():
 		return
@@ -61,18 +63,45 @@ func _physics_process(_delta: float) -> void:
 		lena.mojar(1.0)
 
 
-## Tres hilos de agua que tiemblan un poco y gotas que bajan por ellos; abajo, el charquito.
+## Debajo del chorro, el agua le rebota en la cabeza y los hombros (solo salpica).
+func _salpicar_nino(delta: float) -> void:
+	var p := nino.global_position - global_position
+	if absf(p.x) > _ancho * 0.5 + 14.0 or p.y < 0.0 or p.y > _abajo + 20.0:
+		return
+	_moja_nino -= delta
+	if _moja_nino <= 0.0:
+		_moja_nino = 0.06
+		var fx: Efectos = get_tree().get_first_node_in_group("efectos")
+		if fx:
+			fx.gotas(nino.global_position + Vector2(randf_range(-12, 12), -135.0), 1, 0.45)
+
+
+## Una cortina continua de agua (más ancha abajo, donde se abre), con hilos que bajan
+## brillando y temblando; arriba asoma el agua del arroyito; abajo, la espuma del charquito.
 func _draw() -> void:
-	var col := Color(0.62, 0.7, 0.8, 0.32)
-	for k in 3:
+	var cuerpo := PackedVector2Array()
+	var n := 14
+	for j in n + 1:              # borde izquierdo, de arriba abajo
+		var f := float(j) / n
+		var y := _abajo * f
+		cuerpo.append(Vector2(-_ancho * (0.32 + f * 0.2) + sin(y * 0.04 + _t * 7.0) * 1.5, y))
+	for j in range(n, -1, -1):   # borde derecho, de abajo arriba
+		var f := float(j) / n
+		var y := _abajo * f
+		cuerpo.append(Vector2(_ancho * (0.32 + f * 0.2) + sin(y * 0.05 + _t * 8.0 + 1.3) * 1.5, y))
+	draw_colored_polygon(cuerpo, Color(0.6, 0.68, 0.78, 0.3))
+	for k in 5:                  # hilos dentro de la cortina
 		var pts := PackedVector2Array()
-		var dx := (float(k) - 1.0) * _ancho * 0.28
-		var n := 12
+		var dx := (float(k) - 2.0) * _ancho * 0.17
 		for j in n + 1:
-			var y := _abajo * float(j) / n
-			pts.append(Vector2(dx + sin(y * 0.05 + _t * 9.0 + k * 2.1) * 2.0 * (float(j) / n), y))
-		draw_polyline(pts, col, 2.0 - k * 0.4 if k < 2 else 1.2, true)
-	for g in _gotas:
-		draw_line(Vector2(g.x, g.y * _abajo), Vector2(g.x, g.y * _abajo + 14.0), Color(0.75, 0.82, 0.9, 0.45), 1.5)
-	draw_set_transform(Vector2(0, _abajo - 2.0), 0.0, Vector2(1.0, 0.25))
-	draw_circle(Vector2.ZERO, _ancho * 0.9, Color(0.6, 0.68, 0.78, 0.18))
+			var f := float(j) / n
+			var y := _abajo * f
+			pts.append(Vector2(dx * (1.0 + f * 0.5) + sin(y * 0.06 + _t * 10.0 + k * 1.9) * 1.6, y))
+		draw_polyline(pts, Color(0.72, 0.8, 0.9, 0.3), 1.4, true)
+	for g in _gotas:             # destellos que bajan rápido por el chorro
+		var y := g.y * _abajo
+		draw_line(Vector2(g.x * (1.0 + g.y * 0.5), y), Vector2(g.x * (1.0 + g.y * 0.5), y + 22.0), Color(0.85, 0.9, 0.97, 0.5), 1.5)
+	draw_set_transform(Vector2(0, 2.0), 0.0, Vector2(1.0, 0.3))      # el agua que asoma del labio
+	draw_circle(Vector2.ZERO, _ancho * 0.45, Color(0.6, 0.68, 0.78, 0.3))
+	draw_set_transform(Vector2(0, _abajo - 2.0), 0.0, Vector2(1.0, 0.28))   # espuma abajo
+	draw_circle(Vector2.ZERO, _ancho * 1.1, Color(0.7, 0.77, 0.86, 0.22))
