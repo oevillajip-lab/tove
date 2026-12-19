@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/editor/mundo_editable.gd" id="1_jurqa"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_suelo.gd" id="2_w31ea"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_arbol_alto.gd" id="3_w4lir"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_2.png" id="4_ckv5j"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_planta.gd" id="5_j6fnm"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/enredadera.png" id="6_c0wdg"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/bromelia.png" id="7_g0ta0"]
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/raiz_chica.png" id="8_gg3po"]
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/raiz_grande.png" id="9_kfiwg"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_bajo.png" id="10_jby27"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/costilla_adan.png" id="11_4evxn"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/hojas_elefante.png" id="12_kggpq"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_1.png" id="13_dis6p"]
+[ext_resource type="Texture2D" path="res://vegetacion/plantas/orquideas.png" id="14_uhhb2"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_2.png" id="15_4gsk7"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_arbol.gd" id="16_175vr"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_5.png" id="17_ee8kx"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_4.png" id="18_p5c0l"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_1.png" id="19_ifxae"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="20_6b1av"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="21_w5vvr"]
+
+[node name="Mundo" type="Node2D" unique_id=594208308]
+script = ExtResource("1_jurqa")
+json_escena = "res://escenas/mundo_04/escena.json"
+
+[node name="Suelo" type="Node2D" parent="." unique_id=1180827365]
+
+[node name="Suelo0" type="Polygon2D" parent="Suelo" unique_id=116979784]
+polygon = PackedVector2Array(-420, -4019, 150, -4027, 420, -4017, 700, -4031, 980, -4021, 1200, -4027, 1380, -4019, 1470, -4015, 1500, -4022, 1505, -3990, 1497, -3956, 1503, -3922, 1511, -3911, 1540, -3907, 1568, -3913, 1574, -3880, 1567, -3846, 1576, -3812, 1588, -3801, 1640, -3805, 1700, -3797, 1760, -3806, 1820, -3799, 1860, -3802, 1960, -3805, 1962, 2200, -420, 2200)
+script = ExtResource("2_w31ea")
+
+[node name="Suelo1" type="Polygon2D" parent="Suelo" unique_id=60989576]
+polygon = PackedVector2Array(1850, -3802, 1846, -3842, 1853, -3893, 1847, -3946, 1852, -3990, 1850, -4021, 1900, -4025, 2150, -4018, 2450, -4027, 2700, -4020, 2706, -4058, 2699, -4098, 2711, -4134, 2730, -4140, 2900, -4158, 3100, -4188, 3106, -4228, 3099, -4272, 3113, -4304, 3135, -4310, 3400, -4318, 3700, -4311, 3950, -4262, 4200, -4204, 4450, -4182, 4800, -4188, 5110, -4181, 5112, 2200, 1760, 2200)
+script = ExtResource("2_w31ea")
+
+[node name="Suelo2" type="Polygon2D" parent="Suelo" unique_id=1355405493]
+polygon = PackedVector2Array(4900, -4183, 4935, -4232, 4928, -4290, 4962, -4352, 4955, -4420, 5010, -4482, 5080, -4540, 5180, -4580, 5300, -4592, 5700, -4600, 5702, 2200, 4900, 2200)
+script = ExtResource("2_w31ea")
+
+[node name="ArbolesAltos" type="Node2D" parent="." unique_id=774360593]
+
+[node name="ArbolAlto_0" type="Node2D" parent="ArbolesAltos" unique_id=514917255]
+position = Vector2(1200, -4027)
+script = ExtResource("3_w4lir")
+alto = 820.0
+paso = 140.0
+largo = 180.0
+lado = -1
+alturas = Array[float]([140.0, 280.0, 420.0, 560.0])
+
+[node name="Plantas" type="Node2D" parent="." unique_id=1222835726]
+
+[node name="Planta_0" type="Sprite2D" parent="Plantas" unique_id=1567754119]
+position = Vector2(330, -4022)
+scale = Vector2(0.237581, 0.237581)
+texture = ExtResource("4_ckv5j")
+offset = Vector2(-286, -463)
+script = ExtResource("5_j6fnm")
+alto = 110.0
+
+[node name="Planta_1" type="Sprite2D" parent="Plantas" unique_id=133198910]
+position = Vector2(880, -4024)
+scale = Vector2(0.42857143, 0.42857143)
+texture = ExtResource("6_c0wdg")
+offset = Vector2(-272.5, -280)
+script = ExtResource("5_j6fnm")
+alto = 120.0
+
+[node name="Planta_2" type="Sprite2D" parent="Plantas" unique_id=1179961227]
+position = Vector2(1420, -4017)
+scale = Vector2(0.22038567, 0.22038567)
+texture = ExtResource("7_g0ta0")
+offset = Vector2(-249.5, -363)
+script = ExtResource("5_j6fnm")
+
+[node name="Planta_3" type="Sprite2D" parent="Plantas" unique_id=1036894113]
+position = Vector2(1538, -3908)
+scale = Vector2(0.27131784, 0.27131784)
+texture = ExtResource("8_gg3po")
+offset = Vector2(-232.5, -258)
+script = ExtResource("5_j6fnm")
+alto = 70.0
+
+[node name="Planta_4" type="Sprite2D" parent="Plantas" unique_id=831664538]
+position = Vector2(1700, -3799)
+scale = Vector2(0.29874215, 0.29874215)
+texture = ExtResource("9_kfiwg")
+offset = Vector2(-252.5, -318)
+script = ExtResource("5_j6fnm")
+alto = 95.0
+
+[node name="Planta_5" type="Sprite2D" parent="Plantas" unique_id=746201029]
+position = Vector2(1800, -3800)
+scale = Vector2(0.26615968, 0.26615968)
+texture = ExtResource("10_jby27")
+offset = Vector2(-245, -263)
+script = ExtResource("5_j6fnm")
+alto = 70.0
+
+[node name="Planta_6" type="Sprite2D" parent="Plantas" unique_id=1121120023]
+position = Vector2(2250, -4021)
+scale = Vector2(0.2875, 0.2875)
+texture = ExtResource("11_4evxn")
+offset = Vector2(-247, -400)
+script = ExtResource("5_j6fnm")
+alto = 115.0
+
+[node name="Planta_7" type="Sprite2D" parent="Plantas" unique_id=1802971245]
+position = Vector2(2950, -4164)
+scale = Vector2(0.38961038, 0.38961038)
+texture = ExtResource("12_kggpq")
+offset = Vector2(-243.5, -308)
+script = ExtResource("5_j6fnm")
+alto = 120.0
+
+[node name="Planta_8" type="Sprite2D" parent="Plantas" unique_id=1150550653]
+position = Vector2(3800, -4295)
+scale = Vector2(0.37414965, 0.37414965)
+texture = ExtResource("13_dis6p")
+offset = Vector2(-201, -294)
+script = ExtResource("5_j6fnm")
+alto = 110.0
+
+[node name="Planta_9" type="Sprite2D" parent="Plantas" unique_id=2070276665]
+position = Vector2(4650, -4185)
+scale = Vector2(0.2244389, 0.2244389)
+texture = ExtResource("14_uhhb2")
+offset = Vector2(-199.5, -401)
+script = ExtResource("5_j6fnm")
+alto = 90.0
+
+[node name="Arboles" type="Node2D" parent="." unique_id=1711765928]
+
+[node name="Arbol_0_trepar_2" type="Sprite2D" parent="Arboles" unique_id=1641267142]
+position = Vector2(620, -4031)
+scale = Vector2(0.65292096, 0.65292096)
+texture = ExtResource("15_4gsk7")
+offset = Vector2(-391, -1164)
+script = ExtResource("16_175vr")
+alto = 760.0
+ramas = false
+
+[node name="Arbol_1_trepar_5" type="Sprite2D" parent="Arboles" unique_id=1738517447]
+position = Vector2(2420, -4027)
+scale = Vector2(0.7706767, 0.7706767)
+texture = ExtResource("17_ee8kx")
+offset = Vector2(-398.5, -1064)
+flip_h = true
+script = ExtResource("16_175vr")
+alto = 820.0
+espejo = true
+ramas = false
+
+[node name="Arbol_2_trepar_4" type="Sprite2D" parent="Arboles" unique_id=1015654356]
+position = Vector2(3520, -4318)
+scale = Vector2(0.84586465, 0.84586465)
+texture = ExtResource("18_p5c0l")
+offset = Vector2(-341, -1064)
+script = ExtResource("16_175vr")
+alto = 900.0
+ramas = false
+
+[node name="Arbol_3_trepar_1" type="Sprite2D" parent="Arboles" unique_id=1038009607]
+position = Vector2(4350, -4190)
+scale = Vector2(0.53356284, 0.53356284)
+texture = ExtResource("19_ifxae")
+offset = Vector2(-363.5, -1162)
+flip_h = true
+script = ExtResource("16_175vr")
+alto = 620.0
+espejo = true
+ramas = false
+
+[node name="Lianas" type="Node2D" parent="." unique_id=141342315]
+
+[node name="Liana_0" type="Node2D" parent="Lianas" unique_id=1391015159]
+position = Vector2(1640, -5972)
+script = ExtResource("20_6b1av")
+largo = 1795.0
+
+[node name="Eventos" type="Node2D" parent="." unique_id=690620063]
+
+[node name="Puntos" type="Node2D" parent="." unique_id=150880287]
+
+[node name="Inicio" type="Node2D" parent="Puntos" unique_id=1124709775]
+position = Vector2(200, -4040)
+script = ExtResource("21_w5vvr")
+clase = "Inicio"
+
+[node name="Guardar_250" type="Node2D" parent="Puntos" unique_id=1720051586]
+position = Vector2(250, -4035)
+script = ExtResource("21_w5vvr")
+clase = "Guardar"
+
+[node name="Guardar_1000" type="Node2D" parent="Puntos" unique_id=1154154966]
+position = Vector2(1000, -4030)
+script = ExtResource("21_w5vvr")
+clase = "Guardar"
+
+[node name="Guardar_2150" type="Node2D" parent="Puntos" unique_id=1125635148]
+position = Vector2(2150, -4028)
+script = ExtResource("21_w5vvr")
+clase = "Guardar"
+
+[node name="Guardar_4600" type="Node2D" parent="Puntos" unique_id=969694374]
+position = Vector2(4600, -4195)
+script = ExtResource("21_w5vvr")
+clase = "Guardar"

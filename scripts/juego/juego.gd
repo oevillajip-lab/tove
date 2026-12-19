@@ -4,7 +4,7 @@ extends Node2D
 ## el postproceso y los gestos. Cada parte vive en su propio script.
 
 const MUNDOS := ["res://escenas/mundo_01/escena.json", "res://escenas/mundo_02/escena.json",
-	"res://escenas/mundo_03/escena.json"]
+	"res://escenas/mundo_03/escena.json", "res://escenas/mundo_04/escena.json"]
 const SHADER_POST := preload("res://shaders/postproceso.gdshader")
 
 ## Los mundos van de corrido, sin cortes: todos forman un solo recorrido (Recorrido).

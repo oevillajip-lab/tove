@@ -1,0 +1,29 @@
+{
+	"nombre": "Mundo 4: Kurupí · El monte enredado",
+	"largo": 5100,
+	"nota_mundo": "Monte de copas a la altura de la cima del Mundo 3. Una liana tensa (anclaje falso) bloquea el arco de la liana libre del cruce; se sube por el árbol alto y desde la punta de la rama de arriba se hace ceder el anclaje. Si caés, la repisa con raíces devuelve al borde. El Kurupí se lleva la enredadera suelta y descubre la senda entre las copas.",
+	"pasto": {
+		"archivo": "res://vegetacion/pasto/tira.png",
+		"alto": 150
+	},
+	"objetos": [],
+	"eventos": [],
+	"pendientes": {
+		"nota": "Se pasan a 'objetos' y 'eventos' cuando existan anclaje_falso.gd (Don Arandú) y evento_kurupi.gd (Don Germán) y ObjetosMundo/Eventos los armen. Coordenadas locales del mundo 4.",
+		"anclaje_falso": {
+			"tipo": "anclaje_falso",
+			"nota": "Liana tensa del anclaje (punta de la rama de arriba del árbol alto) hasta la raíz del otro borde. Cruza el arco de la liana libre (x 1640, colgada de y -5972) a la derecha de donde cuelga: el niño choca y no llega al otro borde. Cede cuando el niño llega a la punta de la rama; queda suelta colgando de la raíz y ya no frena. Tiene que quedar cedida al morir y recargar.",
+			"x": 1416,
+			"y": -4596,
+			"hasta": [1990, -4030]
+		},
+		"kurupi": {
+			"tipo": "kurupi",
+			"nota": "Después de cruzar (el niño en el claro), el Kurupí se lleva la enredadera suelta y descubre la senda entre las copas. Se corta el control mientras actúa.",
+			"disparo_x": 2100,
+			"disparo_y": -4020,
+			"x": 2500,
+			"y": -4027
+		}
+	}
+}
