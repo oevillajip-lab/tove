@@ -38,7 +38,10 @@ for r, (y0, y1) in enumerate(bandas):
               if abs(tinta[x] - grosor[x]) < 3 and abs(grosor[x] - g) < 0.35 * g and abs(centro[x] - ref) < 7
               and all(abs(tinta[x + d] - grosor[x + d]) < 3 for d in (-3, 3))]
     print(r, 'x', x0, x1, 'grosor', g, 'cortes', len(limpio))
-    piezas[r] = dict(x0=x0, x1=x1, ref=ref, g=g, cortes=limpio)
+    # cuánto sobra fuera del tallo en cada columna (para cortar donde menos hojas hay, si no hay corte limpio)
+    extra = {x: (tinta[x] - grosor[x]) + (0 if np.isnan(centro[x]) or abs(centro[x] - ref) < 10 else 50) + abs(grosor[x] - g)
+             for x in range(x0, x1 + 1)}
+    piezas[r] = dict(x0=x0, x1=x1, ref=ref, g=g, cortes=limpio, extra=extra)
     CENTROS[r] = {x: centro[x] for x in range(x0, x1 + 1)}
 G = np.median([p['g'] for p in piezas.values()])
 def recorte(r, a, b):
@@ -71,14 +74,31 @@ recorte(0, piezas[0]['x0'], c0[0]).save(f'{dest}/inicio.png'); info['piezas'].ap
 # fin: del último corte (>= 450 px antes de la punta) a la punta derecha de la última fila
 cf = [x for x in piezas[n - 1]['cortes'] if x < piezas[n - 1]['x1'] - 450]
 recorte(n - 1, cf[-1], piezas[n - 1]['x1'] + 1).save(f'{dest}/fin.png'); info['piezas'].append(['fin.png', Image.open(f'{dest}/fin.png').width])
-# tramos: entre cortes limpios de 350..700 px, de las filas del medio (y lo que sobra de la 0)
+# tramos de ~400..700 px de cada fila (cada fila es un tipo de liana: tramo_<fila>_<k>), cortados en la
+# columna con menos hojas fuera del tallo (en lo posible un corte limpio)
 k = 0
 for r in range(n):
-    cs = agrupar(piezas[r]['cortes'], 350)
-    if r == 0: cs = [x for x in cs if x >= c0[0]]
-    if r == n - 1: cs = [x for x in cs if x <= cf[-1]]
-    for a, b in zip(cs, cs[1:]):
-        if 350 <= b - a <= 800:
-            recorte(r, a, b).save(f'{dest}/tramo_{k:02d}.png'); info['piezas'].append([f'tramo_{k:02d}.png', Image.open(f'{dest}/tramo_{k:02d}.png').width]); k += 1
+    p = piezas[r]
+    a = c0[0] if r == 0 else p['x0'] + 10
+    # la punta de cada tipo: sus últimos ~250 px (fin_<fila>), así la liana es de un tipo hasta abajo
+    fin = min(range(p['x1'] - 350, p['x1'] - 200), key=lambda x: p['extra'].get(x, 999))
+    punta = np.array(recorte(r, fin, p['x1'] + 1))
+    L = 90                                     # se afina hasta terminar en punta (nunca un corte recto)
+    for i in range(L):
+        x = punta.shape[1] - L + i
+        if x < 0: continue
+        rad = (G / 2 + 2) * (1 - i / L) ** 0.7
+        col = punta[:, x, 3]
+        yy = np.arange(len(col)); c = BANDA / 2
+        col[np.abs(yy - c) > rad + (1 - i / L) * 40] = 0
+    Image.fromarray(punta).save(f'{dest}/fin_{r}.png'); info['piezas'].append([f'fin_{r}.png', Image.open(f'{dest}/fin_{r}.png').width])
+    a = min(range(a, a + 120), key=lambda x: p['extra'].get(x, 999))
+    j = 0
+    while a + 400 <= fin:
+        b = min(range(a + 400, min(a + 700, fin) + 1), key=lambda x: p['extra'].get(x, 999))
+        nom = f'tramo_{r}_{j:02d}.png'
+        recorte(r, a, b).save(f'{dest}/{nom}'); info['piezas'].append([nom, Image.open(f'{dest}/{nom}').width])
+        j += 1; k += 1; a = b
+    print('fila', r, 'tramos', j)
 json.dump(info, open(f'{dest}/piezas.json', 'w'), indent='\t')
 print('tramos', k)

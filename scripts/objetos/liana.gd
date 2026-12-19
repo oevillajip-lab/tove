@@ -43,7 +43,7 @@ func armar(cfg: Dictionary) -> void:
 	_dibujar()
 
 
-## La tira de esta liana: inicio + tramos al azar + fin, del largo justo.
+## La tira de esta liana: inicio + tramos de su tipo + fin, del largo justo.
 func _tira() -> ImageTexture:
 	if _info.is_empty():
 		_info = JSON.parse_string(FileAccess.get_file_as_string(ARTE + "piezas.json"))
@@ -53,19 +53,28 @@ func _tira() -> ImageTexture:
 				img.decompress()
 			img.convert(Image.FORMAT_RGBA8)
 			_piezas[String(p[0])] = img
-	var tramos: Array = []
+	# cada liana es de un solo tipo (una fila de la lámina: tramo_<tipo>_<k>), elegido al azar pero siempre igual
+	var tipos := {}
 	for p in _info["piezas"]:
-		if String(p[0]).begins_with("tramo"):
-			tramos.append(String(p[0]))
+		var partes := String(p[0]).split("_")
+		if partes[0] == "tramo":
+			if not tipos.has(partes[1]):
+				tipos[partes[1]] = []
+			tipos[partes[1]].append(String(p[0]))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(position.x * 7.0 + position.y)
+	var claves := tipos.keys()
+	claves.sort()
+	var tipo: String = claves[rng.randi() % claves.size()]
+	var tramos: Array = tipos[tipo]
+	var punta := "fin_%s.png" % tipo if _piezas.has("fin_%s.png" % tipo) else "fin.png"
 	var lista: Array[String] = ["inicio.png"]
-	var falta: float = largo / _escala - (_piezas["inicio.png"] as Image).get_width() - (_piezas["fin.png"] as Image).get_width()
+	var falta: float = largo / _escala - (_piezas["inicio.png"] as Image).get_width() - (_piezas[punta] as Image).get_width()
 	while falta > 0.0:
 		var t: String = tramos[rng.randi() % tramos.size()]
 		lista.append(t)
 		falta -= (_piezas[t] as Image).get_width()
-	lista.append("fin.png")
+	lista.append(punta)
 	var ancho := 0
 	for n in lista:
 		ancho += (_piezas[n] as Image).get_width()
