@@ -151,6 +151,7 @@ func _acciones() -> void:
 		"izquierda": [KEY_LEFT, KEY_A], "derecha": [KEY_RIGHT, KEY_D],
 		"saltar": [KEY_SPACE, KEY_UP, KEY_W], "bajar": [KEY_DOWN, KEY_S],
 		"sigilo": [KEY_SHIFT], "tocar": [KEY_E], "apuntar": [KEY_Q],
+		"agarrar": [KEY_F],
 	}
 	for accion in mapa:
 		if not InputMap.has_action(accion):
@@ -166,28 +167,47 @@ func _process(_delta: float) -> void:
 	var agua := escena.agua_en(x)   # solo si los pies tocan el agua (no desde una rama)
 	nino.en_agua = agua != null and nino.global_position.y > agua.superficie - 6.0
 	gestos.con_objeto = nino.objeto_en_mano != null or nino.lena.tiene
-	gestos.en_liana = nino.sube_manteniendo()
+	gestos.en_liana = nino.en_liana()
+	gestos.en_colgado = nino.esta_colgado()
+	gestos.en_escalar = nino.escalando()
+	gestos.en_aire = not nino.is_on_floor() and not nino.trepando
 	escena.actualizar(x, camara.get_screen_center_position().x)
 	if not _prueba.has("sin_eventos") or _prueba.has("solo"):
 		eventos.revisar(x, nino, escena)
 	post.set_shader_parameter("oscuridad", _oscuridad)
 	post.set_shader_parameter("lavado", _lavado)
 	_puntos_de_control()
-	if nino.activo and Input.is_action_just_pressed("tocar"):
-		objetos.tocar(nino)
+	var accion_doble := gestos.doble_toque or Input.is_action_just_pressed("tocar")
+	gestos.doble_toque = false
+	if accion_doble and nino.activo:
+		_accion_doble()
 	if nino.activo and Input.is_action_just_released("apuntar") and nino.objeto_en_mano:
 		var o := nino.objeto_en_mano
-		var v := Vector2(nino.mirando * 620.0, -520.0)        # sin apuntar: el arco de siempre
-		if Gestos.mira_valida:                                  # apuntó con el dedo: va justo ahí
-			var destino := get_viewport().get_canvas_transform().affine_inverse() * Gestos.mira
-			nino.mirando = signf(destino.x - nino.global_position.x + 0.01)
-			v = Lanzar.hacia(nino.global_position + Vector2(nino.mirando * 54.0, -101.0), destino)
+		var v := Vector2(nino.mirando * 620.0, -520.0)        # sin deslizar: arco natural
+		if Gestos.mira_valida:
+			if Gestos.mira_dir.length() > Gestos.UMBRAL:
+				if absf(Gestos.mira_dir.x) > 15.0:
+					nino.mirando = signf(Gestos.mira_dir.x)
+				v = Lanzar.en_direccion(Gestos.mira_dir)
+			else:
+				var destino := get_viewport().get_canvas_transform().affine_inverse() * Gestos.mira
+				nino.mirando = signf(destino.x - nino.global_position.x + 0.01)
+				v = Lanzar.hacia(nino.global_position + Vector2(nino.mirando * 54.0, -101.0), destino)
 			Gestos.mira_valida = false
+			Gestos.mira_dir = Vector2.ZERO
 		nino.manos.hacer("lanzar", func():
 			nino.objeto_en_mano = null
 			o.lanzar(v, escena.terreno))
 	if _prueba.has("captura"):   # solo las pruebas automáticas (el punto de Prueba del editor no)
 		Prueba.paso(self, _prueba)
+
+
+func _accion_doble() -> void:
+	if nino.lena.tocar():
+		return
+	if objetos.tocar(nino):
+		return
+	nino.agarrar_entorno()
 
 
 ## Hojitas y golpe al caer: solo en la tierra (en una rama cruje la rama).

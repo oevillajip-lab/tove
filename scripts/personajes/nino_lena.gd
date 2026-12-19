@@ -21,6 +21,7 @@ var tiene := false
 var fuego: Fuego
 var _suelta: Node2D = null          # la leña en el suelo (tirada)
 var _vel := Vector2.ZERO
+var _vel_lanza := Vector2.ZERO      # velocidad elegida al apuntar y lanzar
 
 
 func iniciar(n: Nino) -> void:
@@ -94,26 +95,35 @@ func _process(delta: float) -> void:
 		return
 	if not nino.activo or nino.congelado or nino.manos.ocupado():
 		return
-	if Input.is_action_just_pressed("tocar"):
-		_tocar()
-	elif tiene and Input.is_action_just_released("apuntar"):
+	if tiene and Input.is_action_just_released("apuntar"):
+		_vel_lanza = Vector2(LANZA.x * nino.mirando, LANZA.y)
+		if Gestos.mira_valida and Gestos.mira_dir.length() > Gestos.UMBRAL:
+			if absf(Gestos.mira_dir.x) > 15.0:
+				nino.mirando = signf(Gestos.mira_dir.x)
+			_vel_lanza = Lanzar.en_direccion(Gestos.mira_dir)
+			Gestos.mira_valida = false
+			Gestos.mira_dir = Vector2.ZERO
 		nino.manos.hacer("antorcha_lanzar", _soltar_al_aire)
 
 
-func _tocar() -> void:
-	if nino.objeto_en_mano:   # con una piedra en la mano, tocar es soltarla (ObjetosMundo)
-		return
+## Doble toque: golpea con la leña, la recoge del suelo o la enciende en la fogata.
+func tocar() -> bool:
+	if not nino.activo or nino.congelado or nino.manos.ocupado() or _fogata:
+		return false
+	if nino.objeto_en_mano:   # con una piedra en la mano, doble toque es soltarla (ObjetosMundo)
+		return false
 	if tiene:
 		nino.manos.hacer("antorcha_golpe", _golpe)
-		return
+		return true
 	if _suelta and _suelta.global_position.distance_to(nino.global_position) < TOMAR:
 		nino.manos.hacer("agarrar", _recoger)
-		return
+		return true
 	for f in get_tree().get_nodes_in_group("fogatas"):
 		if f.encendida and (f as Node2D).global_position.distance_to(nino.global_position) < 220.0:   # mojada no prende
 			_fogata = f                    # primero camina hasta su lugar frente al fuego
 			_acomodo = 0.0
-			return
+			return true
+	return false
 
 
 ## Camina normal hasta donde, agachado, la punta de la leña llega justo a la base de la llama;
@@ -163,7 +173,8 @@ func _soltar_al_aire() -> void:
 	_olvidar_suelta()
 	tiene = false
 	_suelta = _palo(llama())           # el palo, negro, girando en el aire
-	_vel = Vector2(LANZA.x * nino.mirando, LANZA.y)
+	_vel = _vel_lanza if _vel_lanza != Vector2.ZERO else Vector2(LANZA.x * nino.mirando, LANZA.y)
+	_vel_lanza = Vector2.ZERO
 
 
 ## El palo de leña suelto (negro), puesto en el mundo.

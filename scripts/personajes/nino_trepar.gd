@@ -1,22 +1,24 @@
 class_name NinoTrepar
 extends Node
-## Trepar bordes altos y bajar escalones altos, como en Limbo.
-## - Subir: no hay un salto especial. El niño salta siempre igual y, si en ese
-##   salto sus manos llegan al borde que tiene delante, se agarra y sube.
-## - Bajar (deslizar abajo y mantener): en el borde de un escalón de entre 150 y 420 px.
-## Usa la animación "subir" (cuadros: agarrado, colgado, tirando, rodilla, arriba),
-## alineada a la esquina del borde. Bajar es la misma secuencia al revés.
+## Trepar bordes altos y bajar bordes/acantilados. Misma regla que las ramas:
+## - Agarrarse: saltar hacia un borde y mantener el dedo -> queda colgado sin subir solo.
+## - Subir: desde colgado, deslizar hacia arriba -> sube al borde y queda arriba.
+## - Soltarse: desde colgado, soltar el dedo -> cae.
+## - Bajar: en el borde, deslizar abajo y soltar -> baja y cae; mantener -> baja y queda colgado.
 
 const MIN_BORDE := 55.0        # más bajo que esto no se trepa: se pasa saltando
-const PEGADO := 10.0          # px que el dibujo se mete en la pared al colgarse: se ve agarrado
+const PEGADO := 10.0           # px que el dibujo se mete en la pared al colgarse: se ve agarrado
 const VENTANA := 28.0          # el borde, entre las manos estiradas (más este margen) y la rodilla
-const BAJAR_MIN := 150.0       # escalones más bajos se bajan caminando
-const BAJAR_MAX := 420.0       # más profundo que esto es un pozo: se cae
+const BAJAR_MIN := 80.0        # escalones más bajos se bajan caminando
 
 var nino: Nino
 var _secuencia: Array = []
+var _cuadros_subir: Array = []
 var _t := 0.0
 var _esquina := Vector2.ZERO
+var _mirar := 1.0
+var _colgado := false
+var _ignorar := 0.0            # recién soltado: no se re-agarra al instante
 var _al_terminar: Callable
 var _anim := "subir"           # la animación de la secuencia (escalando una pared: "escalar_arriba")
 
@@ -25,22 +27,28 @@ func iniciar(n: Nino) -> void:
 	nino = n
 
 
-## En el aire: si las manos llegan al borde de delante, se agarra y sube. true si empezó.
-## anim: con qué animación sube (la de escalar, si viene de una pared escalable).
-func agarrar(dir: float, anim := "subir") -> bool:
-	if not nino.animado.tiene(anim) or not _secuencia.is_empty():
+func colgado() -> bool:
+	return _colgado
+
+
+## En el aire: si las manos llegan al borde de delante, se agarra y queda colgado
+## (o sube directo si viene de una pared escalable con directo = true).
+func agarrar(dir: float, anim := "subir", directo := false) -> bool:
+	if not directo and _ignorar > 0.0:
+		return false
+	if not nino.animado.tiene(anim) or not _secuencia.is_empty() or _colgado:
 		return false
 	_anim = anim
-	return _probar_subir(dir)
+	return _probar_subir(dir, directo)
 
 
-## Deslizar abajo en un borde: se cuelga y baja. Devuelve true si empezó.
+## Deslizar abajo en un borde: baja por el borde (suelta si levantó el dedo, queda colgado si mantiene).
 func bajar(dir: float) -> bool:
 	_anim = "subir"
-	return nino.is_on_floor() and nino.animado.tiene("subir") and _probar_bajar(dir)
+	return nino.is_on_floor() and _secuencia.is_empty() and not _colgado and nino.animado.tiene("subir") and _probar_bajar(dir)
 
 
-func _probar_subir(dir: float) -> bool:
+func _probar_subir(dir: float, directo: bool) -> bool:
 	var p := nino.global_position
 	var manos := p.y - Nino.MANOS
 	var frente := p.x + dir * 40.0
@@ -57,7 +65,6 @@ func _probar_subir(dir: float) -> bool:
 		return false
 	if not _rayo(esquina + Vector2(dir * 24, -40), esquina + Vector2(dir * 24, -150)).is_empty():
 		return false   # no hay lugar arriba
-	# colgado no puede tener los pies bajo tierra: empieza en el primer cuadro que entra
 	var cuadros := []
 	for i in nino.animado.cantidad(_anim):
 		if cuadros.is_empty() and esquina.y + nino.animado.pies_en(_anim, i) > abajo + 4.0:
@@ -65,40 +72,79 @@ func _probar_subir(dir: float) -> bool:
 		cuadros.append(i)
 	if cuadros.is_empty():
 		cuadros = [nino.animado.cantidad(_anim) - 1]
-	_empezar(esquina, dir, cuadros, func():
-		var f := nino.animado.fin(_anim)    # termina parado arriba, donde quedan sus pies
-		nino.global_position = esquina + Vector2(f.x if absf(f.x) > 8.0 else dir * 30.0, -1.0)
-		nino.velocity = Vector2.ZERO)
+	_esquina = esquina
+	_mirar = dir
+	_cuadros_subir = cuadros
+	if directo:
+		_empezar(esquina, dir, cuadros, _al_subir)
+	else:
+		_quedar_colgado(esquina, dir, cuadros[0])
 	return true
 
 
 func _probar_bajar(dir: float) -> bool:
 	var p := nino.global_position
 	var adelante := p.x + dir * 30.0
-	if not _rayo(Vector2(adelante, p.y - 10), Vector2(adelante, p.y + 40)).is_empty():
-		return false   # todavía hay suelo adelante
-	var abajo := _rayo(Vector2(adelante + dir * 20, p.y), Vector2(adelante + dir * 20, p.y + BAJAR_MAX + 1))
-	if abajo.is_empty() or abajo.position.y - p.y < BAJAR_MIN:
-		return false   # pozo o escalón bajo: se cae o baja caminando
+	if not _rayo(Vector2(adelante, p.y - 10), Vector2(adelante, p.y + BAJAR_MIN)).is_empty():
+		return false   # todavía hay suelo adelante o es un escalón bajo
 	var cara := _rayo(Vector2(adelante + dir * 10, p.y + 8), Vector2(p.x - dir * 10, p.y + 8))
 	if cara.is_empty():
 		return false
 	var esquina := Vector2(cara.position.x, p.y)
-	var colgado := nino.animado.pies_en("subir", 1)
+	_esquina = esquina
+	_mirar = -dir
+	_cuadros_subir = range(1, nino.animado.cantidad("subir"))
 	_empezar(esquina, -dir, [3, 2, 1], func():
-		nino.global_position = esquina + Vector2(dir * 24, colgado)
-		nino.velocity = Vector2.ZERO)
+		if nino.agarrando():
+			_quedar_colgado(esquina, -dir, 1)
+		else:
+			_soltar_borde())
 	return true
+
+
+func _al_subir() -> void:
+	var f := nino.animado.fin(_anim)
+	nino.global_position = _esquina + Vector2(f.x if absf(f.x) > 8.0 else _mirar * 30.0, -1.0)
+	nino.velocity = Vector2.ZERO
+
+
+func _quedar_colgado(esquina: Vector2, mirar: float, cuadro: int) -> void:
+	_esquina = esquina
+	_mirar = mirar
+	_colgado = true
+	_secuencia.clear()
+	Gestos.subir_colgado = false
+	nino.trepando = true
+	nino.velocity = Vector2.ZERO
+	nino.global_position = esquina + Vector2(mirar * PEGADO, 7.0)
+	nino.animado.mirando = mirar
+	nino.animado.position.y = 0.0
+	_colision(false)
+	nino.animado.poner(_anim, cuadro)
+
+
+func _soltar_borde() -> void:
+	_colgado = false
+	_secuencia.clear()
+	_ignorar = 0.35
+	var pies := nino.animado.pies_en("subir", 1)
+	nino.global_position = _esquina + Vector2(-_mirar * 24.0, pies)
+	nino.velocity = Vector2.ZERO
+	nino.animado.position.y = Nino.HUNDIR
+	_colision(true)
+	nino.trepando = false
 
 
 func _empezar(esquina: Vector2, mirar: float, cuadros: Array, al_terminar: Callable) -> void:
 	_esquina = esquina
-	_secuencia = cuadros
+	_mirar = mirar
+	_colgado = false
+	_secuencia = cuadros.duplicate()
 	_t = 0.0
 	_al_terminar = al_terminar
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
-	nino.global_position = esquina + Vector2(mirar * PEGADO, 7.0)   # las manos agarran el borde, el cuerpo contra la pared
+	nino.global_position = esquina + Vector2(mirar * PEGADO, 7.0)
 	nino.animado.mirando = mirar
 	nino.animado.position.y = 0.0
 	_colision(false)
@@ -106,6 +152,14 @@ func _empezar(esquina: Vector2, mirar: float, cuadros: Array, al_terminar: Calla
 
 
 func _process(delta: float) -> void:
+	_ignorar = maxf(0.0, _ignorar - delta)
+	if _colgado:
+		if Gestos.subir_colgado or Input.is_action_just_pressed("saltar"):
+			Gestos.subir_colgado = false
+			_empezar(_esquina, _mirar, _cuadros_subir, _al_subir)
+		elif not nino.agarrando():
+			_soltar_borde()
+		return
 	if _secuencia.is_empty():
 		return
 	_t += delta
@@ -124,6 +178,8 @@ func _mostrar() -> void:
 
 func _terminar() -> void:
 	_al_terminar.call()
+	if _colgado:
+		return
 	nino.animado.position.y = Nino.HUNDIR
 	_colision(true)
 	nino.trepando = false
@@ -142,11 +198,10 @@ func _rayo(desde: Vector2, hasta: Vector2) -> Dictionary:
 	return nino.get_world_2d().direct_space_state.intersect_ray(q)
 
 
-## Lo atraparon a mitad de camino: deja todo como está, sin terminar de subir.
 func abortar() -> void:
-	if _secuencia.is_empty():
-		return
-	_secuencia.clear()
-	nino.animado.position.y = Nino.HUNDIR
-	_colision(true)
-	nino.trepando = false
+	if not _secuencia.is_empty() or _colgado:
+		_secuencia.clear()
+		_colgado = false
+		nino.animado.position.y = Nino.HUNDIR
+		_colision(true)
+		nino.trepando = false

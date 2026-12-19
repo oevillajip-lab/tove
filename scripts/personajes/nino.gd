@@ -139,12 +139,13 @@ func _physics_process(delta: float) -> void:
 		_saltando = true
 	elif is_on_floor() and velocity.y >= 0.0:
 		_saltando = false
-	if _saltando and not lena.tiene and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar()):   # con la leña no se agarra
-		_saltando = false
-		return
-	if not is_on_floor() and not lena.tiene and _liana.agarrar():
-		_saltando = false
-		return
+	if not is_on_floor() and not lena.tiene:
+		if agarrando() and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar()):
+			_saltando = false
+			return
+		if _liana.agarrar(agarrando()):
+			_saltando = false
+			return
 	if activo and not congelado and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
 		_ramas.soltarse()
 	var tope := SIGILO if sigilo() or en_rama else CORRER
@@ -301,11 +302,33 @@ func _alumbrado() -> void:
 	luz = 0.0
 
 
-## En una liana trepable o una pared escalable (los gestos mantienen "arriba" en vez de un toque).
-func sube_manteniendo() -> bool:
-	return _escalar.activo or (_liana.colgado() and _liana.liana.trepable)
+## El dedo apoyado (en táctil) o tecla agarrar/saltar (en teclado): es la mano del niño.
+func agarrando() -> bool:
+	if not activo or congelado:
+		return false
+	if Gestos.tactil:
+		return Gestos.agarrando
+	return Input.is_action_pressed("agarrar") or Input.is_action_pressed("saltar")
+
+
+func en_liana() -> bool:
+	return _liana.colgado()
+
+
+func esta_colgado() -> bool:
+	return _ramas.colgado() or _trepar.colgado()
+
+
+func escalando() -> bool:
+	return _escalar.activo
 
 
 ## Va a agarrar una liana: estira los brazos hacia ella (NinoAnim).
 func estira_a_liana() -> bool:
 	return _liana.estirando and not is_on_floor()
+
+
+func agarrar_entorno() -> bool:
+	if congelado or objeto_en_mano or lena.tiene or guion != 0.0:
+		return false
+	return not trepando and is_on_floor() and _escalar.desde_el_pie()

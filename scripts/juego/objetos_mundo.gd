@@ -75,26 +75,27 @@ func _nuevo(tipo: String) -> Objeto:
 	return obj
 
 
-## Tocar: suelta lo que tiene en la mano, o agarra lo que tenga cerca (o una piedra de la pedrera).
-func tocar(nino: Nino) -> void:
-	if nino.lena.tiene:       # con la leña en la mano, tocar es el golpe (NinoLena)
-		return
+## Doble toque: suelta lo que tiene en la mano, o agarra lo que tenga cerca (o una piedra de la pedrera).
+func tocar(nino: Nino) -> bool:
+	if nino.lena.tiene:       # con la leña en la mano, doble toque es el golpe (NinoLena)
+		return false
 	if nino.objeto_en_mano:   # se agacha y lo deja en el suelo
 		var o := nino.objeto_en_mano
 		nino.manos.hacer("soltar", func():
 			nino.objeto_en_mano = null
 			var x := nino.global_position.x + nino.mirando * 30.0
 			o.global_position = Vector2(x, _terreno.altura_en(x, nino.global_position.y - 150.0)))
-		return
+		return true
 	agarrables.assign(agarrables.filter(func(o): return is_instance_valid(o)))   # las que se comieron los monos ya no están
 	for o in agarrables:
 		if not o.volando() and o.global_position.distance_to(nino.global_position) < 110.0:
 			_agarrar(nino, o.global_position, func(): nino.objeto_en_mano = o)
-			return
+			return true
 	for p in _juego.get_tree().get_nodes_in_group("pedreras"):
 		if (p as Node2D).global_position.distance_to(nino.global_position) < 120.0:
 			_agarrar(nino, p.global_position, func(): nino.objeto_en_mano = _nuevo("piedra"))
-			return
+			return true
+	return false
 
 
 func _agarrar(nino: Nino, donde: Vector2, al_momento: Callable) -> void:

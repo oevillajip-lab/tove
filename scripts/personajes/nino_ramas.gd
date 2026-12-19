@@ -1,20 +1,25 @@
 class_name NinoRamas
 extends Node
 ## Colgarse de ramas y subir a ellas; bajarse de una rama.
-## Las ramas son plataformas de un solo sentido (capa Nino.CAPA_RAMAS, grupo "ramas"):
-## se atraviesan desde abajo y se camina encima. Las animaciones están ancladas
-## al punto de la rama donde se agarra (agarrarse, colgado, subir_rama).
+## El dedo representa la mano del niño:
+## - Agarrarse: saltar hacia una rama y mantener el dedo -> queda colgado sin subirse solo.
+## - Subir: desde colgado, deslizar hacia arriba -> se sube a la rama y queda de pie.
+## - Soltarse: desde colgado, soltar el dedo -> cae.
+## - Bajar: arriba de la rama, deslizar abajo y soltar -> baja y cae; mantener -> queda colgado.
+
+enum Estado { NADA, AGARRANDO, COLGADO, SUBIENDO, BAJANDO }
 
 const CABEZA := 95.0          # la rama tiene que estar entre la cabeza y las manos estiradas
-const SECUENCIA := [["agarrarse", 0.3], ["colgado", 0.7], ["subir_rama", 1.55]]   # sin apuro
+const DURA_AGARRAR := 0.25
+const DURA_SUBIR := 1.45
+const DURA_BAJAR := 0.32
 
 var nino: Nino
-var _paso := -1
+var _estado := Estado.NADA
 var _t := 0.0
 var _punto := Vector2.ZERO
-var _desde := 0
-var _soltando := 0.0          # se está descolgando de la rama
-var _atravesar := 0.0         # ignora las ramas un momento (para no volver a pararse)
+var _desde := 2
+var _atravesar := 0.0         # ignora las ramas un momento (para no volver a pararse ni re-agarrarse)
 var _vaiven := 0.0            # tiempo desde que se colgó (la rama rebota)
 
 
@@ -22,101 +27,130 @@ func iniciar(n: Nino) -> void:
 	nino = n
 
 
-## En el aire: si las manos llegan a una rama, se agarra y sube. Mismo salto de siempre.
+func colgado() -> bool:
+	return _estado == Estado.AGARRANDO or _estado == Estado.COLGADO
+
+
+## En el aire con dedo mantenido: si las manos llegan a una rama, se agarra y queda colgado.
 func agarrar() -> bool:
-	if not nino.animado.tiene("agarrarse"):
+	if _estado != Estado.NADA or _atravesar > 0.0 or not nino.animado.tiene("agarrarse"):
 		return false
 	var p := nino.global_position
 	for dx in [0.0, nino.mirando * 30.0, -nino.mirando * 20.0]:
 		var hit := _rayo(Vector2(p.x + dx, p.y - CABEZA), Vector2(p.x + dx, p.y - Nino.MANOS - 12.0))
 		if not hit.is_empty() and hit.position.y < p.y - CABEZA + 2.0:
 			_punto = hit.position
-			_desde = 2      # ya está en el aire: arranca con los brazos arriba
+			_desde = 2
 			var arbol: Node = hit.collider.get_parent() if hit.collider else null
 			if arbol and arbol.has_method("sacudir"):
-				arbol.sacudir(_punto, 1.0)   # la rama recibe el peso
-			_empezar()
+				arbol.sacudir(_punto, 1.0)
+			_empezar(Estado.AGARRANDO)
 			return true
 	return false
 
 
-## Deslizar abajo estando en una rama (o colgado): se suelta y cae.
+## Deslizar abajo estando arriba de una rama: baja por el borde (suelta si levantó el dedo, queda colgado si mantiene).
 func soltarse() -> void:
-	if _paso == 1:
+	if _estado == Estado.COLGADO:
 		_terminar(false)
-	elif nino.en_rama and _soltando <= 0.0:   # se agacha, se cuelga y se suelta: cae poco, sin ruido
-		nino.animado.poner("bajar_rama", 0)
+	elif nino.en_rama and _estado == Estado.NADA:
+		_punto = nino.global_position
+		_estado = Estado.BAJANDO
+		_t = 0.0
 		nino.trepando = true
 		nino.velocity = Vector2.ZERO
-		_soltando = 0.35
+		nino.animado.poner("bajar_rama", 0)
+		_colision(false)
 
 
-func _empezar() -> void:
-	_paso = 0
+func _empezar(estado: Estado) -> void:
+	_estado = estado
 	_t = 0.0
+	_vaiven = 0.0
+	Gestos.subir_colgado = false
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
-	nino.global_position = _punto + Vector2(0, 7.0)   # las manos rodean la rama, no quedan encima
+	nino.global_position = _punto + Vector2(0, 7.0)
 	nino.animado.position.y = 0.0
-	_vaiven = 0.0
 	nino.animado.mirando = nino.mirando
 	_colision(false)
 
 
 func _process(delta: float) -> void:
-	if _soltando > 0.0:
-		_soltando -= delta
-		if _soltando <= 0.0:
-			nino.collision_mask = Nino.CAPA_SUELO
-			nino.global_position.y += 150.0          # colgado de la rama, y se suelta
-			nino.trepando = false
-			_atravesar = 0.4
 	if _atravesar > 0.0:
 		_atravesar -= delta
 		if _atravesar <= 0.0:
 			nino.collision_mask = Nino.CAPA_SUELO | Nino.CAPA_RAMAS
-	if _paso < 0:
+	if _estado == Estado.NADA:
 		return
 	_t += delta
-	_vaiven += delta
-	# la rama cede con el peso: baja un poco, rebota y se calma
+	match _estado:
+		Estado.BAJANDO:
+			if _t >= DURA_BAJAR:
+				if nino.agarrando():
+					_empezar(Estado.COLGADO)
+				else:
+					_terminar(false)
+		Estado.AGARRANDO:
+			_vaiven += delta
+			_aplicar_vaiven()
+			if Gestos.subir_colgado or Input.is_action_just_pressed("saltar"):
+				Gestos.subir_colgado = false
+				_estado = Estado.SUBIENDO
+				_t = 0.0
+				return
+			if not nino.agarrando():
+				_terminar(false)
+				return
+			var n := nino.animado.cantidad("agarrarse")
+			var i := _desde + int(_t / DURA_AGARRAR * (n - _desde))
+			nino.animado.poner("agarrarse", mini(n - 1, i))
+			if _t >= DURA_AGARRAR:
+				_estado = Estado.COLGADO
+				_t = 0.0
+		Estado.COLGADO:
+			_vaiven += delta
+			_aplicar_vaiven()
+			if Gestos.subir_colgado or Input.is_action_just_pressed("saltar"):
+				Gestos.subir_colgado = false
+				_estado = Estado.SUBIENDO
+				_t = 0.0
+				return
+			if not nino.agarrando():
+				_terminar(false)
+				return
+			var n := nino.animado.cantidad("colgado")
+			var i := int(_t * nino.animado.fps("colgado")) % n
+			nino.animado.poner("colgado", i)
+		Estado.SUBIENDO:
+			_vaiven += delta
+			_aplicar_vaiven()
+			if _t >= DURA_SUBIR:
+				_terminar(true)
+				return
+			var n := nino.animado.cantidad("subir_rama")
+			var i := int(_t / DURA_SUBIR * n)
+			nino.animado.poner("subir_rama", mini(n - 1, i))
+
+
+func _aplicar_vaiven() -> void:
 	nino.animado.position.y = 5.0 * sin(_vaiven * 9.0) * exp(-_vaiven * 2.2) + 3.0 * (1.0 - exp(-_vaiven * 6.0))
-	var nombre: String = SECUENCIA[_paso][0]
-	var dura: float = SECUENCIA[_paso][1]
-	if _paso == 1 and Input.is_action_pressed("bajar"):
-		_terminar(false)
-		return
-	if _t >= dura:
-		_t = 0.0
-		_paso += 1
-		if _paso >= SECUENCIA.size():
-			_terminar(true)
-			return
-		nombre = SECUENCIA[_paso][0]
-		dura = SECUENCIA[_paso][1]
-	var n := nino.animado.cantidad(nombre)
-	var i := int(_t / dura * n)
-	if _paso == 0:
-		i = _desde + int(_t / dura * (n - _desde))
-	if nombre == "colgado":      # se balancea a su ritmo
-		i = int(_t * nino.animado.fps(nombre)) % n
-	nino.animado.poner(nombre, mini(n - 1, i))
 
 
 ## Dónde están los pies: colgado de la rama, cuelgan bastante más abajo que las manos.
 func pies_y() -> float:
-	if _paso in [0, 1]:   # agarrándose o colgado
+	if colgado():
 		return _punto.y + Nino.MANOS
 	return nino.global_position.y
 
 
 ## arriba: termina parado sobre la rama; si no, se suelta y cae.
 func _terminar(arriba: bool) -> void:
-	_paso = -1
+	_estado = Estado.NADA
 	nino.animado.position.y = Nino.HUNDIR
 	var f := nino.animado.fin("subir_rama")
 	nino.global_position = _punto + (Vector2(f.x, -2.0) if arriba else Vector2(0, 150))
-	if arriba:   # en una rama inclinada (un tronco caído): los pies justo sobre la rama, donde quedan
+	if arriba:
 		var hit := _rayo(nino.global_position + Vector2(0, -40), nino.global_position + Vector2(0, 40))
 		if hit:
 			nino.global_position.y = hit.position.y - 2.0
@@ -140,14 +174,11 @@ func _rayo(desde: Vector2, hasta: Vector2) -> Dictionary:
 	return nino.get_world_2d().direct_space_state.intersect_ray(q)
 
 
-## Una rama baja de costado no es pared: se pasa por debajo (deja de chocar con ramas un momento).
 func atravesar(t: float) -> void:
 	nino.collision_mask = Nino.CAPA_SUELO
 	_atravesar = maxf(_atravesar, t)
 
 
-## Lo atraparon colgado: se suelta.
 func abortar() -> void:
-	if _paso >= 0:
+	if _estado != Estado.NADA:
 		_terminar(false)
-	_soltando = 0.0
