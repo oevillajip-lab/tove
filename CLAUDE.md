@@ -52,6 +52,12 @@ subilo**, así la próxima sesión lo sabe.
    patas y gran parte del cuerpo, así no hace falta animar perfecto las patas. En el agua solo asoma el lomo.
 11. Código: archivos cortos (nunca más de 200–300 líneas), nada duplicado, todo reutilizable, sin parches. Cada cosa en su carpeta (personajes, animales, mitos, escenas, objetos, vegetación).
 
+12. **ÁRBOLES REALES, SIEMPRE (Oscar lo pidió muchas veces; no se discute).** Todo árbol que se trepa o forma camino
+   usa el ARTE de árboles de Oscar (`vegetacion/arboles/*.png`, con sus ramas en `<pieza>.json`): las ramas del dibujo
+   son el camino. Prohibido dibujar ramas con polígonos, palos, barras o tablas lisas (eso hace hoy `ArbolAlto._palo`:
+   NO usarlo en tramos nuevos). Prohibido poner ramas a alturas parejas (140, 280, 420…): eso es una escalera.
+   Si ningún árbol del arte sirve para la altura que hace falta, se cambia el tramo o se le pide el árbol a Oscar.
+
 ## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)
 
 1. **Las lianas tienen que costar.** Nada de "saltar y listo": el niño salta poco, así que el truco es arriesgarse
