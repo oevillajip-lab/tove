@@ -173,65 +173,93 @@
 			]
 		},
 		{
-			"nota": "Tramo 6 · cascada pequeña: nace de una naciente arriba de la grieta entre los dos peñascos, se junta en un charquito en la boca de la grieta, baja deslizándose por dentro de ella, baja por la grieta pegada a la roca y cae a la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
+			"nota": "Tramo 6 · cascada pequeña: el agua brota arriba de la roca grande (C9), se junta en un desnivel, se desliza a la grieta de la izquierda, baja por ella hasta la abertura de C8 y cae al camino de la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
 			"tipo": "chorro",
-			"x": 7432,
-			"y": -2790,
+			"x": 7300,
+			"y": -2565,
 			"ancho": 40,
 			"rendija": 900,
 			"charco": [
-				-164,
-				-526,
-				64
+				96,
+				-781,
+				76
 			],
 			"cauce": [
 				[
-					-114,
-					-548
+					170,
+					-815
 				],
 				[
-					-136,
-					-532
+					152,
+					-803
 				],
 				[
-					-164,
-					-526
+					125,
+					-785
 				],
 				[
-					-170,
-					-500
+					96,
+					-781
 				],
 				[
-					-154,
-					-440
+					65,
+					-785
 				],
 				[
-					-132,
-					-380
+					45,
+					-797
 				],
 				[
-					-114,
-					-320
+					22,
+					-787
 				],
 				[
-					-96,
-					-260
+					6,
+					-755
 				],
 				[
-					-76,
-					-200
+					0,
+					-675
 				],
 				[
-					-56,
-					-140
+					18,
+					-605
 				],
 				[
-					-38,
-					-80
+					36,
+					-535
 				],
 				[
-					-20,
-					-30
+					56,
+					-465
+				],
+				[
+					76,
+					-395
+				],
+				[
+					94,
+					-325
+				],
+				[
+					110,
+					-255
+				],
+				[
+					106,
+					-165
+				],
+				[
+					84,
+					-120
+				],
+				[
+					56,
+					-75
+				],
+				[
+					26,
+					-35
 				],
 				[
 					0,
