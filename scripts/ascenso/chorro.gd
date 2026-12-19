@@ -6,9 +6,10 @@ extends Node2D
 ## Así nadie llega con fuego a los ka'i: hay que descubrir las piedras.
 ## Abajo el agua se mete por la rendija del suelo ("rendija": px que se la ve bajar) y sigue
 ## hacia abajo, fuera de la escena.
-## Nace de una naciente que brota de la montaña (el primer punto del "cauce": borbotea), se junta
-## en un charquito ("charco": [dx, dy, ancho]), rebalsa, se desliza por la roca y baja por la grieta
-## ("cauce": [[dx, dy], ...], el último es [0, 0]: de ahí cae libre). Relativos a x, y.
+## Nace de una naciente que brota de la roca arriba de una grieta entre dos peñascos (el primer
+## punto del "cauce": borbotea), se junta en un charquito en la boca de la grieta ("charco": [dx, dy,
+## ancho]), rebalsa y baja deslizándose por dentro de la grieta, de lado a lado ("cauce": [[dx, dy], ...],
+## el último es [0, 0]: de ahí cae libre). Relativos a x, y.
 ## cfg: {tipo: "chorro", x, y (de dónde cae), ancho, rendija, charco, cauce}
 
 const GOTAS := 26
@@ -104,9 +105,10 @@ func _dibujar_cauce() -> void:
 	for i in _cauce.size() - 1:
 		for k in 6:
 			var p := _cauce[i].lerp(_cauce[i + 1], k / 6.0)
-			hilo.append(p + Vector2(sin(p.y * 0.08 + _t * 9.0) * 2.5, 0.0))
+			hilo.append(p + Vector2(sin(p.y * 0.08 + _t * 9.0) * 3.0 + sin(p.y * 0.021) * 6.0, 0.0))
 	hilo.append(_cauce[_cauce.size() - 1])
-	draw_polyline(hilo, Color(0.62, 0.7, 0.8, 0.55), 10.0, true)
+	draw_polyline(hilo, Color(0.62, 0.7, 0.8, 0.5), 16.0, true)
+	draw_polyline(hilo, Color(0.7, 0.78, 0.88, 0.45), 8.0, true)
 	draw_polyline(hilo, Color(0.85, 0.9, 0.97, 0.55), 3.0, true)
 	for g in _gotas:             # destellos que bajan por el cauce
 		var f := fmod(g.y + _t * 0.4, 1.0) * (_cauce.size() - 1)

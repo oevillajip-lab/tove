@@ -173,77 +173,65 @@
 			]
 		},
 		{
-			"nota": "Tramo 6 · cascada pequeña: nace de una naciente que brota de la montaña, se junta en un charquito, se desliza por la roca, baja por la grieta pegada a la roca y cae a la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
+			"nota": "Tramo 6 · cascada pequeña: nace de una naciente arriba de la grieta entre los dos peñascos, se junta en un charquito en la boca de la grieta, baja deslizándose por dentro de ella, baja por la grieta pegada a la roca y cae a la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
 			"tipo": "chorro",
 			"x": 7432,
 			"y": -2790,
 			"ancho": 40,
 			"rendija": 900,
 			"charco": [
-				10,
-				-562,
-				104
+				-164,
+				-526,
+				64
 			],
 			"cauce": [
 				[
-					160,
-					-638
+					-114,
+					-548
 				],
 				[
-					146,
-					-610
+					-136,
+					-532
 				],
 				[
-					120,
-					-596
+					-164,
+					-526
 				],
 				[
-					88,
-					-588
+					-170,
+					-500
 				],
 				[
-					64,
-					-576
-				],
-				[
-					10,
-					-562
-				],
-				[
-					-40,
-					-570
-				],
-				[
-					-72,
-					-570
-				],
-				[
-					-110,
-					-563
-				],
-				[
-					-126,
-					-530
+					-154,
+					-440
 				],
 				[
 					-132,
-					-450
+					-380
 				],
 				[
-					-110,
-					-360
+					-114,
+					-320
 				],
 				[
-					-86,
-					-270
+					-96,
+					-260
 				],
 				[
-					-60,
-					-170
+					-76,
+					-200
 				],
 				[
-					-34,
+					-56,
+					-140
+				],
+				[
+					-38,
 					-80
+				],
+				[
+					-20,
+					-30
 				],
 				[
 					0,
