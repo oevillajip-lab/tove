@@ -4,7 +4,12 @@ extends Node2D
 ## - pinta un cielo claro detrás de todo, así las siluetas negras se ven;
 ## - si "ver_como_en_el_juego" está marcado, dibuja el suelo igual que en el juego
 ##   (bordes rugosos y pasto) y lo actualiza solo cuando movés puntos.
+## - una imagen arrastrada desde el Sistema de archivos al grupo Plantas o Arboles
+##   se vuelve pieza sola (PiezaPlanta / PiezaArbol), con su base en el punto donde cayó.
 ## En el juego no dibuja nada: ahí lo arma la Escena.
+
+const PIEZAS := {"Plantas": preload("res://scripts/editor/pieza_planta.gd"),
+	"Arboles": preload("res://scripts/editor/pieza_arbol.gd")}
 
 const CIELO := Color("#d9cdb0")
 @export var json_escena := "res://escenas/mundo_01/escena.json"   ## de dónde sale el pasto que se dibuja en el editor
@@ -35,9 +40,12 @@ func _draw() -> void:
 ## Cada medio segundo mira si cambió el suelo; si cambió, lo vuelve a dibujar.
 func _process(delta: float) -> void:
 	_espera -= delta
-	if _espera > 0.0 or not ver_como_en_el_juego or not has_node("Suelo"):
+	if _espera > 0.0:
 		return
 	_espera = 0.5
+	_volver_piezas()
+	if not ver_como_en_el_juego or not has_node("Suelo"):
+		return
 	var piezas := []
 	for p in get_node("Suelo").get_children():
 		if p is PiezaSuelo:
@@ -58,3 +66,14 @@ func _redibujar(piezas: Array) -> void:
 	for d in piezas:
 		if d["dibujo"]:
 			Terreno.dibujar(_vista, d, pasto)
+
+
+## Las imágenes sueltas (Sprite2D sin script) de Plantas y Arboles pasan a ser piezas.
+func _volver_piezas() -> void:
+	for grupo in PIEZAS:
+		if not has_node(grupo):
+			continue
+		for s in get_node(grupo).get_children():
+			if s is Sprite2D and s.get_script() == null and s.texture:
+				s.set_script(PIEZAS[grupo])
+				s._ready()
