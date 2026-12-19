@@ -76,7 +76,8 @@ func _physics_process(delta: float) -> void:
 			_vel = 0.0
 			animado.poner("grunir" if int(_t * 1.5 + tam * 7.0) % 3 == 0 else "alerta")
 		Estado.RODEA:
-			if absf(global_position.x - _rodeo) > 8.0 and _mordida < 0.0:
+			_rodeando = absf(global_position.x - _rodeo) > (8.0 if _rodeando else 40.0) and _mordida < 0.0
+			if _rodeando:
 				_ir(_rodeo, 160.0, "caminar")
 				_al_suelo()
 				return
@@ -99,7 +100,9 @@ func perseguir(x: float, delta: float) -> void:
 	estado = Estado.PERSIGUE
 	var en_agua := agua != null and agua.contiene(global_position.x)
 	_vel = velocidad * ritmo * (0.75 if en_agua else 1.0)
-	if absf(x - global_position.x) < 14.0 and not _en_aire:   # ya llegó: espera parado, sin girar a cada rato
+	# ya llegó: espera parado (su secuencia de alerta entera); recién vuelve a correr si el niño se aleja bastante
+	_espera = absf(x - global_position.x) < (70.0 if _espera else 14.0) and not _en_aire
+	if _espera:
 		_vel = 0.0
 		animado.position.y = 0.0
 		animado.poner("grunir" if int(_t * 1.5 + tam * 7.0) % 3 == 0 else "alerta", -1, 1.0)
@@ -142,6 +145,8 @@ func _morder(delta: float) -> void:
 
 
 var _rodeo_mira := 0.0
+var _espera := false           # esperando parado bajo el niño (con margen: no alterna correr/quieto)
+var _rodeando := false         # yendo a su lugar alrededor del niño (con margen)
 
 
 func rodear(x: float, mira: float) -> void:

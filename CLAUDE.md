@@ -75,6 +75,10 @@ subilo**, así la próxima sesión lo sabe.
    (`herramientas/cortar_flora_arboles.py`). Sus `.json` traen las ramas vacías: se marcan al usarlos para trepar. Si las
    ramas quedan lejos o no cuadran, se pasa de árbol a árbol con lianas, piedras, cerros, troncos caídos o árboles caídos
    bien ubicados. Los árboles nunca son un impedimento.
+15c. **Animaciones con sentido (Oscar, 19/12).** Cada movimiento (caminar, correr, saltar, sentado, aullar…) pasa su
+   secuencia entera, en orden, con su ritmo. Nunca alternar cuadros sueltos de movimientos distintos: los cambios de
+   estado llevan margen (histéresis) para no saltar de una animación a otra a cada cuadro, y un animal quieto se queda
+   quieto (no gira ni repite su vuelta a toda velocidad).
 15. **Gastar poco.** Pasos mínimos, nada de pruebas o capturas de más: probar solo lo que cambió y lo que puede trabar.
 
 ## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)
