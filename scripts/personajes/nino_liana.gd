@@ -17,7 +17,7 @@ const TOMA := 0.5              # cuánto del envión se lleva la liana al agarra
 const PIES := 136.0            # colgado de las manos, los pies quedan acá abajo
 const REBOTE := 0.25           # cuánto del vaivén le queda al chocar contra la roca
 const MANTENER := 0.2          # s apretado para que sea trepar (menos: un toque, se suelta)
-const VEL_TREPA := 75.0        # px/s subiendo o bajando por la liana
+const VEL_TREPA := 40.0        # px/s subiendo o bajando (lo que avanza la animación trepar_liana)
 const ARRIBA_MIN := 80.0       # no sube más cerca del amarre que esto
 
 var nino: Nino
@@ -28,7 +28,9 @@ var _colgado := 0.0             # cuánto hace que se agarró (al principio no s
 var _forma := CapsuleShape2D.new()
 var _sube := 0.0                # cuánto hace que mantiene arriba / abajo (liana trepable)
 var _baja := 0.0
-var trepando := false           # subiendo o bajando en este momento (NinoAnim)
+var trepando := false           # subiendo o bajando en este momento
+var _trepo := false             # ya trepó en esta liana: queda en la pose de trepar (sin saltar de una animación a otra)
+var _cuadro := 0.0              # por dónde va trepar_liana (bajando, va para atrás)
 
 
 func iniciar(n: Nino) -> void:
@@ -99,8 +101,10 @@ func _physics_process(delta: float) -> void:
 	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.05 * delta)
 	_mover(delta)
 	nino.animado.mirando = nino.mirando
-	var anim := "trepar_liana" if trepando and nino.animado.cantidad("trepar_liana") > 0 else "colgado"
-	nino.animado.poner(anim, int(Time.get_ticks_msec() / 66.0) % nino.animado.cantidad(anim))
+	if _trepo and nino.animado.cantidad("trepar_liana") > 0:
+		nino.animado.poner("trepar_liana", posmod(int(_cuadro), nino.animado.cantidad("trepar_liana")))
+	else:
+		nino.animado.poner("colgado", int(Time.get_ticks_msec() / 66.0) % nino.animado.cantidad("colgado"))
 	nino.animado.rotation = liana.angulo * 0.5
 	# las manos (no el ancla del dibujo) justo sobre el tallo: se ve agarrado
 	nino.global_position = liana.punto(_dist) - (nino.animado.mano() - nino.animado.position).rotated(nino.animado.rotation)
@@ -136,6 +140,9 @@ func _trepar(delta: float) -> void:
 		return   # bajando, los pies no se meten en la base
 	trepando = d != _dist
 	_dist = d
+	if trepando:
+		_trepo = true
+		_cuadro -= paso * nino.animado.fps("trepar_liana") * delta
 
 
 ## Avanza el vaivén (y sube las manos si hace falta) sin meter el cuerpo en la base:
@@ -199,6 +206,7 @@ func soltar(saltando: bool) -> void:
 	_sube = 0.0
 	_baja = 0.0
 	trepando = false
+	_trepo = false
 	_ignorar = 0.45
 	nino.animado.rotation = 0.0
 	nino.animado.position.y = Nino.HUNDIR

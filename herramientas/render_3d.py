@@ -13,6 +13,7 @@ animaciones.json: {"<nombre>": {"fbx", "cuadros": [desde, hasta, paso] o [lista]
   suelo: el piso de la escena queda fijo (correr, quieto, caer).
   pies:  cada cuadro se apoya por su punto más bajo (saltos: la altura la da el juego).
   manos: el ancla es donde están las manos en el primer cuadro (colgarse, trepar).
+"en_lugar": true saca el avance hacia arriba (trepar una liana: la altura la da el juego).
 """
 import json
 import os
@@ -90,9 +91,10 @@ def renderizar(nombre, cfg, origen, destino, tmp):
     lista = c if len(c) != 3 or c[2] > c[1] else list(range(c[0], c[1] + 1, c[2]))
     sc.frame_set(lista[0])
     manos = (hueso(arm, "LeftHand") + hueso(arm, "RightHand")) / 2
-    imgs, mano = [], []
+    imgs, mano, subida = [], [], []
     for i, f in enumerate(lista):
         sc.frame_set(f)
+        subida.append(hueso(arm, "Hips").z)
         mano.append(a_pantalla(hueso(arm, "RightHand"), derecha))   # la mano del lado de la cámara
         sc.render.filepath = os.path.join(tmp, f"{i:03d}.png")
         bpy.ops.render.render(write_still=True)
@@ -109,12 +111,20 @@ def renderizar(nombre, cfg, origen, destino, tmp):
             imgs[k] = np.roll(im, corre, axis=0)
             mano[k] = (mano[k][0], mano[k][1] + corre)
         ancla = (LADO / 2, ancla_y)
+    if cfg.get("en_lugar"):                  # la cadera queda a la altura del primer cuadro
+        for k, im in enumerate(imgs):
+            corre = int(round((subida[k] - subida[0]) * PX_M))
+            imgs[k] = np.roll(im, corre, axis=0)
+            mano[k] = (mano[k][0], mano[k][1] + corre)
     fin = a_pantalla(pies_fin, derecha)    # dónde quedan los pies al terminar (trepar)
     manos = [[round(m[0] - ancla[0]), round(m[1] - ancla[1])] for m in mano]
     guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]), manos)
 
 
 def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
+    if "limpiar" in cfg:   # borra hilos sueltos del modelo (casi transparentes): "limpiar": 64
+        for im in imgs:
+            im[im[:, :, 3] < cfg["limpiar"], 3] = 0
     alfa = np.max([im[:, :, 3] for im in imgs], axis=0)
     ys, xs = np.nonzero(alfa > 10)
     x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4)

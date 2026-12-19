@@ -16,5 +16,6 @@
 	"subir_rama": {"fbx": "Braced_Hang_To_Crouch.fbx", "cuadros": [1, 35, 1], "fps": 22, "bucle": false, "ancla": "manos"},
 	"agarrar": {"fbx": "Picking_Up.fbx", "cuadros": [20, 165, 3], "fps": 30, "bucle": false, "momento": 15},
 	"soltar": {"fbx": "Dropping.fbx", "cuadros": [1, 45, 2], "fps": 30, "bucle": false, "momento": 6},
-	"lanzar": {"fbx": "Throw_Object.fbx", "cuadros": [52, 100, 2], "fps": 30, "bucle": false, "momento": 10}
+	"lanzar": {"fbx": "Throw_Object.fbx", "cuadros": [52, 100, 2], "fps": 30, "bucle": false, "momento": 10},
+	"trepar_liana": {"fbx": "Rope_Climb.fbx", "cuadros": [1, 77, 2], "fps": 44, "ancla": "manos", "en_lugar": true, "limpiar": 64}
 }

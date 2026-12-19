@@ -213,7 +213,7 @@ C. Cómo se ve
 - Una imagen arrastrada al grupo `Plantas` o `Arboles` se vuelve PiezaPlanta / PiezaArbol sola (`MundoEditable._volver_piezas`).
 - Liana con `trepable` (PiezaLiana): colgado, mantener arriba sube y mantener abajo baja (75 px/s); un toque corto se
   suelta como en las otras. Las lianas viejas no son trepables (no cambia la dificultad). Falta la animación
-  `trepar_liana` (el FBX de Tripo que mandó Oscar vino sin movimiento): mientras, usa `colgado`.
+  `trepar_liana` (Rope Climb de Mixamo, en el lugar, 40 px/s): se queda en esa pose hasta soltarse. Llegaron también Climbing, Free Hang Hop Left/Right y Freehang Drop (en `fuentes/3d/nino`), sin usar todavía.
 
 ## Marcadores temporales (18/12/2026)
 
