@@ -9,6 +9,9 @@ Si Oscar solo pide mirar el repositorio, revisá el estado y resumilo sin cambia
 
 ### Capas de adelante hacia el fondo
 
+Tomá como referencia seis o siete capas en total. Si el paisaje necesita más
+profundidad, extendé el fondo hasta la octava o novena capa.
+
 1. **Primerísimo plano.** Árboles, hojas que caen y animales pasan desenfocados
    frente a la cámara. Incluí cruces ocasionales de animales bien cerca del jugador
    para que se perciba la profundidad.
@@ -17,12 +20,33 @@ Si Oscar solo pide mirar el repositorio, revisá el estado y resumilo sin cambia
 3. **Piso y acción.** Acá están el terreno, los personajes, los obstáculos y el recorrido jugable.
 4. **Fondo inmediato.** Detrás del terreno van elementos como el chorro de una cascada.
    El relieve debe ocultar el comienzo del chorro para que el agua parezca salir de la roca.
+5. **Desde la quinta capa hacia el fondo.** Combiná distintos planos de monte con
+   árboles, arbustos y escenas de fauna. Incluso en los planos más lejanos tiene
+   que haber movimiento e interacción.
 
 **Lluvia.** Ya está distribuida entre capas. Conservá su ubicación.
 
-**Fauna en movimiento.** Usá los animales disponibles en cualquiera de las capas.
-Variá al azar los cruces y los momentos de aparición. También tienen que suceder
-cosas al fondo, como el jaguar que persigue y caza a un ciervo mientras el niño avanza.
+### Cómo armar y animar el fondo
+
+- **Primero el suelo.** En cada plano donde vaya a caminar fauna, construí una base
+  continua bajo su recorrido. Apoyá ahí los árboles y arbustos del catálogo.
+  Las patas deben seguir el relieve durante todo el cruce, incluso a lo lejos.
+- **Un color por plano.** Usá el tono que corresponde a esa profundidad para
+  el suelo, la vegetación y los animales que pasan por esa misma base.
+- **Una escena de fauna a la vez en todo el fondo.** Puede intervenir un animal
+  solo, una manada o varios animales que interactúan. Evitá que se crucen especies
+  sin reaccionar entre sí, como un jaguar y un aguará guazú que se ignoran.
+- **Variá al azar la escena y la pausa entre apariciones.** Esperá a que termine
+  la acción y salgan de cuadro sus protagonistas antes de iniciar la siguiente.
+  El niño puede seguir avanzando mientras tanto.
+
+Ejemplo de secuencia posible, sin imponer un orden fijo:
+
+1. El jaguar persigue y caza al ciervo. Durante toda la cacería solo se ven ellos dos en el fondo.
+2. Tras una pausa, un tapir cruza corriendo y sale de cuadro solo.
+3. Más tarde aparece un aguará guazú (lobo de crin). Se detiene, observa, da un salto y se va.
+4. A lo lejos cruza una manada de pecaríes sobre su propia base. Usá el sonido
+   característico de los pecaríes que ya tiene el juego.
 
 ### Cómo construir un recorrido natural
 
