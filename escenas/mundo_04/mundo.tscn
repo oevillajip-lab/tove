@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_1.png" id="19_ifxae"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="20_6b1av"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="21_w5vvr"]
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/roca_plana.png" id="30_roca"]
 
 [node name="Mundo" type="Node2D" unique_id=594208308]
 script = ExtResource("1_jurqa")
@@ -141,7 +142,6 @@ texture = ExtResource("15_4gsk7")
 offset = Vector2(-391, -1164)
 script = ExtResource("16_175vr")
 alto = 760.0
-ramas = false
 
 [node name="Arbol_1_trepar_5" type="Sprite2D" parent="Arboles" unique_id=1738517447]
 position = Vector2(2420, -4027)
@@ -152,7 +152,6 @@ flip_h = true
 script = ExtResource("16_175vr")
 alto = 820.0
 espejo = true
-ramas = false
 
 [node name="Arbol_2_trepar_4" type="Sprite2D" parent="Arboles" unique_id=1015654356]
 position = Vector2(3520, -4318)
@@ -161,7 +160,6 @@ texture = ExtResource("18_p5c0l")
 offset = Vector2(-341, -1064)
 script = ExtResource("16_175vr")
 alto = 900.0
-ramas = false
 
 [node name="Arbol_3_trepar_1" type="Sprite2D" parent="Arboles" unique_id=1038009607]
 position = Vector2(4350, -4190)
@@ -172,7 +170,6 @@ flip_h = true
 script = ExtResource("16_175vr")
 alto = 620.0
 espejo = true
-ramas = false
 
 [node name="Lianas" type="Node2D" parent="." unique_id=141342315]
 
@@ -209,3 +206,27 @@ clase = "Guardar"
 position = Vector2(4600, -4195)
 script = ExtResource("21_w5vvr")
 clase = "Guardar"
+
+[node name="roca_escalon_D1" type="Sprite2D" parent="Plantas"]
+z_index = 5
+position = Vector2(470, -4031)
+scale = Vector2(0.2459, 0.2459)
+texture = ExtResource("30_roca")
+offset = Vector2(-248.5, -244)
+flip_h = false
+script = ExtResource("5_j6fnm")
+alto = 60.0
+viento = 0.0
+solido = true
+
+[node name="roca_escalon_D5" type="Sprite2D" parent="Plantas"]
+z_index = 5
+position = Vector2(4460, -4190)
+scale = Vector2(0.2459, 0.2459)
+texture = ExtResource("30_roca")
+offset = Vector2(-248.5, -244)
+flip_h = true
+script = ExtResource("5_j6fnm")
+alto = 60.0
+viento = 0.0
+solido = true

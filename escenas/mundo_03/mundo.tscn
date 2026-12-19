@@ -145,7 +145,6 @@ texture = ExtResource("12_6j7c7")
 offset = Vector2(-398.5, -1064)
 script = ExtResource("11_xyd67")
 alto = 900.0
-ramas = false
 
 [node name="Arbol_2_trepar_1" type="Sprite2D" parent="Arboles" unique_id=604808076]
 position = Vector2(1035, 665)
@@ -156,7 +155,6 @@ flip_h = true
 script = ExtResource("11_xyd67")
 alto = 520.0
 espejo = true
-ramas = false
 
 [node name="Arbol_3_trepar_3" type="Sprite2D" parent="Arboles" unique_id=913327711]
 position = Vector2(1420, 70)
@@ -165,7 +163,6 @@ texture = ExtResource("14_5iac0")
 offset = Vector2(-426.5, -1086)
 script = ExtResource("11_xyd67")
 alto = 480.0
-ramas = false
 
 [node name="Arbol_4_trepar_2" type="Sprite2D" parent="Arboles" unique_id=1483815058]
 position = Vector2(2235, -587)
@@ -174,7 +171,6 @@ texture = ExtResource("15_xstbv")
 offset = Vector2(-391, -1164)
 script = ExtResource("11_xyd67")
 alto = 420.0
-ramas = false
 
 [node name="Arbol_5_trepar_1" type="Sprite2D" parent="Arboles" unique_id=1456035562]
 position = Vector2(2450, -1080)
@@ -185,7 +181,6 @@ flip_h = true
 script = ExtResource("11_xyd67")
 alto = 460.0
 espejo = true
-ramas = false
 
 [node name="Arbol_6_trepar_4" type="Sprite2D" parent="Arboles" unique_id=1954797156]
 position = Vector2(7480, -2248)

@@ -79,6 +79,11 @@ subilo**, así la próxima sesión lo sabe.
    secuencia entera, en orden, con su ritmo. Nunca alternar cuadros sueltos de movimientos distintos: los cambios de
    estado llevan margen (histéresis) para no saltar de una animación a otra a cada cuadro, y un animal quieto se queda
    quieto (no gira ni repite su vuelta a toda velocidad).
+15d. **Todo árbol de la línea jugable se trepa (Oscar, 19/12).** Solo puede no ser trepable un árbol decorativo con las
+   ramas muy altas. Los que sirven para pasar charcos, subir a otro nivel o huir tienen que tener forma de subir,
+   combinando lianas, rocas, troncos y terreno deformado (ej.: roca baja `roca_escalon_*` bajo la primera rama en el mundo 4).
+   Comprobar con `python3 herramientas/alcance_ramas.py <pieza> <alto>`: dice qué ramas se alcanzan desde el suelo y
+   de rama en rama (la rama tiene que quedar entre 95 y ~205 px sobre los pies, con las x encimadas).
 15. **Gastar poco.** Pasos mínimos, nada de pruebas o capturas de más: probar solo lo que cambió y lo que puede trabar.
 
 ## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)
