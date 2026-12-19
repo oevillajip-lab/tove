@@ -201,7 +201,7 @@ C. Cómo se ve
   Es negra del todo (`gruta` con `"oscura"`): solo la leña encendida alumbra un poco a su alrededor (`LuzDeLena`).
   Tiene 3 grietas sin fondo (125–130 px, se saltan corriendo con la leña) y 2 colonias `"a_oscuras"`: sin la leña en la
   mano bajan aunque vayas en sigilo; con la leña no se acercan. Muriendo en la cueva se vuelve a la fogata (`zona_lena`).
-- Al salir, una cascada pequeña (`chorro`, agua continua de un arroyito) cae del labio del primer alero: al niño solo lo salpica, y abajo el agua se filtra por una rendija del suelo y sigue hacia abajo; la leña que la cruza (en la mano o por el aire, al instante) se
+- Al salir, una cascada pequeña (`chorro`, agua continua de un arroyito) nace de un charquito arriba entre las dos rocas, baja por la grieta y cae a la salida de la cueva: al niño solo lo salpica, y abajo el agua se filtra por una rendija del suelo y sigue hacia abajo; la leña que la cruza (en la mano o por el aire, al instante) se
   apaga. Nadie llega con fuego a los monos: hay que descubrir las piedras.
 - Ka'i: cada tanto uno sacude el árbol al azar. Espantados no desaparecen: escapan hacia atrás por la repisa del peñasco
   que solo ellos alcanzan (`huida` en escena.json, `KaiHuida`) y se van por arriba, fuera de pantalla.

@@ -173,12 +173,47 @@
 			]
 		},
 		{
-			"nota": "Tramo 6 · chorro continuo (de un arroyito de arriba) que cae del labio del primer alero de la cornisa: al niño solo lo salpica, pero la leña que lo cruza (en la mano o tirada) se apaga sí o sí; con fuego los ka'i huirían, hay que descubrir las piedras; abajo se filtra por la rendija del suelo y sigue hacia abajo",
+			"nota": "Tramo 6 · cascada pequeña: nace de un charquito arriba entre las dos rocas, baja por la grieta pegada a la roca y cae a la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
 			"tipo": "chorro",
-			"x": 7642,
-			"y": -2120,
-			"ancho": 70,
-			"rendija": 900
+			"x": 7432,
+			"y": -2790,
+			"ancho": 40,
+			"rendija": 900,
+			"charco": [
+				-160,
+				-528,
+				90
+			],
+			"cauce": [
+				[
+					-160,
+					-528
+				],
+				[
+					-132,
+					-450
+				],
+				[
+					-110,
+					-360
+				],
+				[
+					-86,
+					-270
+				],
+				[
+					-60,
+					-170
+				],
+				[
+					-34,
+					-80
+				],
+				[
+					0,
+					0
+				]
+			]
 		},
 		{
 			"nota": "Tramo 6 · pedrera al pie de la ladera, bajo el árbol de los ka'i (las piedritas bajan rodando de la ladera): para espantarlos a pedradas",
