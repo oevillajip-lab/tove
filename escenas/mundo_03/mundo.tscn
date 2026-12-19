@@ -18,6 +18,8 @@
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="16_t8jle"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="17_r2i80"]
 
+[ext_resource type="Texture2D" path="res://vegetacion/suelo/roca_plana.png" id="roca_pasaje"]
+
 [node name="Mundo" type="Node2D" unique_id=37537157]
 script = ExtResource("1_nu452")
 json_escena = "res://escenas/mundo_03/escena.json"
@@ -59,7 +61,7 @@ polygon = PackedVector2Array(10200, -2780, 10380, -2784, 10540, -2776, 10562, -2
 script = ExtResource("2_aa62r")
 
 [node name="Suelo8" type="Polygon2D" parent="Suelo" unique_id=1402095259]
-polygon = PackedVector2Array(10755, -3046, 10900, -3050, 11280, -3054, 11580, -3048, 11820, -3048, 11860, -2985, 12040, -2985, 12080, -3050, 12320, -3052, 12360, -2985, 12540, -2985, 12580, -3052, 12720, -3190, 12860, -3350, 13450, -3352, 13450.504, -3072, 13500.937, -2832, 13601.477, -2532, 13772.251, -2102, 13460, 2200, 13417.422, 2216.3962, 13374.844, 2197.9604, 13332.266, 2209.4746, 13289.6875, 2207.1282, 13247.109, 2202.2107, 13204.531, 2209.6094, 13161.953, 2204.861, 13119.375, 2204.063, 13076.797, 2209.6448, 13034.219, 2203.2979, 12991.641, 2205.172, 12949.0625, 2211.516, 12906.484, 2196.8032, 12863.906, 2215.9617, 12821.328, 2198.935, 12778.75, 2207.3167, 12736.172, 2211.218, 12693.594, 2195.9102, 12651.016, 2217.5127, 12608.4375, 2196.8757, 12565.859, 2210.1113, 12523.281, 2207.3455, 12480.703, 2200.945, 12438.125, 2211.7778, 12395.547, 2202.2666, 12352.969, 2206.4238, 12310.391, 2208.128, 12267.8125, 2203.6257, 12225.234, 2206.0017, 12182.656, 2209.8984, 12140.078, 2198.67, 12097.5, 2214.3354, 12054.922, 2200.0566, 12012.344, 2206.6826, 11969.766, 2211.585, 11927.1875, 2195.5574, 11884.609, 2217.9658, 11842.031, 2196.4368, 11799.453, 2210.2332, 11756.875, 2207.8796, 11714.297, 2199.573, 11671.719, 2213.8726, 11629.141, 2199.8787, 11586.5625, 2208.488, 11543.984, 2206.9736, 11501.406, 2203.535, 11458.828, 2207.294, 11416.25, 2207.8066, 11373.672, 2200.9595, 11331.094, 2212.422, 11288.516, 2201.2476, 11245.9375, 2206.2456, 11203.359, 2211.4968, 11160.781, 2195.8435, 11118.203, 2217.7183, 11075.625, 2196.6213, 11033.047, 2209.9236, 10990.469, 2208.5913, 10947.891, 2198.276, 10905.3125, 2215.6924, 10862.734, 2197.8875, 10820.156, 2210.1074, 10777.578, 2206.2627, 10735, 2200, 10430.234, -1796, 10601.874, -2226, 10703.018, -2526, 10753.933, -2766)
+polygon = PackedVector2Array(10755, -3046, 10900, -3050, 11280, -3054, 11580, -3048, 11745, -3048, 11890, -2990, 11975, -2992, 12120, -3050, 12245, -3052, 12340, -3043, 12470, -3087, 12605, -3158, 12720, -3242, 12860, -3350, 13450, -3352, 13450.504, -3072, 13500.937, -2832, 13601.477, -2532, 13772.251, -2102, 13460, 2200, 13417.422, 2216.3962, 13374.844, 2197.9604, 13332.266, 2209.4746, 13289.6875, 2207.1282, 13247.109, 2202.2107, 13204.531, 2209.6094, 13161.953, 2204.861, 13119.375, 2204.063, 13076.797, 2209.6448, 13034.219, 2203.2979, 12991.641, 2205.172, 12949.0625, 2211.516, 12906.484, 2196.8032, 12863.906, 2215.9617, 12821.328, 2198.935, 12778.75, 2207.3167, 12736.172, 2211.218, 12693.594, 2195.9102, 12651.016, 2217.5127, 12608.4375, 2196.8757, 12565.859, 2210.1113, 12523.281, 2207.3455, 12480.703, 2200.945, 12438.125, 2211.7778, 12395.547, 2202.2666, 12352.969, 2206.4238, 12310.391, 2208.128, 12267.8125, 2203.6257, 12225.234, 2206.0017, 12182.656, 2209.8984, 12140.078, 2198.67, 12097.5, 2214.3354, 12054.922, 2200.0566, 12012.344, 2206.6826, 11969.766, 2211.585, 11927.1875, 2195.5574, 11884.609, 2217.9658, 11842.031, 2196.4368, 11799.453, 2210.2332, 11756.875, 2207.8796, 11714.297, 2199.573, 11671.719, 2213.8726, 11629.141, 2199.8787, 11586.5625, 2208.488, 11543.984, 2206.9736, 11501.406, 2203.535, 11458.828, 2207.294, 11416.25, 2207.8066, 11373.672, 2200.9595, 11331.094, 2212.422, 11288.516, 2201.2476, 11245.9375, 2206.2456, 11203.359, 2211.4968, 11160.781, 2195.8435, 11118.203, 2217.7183, 11075.625, 2196.6213, 11033.047, 2209.9236, 10990.469, 2208.5913, 10947.891, 2198.276, 10905.3125, 2215.6924, 10862.734, 2197.8875, 10820.156, 2210.1074, 10777.578, 2206.2627, 10735, 2200, 10430.234, -1796, 10601.874, -2226, 10703.018, -2526, 10753.933, -2766)
 script = ExtResource("2_aa62r")
 
 [node name="Suelo9" type="Polygon2D" parent="Suelo" unique_id=1486253749]
@@ -300,3 +302,441 @@ clase = "Guardar"
 position = Vector2(16050, -4030)
 script = ExtResource("17_r2i80")
 clase = "Guardar"
+
+[node name="Monte_12190" type="Sprite2D" parent="Arboles"]
+position = Vector2(12190, -2908)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 1180.0
+
+[node name="Volver_16765" type="Node2D" parent="Puntos"]
+position = Vector2(16765, -4030)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_16990" type="Sprite2D" parent="Arboles"]
+position = Vector2(16990, -3894)
+script = ExtResource("11_xyd67")
+texture = ExtResource("14_5iac0")
+alto = 950.0
+
+[node name="Monte_17650" type="Sprite2D" parent="Arboles"]
+position = Vector2(17650, -3892)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 1050.0
+
+[node name="Piedra_17395" type="Sprite2D" parent="Plantas"]
+position = Vector2(17395, -4009)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 90.0
+viento = 0.0
+solido = true
+
+[node name="Soga_17881" type="Node2D" parent="Lianas"]
+position = Vector2(17881, -4443)
+script = ExtResource("16_t8jle")
+largo = 349.0
+trepable = true
+
+[node name="Loma_16650" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(16650, -4018, 16880, -4018, 17070, -4006, 17300, -4018, 17770, -4018, 17960, -4026, 17974, -4090, 17966, -4137, 17989, -4180, 17992, -4252, 18045, -4271, 18230, -4283, 18480, -4249, 18730, -4183, 19073, -4143, 19073, 2200, 16650, 2200)
+escalable = true
+
+[node name="Volver_19188" type="Node2D" parent="Puntos"]
+position = Vector2(19188, -4155)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_19413" type="Sprite2D" parent="Arboles"]
+position = Vector2(19413, -4031)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 850.0
+
+[node name="Monte_20000" type="Sprite2D" parent="Arboles"]
+position = Vector2(20000, -4035)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 900.0
+
+[node name="Piedra_19761" type="Sprite2D" parent="Plantas"]
+position = Vector2(19761, -4134)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 85.0
+viento = 0.0
+solido = true
+
+[node name="Soga_20073" type="Node2D" parent="Lianas"]
+position = Vector2(20073, -4500)
+script = ExtResource("16_t8jle")
+largo = 274.0
+trepable = true
+
+[node name="Monte_20680" type="Sprite2D" parent="Arboles"]
+position = Vector2(20680, -4029)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 950.0
+
+[node name="Loma_19073" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(19073, -4143, 19303, -4143, 19493, -4131, 19723, -4143, 20023, -4139, 20153, -4143, 20196, -4119, 20265, -4067, 20344, -3996, 20420, -3936, 20466, -3932, 20511, -3927, 20499, -4003, 20520, -4045, 20513, -4103, 20528, -4143, 20773, -4147, 21003, -4078, 21253, -4053, 21789, -4053, 21789, 2200, 19073, 2200)
+
+[node name="Volver_21904" type="Node2D" parent="Puntos"]
+position = Vector2(21904, -4065)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_22129" type="Sprite2D" parent="Arboles"]
+position = Vector2(22129, -3929)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 953.0
+
+[node name="Monte_22664" type="Sprite2D" parent="Arboles"]
+position = Vector2(22664, -3913)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 1170.0
+
+[node name="Monte_23529" type="Sprite2D" parent="Arboles"]
+position = Vector2(23529, -3903)
+script = ExtResource("11_xyd67")
+texture = ExtResource("10_61u3w")
+alto = 1250.0
+
+[node name="Loma_21789" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(21789, -4053, 22019, -4053, 22209, -4041, 22439, -4053, 22769, -4053, 23009, -4037, 23309, -4065, 23619, -4053, 23799, -4053, 24390, -4053, 24390, 2200, 21789, 2200)
+
+[node name="Volver_24505" type="Node2D" parent="Puntos"]
+position = Vector2(24505, -4065)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_24730" type="Sprite2D" parent="Arboles"]
+position = Vector2(24730, -3951)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 763.0
+
+[node name="Monte_25317" type="Sprite2D" parent="Arboles"]
+position = Vector2(25317, -3945)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 900.0
+
+[node name="Piedra_25078" type="Sprite2D" parent="Plantas"]
+position = Vector2(25078, -4044)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 85.0
+viento = 0.0
+solido = true
+
+[node name="Soga_25516" type="Node2D" parent="Lianas"]
+position = Vector2(25516, -4418)
+script = ExtResource("16_t8jle")
+largo = 298.0
+trepable = true
+
+[node name="Monte_25907" type="Sprite2D" parent="Arboles"]
+position = Vector2(25907, -3939)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 950.0
+
+[node name="Soga_25643" type="Node2D" parent="Lianas"]
+position = Vector2(25643, -4385)
+script = ExtResource("16_t8jle")
+largo = 429.0
+trepable = true
+
+[node name="Loma_24390" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(24390, -4053, 24620, -4053, 24810, -4041, 25040, -4053, 25340, -4049, 25470, -4053, 25500, -4038, 25534, -4005, 25563, -3975, 25681, -3891, 25709, -3868, 25740, -3873, 25735, -3902, 25746, -3933, 25744, -4025, 25755, -4053, 26000, -4057, 26320, -3988, 26570, -3963, 26882, -3963, 26882, 2200, 24390, 2200)
+
+[node name="Volver_26997" type="Node2D" parent="Puntos"]
+position = Vector2(26997, -3975)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_27222" type="Sprite2D" parent="Arboles"]
+position = Vector2(27222, -3828)
+script = ExtResource("11_xyd67")
+texture = ExtResource("10_61u3w")
+alto = 1040.0
+
+[node name="Monte_27702" type="Sprite2D" parent="Arboles"]
+position = Vector2(27702, -3862)
+script = ExtResource("11_xyd67")
+texture = ExtResource("10_61u3w")
+alto = 840.0
+
+[node name="Piedra_27912" type="Sprite2D" parent="Plantas"]
+position = Vector2(27912, -3932)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 77.0
+viento = 0.0
+solido = true
+
+[node name="Loma_26882" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(26882, -3963, 27112, -3963, 27302, -3951, 27532, -3963, 27732, -3963, 28002, -3931, 28032, -3878, 28072, -3864, 28112, -3925, 28272, -3931, 28342, -3904, 28452, -3837, 28672, -3781, 28882, -3748, 29235, -3728, 29235, 2200, 26882, 2200)
+
+[node name="Volver_29350" type="Node2D" parent="Puntos"]
+position = Vector2(29350, -3740)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_29575" type="Sprite2D" parent="Arboles"]
+position = Vector2(29575, -3599)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 991.0
+
+[node name="Monte_30915" type="Sprite2D" parent="Arboles"]
+position = Vector2(30915, -3930)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 880.0
+
+[node name="Loma_29235" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(29235, -3728, 29465, -3728, 29655, -3716, 29885, -3728, 30115, -3754, 30235, -3806, 30425, -3912, 30555, -3975, 30645, -4018, 30815, -4038, 31045, -4035, 31739, -4038, 31739, 2200, 29235, 2200)
+empinado = true
+
+[node name="Volver_31854" type="Node2D" parent="Puntos"]
+position = Vector2(31854, -4050)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_32079" type="Sprite2D" parent="Arboles"]
+position = Vector2(32079, -3894)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 1116.0
+
+[node name="Monte_32666" type="Sprite2D" parent="Arboles"]
+position = Vector2(32666, -3930)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 900.0
+
+[node name="Piedra_32427" type="Sprite2D" parent="Plantas"]
+position = Vector2(32427, -4029)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 85.0
+viento = 0.0
+solido = true
+
+[node name="Soga_32865" type="Node2D" parent="Lianas"]
+position = Vector2(32865, -4403)
+script = ExtResource("16_t8jle")
+largo = 298.0
+trepable = true
+
+[node name="Monte_33166" type="Sprite2D" parent="Arboles"]
+position = Vector2(33166, -3924)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 950.0
+
+[node name="Soga_32902" type="Node2D" parent="Lianas"]
+position = Vector2(32902, -4370)
+script = ExtResource("16_t8jle")
+largo = 372.0
+trepable = true
+
+[node name="Loma_31739" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(31739, -4038, 31969, -4038, 32159, -4026, 32389, -4038, 32689, -4034, 32819, -4038, 32849, -4023, 32883, -3990, 32912, -3960, 32940, -3933, 32968, -3910, 32999, -3915, 32994, -3944, 33005, -3975, 33003, -4010, 33014, -4038, 33259, -4042, 33669, -3973, 33919, -3948, 34051, -3948, 34051, 2200, 31739, 2200)
+
+[node name="Volver_34166" type="Node2D" parent="Puntos"]
+position = Vector2(34166, -3960)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_34391" type="Sprite2D" parent="Arboles"]
+position = Vector2(34391, -3839)
+script = ExtResource("11_xyd67")
+texture = ExtResource("10_61u3w")
+alto = 828.0
+
+[node name="Monte_34978" type="Sprite2D" parent="Arboles"]
+position = Vector2(34978, -3840)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 900.0
+
+[node name="Piedra_34739" type="Sprite2D" parent="Plantas"]
+position = Vector2(34739, -3939)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 85.0
+viento = 0.0
+solido = true
+
+[node name="Soga_35051" type="Node2D" parent="Lianas"]
+position = Vector2(35051, -4305)
+script = ExtResource("16_t8jle")
+largo = 274.0
+trepable = true
+
+[node name="Monte_35658" type="Sprite2D" parent="Arboles"]
+position = Vector2(35658, -3834)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 950.0
+
+[node name="Loma_34051" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(34051, -3948, 34281, -3948, 34471, -3936, 34701, -3948, 35001, -3944, 35131, -3948, 35174, -3924, 35243, -3872, 35322, -3801, 35398, -3741, 35444, -3737, 35489, -3732, 35477, -3808, 35498, -3850, 35491, -3908, 35506, -3948, 35751, -3952, 35981, -3883, 36231, -3858, 36675, -3858, 36675, 2200, 34051, 2200)
+
+[node name="Volver_36790" type="Node2D" parent="Puntos"]
+position = Vector2(36790, -3870)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_37015" type="Sprite2D" parent="Arboles"]
+position = Vector2(37015, -3717)
+script = ExtResource("11_xyd67")
+texture = ExtResource("14_5iac0")
+alto = 1091.0
+
+[node name="Monte_37675" type="Sprite2D" parent="Arboles"]
+position = Vector2(37675, -3732)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 1050.0
+
+[node name="Piedra_37420" type="Sprite2D" parent="Plantas"]
+position = Vector2(37420, -3849)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 90.0
+viento = 0.0
+solido = true
+
+[node name="Soga_37906" type="Node2D" parent="Lianas"]
+position = Vector2(37906, -4283)
+script = ExtResource("16_t8jle")
+largo = 349.0
+trepable = true
+
+[node name="Loma_36675" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(36675, -3858, 36905, -3858, 37095, -3846, 37325, -3858, 37795, -3858, 37985, -3866, 37999, -3930, 37991, -3977, 38014, -4020, 38017, -4092, 38070, -4111, 38255, -4123, 38505, -4089, 38755, -4023, 39327, -3983, 39327, 2200, 36675, 2200)
+escalable = true
+
+[node name="Volver_39442" type="Node2D" parent="Puntos"]
+position = Vector2(39442, -3995)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_39667" type="Sprite2D" parent="Arboles"]
+position = Vector2(39667, -3866)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 893.0
+
+[node name="Monte_40202" type="Sprite2D" parent="Arboles"]
+position = Vector2(40202, -3843)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 1170.0
+
+[node name="Monte_41067" type="Sprite2D" parent="Arboles"]
+position = Vector2(41067, -3833)
+script = ExtResource("11_xyd67")
+texture = ExtResource("10_61u3w")
+alto = 1250.0
+
+[node name="Loma_39327" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(39327, -3983, 39557, -3983, 39747, -3971, 39977, -3983, 40307, -3983, 40547, -3967, 40847, -3995, 41157, -3983, 41337, -3983, 42036, -3983, 42036, 2200, 39327, 2200)
+
+[node name="Volver_42151" type="Node2D" parent="Puntos"]
+position = Vector2(42151, -3995)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_42376" type="Sprite2D" parent="Arboles"]
+position = Vector2(42376, -3890)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 694.0
+
+[node name="Monte_43716" type="Sprite2D" parent="Arboles"]
+position = Vector2(43716, -4185)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 880.0
+
+[node name="Loma_42036" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(42036, -3983, 42266, -3983, 42456, -3971, 42686, -3983, 42916, -4009, 43036, -4061, 43226, -4167, 43356, -4230, 43446, -4273, 43616, -4293, 43846, -4290, 44589, -4293, 44589, 2200, 42036, 2200)
+empinado = true
+
+[node name="Volver_44704" type="Node2D" parent="Puntos"]
+position = Vector2(44704, -4305)
+script = ExtResource("17_r2i80")
+clase = "Guardar"
+
+[node name="Monte_44929" type="Sprite2D" parent="Arboles"]
+position = Vector2(44929, -4171)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 935.0
+
+[node name="Monte_45516" type="Sprite2D" parent="Arboles"]
+position = Vector2(45516, -4185)
+script = ExtResource("11_xyd67")
+texture = ExtResource("13_axbyv")
+alto = 900.0
+
+[node name="Piedra_45277" type="Sprite2D" parent="Plantas"]
+position = Vector2(45277, -4284)
+script = ExtResource("5_i6by8")
+texture = ExtResource("roca_pasaje")
+alto = 85.0
+viento = 0.0
+solido = true
+
+[node name="Soga_45715" type="Node2D" parent="Lianas"]
+position = Vector2(45715, -4658)
+script = ExtResource("16_t8jle")
+largo = 298.0
+trepable = true
+
+[node name="Monte_46106" type="Sprite2D" parent="Arboles"]
+position = Vector2(46106, -4179)
+script = ExtResource("11_xyd67")
+texture = ExtResource("15_xstbv")
+alto = 950.0
+
+[node name="Soga_45842" type="Node2D" parent="Lianas"]
+position = Vector2(45842, -4625)
+script = ExtResource("16_t8jle")
+largo = 429.0
+trepable = true
+
+[node name="Loma_44589" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(44589, -4293, 44819, -4293, 45009, -4281, 45239, -4293, 45539, -4289, 45669, -4293, 45699, -4278, 45733, -4245, 45762, -4215, 45880, -4131, 45908, -4108, 45939, -4113, 45934, -4142, 45945, -4173, 45943, -4265, 45954, -4293, 46199, -4297, 46519, -4228, 46769, -4203, 47256, -4203, 47256, 2200, 44589, 2200)
+
+[node name="Loma_47256" type="Polygon2D" parent="Suelo"]
+script = ExtResource("2_aa62r")
+polygon = PackedVector2Array(47256, -4203, 47556, -4203, 48800, -4022, 49000, -4022, 49000, 2200, 47256, 2200)
+
+[node name="Monte_47496" type="Sprite2D" parent="Arboles"]
+position = Vector2(47496, -4087)
+script = ExtResource("11_xyd67")
+texture = ExtResource("12_6j7c7")
+alto = 970.0

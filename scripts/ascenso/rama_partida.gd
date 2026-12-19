@@ -20,6 +20,7 @@ var _largo := 480.0
 var _trepar := Vector2.ZERO
 var _recostado := -110.0
 var _t := 0.0
+var _golpes := 0
 
 
 func iniciar(cfg: Dictionary, n: Nino) -> void:
@@ -27,6 +28,9 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 	z_index = 1                          # detrás del árbol: se apoya contra su tronco
 	position = Vector2(float(cfg["x"]), float(cfg["y"]))
 	_largo = float(cfg.get("largo", 480))
+	_golpes = int(cfg.get("golpes", 0))
+	if _golpes > 0:
+		add_to_group("blancos")
 	_recostado = float(cfg.get("recostado", -110.0))
 	var t: Array = cfg.get("trepar", [-250.0, 0.0])
 	_trepar = Vector2(position.x + float(t[0]), position.x + float(t[1]))
@@ -39,13 +43,32 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if estado != Estado.RECOSTADO or not nino.activo:
+	if estado != Estado.RECOSTADO or not nino.activo or _golpes > 0:
 		return
 	var p := nino.global_position
 	var en_arbol := (nino.trepando or nino.en_rama) and p.x > _trepar.x and p.x < _trepar.y
 	_t = _t + delta if en_arbol else 0.0
 	if _t > 0.25:
 		_caer()
+
+
+## El primer impacto afloja el tronco. El siguiente lo derriba sobre el pozo.
+func golpeado(pos: Vector2) -> bool:
+	if _golpes <= 0 or estado != Estado.RECOSTADO:
+		return false
+	var p := to_local(pos)
+	if p.x < 12 or p.x > _largo or absf(p.y) > 48:
+		return false
+	_golpes -= 1
+	if _golpes == 0:
+		remove_from_group("blancos")
+		_caer()
+	else:
+		Ambiente.tocar(self, "rama_cruje", -2)
+		PiedrasQueCaen.polvo(self, pos, 35, 8, true)
+		_recostado += 7
+		create_tween().tween_property(self, "rotation_degrees", _recostado, 0.24)
+	return true
 
 
 ## Cruje, se despega del árbol y cae hacia adelante sobre su pie hasta quedar de puente.

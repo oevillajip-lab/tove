@@ -10,7 +10,7 @@
 	],
 	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
 	"nombre": "Mundo 3: Teju Jagua · Los pasos ocultos",
-	"largo": 16700,
+	"largo": 49000,
 	"nota_mundo": "Ascenso vertical completo con árboles orgánicos, salientes de roca, grutas, derrumbes, ka'i, harpía, rama partida y encuentro final con Teju Jagua.",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
@@ -335,29 +335,10 @@
 			]
 		},
 		{
-			"nota": "Tramo 8 · águila harpía anunciada por los carayás en la copa",
 			"tipo": "harpia",
 			"x": 11550,
 			"ancho": 1120,
-			"y": -3050,
-			"banda": 360,
-			"refugios": [
-				[
-					270,
-					490,
-					-3015
-				],
-				[
-					810,
-					990,
-					-3015
-				]
-			],
-			"carayas": {
-				"dx": -70,
-				"y": -3560,
-				"cantidad": 3
-			}
+			"y": -3050
 		},
 		{
 			"nota": "Tramo 9 · tronco seco recostado contra el árbol, con el pie al borde del pozo: al trepar el árbol cae hacia adelante y queda de puente",
@@ -393,6 +374,46 @@
 			"destino_x": 15590,
 			"destino_y": -3344,
 			"destino_giro": 0
+		},
+		{
+			"tipo": "rama_partida",
+			"x": 20143,
+			"y": -4143,
+			"largo": 460,
+			"trepar": [
+				-345,
+				-15
+			],
+			"recostado": -109
+		},
+		{
+			"tipo": "harpia",
+			"x": 22469,
+			"ancho": 1300,
+			"y": -4053
+		},
+		{
+			"tipo": "rama_partida",
+			"x": 35121,
+			"y": -3948,
+			"largo": 460,
+			"trepar": [
+				-345,
+				-15
+			],
+			"recostado": -109,
+			"golpes": 2
+		},
+		{
+			"tipo": "harpia",
+			"x": 40007,
+			"ancho": 1300,
+			"y": -3983
+		},
+		{
+			"tipo": "pedrera",
+			"x": 34589,
+			"y": -3948
 		}
 	],
 	"eventos": [

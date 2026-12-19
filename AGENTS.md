@@ -77,6 +77,24 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - Integrá cada obstáculo al paisaje. Nada de piedras cuadradas, rectangulares
   o triangulares, plataformas de palos, ramas equidistantes ni laderas en escalera.
 
+### Acertijos y encuentros
+
+- Hacé que el niño observe, pruebe, vuelva sobre sus pasos y vea qué cambió.
+  Una liana corta puede colgar de una rama real. Un tronco puede ceder al trepar
+  o al golpearlo con piedras. Dejá una salida para reintentar desde el fondo del pozo.
+- Evitá armas, luces artificiales, escaleras, muebles y objetos fabricados.
+  Las ideas de la cabaña, insectos y natación quedan para evaluar más adelante.
+- Cada mito entra de manera memorable y ayuda con una acción visible que el niño
+  pueda entender o repetir. Kurupi camina con su yaguareté. Usá siluetas negras
+  plenas, sin detalles internos. Verificá los apoyos con el juego en movimiento.
+- La arpía se posa sobre ramas reales. Al correr, grita, ataca y hace retroceder
+  al niño sin matarlo. Cambia de árbol al volver. El sigilo permite pasar.
+  No dibujes miras ni indicadores de ataque sobre el suelo.
+- Reutilizá movimientos de Mixamo y mallas livianas. Omití texturas cuando
+  baste la silueta. Si hacen falta, priorizá 512 px o 1K y revisá el costo.
+- Para probar el sigilo, los puentes y el encuentro de D48 usá la orden del
+  encabezado de `herramientas/probar_monte.gd` y verificá que informe cero errores.
+
 ## Al empezar
 
 1. GitHub es la referencia. El repositorio es `oevillajip-lab/tove` y la única rama de trabajo es

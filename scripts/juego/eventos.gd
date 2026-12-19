@@ -16,6 +16,8 @@ func iniciar(lista: Array, j: Juego, capa: CanvasLayer) -> void:
 
 func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 	for e in pendientes.duplicate():
+		if e.get("tipo") == "kurupi" and (not nino.is_on_floor() or not nino.activo or not escena.get_tree().has_group("lianas")):
+			continue
 		if e.has("disparo_y"):   # puesto a una altura: al llegar cerca de ese lugar
 			var lugar := Vector2(float(e["disparo_x"]), float(e["disparo_y"]))
 			if nino.global_position.distance_to(lugar) > float(e.get("radio", 450)):
@@ -77,8 +79,9 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var m := Murcielagos.new()
 				juego.add_child(m)
 				m.iniciar(e, nino)
-			"yacare", "buho", "pombero", "lluvia", "teju_jagua":   # los que solo necesitan el niño y la escena
+			"yacare", "buho", "pombero", "lluvia", "teju_jagua", "kurupi":
 				var cls: Dictionary = {
+					"kurupi": EventoKurupi,
 					"yacare": Yacare, "buho": Buho, "pombero": EventoPombero,
 					"lluvia": Lluvia, "teju_jagua": EventoTejuJagua
 				}

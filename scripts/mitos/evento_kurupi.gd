@@ -1,174 +1,126 @@
 class_name EventoKurupi
 extends Node2D
-## Encuentro con el Kurupí (Mundo 4, El monte enredado). Los mitos no hacen daño:
-## asusta y con un gesto despeja el camino. Al llegar el niño, se corta el control y
-## la cámara se abre: el Kurupí aparece entre las copas, mira al niño, tira de la
-## enredadera suelta y se la lleva, dejando al descubierto la senda entre las copas.
-## Se aleja sin hacer daño y recién ahí vuelve el control. Si el niño muere, no
-## vuelve a aparecer.
-## cfg: {tipo: "kurupi", disparo_x, disparo_y, radio, x, y (entre las copas),
-##       enredadera (grupo), senda (grupo opcional), direccion (1 o -1)}
-
-const ENCUADRE_ADELANTE := 280.0
-const ENCUADRE_ZOOM := 0.75          # se abre la cámara: copas, enredadera y senda
-const ENCUADRE_SUBE := 240.0         # sube la vista hacia las copas
-const ASOMA_Y := -140.0              # px más arriba entre las hojas al empezar
-const T_APARECE := 1.1               # s asomando entre las copas
-const MIRA := 1.5                    # s mirando al niño antes de tirar
-const T_TIRA := 1.2                  # s tirando de la enredadera (si no hay cuadros)
-const MIRA_2 := 0.8                  # pausa breve antes de irse
-const VEL_SALIDA := 110.0            # px/s alejándose por las copas
-const SUBE_SALIDA := 28.0            # px/s leve ascenso al perderse entre hojas
-const CARPETA := "res://mitos/kurupi"
-
-enum Paso { APARECE, MIRA, TIRA, PAUSA, SE_VA }
-
-var nino: Nino
-var animado: Animado
-var paso := Paso.APARECE
-var _t := 0.0
-var _enredadera := "kurupi_enredadera"
-var _senda := "kurupi_senda"
-var _dir_salida := 1.0
-var _reposo := Vector2.ZERO
-var _tiro := false
-var _nodo_enredadera: Node2D = null
-var _enredadera_offset := Vector2.ZERO
-var _con_arte := false
-
+## D48. Dos golpes en el amarre. Kurupi muestra el primero y el niño resuelve el segundo.
+## El atlas se hornea desde el modelo 3D con las animaciones de Mixamo del proyecto.
+var _n: Nino
+var _cam: Camara
+var _gato := Animado.new()
+var _guardian := Sprite2D.new()
+var _luz := Sprite2D.new()
+var _piedra := Sprite2D.new()
+var _soga: Liana
+var _reloj := 0.0
+var _paso := 0
+var _destino: Vector2
+var _origen := Vector2(63, -278)
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
-	nino = n
-	_enredadera = String(cfg.get("enredadera", _enredadera))
-	_senda = String(cfg.get("senda", _senda))
-	_dir_salida = signf(float(cfg.get("direccion", 1.0)))
-	if _dir_salida == 0.0:
-		_dir_salida = 1.0
-	var clave := "kurupi_visto_" + String(cfg.get("id", _enredadera))
-	var enr := n.get_tree().get_first_node_in_group(_enredadera) as Node2D
-	if esc.get_meta(clave, false) or (enr and (enr.get_meta("retirada", false) or not enr.visible)):
-		set_physics_process(false)
-		queue_free.call_deferred()
+	_n = n
+	_cam = get_viewport().get_camera_2d() as Camara
+	global_position = Vector2(cfg.x, cfg.y)
+	z_index = 4
+	for l in esc.get_tree().get_nodes_in_group("lianas"):
+		if absf(l.global_position.x - cfg.liana_x) < 90:
+			_soga = l
+			break
+	if not _soga:
+		push_error("Falta la liana de Kurupi en ", cfg.liana_x)
+		for pieza in [_gato, _luz, _guardian, _piedra]:
+			pieza.free()
+		queue_free()
 		return
-	esc.set_meta(clave, true)
-	var x := float(cfg.get("x", 0.0))
-	var y: float
-	if cfg.has("y") and float(cfg.get("y", 0.0)) != 0.0:
-		y = float(cfg["y"])
-	else:
-		y = esc.terreno.altura_en(x) - 260.0
-	_reposo = Vector2(x, y)
-	global_position = _reposo + Vector2(0.0, ASOMA_Y)
-	z_index = 3                          # detrás de hojas del frente y base 1
-	animado = Animado.new()
-	var carpeta := String(cfg.get("carpeta", CARPETA))
-	if ResourceLoader.exists(carpeta.path_join("aparecer/00.png")):
-		animado.cargar(carpeta)
-		_con_arte = animado.tiene("aparecer")
-	animado.mirando = -1.0 if x >= nino.global_position.x else 1.0
-	add_child(animado)
-	if _con_arte:
-		animado.poner("aparecer")
-	nino.congelado = true                # el mito entra en acción: sin control
-	nino.velocity.x = 0.0
-	var hacia := signf(x - nino.global_position.x)
-	if hacia != 0.0:
-		nino.mirando = hacia
-	var cam := get_viewport().get_camera_2d() as Camara
-	if cam:
-		cam.encuadrar(self, ENCUADRE_ADELANTE, ENCUADRE_ZOOM, ENCUADRE_SUBE)
-	Ambiente.tocar(self, "hojas", -6.0, 0.78)
+	if _soga.is_in_group("lianas"):
+		_soga.remove_from_group("lianas")
+	_soga.scale.y = 0.13
+	_destino = to_local(_soga.global_position) + Vector2(0, 34)
+	n.congelado = true
+	n.mirando = 1
+	if _cam:
+		_cam.encuadrar(self, 485, 0.85, 65)
+	var halo := GradientTexture2D.new()
+	halo.fill = GradientTexture2D.FILL_RADIAL
+	halo.fill_from = Vector2(0.5, 0.5)
+	halo.fill_to = Vector2(1, 0.5)
+	halo.gradient = Gradient.new()
+	halo.gradient.colors = PackedColorArray([Color(0.69, 0.81, 1, 0.55), Color(0.49, 0.68, 0.9, 0)])
+	_luz.texture = halo
+	_luz.scale = Vector2(18, 13)
+	_luz.position = Vector2(-55, -165)
+	_luz.z_index = -5
+	add_child(_luz)
+	_guardian.texture = preload("res://mitos/kurupi/kurupi.png")
+	_guardian.hframes = 8
+	_guardian.vframes = 10
+	_guardian.offset.y = -139
+	_guardian.scale = Vector2.ONE * 1.3
+	add_child(_guardian)
+	add_child(_gato)
+	_gato.cargar("res://animales/jaguar")
+	_gato.mirando = -1
+	_gato.poner("correr")
+	_piedra.texture = preload("res://objetos/piedras/piedra_1.png")
+	_piedra.modulate = Color.BLACK
+	_piedra.scale = Vector2.ONE * 31 / _piedra.texture.get_width()
+	_piedra.hide()
+	add_child(_piedra)
+	Ambiente.tocar(self, "jaguar_rugido", -4)
+	_animar(0.0)
 
+func _animar(t: float) -> void:
+	var entrada := maxf(0, 1 - t / 2.8)
+	var salida := clampf((t - 7.6) / 2.4, 0, 1)
+	var marcha := maxf(entrada, salida)
+	_luz.modulate.a = smoothstep(0.0, 2.2, t) * (1 - smoothstep(7.4, 10, t))
+	_guardian.position.x = 584 * marcha
+	_guardian.flip_h = t < 3.35
+	_guardian.frame = int(t * 20 / 1.4) % 20 if marcha > 0 else 20 + clampi(int((t-3.35)*13),0,59)
+	_guardian.modulate.a = 1 - smoothstep(0.72, 1, marcha)
+	_gato.position.x = -174 + 747 * maxf(maxf(0,1 - t / 2.35), salida)
+	_gato.position.y = 5 - _gato.pies_en(_gato.animation, _gato.frame)
+	_gato.modulate.a = smoothstep(0, 0.34, t) * (1 - smoothstep(9.25, 10, t))
+	if t >= 5.65 and t < 6.4:
+		var f := (t - 5.65) / 0.75
+		_piedra.show()
+		_piedra.position = _origen.lerp(_destino, f) - Vector2(0, 126 * 4 * f * (1-f))
 
 func _physics_process(delta: float) -> void:
-	_t += delta
-	match paso:
-		Paso.APARECE:
-			var f := minf(1.0, _t / T_APARECE)
-			global_position.y = lerpf(_reposo.y + ASOMA_Y, _reposo.y, f)
-			var listo := (not animado.is_playing()) if _con_arte else true
-			if listo and _t >= T_APARECE:
-				_a(Paso.MIRA, "mirar")
-		Paso.MIRA:
-			if _t >= MIRA:
-				_a(Paso.TIRA, "tirar")
-		Paso.TIRA:
-			var mitad := animado.frame >= maxi(1, animado.cantidad("tirar") / 2) if _con_arte and animado.tiene("tirar") else _t >= T_TIRA * 0.45
-			if not _tiro and mitad:
-				_tiro = true
-				_retirar_enredadera()
-				_revelar_senda()
-			var termino := (not animado.is_playing()) if (_con_arte and animado.tiene("tirar")) else _t >= T_TIRA
-			if termino:
-				_a(Paso.PAUSA, "mirar")
-		Paso.PAUSA:
-			if _t >= MIRA_2:
-				animado.mirando = _dir_salida
-				_a(Paso.SE_VA, "irse")
-				Ambiente.tocar(self, "hojas", -8.0, 0.9)
-		Paso.SE_VA:
-			global_position.x += VEL_SALIDA * _dir_salida * delta
-			global_position.y -= SUBE_SALIDA * delta
-			if is_instance_valid(_nodo_enredadera):
-				_nodo_enredadera.global_position = global_position + _enredadera_offset
-			if _fuera_de_cuadro():
-				_cerrar()
+	_reloj += delta
+	_animar(_reloj)
+	if _paso == 0 and _reloj >= 2.35:
+		_paso = 1
+		_gato.poner("mirar_abajo", 0)
+		Ambiente.tocar(self, "hojas", -3, 0.7)
+	elif _paso == 1 and _reloj >= 6.4:
+		_paso = 2
+		_piedra.hide()
+		_aflojar(0.49)
+	elif _paso == 2 and _reloj >= 7.6:
+		_paso = 3
+		_gato.mirando = 1
+		_gato.poner("correr")
+	if _reloj >= 10 or not _n.activo:
+		_n.congelado = false
+		if _cam:
+			_cam.soltar(self)
+		set_physics_process(false)
+		hide()
+		add_to_group("blancos")
 
+func _aflojar(fraccion: float) -> void:
+	Ambiente.tocar(_soga, "liana", -1)
+	PiedrasQueCaen.polvo(_soga, _soga.global_position, 42, 8, true)
+	if _cam:
+		_cam.temblar(4, 0.25)
+	var tw := _soga.create_tween()
+	tw.tween_property(_soga, "scale:y", fraccion, 0.64).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	if fraccion == 1:
+		tw.tween_callback(_soga.add_to_group.bind("lianas"))
 
-func _a(p: Paso, anim: String) -> void:
-	paso = p
-	_t = 0.0
-	if _con_arte and animado.tiene(anim):
-		animado.poner(anim)
-
-
-func _retirar_enredadera() -> void:
-	Ambiente.tocar(self, "liana", -4.0, 0.85)
-	Ambiente.tocar(self, "hojas", -8.0, 0.92)
-	var enr := get_tree().get_first_node_in_group(_enredadera) as Node2D
-	if enr == null:
-		return
-	enr.set_meta("retirada", true)
-	if enr.is_in_group("lianas"):
-		enr.remove_from_group("lianas")
-	if enr.has_method("retirar"):
-		enr.retirar(global_position, 0.5)
-		return
-	_nodo_enredadera = enr
-	_enredadera_offset = Vector2(-24.0 * animado.mirando, -45.0)
-	var tw := create_tween()
-	tw.tween_property(enr, "global_position", global_position + _enredadera_offset, 0.45).set_trans(Tween.TRANS_SINE)
-
-
-func _revelar_senda() -> void:
-	for nodo in get_tree().get_nodes_in_group(_senda):
-		if nodo.has_method("revelar"):
-			nodo.revelar()
-		elif nodo is CanvasItem and not (nodo as CanvasItem).visible:
-			var ci := nodo as CanvasItem
-			ci.modulate.a = 0.0
-			ci.visible = true
-			create_tween().tween_property(ci, "modulate:a", 1.0, 0.6)
-
-
-func _fuera_de_cuadro() -> bool:
-	var cam := get_viewport().get_camera_2d()
-	if cam == null:
-		return _t > 8.0
-	var medio := get_viewport_rect().size.x / cam.zoom.x / 2.0
-	var centro := cam.get_screen_center_position().x
-	if _dir_salida > 0.0:
-		return global_position.x - 220.0 > centro + medio or _t > 14.0
-	return global_position.x + 220.0 < centro - medio or _t > 14.0
-
-
-func _cerrar() -> void:
-	if is_instance_valid(_nodo_enredadera):
-		_nodo_enredadera.visible = false
-		_nodo_enredadera.set_process(false)
-		_nodo_enredadera.set_physics_process(false)
-	nino.congelado = false
-	var cam := get_viewport().get_camera_2d() as Camara
-	if cam:
-		cam.soltar(self)
+func golpeado(pos: Vector2) -> bool:
+	var local := pos - _soga.global_position
+	if absf(local.x) > 80 or local.y < -48 or local.y > 50 + _soga.largo * _soga.scale.y:
+		return false
+	remove_from_group("blancos")
+	_aflojar(1)
 	queue_free()
+	return true
