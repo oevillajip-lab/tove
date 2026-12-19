@@ -4,13 +4,16 @@ extends Node2D
 ## el primer alero de la cornisa). Se pasa por debajo sí o sí: al niño no le hace nada (lo
 ## salpica), pero la leña encendida que lo cruza se apaga al instante, también la tirada por el aire.
 ## Así nadie llega con fuego a los ka'i: hay que descubrir las piedras.
-## cfg: {tipo: "chorro", x, y (de dónde cae), ancho}
+## Abajo el agua se mete por la rendija del suelo ("rendija": px que se la ve bajar) y sigue
+## hacia abajo, fuera de la escena.
+## cfg: {tipo: "chorro", x, y (de dónde cae), ancho, rendija}
 
 const GOTAS := 26
 
 var nino: Nino
 var _arriba := 0.0
 var _abajo := 0.0
+var _rendija := 0.0
 var _ancho := 30.0
 var _t := 0.0
 var _salpica := 0.0
@@ -22,9 +25,15 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 	nino = n
 	z_index = 7                       # delante del niño: el agua le cae encima
 	_ancho = float(cfg.get("ancho", 30.0))
+	_rendija = float(cfg.get("rendija", 0.0))
 	_arriba = float(cfg.get("y", 0.0))
 	position = Vector2(float(cfg["x"]), _arriba)
-	var piso := terreno.altura_en(position.x, _arriba + 10.0)
+	var piso := INF                   # el piso a los costados (en el medio puede estar la rendija)
+	for dx in [-_ancho * 0.5, _ancho * 0.5]:
+		var y := terreno.altura_en(position.x + dx, _arriba + 10.0)
+		if not is_nan(y):
+			piso = minf(piso, y)
+	piso = NAN if piso == INF else piso
 	_abajo = (piso if not is_nan(piso) else _arriba + 300.0) - _arriba
 	for i in GOTAS:
 		_gotas.append(Vector2(randf_range(-0.5, 0.5) * _ancho, randf()))
@@ -101,6 +110,21 @@ func _draw() -> void:
 	for g in _gotas:             # destellos que bajan rápido por el chorro
 		var y := g.y * _abajo
 		draw_line(Vector2(g.x * (1.0 + g.y * 0.5), y), Vector2(g.x * (1.0 + g.y * 0.5), y + 22.0), Color(0.85, 0.9, 0.97, 0.5), 1.5)
+	if _rendija > 0.0:           # se cuela por la rendija (oscura, de bordes rotos) y baja temblando, fuera de la escena
+		var grieta := PackedVector2Array()
+		for j in 13:
+			grieta.append(Vector2(-14.0 - sin(j * 2.3) * 3.0, _abajo + 6.0 + _rendija * j / 12.0))
+		for j in range(12, -1, -1):
+			grieta.append(Vector2(14.0 + sin(j * 1.7 + 1.0) * 3.0, _abajo + 6.0 + _rendija * j / 12.0))
+		draw_colored_polygon(grieta, Color(0.02, 0.02, 0.03))
+		var hilo := PackedVector2Array()
+		for j in 17:
+			var y := _abajo + _rendija * j / 16.0
+			hilo.append(Vector2(sin(y * 0.07 + _t * 12.0) * 1.2, y))
+		draw_polyline(hilo, Color(0.68, 0.76, 0.86, 0.45), 3.0, true)
+		for g in _gotas:
+			var y := _abajo + g.y * _rendija
+			draw_line(Vector2(0, y), Vector2(0, y + 18.0), Color(0.85, 0.9, 0.97, 0.5), 1.5)
 	draw_set_transform(Vector2(0, 2.0), 0.0, Vector2(1.0, 0.3))      # el agua que asoma del labio
 	draw_circle(Vector2.ZERO, _ancho * 0.45, Color(0.6, 0.68, 0.78, 0.3))
 	draw_set_transform(Vector2(0, _abajo - 2.0), 0.0, Vector2(1.0, 0.28))   # espuma abajo
