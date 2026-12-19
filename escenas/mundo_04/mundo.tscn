@@ -24,6 +24,11 @@
 
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_3.png" id="trepar_extra"]
 
+[ext_resource type="Texture2D" path="res://objetos/piedras/piedra_1.png" id="presa_1"]
+[ext_resource type="Texture2D" path="res://objetos/piedras/piedra_3.png" id="presa_3"]
+[ext_resource type="Texture2D" path="res://objetos/piedras/piedra_5.png" id="presa_5"]
+[ext_resource type="Texture2D" path="res://objetos/piedras/piedra_6.png" id="presa_6"]
+
 [node name="Mundo" type="Node2D" unique_id=594208308]
 script = ExtResource("1_jurqa")
 json_escena = "res://escenas/mundo_04/escena.json"
@@ -805,3 +810,59 @@ alto = 1050.0
 [node name="CierreDelMonte" type="Polygon2D" parent="Suelo"]
 script = ExtResource("2_w31ea")
 polygon = PackedVector2Array(49635, -4660, 49698, -4694, 49756, -4710, 49807, -4757, 49835, -4810, 49824, -4862, 49845, -4916, 49857, -5020, 49892, -5091, 49875, -5186, 49921, -5253, 49937, -5347, 49988, -5388, 50000, -5396, 50000, -4550, 49635, -4550)
+
+[node name="Presa_D5_0" type="Sprite2D" parent="Plantas"]
+position = Vector2(4927, -4230)
+texture = ExtResource("presa_1")
+script = ExtResource("5_j6fnm")
+alto = 25.0
+viento = 0.0
+z_index = 2
+
+[node name="Presa_D5_1" type="Sprite2D" parent="Plantas"]
+position = Vector2(4926, -4271)
+texture = ExtResource("presa_3")
+script = ExtResource("5_j6fnm")
+alto = 17.0
+viento = 0.0
+z_index = 2
+
+[node name="Presa_D5_2" type="Sprite2D" parent="Plantas"]
+position = Vector2(4930, -4321)
+texture = ExtResource("presa_6")
+script = ExtResource("5_j6fnm")
+alto = 27.0
+viento = 0.0
+z_index = 2
+
+[node name="Presa_D5_3" type="Sprite2D" parent="Plantas"]
+position = Vector2(4941, -4364)
+texture = ExtResource("presa_5")
+script = ExtResource("5_j6fnm")
+alto = 18.0
+viento = 0.0
+z_index = 2
+
+[node name="Presa_D5_4" type="Sprite2D" parent="Plantas"]
+position = Vector2(4936, -4416)
+texture = ExtResource("presa_1")
+script = ExtResource("5_j6fnm")
+alto = 29.0
+viento = 0.0
+z_index = 2
+
+[node name="Presa_D5_5" type="Sprite2D" parent="Plantas"]
+position = Vector2(4945, -4468)
+texture = ExtResource("presa_3")
+script = ExtResource("5_j6fnm")
+alto = 20.0
+viento = 0.0
+z_index = 2
+
+[node name="Presa_D5_6" type="Sprite2D" parent="Plantas"]
+position = Vector2(4944, -4510)
+texture = ExtResource("presa_6")
+script = ExtResource("5_j6fnm")
+alto = 23.0
+viento = 0.0
+z_index = 2

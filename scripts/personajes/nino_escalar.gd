@@ -3,12 +3,14 @@ extends Node
 ## Escalar por presas: piedritas, raíces o lianas sobre la pared (plantas sin "sólido") con
 ## "escalable" tildado en el editor (también rocas sólidas o suelo, que se escalan enteros).
 ## Pasa de una presa a la siguiente si le queda al alcance de la mano (ALCANCE).
-## Saltando contra una, se agarra. Mantener arriba sube, mantener abajo baja (trepar_liana);
+## Saltando contra una, se agarra. Mantener arriba sube, mantener abajo baja;
 ## arriba de todo pasa por encima del borde (escalar_arriba, con NinoTrepar).
 ## Un toque corto arriba salta hacia atrás, lejos de la pared; un toque corto abajo se suelta:
 ## cerca del suelo baja con soltar_pared, más alto se cae.
 
-const VEL := 40.0              # px/s, lo que avanza la animación trepar_liana
+const VEL := 40.0
+## Climbing.fbx. Alternar extensión y tracción antes de pasar la pierna sobre el borde.
+const PASO := [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3]
 const MANTENER := 0.2          # s apretado para que sea trepar (menos: un toque)
 const PIES := 100.0            # de las manos a los pies, trepando (piernas encogidas)
 const PEGADO := 16.0           # el cuerpo, a esta distancia de la cara de la pared
@@ -41,6 +43,7 @@ func agarrar() -> bool:
 	_baja = 0.0
 	_soltando = -1.0
 	_recien = true
+	_cuadro = 0.0
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
 	nino.global_position.x = _x_de(cara)
@@ -108,7 +111,7 @@ func _mover(paso: float, delta: float) -> void:
 	if paso < 0.0 and not _rayo(Vector2(nino.global_position.x, y - PIES - 20.0), Vector2(nino.global_position.x, y - PIES - 60.0)).is_empty():
 		return   # un techo encima de las manos
 	nino.global_position = Vector2(_x_de(cara), y)
-	_cuadro -= paso * nino.animado.fps("trepar_liana") * delta
+	_cuadro -= paso * VEL * delta * PASO.size() / 48.0
 
 
 ## Dónde queda el niño frente a lo que agarró: pegado a una pared, o con las manos sobre la presa.
@@ -121,8 +124,9 @@ func _mostrar() -> void:
 	var a := nino.animado
 	a.mirando = _dir
 	a.rotation = 0.0
-	a.position = Vector2(0.0, -PIES)   # el ancla de trepar_liana son las manos
-	a.poner("trepar_liana", posmod(int(_cuadro), maxi(1, a.cantidad("trepar_liana"))))
+	a.poner("escalar_arriba", PASO[posmod(int(_cuadro), PASO.size())])
+	a.position = Vector2.ZERO
+	a.position = Vector2(_dir * 9.0, -PIES) - a.mano()
 
 
 ## Un toque arriba: salta hacia atrás, lejos de la pared (mirando para ese lado).
