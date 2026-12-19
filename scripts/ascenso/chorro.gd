@@ -6,8 +6,9 @@ extends Node2D
 ## Así nadie llega con fuego a los ka'i: hay que descubrir las piedras.
 ## Abajo el agua se mete por la rendija del suelo ("rendija": px que se la ve bajar) y sigue
 ## hacia abajo, fuera de la escena.
-## Nace de un charquito arriba ("charco": [dx, dy, ancho]) y baja serpenteando pegado a la roca
-## por una grieta ("cauce": [[dx, dy], ...], el último es [0, 0]: de ahí cae libre). Relativos a x, y.
+## Nace de una naciente que brota de la montaña (el primer punto del "cauce": borbotea), se junta
+## en un charquito ("charco": [dx, dy, ancho]), rebalsa, se desliza por la roca y baja por la grieta
+## ("cauce": [[dx, dy], ...], el último es [0, 0]: de ahí cae libre). Relativos a x, y.
 ## cfg: {tipo: "chorro", x, y (de dónde cae), ancho, rendija, charco, cauce}
 
 const GOTAS := 26
@@ -88,20 +89,25 @@ func _dibujar_cauce() -> void:
 		var lente := PackedVector2Array()
 		for j in 17:
 			var a := PI * j / 16.0
-			lente.append(Vector2(_charco.x + cos(a) * _charco.z * 0.5, _charco.y + sin(a) * 9.0))
-		draw_colored_polygon(lente, Color(0.58, 0.66, 0.77, 0.45))
+			lente.append(Vector2(_charco.x + cos(a) * _charco.z * 0.5, _charco.y + sin(a) * 13.0))
+		draw_colored_polygon(lente, Color(0.6, 0.68, 0.8, 0.6))
 		draw_line(Vector2(_charco.x - _charco.z * 0.45, _charco.y), Vector2(_charco.x + _charco.z * 0.45, _charco.y),
 			Color(0.8, 0.86, 0.94, 0.5 + sin(_t * 2.0) * 0.1), 1.5)
 	if _cauce.size() < 2:
 		return
+	var nace := _cauce[0]          # la naciente: el agua brota de la roca a borbotones
+	for k in 4:
+		var f := fmod(_t * 1.3 + k * 0.25, 1.0)
+		draw_circle(nace + Vector2(-f * 20.0, -sin(f * PI) * 14.0 - 3.0), 3.0 * (1.0 - f * 0.5), Color(0.82, 0.88, 0.96, 0.6 * (1.0 - f)))
+	draw_circle(nace, 6.0, Color(0.62, 0.7, 0.8, 0.5))
 	var hilo := PackedVector2Array()
 	for i in _cauce.size() - 1:
 		for k in 6:
 			var p := _cauce[i].lerp(_cauce[i + 1], k / 6.0)
 			hilo.append(p + Vector2(sin(p.y * 0.08 + _t * 9.0) * 2.5, 0.0))
 	hilo.append(_cauce[_cauce.size() - 1])
-	draw_polyline(hilo, Color(0.62, 0.7, 0.8, 0.4), 7.0, true)
-	draw_polyline(hilo, Color(0.8, 0.86, 0.94, 0.4), 2.0, true)
+	draw_polyline(hilo, Color(0.62, 0.7, 0.8, 0.55), 10.0, true)
+	draw_polyline(hilo, Color(0.85, 0.9, 0.97, 0.55), 3.0, true)
 	for g in _gotas:             # destellos que bajan por el cauce
 		var f := fmod(g.y + _t * 0.4, 1.0) * (_cauce.size() - 1)
 		var i := mini(int(f), _cauce.size() - 2)
