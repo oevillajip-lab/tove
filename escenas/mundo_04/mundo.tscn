@@ -192,18 +192,6 @@ position = Vector2(4600, -4195)
 script = ExtResource("21_w5vvr")
 clase = "Guardar"
 
-[node name="roca_escalon_D1" type="Sprite2D" parent="Plantas"]
-z_index = 5
-position = Vector2(470, -4006.34033203125)
-scale = Vector2(0.3073770403862, 0.3073770403862)
-texture = ExtResource("30_roca")
-offset = Vector2(-248.5, -244)
-flip_h = false
-script = ExtResource("5_j6fnm")
-alto = 75.0
-viento = 0.0
-solido = true
-
 [node name="roca_escalon_D5" type="Sprite2D" parent="Plantas"]
 z_index = 5
 position = Vector2(4460, -4170.92138671875)
