@@ -30,7 +30,7 @@ func iniciar(cfg: Dictionary, l: BaseLejana) -> void:
 func _animal(nombre: String) -> Animado:
 	var a := Animado.new()
 	a.cargar("res://animales/" + nombre, lejana.color, 1.0)
-	a.scale = Vector2.ONE * 0.36   # lejos: chiquitos
+	a.tam = 0.40
 	a.mirando = 1.0
 	add_child(a)
 	return a

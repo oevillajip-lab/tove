@@ -22,19 +22,21 @@ func iniciar(tipo: String, plano: Orilla, rumbo: float) -> void:
 		"caraya", "capuchino":
 			_en_rama()
 		"garza", "buho":
-			_velocidad = 465.0 if tipo == "garza" else 525.0
+			_velocidad = 285.0 if tipo == "garza" else 320.0
 			for i in (3 if tipo == "garza" else 1):
-				_crear(tipo, "volar", 0.65 if tipo == "garza" else 0.84)
+				_crear(tipo, "volar", 0.32 if tipo == "garza" else 0.34)
 		"pecari":
-			_velocidad = 415.0
+			_velocidad = 144.0
 			for i in 4:
-				_crear(tipo, "correr", 0.64 + 0.05 * (i % 3))
+				_crear(tipo, "correr", 0.23 + 0.02 * (i % 3))
 		"tapir":
-			_velocidad = 410.0
-			_crear(tipo, "correr", 0.64)
+			_velocidad = 185.0
+			_crear(tipo, "correr", 0.34)
 		"aguara_guasu":
-			_velocidad = 235.0
-			_crear(tipo, "caminar", 0.6)
+			_crear(tipo, "caminar", 0.32)
+			_velocidad = 100.0 * _grupo[0].tam * 1.5
+			_origen = plano.centro - rumbo * 355.0
+			_plano.move_child(self, _plano.primer_matorral)
 	_process(0.0)
 
 
@@ -70,7 +72,8 @@ func _en_rama() -> void:
 	if absf(_rama[0].x - arbol.position.x) < absf(_rama[-1].x - arbol.position.x):
 		_rama.reverse()
 	_rumbo = signf(_rama[0].x - _rama[-1].x)
-	_crear("mono" if _tipo == "caraya" else "mono_capuchino", "sentado", 0.83)
+	var alto := arbol.texture.get_height() * arbol.scale.y
+	_crear("mono" if _tipo == "caraya" else "mono_capuchino", "sentado", alto / 1800.0)
 
 
 func _mono(a: Animado) -> void:
@@ -90,7 +93,7 @@ func _mono(a: Animado) -> void:
 	var origen := _rama[-1]
 	var destino := _rama[0]
 	a.position = origen.lerp(destino, 1.0 - u if vuelta else u)
-	a.position.y -= sin(PI * u) * 48.0 + a.pies_en(a.animation, a.frame)
+	a.position.y -= sin(PI * u) * 95.0 * a.tam + a.pies_en(a.animation, a.frame)
 	a.modulate.a = smoothstep(0, 0.2, _t) * (1.0 - smoothstep(duracion + 0.5, duracion + 0.68, _t))
 	if _t > duracion + 0.7:
 		queue_free()
@@ -112,14 +115,19 @@ func _process(delta: float) -> void:
 		if not _rama.is_empty():
 			_mono(a)
 			return
-		a.position.x = _origen + _rumbo * (avance - i * (145 if vuelo else 95))
+		a.position.x = _origen + _rumbo * (avance - i * (100 if vuelo else 48))
 		ultimo = (a.position.x - _plano.centro) * _rumbo
+		if _tipo == "aguara_guasu":
+			# El cuadro depende del camino recorrido. En la pausa se detienen ambos.
+			var ciclo := 100.0 * a.tam / a.fps("caminar")
+			a.poner("caminar", int(avance / ciclo) % a.cantidad("caminar"))
+			a.modulate.a = smoothstep(0, 1.2, _t) * (1 - smoothstep(15, 16.5, _t))
+			if _t >= 16.5:
+				queue_free()
 		if vuelo:
 			a.position.y = -220.0 + 34 * sin(_t * 0.9 + i * 0.5) - absf(i - 1) * 48
 		else:
 			a.position.y = _plano.altura(a.position.x) - a.pies_en(a.animation, a.frame) + 4
-		if _tipo == "aguara_guasu":
-			a.speed_scale = 0.0 if _t > 6.8 and _t < 8.5 else 1.0
 		if _tipo == "pecari" and not _sono and absf(ultimo) < 540:
 			Ambiente.tocar(self, "pecari_grunido_1", -23.0)
 			_sono = true

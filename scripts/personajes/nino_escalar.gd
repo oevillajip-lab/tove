@@ -98,9 +98,12 @@ func _mover(paso: float, delta: float) -> void:
 		_terminar(Vector2(nino.global_position.x - _dir * 6.0, _suelo_bajo()))
 		return
 	var cara := _pared(y, _dir)
+	# La última presa puede seguir a la altura del pecho cuando las manos ya
+	# superaron el borde. Si esperamos a perderla, queda por debajo de MIN_BORDE.
+	if paso < 0.0 and (cara.is_empty() or y - cara.position.y < PIES) and trepar.agarrar(_dir, "escalar_arriba"):
+		activo = false
+		return
 	if cara.is_empty():
-		if paso < 0.0 and trepar.agarrar(_dir, "escalar_arriba"):
-			activo = false   # se acabó la pared: pasa por encima del borde (NinoTrepar sigue)
 		return   # sin pared (o sin lugar arriba): no avanza
 	if paso < 0.0 and not _rayo(Vector2(nino.global_position.x, y - PIES - 20.0), Vector2(nino.global_position.x, y - PIES - 60.0)).is_empty():
 		return   # un techo encima de las manos

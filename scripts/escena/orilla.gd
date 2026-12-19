@@ -5,6 +5,7 @@ extends Node2D
 var tono := Color.BLACK
 var centro := 0.0
 var posaderos: Array[Sprite2D] = []
+var primer_matorral := 0
 var _lejos: bool
 var _agua: Color
 var _brillo: Color
@@ -51,6 +52,7 @@ func armar(largo: float, lejos: bool) -> void:
 		i += 1
 	var cfg := {"carpetas": ["res://vegetacion/plantas"], "semilla": rng.seed,
 		"alto": [25, 65] if lejos else [35, 90], "separacion": [95, 192]}
+	primer_matorral = get_child_count()
 	Matas.sembrar(self, cfg, -2100, largo + 2300, altura, _hojas, 0.19)
 
 

@@ -39,9 +39,9 @@ polygon = PackedVector2Array(1850, -3802, 1846, -3842, 1853, -3893, 1847, -3946,
 script = ExtResource("2_w31ea")
 
 [node name="Suelo2" type="Polygon2D" parent="Suelo" unique_id=1355405493]
-polygon = PackedVector2Array(4900, -4183, 4935, -4232, 4928, -4290, 4962, -4352, 4955, -4420, 5010, -4482, 5080, -4540, 5180, -4580, 5300, -4592, 5700, -4600, 5702, 2200, 4900, 2200)
-escalable = true
+polygon = PackedVector2Array(4900, -4183, 4935, -4232, 4928, -4290, 4945, -4352, 4941, -4420, 4950, -4470, 4947, -4508, 4955, -4526, 4996, -4529, 5080, -4540, 5180, -4580, 5300, -4592, 5700, -4600, 5702, 2200, 4900, 2200)
 script = ExtResource("2_w31ea")
+escalable = true
 
 [node name="ArbolesAltos" type="Node2D" parent="." unique_id=774360593]
 
