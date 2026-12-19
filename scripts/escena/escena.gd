@@ -56,13 +56,6 @@ func decorar() -> void:
 	camino.armar(datos.get("matas_tramos", []), self)
 	for d in datos.get("decorado", []):
 		var alto := float(d.get("alto", 80))
-		if d.get("solido", false) and float(d.get("hundir_solidos", 0.1)) > 0.1:
-			# obstáculos pequeños más visibles (al menos +50 %; rocas planas conservan tope trepable)
-			var es_plana := "roca_plana" in String(d["pieza"])
-			if alto < 110.0 and not es_plana:
-				alto = minf(alto * 1.5, 155.0)
-			elif es_plana and alto < 95.0:
-				alto = minf(alto * 1.25, 118.0)
 		var viento := float(d.get("viento", 8.0 if "/plantas/" in String(d["pieza"]) else 0.0))
 		var s := Silueta.crear(d["pieza"], alto, Color.BLACK, 0.0, viento, float(d["x"]))
 		if d.has("ancho"):   # estirado a lo largo (el tronco gigante sobre el abismo)
@@ -71,21 +64,10 @@ func decorar() -> void:
 		var y := float(d["y"]) if d.has("y") else _apoyo(float(d["x"]), ancho)
 		if is_nan(y):
 			continue
-		var hundir := maxf(float(d.get("hundir", 0.1)), 0.1)
-		if d.get("solido", false) and float(d.get("hundir_solidos", 0.1)) > 0.1:
-			# roca, tocón o tronco: apoyado en lo más bajo bajo todo su ancho y bien metido en la base
-			var suelo := _apoyo(float(d["x"]), ancho * 1.25, y - alto * 0.6)   # el piso de abajo de donde está
-			y = y if is_nan(suelo) else maxf(y, suelo)
-			hundir = float(d["hundir_solidos"])
-		elif d.get("escalable", false):
-			hundir = 0.0   # una liana sobre la pared: queda donde se puso
-		elif d.has("y") and not "/colgantes/" in String(d["pieza"]):
-			# lo puesto a mano en el editor baja a la base que tiene debajo (nunca queda hueco);
-			# si está muy arriba es a propósito (otro piso, una rama) y se respeta; lo que cuelga, no
-			var piso := _apoyo(float(d["x"]), ancho, y - alto * 0.6)
-			if not is_nan(piso) and piso > y and piso - y < maxf(120.0, alto):
-				y = piso
-		s.position = Vector2(float(d["x"]), y + alto * hundir)
+		# En una escena editable, la base guardada ya incluye el apoyo en el suelo.
+		if not d.has("y"):
+			y += alto * float(d.get("hundir", 0.1))
+		s.position = Vector2(float(d["x"]), y)
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = int(d.get("z", 7))   # las plantas delante del niño: entre arbustos nunca parece flotar
 		s.rotation = float(d.get("rotacion", 0.0))
@@ -110,15 +92,12 @@ func decorar() -> void:
 		var arbol := Arbol.new()
 		add_child(arbol)
 		var ax := float(a["x"])
+		if a.has("y"):
+			arbol.armar(a, float(a["y"]), datos.get("copas", {}).get(a["pieza"], {}))
+			continue
 		var alto_a := float(a.get("alto", 500))
 		var en_agua := agua_en(ax) != null
-		var desde_a := float(a["y"]) - 200.0 if a.has("y") else -500.0
-		var y: float
-		if a.has("y"):
-			var piso := _apoyo(ax, alto_a * 0.24, desde_a)
-			y = float(a["y"]) if is_nan(piso) else maxf(float(a["y"]), piso)
-		else:
-			y = terreno.altura_en(ax) if en_agua else _apoyo(ax, alto_a * 0.24)
+		var y := terreno.altura_en(ax) if en_agua else _apoyo(ax, alto_a * 0.24)
 		if is_nan(y):
 			arbol.queue_free()
 			continue

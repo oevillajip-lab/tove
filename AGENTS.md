@@ -1,5 +1,11 @@
 # Tové · Don Arandú (Codex)
 
+**Edición en Godot (19/12/2026).** En los cuatro mundos, la posición guardada en
+`mundo.tscn` manda. Los árboles, plantas, rocas y troncos editables ya incluyen
+el apoyo en el suelo. No vuelvas a desplazarlos, hundirlos ni agrandarlos al jugar.
+La colocación automática se reserva para piezas sin posición manual. Revisá el
+apoyo visual al editar y ejecutá `godot --headless --path . --script res://herramientas/probar_posiciones.gd`.
+
 > **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
 > `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
 > Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica

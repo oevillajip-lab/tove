@@ -45,7 +45,7 @@ script = ExtResource("2_w31ea")
 [node name="Plantas" type="Node2D" parent="." unique_id=1222835726]
 
 [node name="Planta_0" type="Sprite2D" parent="Plantas" unique_id=1567754119]
-position = Vector2(330, -4022)
+position = Vector2(330, -4007.42065429688)
 scale = Vector2(0.237581, 0.237581)
 texture = ExtResource("4_ckv5j")
 offset = Vector2(-286, -463)
@@ -53,7 +53,7 @@ script = ExtResource("5_j6fnm")
 alto = 110.0
 
 [node name="Planta_1" type="Sprite2D" parent="Plantas" unique_id=133198910]
-position = Vector2(880, -4024)
+position = Vector2(880, -4009.40161132813)
 scale = Vector2(0.42857143, 0.42857143)
 texture = ExtResource("6_c0wdg")
 offset = Vector2(-272.5, -280)
@@ -61,14 +61,14 @@ script = ExtResource("5_j6fnm")
 alto = 120.0
 
 [node name="Planta_2" type="Sprite2D" parent="Plantas" unique_id=1179961227]
-position = Vector2(1420, -4017)
+position = Vector2(1420, -4007.36499023438)
 scale = Vector2(0.22038567, 0.22038567)
 texture = ExtResource("7_g0ta0")
 offset = Vector2(-249.5, -363)
 script = ExtResource("5_j6fnm")
 
 [node name="Planta_5" type="Sprite2D" parent="Plantas" unique_id=746201029]
-position = Vector2(1800, -3800)
+position = Vector2(1800, -3792.45581054688)
 scale = Vector2(0.26615968, 0.26615968)
 texture = ExtResource("10_jby27")
 offset = Vector2(-245, -263)
@@ -76,7 +76,7 @@ script = ExtResource("5_j6fnm")
 alto = 70.0
 
 [node name="Planta_6" type="Sprite2D" parent="Plantas" unique_id=1121120023]
-position = Vector2(2250, -4021)
+position = Vector2(2250, -4007.880859375)
 scale = Vector2(0.2875, 0.2875)
 texture = ExtResource("11_4evxn")
 offset = Vector2(-247, -400)
@@ -84,7 +84,7 @@ script = ExtResource("5_j6fnm")
 alto = 115.0
 
 [node name="Planta_7" type="Sprite2D" parent="Plantas" unique_id=1802971245]
-position = Vector2(2950, -4164)
+position = Vector2(2950, -4143.65966796875)
 scale = Vector2(0.38961038, 0.38961038)
 texture = ExtResource("12_kggpq")
 offset = Vector2(-243.5, -308)
@@ -92,7 +92,7 @@ script = ExtResource("5_j6fnm")
 alto = 120.0
 
 [node name="Planta_8" type="Sprite2D" parent="Plantas" unique_id=1150550653]
-position = Vector2(3800, -4295)
+position = Vector2(3800, -4269.197265625)
 scale = Vector2(0.37414965, 0.37414965)
 texture = ExtResource("13_dis6p")
 offset = Vector2(-201, -294)
@@ -100,7 +100,7 @@ script = ExtResource("5_j6fnm")
 alto = 110.0
 
 [node name="Planta_9" type="Sprite2D" parent="Plantas" unique_id=2070276665]
-position = Vector2(4650, -4185)
+position = Vector2(4650, -4175.84521484375)
 scale = Vector2(0.2244389, 0.2244389)
 texture = ExtResource("14_uhhb2")
 offset = Vector2(-199.5, -401)
@@ -110,7 +110,7 @@ alto = 90.0
 [node name="Arboles" type="Node2D" parent="." unique_id=1711765928]
 
 [node name="Arbol_0_trepar_2" type="Sprite2D" parent="Arboles" unique_id=1641267142]
-position = Vector2(620, -4031)
+position = Vector2(620, -3901.93432617188)
 scale = Vector2(0.65292096, 0.65292096)
 texture = ExtResource("15_4gsk7")
 offset = Vector2(-391, -1164)
@@ -118,7 +118,7 @@ script = ExtResource("16_175vr")
 alto = 760.0
 
 [node name="Arbol_1_trepar_5" type="Sprite2D" parent="Arboles" unique_id=1738517447]
-position = Vector2(2420, -4027)
+position = Vector2(2420, -3892.65649414063)
 scale = Vector2(0.7706767, 0.7706767)
 texture = ExtResource("17_ee8kx")
 offset = Vector2(-398.5, -1064)
@@ -128,7 +128,7 @@ alto = 820.0
 espejo = true
 
 [node name="Arbol_2_trepar_4" type="Sprite2D" parent="Arboles" unique_id=1015654356]
-position = Vector2(3520, -4318)
+position = Vector2(3520, -4169.28466796875)
 scale = Vector2(0.84586465, 0.84586465)
 texture = ExtResource("18_p5c0l")
 offset = Vector2(-341, -1064)
@@ -136,7 +136,7 @@ script = ExtResource("16_175vr")
 alto = 900.0
 
 [node name="Arbol_3_trepar_1" type="Sprite2D" parent="Arboles" unique_id=1038009607]
-position = Vector2(4350, -4190)
+position = Vector2(4350, -4086.62475585938)
 scale = Vector2(0.53356284, 0.53356284)
 texture = ExtResource("19_ifxae")
 offset = Vector2(-363.5, -1162)
@@ -146,7 +146,7 @@ alto = 620.0
 espejo = true
 
 [node name="Arbol_D2_a10_1" type="Sprite2D" parent="Arboles"]
-position = Vector2(1200, -4027)
+position = Vector2(1200, -3925.287109375)
 scale = Vector2(2.1306, 2.1306)
 texture = ExtResource("31_a10")
 offset = Vector2(-159.5, -291)
@@ -191,24 +191,24 @@ clase = "Guardar"
 
 [node name="roca_escalon_D1" type="Sprite2D" parent="Plantas"]
 z_index = 5
-position = Vector2(470, -4031)
-scale = Vector2(0.2459, 0.2459)
+position = Vector2(470, -4006.34033203125)
+scale = Vector2(0.3073770403862, 0.3073770403862)
 texture = ExtResource("30_roca")
 offset = Vector2(-248.5, -244)
 flip_h = false
 script = ExtResource("5_j6fnm")
-alto = 60.0
+alto = 75.0
 viento = 0.0
 solido = true
 
 [node name="roca_escalon_D5" type="Sprite2D" parent="Plantas"]
 z_index = 5
-position = Vector2(4460, -4190)
-scale = Vector2(0.2459, 0.2459)
+position = Vector2(4460, -4170.92138671875)
+scale = Vector2(0.3073770403862, 0.3073770403862)
 texture = ExtResource("30_roca")
 offset = Vector2(-248.5, -244)
 flip_h = true
 script = ExtResource("5_j6fnm")
-alto = 60.0
+alto = 75.0
 viento = 0.0
 solido = true

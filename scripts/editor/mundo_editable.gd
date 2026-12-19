@@ -50,7 +50,7 @@ func _process(delta: float) -> void:
 	for p in get_node("Suelo").get_children():
 		if p is PiezaSuelo:
 			piezas.append(p.datos())
-	var firma := str(piezas).md5_text()
+	var firma := str(get_node("Suelo").position, piezas).md5_text()
 	if firma == _firma:
 		return
 	_firma = firma
@@ -61,6 +61,7 @@ func _redibujar(piezas: Array) -> void:
 	if is_instance_valid(_vista):
 		_vista.free()
 	_vista = Node2D.new()
+	_vista.position = get_node("Suelo").position
 	add_child(_vista, false, Node.INTERNAL_MODE_BACK)   # no se guarda en la escena ni aparece en la lista
 	var pasto: Dictionary = Carga.json(json_escena).get("pasto", {})
 	for d in piezas:

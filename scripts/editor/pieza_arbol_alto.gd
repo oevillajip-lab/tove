@@ -5,6 +5,11 @@ extends Node2D
 ## (ponela sobre el suelo). "paso" es cada cuánto hay una rama: nunca más de 150
 ## (lo que alcanza el niño). En el editor se ve igual que en el juego.
 
+## Mantiene la misma forma de las ramas aunque cambie de lugar o de mundo.
+@export var semilla := 1:
+	set(v):
+		semilla = v
+		_vista()
 @export var alto := 1500.0:
 	set(v):
 		alto = v
@@ -44,7 +49,7 @@ func _ready() -> void:
 
 func datos() -> Dictionary:
 	return {"x": position.x, "y": position.y, "alto": alto, "paso": paso, "primera": primera,
-		"largo": largo, "lado": lado, "sin": sin, "alturas": alturas}
+		"largo": largo, "lado": lado, "sin": sin, "alturas": alturas, "semilla": semilla}
 
 
 func _vista() -> void:

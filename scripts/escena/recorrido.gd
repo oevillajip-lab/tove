@@ -64,6 +64,16 @@ func _leer(ruta: String, base: Dictionary) -> Dictionary:
 	if not ResourceLoader.exists(ruta_mundo):
 		return d
 	var m: Node = load(ruta_mundo).instantiate()
+	# Esta instancia es temporal. Al leer cada pieza incluimos también el
+	# desplazamiento del grupo, por ejemplo al mover Arboles entero en Godot.
+	for grupo in ["Suelo", "Plantas", "Arboles", "ArbolesAltos", "Lianas", "Eventos", "Puntos"]:
+		var padre := m.get_node_or_null(grupo) as Node2D
+		if padre == null or padre.position == Vector2.ZERO:
+			continue
+		for pieza in padre.get_children():
+			if pieza is Node2D:
+				pieza.position += padre.position
+		padre.position = Vector2.ZERO
 	d["decorado"] = _piezas(m, "Plantas")
 	# solo árboles del arte: otra imagen puesta en Arboles por error no traba el juego (se avisa)
 	d["arboles"] = _piezas(m, "Arboles").filter(func(a):
@@ -178,7 +188,6 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 	for p in d.get("decorado", []):
 		var c: Dictionary = p.duplicate()
 		c["x"] = float(c["x"]) + dx
-		c["hundir_solidos"] = float(d.get("hundir_solidos", 0.1))   # cada mundo con lo suyo
 		res["decorado"].append(c)
 	for o in d.get("objetos", []):
 		res["objetos"].append(_evento(o, dx))   # sus x (destino_x incluido) se corren

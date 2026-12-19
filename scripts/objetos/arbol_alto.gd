@@ -25,7 +25,7 @@ func armar(cfg: Dictionary, con_fisica := true) -> void:
 	var largo := float(cfg.get("largo", 200))
 	var lado := float(cfg.get("lado", 1))
 	var faltan: Array = cfg.get("sin", [])
-	_rng.seed = int(position.x * 3.0 + position.y)
+	_rng.seed = int(cfg.get("semilla", position.x * 3.0 + position.y))
 	_tronco(alto)
 	var alturas: Array = cfg.get("alturas", [])
 	if alturas.is_empty():

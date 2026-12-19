@@ -1,5 +1,11 @@
 # Tové — instrucciones para Claude (leer completo antes de tocar nada)
 
+**Edición en Godot (19/12/2026).** La posición y el tamaño de las piezas de
+`mundo.tscn` ya incluyen el apoyo. Respetalos al jugar, también en sólidos y
+árboles. Las instrucciones históricas de hundir y apoyar automáticamente solo
+se aplican a piezas generadas sin posición manual. No vuelvas a ejecutar los
+generadores sobre mundos editados. Verificá con `herramientas/probar_posiciones.gd`.
+
 Este archivo es la memoria compartida del proyecto. Lo escribió la sesión de Claude que viene
 trabajando el juego desde el principio con Oscar (Ozz). Cualquier sesión nueva (la de la notebook,
 la web o el teléfono) arranca acá. **Si acordás algo nuevo con Oscar, agregalo a este archivo y
