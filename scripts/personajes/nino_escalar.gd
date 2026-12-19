@@ -1,7 +1,8 @@
 class_name NinoEscalar
 extends Node
-## Paredes escalables: rocas sólidas, pedazos de suelo o lianas sobre la pared (plantas sin
-## "sólido") con "escalable" tildado en el editor.
+## Escalar por presas: piedritas, raíces o lianas sobre la pared (plantas sin "sólido") con
+## "escalable" tildado en el editor (también rocas sólidas o suelo, que se escalan enteros).
+## Pasa de una presa a la siguiente si le queda al alcance de la mano (ALCANCE).
 ## Saltando contra una, se agarra. Mantener arriba sube, mantener abajo baja (trepar_liana);
 ## arriba de todo pasa por encima del borde (escalar_arriba, con NinoTrepar).
 ## Un toque corto arriba salta hacia atrás, lejos de la pared; un toque corto abajo se suelta:
@@ -47,13 +48,18 @@ func agarrar() -> bool:
 	return true
 
 
-## La cara de una pared escalable delante del pecho, con los pies en y. {} si no hay.
+## Algo escalable delante, al alcance de las manos (de un poco arriba de ellas hasta el pecho),
+## con los pies en y. {} si no hay. Así pasa de presa en presa: si la siguiente piedrita queda
+## más lejos que eso, no sigue.
+const ALCANCE := Vector2(-50.0, 60.0)   # px desde las manos (negativo: más arriba), probando cada 8 px
 func _pared(pies_y: float, dir: float) -> Dictionary:
 	var x := nino.global_position.x
-	var r := _rayo(Vector2(x - dir * 4.0, pies_y - PIES + 20.0), Vector2(x + dir * 46.0, pies_y - PIES + 20.0), true)
-	if r.is_empty() or absf(r.normal.x) < 0.5 or not (r.collider as Node).is_in_group("escalable"):
-		return {}
-	return r
+	for dy in range(int(ALCANCE.x), int(ALCANCE.y) + 1, 8):
+		var y: float = pies_y - PIES + dy
+		var r := _rayo(Vector2(x - dir * 4.0, y), Vector2(x + dir * 46.0, y), true)
+		if not r.is_empty() and absf(r.normal.x) > 0.3 and (r.collider as Node).is_in_group("escalable"):
+			return r
+	return {}
 
 
 func _physics_process(delta: float) -> void:
@@ -64,9 +70,11 @@ func _physics_process(delta: float) -> void:
 		return
 	var arriba := Input.is_action_pressed("saltar")
 	var abajo := Input.is_action_pressed("bajar")
-	if _recien:
-		_recien = arriba
-		return
+	if _recien:   # el salto con que se agarró: soltarlo no es un toque; mantenerlo, sí trepa
+		_sube = _sube + delta if arriba else 0.0
+		_recien = arriba and _sube < MANTENER
+		if _recien or not arriba:
+			return
 	if not arriba and _sube > 0.0 and _sube < MANTENER:
 		_saltar_atras()
 		return

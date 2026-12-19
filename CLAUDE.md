@@ -218,7 +218,9 @@ C. Cómo se ve
   PiezaPlanta sin sólido (liana sobre la pared: capa `Nino.CAPA_ESCALAR`, se sigue pero no se pisa). `NinoEscalar`:
   saltando contra ella se agarra; mantener arriba/abajo sube/baja (trepar_liana, 40 px/s); arriba de todo pasa el borde
   con `escalar_arriba` (Climbing, vía `NinoTrepar.agarrar(dir, anim)`); toque arriba = salta hacia atrás; toque abajo =
-  se suelta (cerca del suelo con `soltar_pared`, Freehang Drop). Los Free Hang Hop no se usan: son de costado al
+  se suelta (cerca del suelo con `soltar_pared`, Freehang Drop). **Oscar: nada de Spider-Man** — se escala por
+  PRESAS (piedritas, raíces, lianas sobre la pared con Escalable, sin Sólido): pasa a la siguiente si queda al alcance de
+  la mano (`NinoEscalar.ALCANCE`, de 50 px arriba de las manos a 60 abajo); más separadas, no sigue. Los Free Hang Hop no se usan: son de costado al
   personaje y con la cámara de lado no se ven. `render_3d.py lista destino [nombres]` renderiza solo esas.
 
 ## Marcadores temporales (18/12/2026)
