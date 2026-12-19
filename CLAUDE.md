@@ -84,6 +84,9 @@ subilo**, así la próxima sesión lo sabe.
    combinando lianas, rocas, troncos y terreno deformado (ej.: roca baja `roca_escalon_*` bajo la primera rama en el mundo 4).
    Comprobar con `python3 herramientas/alcance_ramas.py <pieza> <alto>`: dice qué ramas se alcanzan desde el suelo y
    de rama en rama (la rama tiene que quedar entre 95 y ~205 px sobre los pies, con las x encimadas).
+15e. **Arbustos y matorrales de flora:** 20 especies cortadas en `vegetacion/flora/<id>/1..6.png` (mismo script). Cada mundo
+   las suma a sus matas del camino con `"flora": [...]` en su escena.json (mundo 2, 3 y 4 tienen 6–7 cada uno; el mundo 1
+   conserva sus plantas). Una especie va en un solo mundo.
 15. **Gastar poco.** Pasos mínimos, nada de pruebas o capturas de más: probar solo lo que cambió y lo que puede trabar.
 
 ## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)

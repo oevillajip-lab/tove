@@ -1,4 +1,6 @@
 {
+	"flora": ["b05", "b10", "b17", "m02", "m09", "m14"],
+	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
 	"nombre": "Mundo 4: Kurupí · El monte enredado",
 	"largo": 5100,
 	"nota_mundo": "Monte de copas a la altura de la cima del Mundo 3. Una liana tensa (anclaje falso) bloquea el arco de la liana libre del cruce; se sube por el árbol alto y desde la punta de la rama de arriba se hace ceder el anclaje. Si caés, la repisa con raíces devuelve al borde. El Kurupí se lleva la enredadera suelta y descubre la senda entre las copas.",

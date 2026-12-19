@@ -36,7 +36,12 @@ func unir(rutas: Array) -> Dictionary:
 		if i > 0:
 			_rampa(res, corrida, fin_antes, _alto_en(d["suelo"], 600.0))
 		# las matas del camino son de cada mundo (uno puede no tenerlas: "matas_camino": {})
-		res["matas_tramos"].append([corrida, corrida + float(d["largo"]), d.get("matas_camino", {})])
+		# y suman las especies de flora de ese mundo ("flora": ["b02", ...], vegetacion/flora/<id>)
+		var matas: Dictionary = d.get("matas_camino", {}).duplicate(true)
+		if not matas.is_empty():
+			matas["carpetas"] = matas.get("carpetas", ["res://vegetacion/plantas"]) + d.get("flora", []).map(
+				func(e): return "res://vegetacion/flora/" + e)
+		res["matas_tramos"].append([corrida, corrida + float(d["largo"]), matas])
 		corrida += float(d.get("largo", 8000))
 	res["largo"] = corrida
 	var alto := 0.0                      # hasta dónde sube la cámara: lo más alto del suelo y más

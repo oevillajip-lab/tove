@@ -1,4 +1,6 @@
 {
+	"flora": ["b02", "b09", "b14", "m01", "m06", "m13", "m18"],
+	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
 	"nombre": "Mundo 3: Teju Jagua · Los pasos ocultos",
 	"largo": 14900,
 	"nota_mundo": "Ascenso vertical completo con árboles orgánicos, salientes de roca, grutas, derrumbes, ka'i, harpía, rama partida y encuentro final con Teju Jagua.",

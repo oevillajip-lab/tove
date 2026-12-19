@@ -2,6 +2,8 @@
 dos especies por lámina, la primera arriba) en vegetacion/arboles/<ID>_<variante>.png (negro macizo
 con alfa, base abajo). Cada uno lleva su <pieza>.json con las ramas vacías: se marcan al usarlo para
 trepar (si no alcanzan, lianas, piedras o troncos para llegar).
+Los arbustos y matorrales (B*.png, M*.png) van a vegetacion/flora/<ID>/<variante>.png: una carpeta por
+especie, para las matas del camino de su mundo (escena.json, matas_camino.carpetas).
 Uso: python3 herramientas/cortar_flora_arboles.py"""
 import glob, json, os, sys
 import numpy as np
@@ -10,6 +12,21 @@ sys.path.insert(0, os.path.dirname(__file__))
 from cortar_lamina import cortar
 
 DEST = "vegetacion/arboles"
+def guardar(alfa, nom):
+    rgba = np.zeros(alfa.shape + (4,), np.uint8)
+    rgba[..., 3] = (np.clip(alfa * 1.4, 0, 1) * 255).astype(np.uint8)   # macizo: sin grises
+    Image.fromarray(rgba).save(nom + ".png")
+
+
+for ruta in sorted(glob.glob("fuentes/flora-v2/ChatGPT/[BM]*.png")):
+    a, b = os.path.basename(ruta)[:-4].split("-")
+    for f, fila in enumerate(cortar(ruta, 4, 3)):
+        carpeta = f"vegetacion/flora/{(a if f < 2 else b).lower()}"
+        os.makedirs(carpeta, exist_ok=True)
+        for c, alfa in enumerate(fila):
+            guardar(alfa, f"{carpeta}/{(f % 2) * 3 + c + 1}")
+    print(ruta)
+
 for ruta in sorted(glob.glob("fuentes/flora-v2/ChatGPT/[AP]*.png")):
     a, b = os.path.basename(ruta)[:-4].split("-")
     filas = cortar(ruta, 4, 3)
@@ -17,10 +34,8 @@ for ruta in sorted(glob.glob("fuentes/flora-v2/ChatGPT/[AP]*.png")):
         especie = a if f < 2 else b
         for c, alfa in enumerate(fila):
             v = (f % 2) * 3 + c + 1
-            rgba = np.zeros(alfa.shape + (4,), np.uint8)
-            rgba[..., 3] = (np.clip(alfa * 1.4, 0, 1) * 255).astype(np.uint8)   # macizo: sin grises
             nom = f"{DEST}/{especie.lower()}_{v}"
-            Image.fromarray(rgba).save(nom + ".png")
+            guardar(alfa, nom)
             if not os.path.exists(nom + ".json"):
                 json.dump({"nota": "ramas sin marcar: [[x, y], ...] por rama, en px del dibujo", "ramas": []},
                           open(nom + ".json", "w"), indent="\t")
