@@ -7,6 +7,7 @@ extends Control
 ##   un dedo quieto apoyado ................ agacharse (sin objeto) / apuntar (con objeto, al soltar lanza;
 ##                                           si desliza mientras apunta, la piedra va adonde lo suelta)
 ##   deslizar arriba ....................... saltar, trepar o agarrarse de una rama
+##                                           (en una liana trepable: mantener = subir; soltar rápido = saltar)
 ##   deslizar abajo y mantener ............. bajar
 ##   tocar ................................. agarrar o soltar
 ## Sin pistas en pantalla: cómo se juega se descubre jugando.
@@ -15,6 +16,7 @@ const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"
 
 var con_objeto := false
+var en_liana := false         # colgado de una liana trepable: deslizar arriba se mantiene
 static var mira := Vector2.ZERO       # dónde soltó el dedo que apuntaba (pantalla)
 static var mira_valida := false       # deslizó mientras apuntaba: tirar hacia "mira"
 var _dedos := {}              # índice -> {ini, pos, t, rol, dir}
@@ -63,6 +65,9 @@ func _deslizar(i: int, d: Dictionary) -> void:
 		d.ini = d.pos - Vector2(dir * UMBRAL, 0)   # para poder darse vuelta sin levantar el dedo
 		d.y_ref = d.pos.y
 	elif d.rol == "" and v.y < -UMBRAL * 1.3 and absf(v.y) > absf(v.x):
+		if en_liana:
+			_poner(i, "saltar")   # mantener sube; soltar enseguida es saltar (NinoLiana)
+			return
 		_pulsar("saltar")
 		d.rol = "usado"
 	elif d.rol == "" and v.y > UMBRAL * 1.3 and absf(v.y) > absf(v.x):
@@ -80,7 +85,7 @@ func _soltar(i: int) -> void:
 	match d.rol:
 		"mover":
 			_soltar_eje(d.dir)
-		"sigilo", "bajar", "apuntar":
+		"sigilo", "bajar", "apuntar", "saltar":
 			Input.action_release(d.rol)   # soltar "apuntar" es lanzar
 		"":
 			if d.t < QUIETO and d.pos.distance_to(d.ini) < 20.0:

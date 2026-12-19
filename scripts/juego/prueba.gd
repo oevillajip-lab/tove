@@ -87,6 +87,12 @@ static func paso(juego: Node, args: Dictionary) -> void:
 		Input.action_press("derecha")
 	if args.has("derecha2") and _cuadros == int(String(args["derecha2"]).split("-")[1]):
 		Input.action_release("derecha")
+	if args.has("subir"):   # --subir=a-b: mantiene arriba (trepar una liana) del cuadro a al b
+		var r := String(args["subir"]).split("-")
+		if _cuadros == int(r[0]):
+			Input.action_press("saltar")
+		elif _cuadros == int(r[1]):
+			Input.action_release("saltar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]):
 		Input.action_press("saltar")
 	if args.has("saltar") and _cuadros == int(args["saltar"]) + 1:

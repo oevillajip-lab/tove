@@ -13,6 +13,7 @@ var largo := 300.0
 var angulo := 0.0               # 0 = colgando derecho; positivo = la punta hacia la izquierda
 var vel_ang := 0.0
 var ocupada := false
+var trepable := false           # colgado de ella se puede subir y bajar (NinoLiana)
 var _cuerda: Line2D
 var _t := 0.0
 var _forma := PackedVector2Array()    # el tallo, del amarre a la punta (local)
@@ -26,10 +27,11 @@ static var _info: Dictionary = {}
 
 
 
-## cfg: {x, y (de dónde cuelga), largo, grosor (1), agarrable (true)}
+## cfg: {x, y (de dónde cuelga), largo, grosor (1), agarrable (true), trepable (false)}
 func armar(cfg: Dictionary) -> void:
 	position = Vector2(float(cfg["x"]), float(cfg["y"]))
 	largo = float(cfg.get("largo", 300))
+	trepable = bool(cfg.get("trepable", false))
 	z_index = 3
 	_escala = ESCALA * float(cfg.get("grosor", 1.0))
 	if cfg.get("agarrable", true):          # las finitas que cuelgan de un árbol no se agarran

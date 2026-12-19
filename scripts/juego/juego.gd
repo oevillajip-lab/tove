@@ -164,6 +164,7 @@ func _process(_delta: float) -> void:
 	var agua := escena.agua_en(x)   # solo si los pies tocan el agua (no desde una rama)
 	nino.en_agua = agua != null and nino.global_position.y > agua.superficie - 6.0
 	gestos.con_objeto = nino.objeto_en_mano != null or nino.lena.tiene
+	gestos.en_liana = nino.en_liana_trepable()
 	escena.actualizar(x, camara.get_screen_center_position().x)
 	if not _prueba.has("sin_eventos") or _prueba.has("solo"):
 		eventos.revisar(x, nino, escena)

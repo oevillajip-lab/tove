@@ -295,6 +295,11 @@ func _alumbrado() -> void:
 	luz = 0.0
 
 
+## Colgado de una liana que se trepa (los gestos mantienen "arriba" en vez de un toque).
+func en_liana_trepable() -> bool:
+	return _liana.colgado() and _liana.liana.trepable
+
+
 ## Va a agarrar una liana: estira los brazos hacia ella (NinoAnim).
 func estira_a_liana() -> bool:
 	return _liana.estirando and not is_on_floor()
