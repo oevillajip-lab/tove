@@ -8,6 +8,7 @@ uniform float desplazamiento = 0.0;
 uniform vec3 color_niebla : source_color = vec3(0.82, 0.8, 0.76);
 uniform float banda = 0.0;
 uniform float centro = 0.5;
+uniform float arriba = 0.0;   // 0 a 1: niebla espesa en la parte de arriba de la pantalla (cámara abierta)
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float ruido(vec2 p) {
@@ -22,14 +23,20 @@ float fbm(vec2 p) {
 }
 
 void fragment() {
-	vec2 uv = UV * vec2(4000.0 / 1080.0, 1.0);
+	// todo en coordenadas de pantalla: cubre siempre la pantalla entera, sin bordes
+	vec2 suv = SCREEN_UV;
+	vec2 uv = suv * vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
 	vec2 p = uv * 1.6 + vec2(desplazamiento * velocidad * 3.0 + TIME * velocidad * 0.08, TIME * 0.01);
-	float altura = smoothstep(0.15, 0.95, UV.y);
+	float altura = smoothstep(0.15, 0.95, suv.y);
 	float forma = 0.45 + 0.55 * altura;
 	float nubes = smoothstep(0.35, 0.85, fbm(p));
 	if (banda > 0.0) {
-		forma = exp(-pow((UV.y - centro) / banda, 2.0));
+		forma = exp(-pow((suv.y - centro) / banda, 2.0));
 		nubes = 0.35 + 0.65 * fbm(p * vec2(1.0, 3.0));
 	}
-	COLOR = vec4(color_niebla, fuerza * nubes * forma);
+	float a = fuerza * nubes * forma;
+	if (banda <= 0.0) {
+		a = max(a, arriba * (0.55 + 0.25 * fbm(p * 0.7)) * smoothstep(0.62, 0.05, suv.y));
+	}
+	COLOR = vec4(color_niebla, a);
 }

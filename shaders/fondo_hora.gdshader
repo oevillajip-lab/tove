@@ -14,5 +14,8 @@ void fragment() {
 	float l = dot(texture(TEXTURE, uv).rgb, vec3(0.299, 0.587, 0.114));
 	vec3 cielo = mix(cielo_arriba.rgb, cielo_abajo.rgb, clamp(SCREEN_UV.y / 0.65, 0.0, 1.0));
 	float forma = clamp((0.8 - l) / 0.36, 0.0, 1.0);
-	COLOR = vec4(mix(cielo, monte.rgb, forma * 0.85), 1.0);
+	vec3 col = mix(cielo, monte.rgb, forma * 0.85);
+	// el borde de arriba de la imagen se funde con el cielo de arriba (el color del vacío): sin corte
+	col = mix(cielo_arriba.rgb, col, smoothstep(0.0, 0.18, UV.y));
+	COLOR = vec4(col, 1.0);
 }

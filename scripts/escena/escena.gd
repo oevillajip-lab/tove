@@ -210,8 +210,9 @@ func _capa(c: Dictionary) -> void:
 				lejana.armar(c["base"], largo * p.scroll_scale.x + 3000.0, datos.get("pasto", {}))
 		"niebla", "niebla_baja":
 			p.scroll_scale = Vector2.ZERO
-			var r := ColorRect.new()
-			r.size = Vector2(4000, 1080)
+			var r := ColorRect.new()   # enorme: con la cámara abierta o alta nunca se le ve el borde
+			r.position = Vector2(-6000, -4000)
+			r.size = Vector2(16000, 9000)
 			r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			var m := ShaderMaterial.new()
 			m.shader = SHADER_NIEBLA
@@ -240,9 +241,12 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 		m.set_shader_parameter("monte", col["monte"])
 	for m in _arboles:
 		m.set_shader_parameter("color", col["arboles"])
+	var cam := get_viewport().get_camera_2d()
+	var abierta := clampf((1.0 - cam.zoom.x) / 0.25, 0.0, 1.0) if cam else 0.0
 	for m in _nieblas:
 		m.set_shader_parameter("color_niebla", col["niebla"])
 		m.set_shader_parameter("desplazamiento", camara_x / 1920.0)
+		m.set_shader_parameter("arriba", abierta)   # cámara abierta: mucha niebla arriba
 	for nc in _niebla_crece:
 		nc[0].set_shader_parameter("fuerza", _tramo(nc[1], x_nino))
 	if lejana:

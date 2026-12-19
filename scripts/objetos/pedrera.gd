@@ -37,14 +37,18 @@ const FORMAS := "res://objetos/piedras"
 var _terreno: Terreno
 var _caen := 1.0
 var _sueltas: Array[Sprite2D] = []
-var _ladera := Vector2.ZERO            # de dónde vienen (local); ZERO: no hay ladera, caen de arriba
+var _ladera := Vector2.ZERO            # de dónde vienen (local)
+var _sin_ladera := false               # sin ladera cerca no cae ninguna: nunca salen del aire
 
 
 func _process(delta: float) -> void:
 	if _terreno == null:
 		return
-	if _ladera == Vector2.ZERO:
+	if _ladera == Vector2.ZERO and not _sin_ladera:
 		_ladera = _buscar_ladera()
+		_sin_ladera = _ladera == Vector2.ZERO
+	if _sin_ladera:
+		return
 	_caen -= delta
 	if _caen > 0.0:
 		return
@@ -77,13 +81,14 @@ func _process(delta: float) -> void:
 
 
 ## Lo más alto de la ladera cercana (hasta 450 px a cada lado), en coordenadas locales.
+## ZERO si no hay ninguna al menos 100 px más alta (entonces no caen piedritas).
 func _buscar_ladera() -> Vector2:
-	var mejor := Vector2(0.0, -320.0)
+	var mejor := Vector2(0.0, -100.0)
 	for dx in range(-450, 451, 30):
 		var y := _terreno.altura_en(position.x + dx, position.y - 700.0)
 		if not is_nan(y) and y - position.y < mejor.y and absf(dx) > 120:
 			mejor = Vector2(dx, y - position.y)
-	return mejor
+	return Vector2.ZERO if mejor.x == 0.0 else mejor
 
 
 ## El camino de la piedrita: por la superficie, desde la ladera hasta su lugar en el montón.

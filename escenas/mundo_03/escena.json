@@ -206,30 +206,18 @@
 			}
 		},
 		{
-			"nota": "Tramo 9 · rama partida: cruje al llegar a la punta y cae de puente al volver a la horqueta",
+			"nota": "Tramo 9 · tronco seco recostado contra el árbol, con el pie al borde del pozo: al trepar el árbol cae hacia adelante y queda de puente",
 			"tipo": "rama_partida",
-			"x": 11580,
-			"y": -3620,
+			"x": 11625,
+			"y": -3352,
 			"largo": 490,
-			"roca": [
-				400,
-				490
-			],
-			"horqueta": [
-				-240,
-				40,
-				-3670,
-				-3560
-			],
-			"puente": [
-				60,
-				-3352
-			]
+			"recostado": -110,
+			"trepar": [-295, -15]
 		},
 		{
-			"nota": "Tramo 10 · pedrera del Paso del Eco (en el claro, bien visible) para soltar la roca del Teju Jagua",
+			"nota": "Tramo 10 · pedrera del Paso del Eco, al pie del paredón de la cima (las piedritas caen de la cima), para soltar la roca del Teju Jagua",
 			"tipo": "pedrera",
-			"x": 13330,
+			"x": 13560,
 			"y": -3352
 		},
 		{
