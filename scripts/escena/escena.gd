@@ -15,6 +15,7 @@ var luna: Luna
 var aguas: Array[Agua] = []
 var hora := 0.0
 var _monte: Monte
+var fondo_vivo: FondoVivo
 var _fondos: Array[ShaderMaterial] = []
 var _arboles: Array[ShaderMaterial] = []
 var _nieblas: Array[ShaderMaterial] = []
@@ -199,6 +200,8 @@ func _capa(c: Dictionary) -> void:
 			p.add_child(luna)
 		"silueta":
 			p.scroll_scale = Vector2(float(c.get("paralaje", 0.5)), float(c.get("vertical", 0.0)))
+			var bosque := Node2D.new()
+			p.add_child(bosque)
 			var tex: Texture2D = Carga.textura(c["archivo"])
 			var veces := maxi(int(c.get("repetir", 1)), ceili((largo * p.scroll_scale.x + 4000.0) / (tex.get_width() - 40.0)))
 			for i in veces:   # copias espejadas hasta cubrir todo el recorrido
@@ -206,17 +209,21 @@ func _capa(c: Dictionary) -> void:
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
 				s.flip_h = i % 2 == 1   # cada copia espejada: no se nota que se repite
+				s.modulate.a = 0.46   # deja ver la ribera entre las siluetas de la lámina
 				var m: ShaderMaterial = s.material
 				m.set_shader_parameter("viento", float(c.get("viento", 10.0)))
 				m.set_shader_parameter("arbol", true)
 				m.set_shader_parameter("copa", 0.5)
 				m.set_shader_parameter("ondas_x", float(c.get("ondas", 7.0)))
-				p.add_child(s)
+				bosque.add_child(s)
 				_arboles.append(m)
 			if c.has("base"):
 				lejana = BaseLejana.new()
-				p.add_child(lejana)
+				bosque.add_child(lejana)
 				lejana.armar(c["base"], largo * p.scroll_scale.x + 3000.0, datos.get("pasto", {}))
+				fondo_vivo = FondoVivo.new()
+				add_child(fondo_vivo)
+				fondo_vivo.armar(self, bosque)
 		"niebla", "niebla_baja":
 			p.scroll_scale = Vector2.ZERO
 			var r := ColorRect.new()   # enorme: con la cámara abierta o alta nunca se le ve el borde
@@ -260,6 +267,8 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 		nc[0].set_shader_parameter("fuerza", _tramo(nc[1], x_nino))
 	if lejana:
 		lejana.pintar(col["base"])
+		if cam and fondo_vivo:
+			fondo_vivo.pintar(col, cam.get_screen_center_position(), x_nino, get_process_delta_time())
 	if luna:
 		luna.mostrar(col["luna"])
 	for a in aguas:

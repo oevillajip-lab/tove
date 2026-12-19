@@ -9,6 +9,7 @@ const SHADER := preload("res://shaders/silueta.gdshader")
 var lejana: BaseLejana
 var _arbol: Sprite2D
 var _t := 0.0
+var terminado := false
 
 
 ## cfg: {pieza, alto, adelante (px de pantalla a la derecha del centro)}
@@ -28,6 +29,16 @@ var _sono := 0
 var _adelante := 650.0
 var _empezo := false
 var _cae: AudioStreamPlayer
+
+
+func pintar() -> void:
+	(_arbol.material as ShaderMaterial).set_shader_parameter("color", lejana.color)
+
+
+func ya_caido() -> void:
+	_arbol.rotation = 1.5
+	terminado = true
+	set_process(false)
 
 
 func _process(delta: float) -> void:
@@ -54,3 +65,5 @@ func _process(delta: float) -> void:
 			Ambiente.apagar(_cae, 0.6)   # ya cayó: no sigue sonando
 	elif _t < 6.0:
 		_arbol.rotation = 1.5 - absf(sin((_t - 4.5) * 9.0)) * 0.03 * maxf(0.0, 6.0 - _t)   # rebota y queda
+	else:
+		ya_caido()

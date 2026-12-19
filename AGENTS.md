@@ -28,6 +28,20 @@ profundidad, extendé el fondo hasta la octava o novena capa.
 
 ### Cómo armar y animar el fondo
 
+- **Las referencias guían la composición.** Conservá la paleta de Tové, las siluetas
+  realistas y los recursos del catálogo. Desde la capa 3 prolongá visualmente el suelo
+  hacia el horizonte. Alterná orillas, cursos de agua, caminos y franjas de monte
+  cada vez más frondoso. Dejá claros para ver los árboles pequeños a la distancia.
+  Cada plano debe tener vida, aunque sea el movimiento del agua entre dos escenas.
+- **Usá apoyos reales.** Los monos saltan entre ramas visibles. El carayá se agarra
+  y aúlla desde el árbol. Alterná esos momentos con el vuelo de un búho o de garzas.
+  Mantené la escala y el tono de cada plano también durante la animación.
+- **La tala es parte de la historia.** En cada mundo caen dos o tres árboles grandes
+  de fondo en momentos separados. Se oye el corte y la caída. Cada árbol gira desde
+  su base y queda caído al retroceder. Conservá intactos los controles, las colisiones,
+  el recorrido y las posiciones guardadas en Godot.
+- En los mundos 1 a 4, `scripts/escena/fondo_vivo.gd` coordina los turnos y las talas
+  (2, 3, 2 y 2). Revisá `orilla.gd` para el relieve y `fauna_fondo.gd` para los animales.
 - **Primero el suelo.** En cada plano donde vaya a caminar fauna, construí una base
   continua bajo su recorrido. Apoyá ahí los árboles y arbustos del catálogo.
   Las patas deben seguir el relieve durante todo el cruce, incluso a lo lejos.

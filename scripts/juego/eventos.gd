@@ -22,6 +22,10 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				continue
 		elif x_nino < float(e.get("disparo_x", 0)) - (1800.0 if e.get("tipo", "") in ["buho", "yacare"] else 0.0):
 			continue
+		var fauna_lejana: bool = e.get("tipo") == "animal" and e.get("capa") == "lejos"
+		if escena.fondo_vivo and (fauna_lejana or e.get("tipo") == "caza"):
+			if escena.fondo_vivo.esperar_evento(e.get("tipo") == "caza"):
+				continue
 		pendientes.erase(e)
 		match e.get("tipo", ""):
 			"silueta":
@@ -45,7 +49,7 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 					escena.lejana.animales.add_child(c)
 					c.iniciar(e, escena.lejana)
 			"tala":
-				if escena.lejana:
+				if escena.lejana and not (escena.fondo_vivo and escena.fondo_vivo.is_processing()):
 					var t := EventoTala.new()
 					escena.lejana.add_child(t)
 					t.iniciar(e, escena.lejana)
