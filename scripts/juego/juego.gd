@@ -39,13 +39,15 @@ func _ready() -> void:
 	if _prueba.has("mundo") and _prueba.has("x"):   # pruebas: --mundo=2 --x=... es la x dentro de ese mundo
 		var m := clampi(int(_prueba["mundo"]) - 1, 0, MUNDOS.size() - 1)
 		_prueba["x"] = str(float(_prueba["x"]) + escena.inicios[m])
+		_desde_x = escena.inicios[m]   # como en la web: los eventos de los mundos anteriores no corren
 	if escena.prueba_inicio != null and not _prueba.has("x"):   # el punto de Prueba del editor
 		_prueba["x"] = escena.prueba_inicio.x
 		_prueba["y"] = escena.prueba_inicio.y - 100.0
 	var ini: Array = escena.datos.get("inicio", [220, 880])
 	var m_web := _mundo_de_la_pagina()
 	if m_web > 1:   # tove-demo/v2/?mundo=3: arranca al principio de ese mundo (para probar)
-		ini = [escena.inicios[m_web - 1] + 220.0, 860.0]
+		var x0: float = escena.inicios[m_web - 1] + 220.0
+		ini = [x0, _lo_mas_alto_del_suelo(x0) - 20.0]   # los mundos que suben arrancan alto
 		_desde_x = escena.inicios[m_web - 1]
 	punto_control = Vector2(ini[0], ini[1])
 	nino = Nino.new()
@@ -87,7 +89,22 @@ func _ready() -> void:
 
 
 ## En la página web, "?mundo=N" elige en qué mundo empezar (0 si no hay).
+## La superficie más alta del suelo en x, leída de las piezas (antes de que haya física).
+func _lo_mas_alto_del_suelo(x: float) -> float:
+	var y := INF
+	for p in escena.datos.get("suelo", []):
+		var pts: PackedVector2Array = p["puntos"]
+		for i in pts.size():
+			var a := pts[i]
+			var b := pts[(i + 1) % pts.size()]
+			if a.x != b.x and x >= minf(a.x, b.x) and x <= maxf(a.x, b.x):
+				y = minf(y, lerpf(a.y, b.y, (x - a.x) / (b.x - a.x)))
+	return y if y < INF else 900.0
+
+
 func _mundo_de_la_pagina() -> int:
+	if _prueba.has("inicio_mundo"):   # pruebas: lo mismo que ?mundo=N en la web
+		return clampi(int(_prueba["inicio_mundo"]), 1, MUNDOS.size())
 	if not OS.has_feature("web"):
 		return 0
 	var q := String(JavaScriptBridge.eval("window.location.search", true))

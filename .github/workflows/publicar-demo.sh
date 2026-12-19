@@ -26,9 +26,19 @@ for archivo in build/web/index.*; do
   cp "$archivo" "$sitio/$destino/$nombre"
 done
 
+# Rama experimental: la página para probar por mundos y su tarjeta en la portada (una sola vez).
+if [[ "$destino" == v2 ]]; then
+  cp web/mundos.html "$sitio/mundos.html"
+  if ! grep -q 'href="mundos.html"' "$sitio/index.html"; then
+    tarjeta='<a href="mundos.html" style="--foto:url(monte.png)"><strong><small>V2 · Por mundos</small>Elegir un mundo</strong><i aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path fill="currentColor" d="M2 1L17 10 2 19Z"/></svg></i></a>'
+    sed -i "s#</nav>#${tarjeta}\n</nav>#" "$sitio/index.html"
+    sed -i 's#</style>#nav{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}\n</style>#' "$sitio/index.html"
+  fi
+fi
+
 git -C "$sitio" config user.name "Tové CI"
 git -C "$sitio" config user.email "ci@tove"
-git -C "$sitio" add -- "$destino"
+git -C "$sitio" add -- "$destino" mundos.html index.html
 if git -C "$sitio" diff --cached --quiet; then
   echo "La demo ya está actualizada."
   exit 0

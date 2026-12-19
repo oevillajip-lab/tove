@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10110f">
+<title>Tové · Probar por mundos</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#302e23,#10110f 72%);color:#fff3da;font:16px system-ui,sans-serif}
+main{width:min(94%,1000px);padding:3vh 0;text-align:center}
+h1{margin:0;font:normal clamp(34px,6vw,64px)/1 Georgia,serif;letter-spacing:.05em}
+p{margin:.8em 0 1.4em;color:#decaa2}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+a{display:flex;flex-direction:column;justify-content:end;gap:6px;padding:18px;min-height:clamp(120px,20vw,190px);border:1px solid #84775a;border-radius:14px;text-align:left;text-decoration:none;color:white;background:linear-gradient(transparent 20%,#000c 75%,black),var(--foto) center/cover}
+a:hover,a:focus-visible{outline:3px solid #ffdc96;outline-offset:3px}
+small{font:600 12px system-ui;letter-spacing:.12em;text-transform:uppercase;color:#f4d49e}
+strong{font:normal clamp(20px,2.4vw,28px) Georgia,serif}
+span{font-size:13px;color:#d8ccb4}
+footer{margin-top:1.4em;font-size:14px;color:#c3b9a6}
+@media(max-height:460px){h1{font-size:30px}p,footer{margin:8px 0}a{min-height:38svh}}
+</style>
+</head>
+<body>
+<main>
+<h1>Probar por mundos</h1>
+<p>Versión experimental (V2). Elegí un mundo y arrancás justo donde empieza.</p>
+<nav aria-label="Mundos">
+<a href="v2/" style="--foto:url(bosque.png)"><small>Mundo 1</small><strong>De la siesta a la noche</strong><span>Desde el principio: los hombres, los pecaríes, el jaguar y el Jasy Jateré.</span></a>
+<a href="v2/?mundo=2" style="--foto:url(monte.png)"><small>Mundo 2</small><strong>La noche</strong><span>Después del Jasy Jateré: la fogata del Pombero, yacarés y murciélagos.</span></a>
+<a href="v2/?mundo=3" style="--foto:url(bosque.png)"><small>Mundo 3</small><strong>Teju Jagua</strong><span>Los pasos ocultos: el ascenso, los ka'i y el Teju Jagua en la cima.</span></a>
+<a href="v2/?mundo=4" style="--foto:url(monte.png)"><small>Mundo 4</small><strong>Kurupí</strong><span>El monte enredado: lianas y la senda entre las copas.</span></a>
+</nav>
+<footer>Usá Atrás en el navegador para volver a elegir. Si no ves lo último, recargá sin caché.</footer>
+</main>
+</body>
+</html>
