@@ -65,7 +65,12 @@ func _leer(ruta: String, base: Dictionary) -> Dictionary:
 		return d
 	var m: Node = load(ruta_mundo).instantiate()
 	d["decorado"] = _piezas(m, "Plantas")
-	d["arboles"] = _piezas(m, "Arboles")
+	# solo árboles del arte: otra imagen puesta en Arboles por error no traba el juego (se avisa)
+	d["arboles"] = _piezas(m, "Arboles").filter(func(a):
+		var ok := ResourceLoader.exists("res://vegetacion/arboles/%s.png" % a["pieza"])
+		if not ok:
+			push_warning("En Arboles hay una imagen que no es un árbol (%s): pasala a Plantas" % a["pieza"])
+		return ok)
 	d["lianas"] = _piezas(m, "Lianas")
 	d["suelo"] = _piezas(m, "Suelo")
 	d["arboles_altos"] = _piezas(m, "ArbolesAltos")
