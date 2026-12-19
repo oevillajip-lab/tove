@@ -7,8 +7,6 @@
 [ext_resource type="Script" path="res://scripts/editor/pieza_planta.gd" id="5_j6fnm"]
 [ext_resource type="Texture2D" path="res://vegetacion/plantas/enredadera.png" id="6_c0wdg"]
 [ext_resource type="Texture2D" path="res://vegetacion/plantas/bromelia.png" id="7_g0ta0"]
-[ext_resource type="Texture2D" path="res://vegetacion/suelo/raiz_chica.png" id="8_gg3po"]
-[ext_resource type="Texture2D" path="res://vegetacion/suelo/raiz_grande.png" id="9_kfiwg"]
 [ext_resource type="Texture2D" path="res://vegetacion/plantas/helecho_bajo.png" id="10_jby27"]
 [ext_resource type="Texture2D" path="res://vegetacion/plantas/costilla_adan.png" id="11_4evxn"]
 [ext_resource type="Texture2D" path="res://vegetacion/plantas/hojas_elefante.png" id="12_kggpq"]
@@ -68,22 +66,6 @@ scale = Vector2(0.22038567, 0.22038567)
 texture = ExtResource("7_g0ta0")
 offset = Vector2(-249.5, -363)
 script = ExtResource("5_j6fnm")
-
-[node name="Planta_3" type="Sprite2D" parent="Plantas" unique_id=1036894113]
-position = Vector2(1538, -3908)
-scale = Vector2(0.27131784, 0.27131784)
-texture = ExtResource("8_gg3po")
-offset = Vector2(-232.5, -258)
-script = ExtResource("5_j6fnm")
-alto = 70.0
-
-[node name="Planta_4" type="Sprite2D" parent="Plantas" unique_id=831664538]
-position = Vector2(1700, -3799)
-scale = Vector2(0.29874215, 0.29874215)
-texture = ExtResource("9_kfiwg")
-offset = Vector2(-252.5, -318)
-script = ExtResource("5_j6fnm")
-alto = 95.0
 
 [node name="Planta_5" type="Sprite2D" parent="Plantas" unique_id=746201029]
 position = Vector2(1800, -3800)

@@ -77,9 +77,9 @@ func decorar() -> void:
 			var suelo := _apoyo(float(d["x"]), ancho * 1.25, y - alto * 0.6)   # el piso de abajo de donde está
 			y = y if is_nan(suelo) else maxf(y, suelo)
 			hundir = float(d["hundir_solidos"])
-		elif d.has("y") and not ("/colgantes/" in String(d["pieza"]) or "raiz" in String(d["pieza"])):
+		elif d.has("y") and not "/colgantes/" in String(d["pieza"]):
 			# lo puesto a mano en el editor baja a la base que tiene debajo (nunca queda hueco);
-			# si está muy arriba es a propósito (otro piso, una rama) y se respeta; lo que cuelga y las raíces de las paredes, no
+			# si está muy arriba es a propósito (otro piso, una rama) y se respeta; lo que cuelga, no
 			var piso := _apoyo(float(d["x"]), ancho, y - alto * 0.6)
 			if not is_nan(piso) and piso > y and piso - y < maxf(120.0, alto):
 				y = piso
