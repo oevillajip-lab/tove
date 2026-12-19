@@ -207,6 +207,14 @@ C. Cómo se ve
   que solo ellos alcanzan (`huida` en escena.json, `KaiHuida`) y se van por arriba, fuera de pantalla.
 - Prueba: `--espantar=N` (3 pedradas a los ka'i en el cuadro N).
 
+## Editor y lianas trepables (19/12/2026, Oscar arma los mundos en Godot)
+
+- En el editor el pasto queda quieto (`pasto_quieto.gdshader`, sin TIME): no redibuja todo el tiempo. En el juego se mece.
+- Una imagen arrastrada al grupo `Plantas` o `Arboles` se vuelve PiezaPlanta / PiezaArbol sola (`MundoEditable._volver_piezas`).
+- Liana con `trepable` (PiezaLiana): colgado, mantener arriba sube y mantener abajo baja (75 px/s); un toque corto se
+  suelta como en las otras. Las lianas viejas no son trepables (no cambia la dificultad). Falta la animación
+  `trepar_liana` (el FBX de Tripo que mandó Oscar vino sin movimiento): mientras, usa `colgado`.
+
 ## Marcadores temporales (18/12/2026)
 
 - `scripts/juego/marcadores.gd` (`Marcadores.ACTIVOS`): carteles cada 1000 px (A = mundo 1, B = mundo 2, C = mundo 3; A1, A2…)
