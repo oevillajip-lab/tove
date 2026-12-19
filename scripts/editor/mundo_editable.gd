@@ -75,5 +75,7 @@ func _volver_piezas() -> void:
 			continue
 		for s in get_node(grupo).get_children():
 			if s is Sprite2D and s.get_script() == null and s.texture:
+				var antes: Vector2 = s.offset - (s.texture.get_size() / 2.0 if s.centered else Vector2.ZERO)
 				s.set_script(PIEZAS[grupo])
-				s._ready()
+				s._ready()   # tamaño y giro se respetan; el punto pasa a ser la base
+				s.position += s.transform.basis_xform(antes - s.offset)   # el dibujo no se mueve
