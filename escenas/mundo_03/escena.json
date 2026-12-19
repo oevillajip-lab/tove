@@ -175,91 +175,67 @@
 		{
 			"nota": "Tramo 6 · cascada pequeña: el agua brota arriba de la roca grande (C9), se junta en un desnivel, se desliza a la grieta de la izquierda, baja por ella hasta la abertura de C8 y cae al camino de la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
 			"tipo": "chorro",
-			"x": 7300,
-			"y": -2565,
+			"x": 7404,
+			"y": -2702,
 			"ancho": 40,
 			"rendija": 900,
 			"charco": [
-				96,
-				-781,
+				-8,
+				-644,
 				76
 			],
 			"cauce": [
 				[
-					170,
-					-815
+					66,
+					-678
 				],
 				[
-					152,
-					-803
+					48,
+					-666
 				],
 				[
-					125,
-					-785
+					21,
+					-648
 				],
 				[
-					96,
-					-781
+					-8,
+					-644
 				],
 				[
-					65,
-					-785
+					-39,
+					-648
 				],
 				[
-					45,
-					-797
+					-59,
+					-660
 				],
 				[
-					22,
-					-787
+					-80,
+					-652
 				],
 				[
-					6,
-					-755
+					-82,
+					-598
 				],
 				[
-					0,
-					-675
+					-82,
+					-448
 				],
 				[
-					18,
-					-605
+					-82,
+					-273
 				],
 				[
-					36,
-					-535
+					-59,
+					-193
 				],
 				[
-					56,
-					-465
+					-39,
+					-126
 				],
 				[
-					76,
-					-395
-				],
-				[
-					94,
-					-325
-				],
-				[
-					110,
-					-255
-				],
-				[
-					106,
-					-165
-				],
-				[
-					84,
-					-120
-				],
-				[
-					56,
-					-75
-				],
-				[
-					26,
-					-35
+					-19,
+					-60
 				],
 				[
 					0,
