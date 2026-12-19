@@ -195,6 +195,18 @@ C. Cómo se ve
 - Cambio puntual: cambiar, revisar que importe y subir enseguida; probar a fondo solo lo que puede trabar el paso.
 - Si algo no se ve igual que lo que subí, puede ser la caché del navegador: decirle que recargue sin caché.
 
+## Cueva larga, chorro y ka'i (19/12/2026, pedido de Oscar)
+
+- Mundo 3: la Gruta A se alargó 1800 px (todo lo que venía después se corrió +1800: los ka'i ahora están en C10).
+  Es negra del todo (`gruta` con `"oscura"`): solo la leña encendida alumbra un poco a su alrededor (`LuzDeLena`).
+  Tiene 3 grietas sin fondo (125–130 px, se saltan corriendo con la leña) y 2 colonias `"a_oscuras"`: sin la leña en la
+  mano bajan aunque vayas en sigilo; con la leña no se acercan. Muriendo en la cueva se vuelve a la fogata (`zona_lena`).
+- Al salir, un `chorro` cae del labio del primer alero de la cornisa: la leña que lo cruza (en la mano o por el aire) se
+  apaga. Nadie llega con fuego a los monos: hay que descubrir las piedras.
+- Ka'i: cada tanto uno sacude el árbol al azar. Espantados no desaparecen: escapan hacia atrás por la repisa del peñasco
+  que solo ellos alcanzan (`huida` en escena.json, `KaiHuida`) y se van por arriba, fuera de pantalla.
+- Prueba: `--espantar=N` (3 pedradas a los ka'i en el cuadro N).
+
 ## Marcadores temporales (18/12/2026)
 
 - `scripts/juego/marcadores.gd` (`Marcadores.ACTIVOS`): carteles cada 1000 px (A = mundo 1, B = mundo 2, C = mundo 3; A1, A2…)

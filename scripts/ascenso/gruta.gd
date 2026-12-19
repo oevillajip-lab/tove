@@ -4,7 +4,10 @@ extends Node2D
 ## Sin esto se vería el cielo detrás del túnel. Se arma sola mirando el terreno: desde una
 ## línea que va por dentro de la gruta ("camino") busca el techo hacia arriba y el piso
 ## hacia abajo. "luz": un claro detrás (la colonia de la gruta A se ve contra él).
-## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color}
+## "oscura": negro total; solo la leña encendida alumbra un poco la pared a su alrededor
+## (las siluetas del piso, las grietas y el niño se ven contra esa luz). "hondo": sobre una
+## grieta la pared baja hasta ese tanto (la grieta no deja ver el cielo de atrás).
+## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color, oscura, hondo}
 
 const PASO := 30.0
 const MAX_ARRIBA := 900.0
@@ -12,10 +15,12 @@ const BOCA := 5                  # tramos (de PASO) en que la boca se curva
 const MAX_ABAJO := 220.0        # sobre una grieta no baja al vacío: queda en el borde
 
 var _terreno: Terreno
+var _abajo := MAX_ABAJO
 
 
 func armar(cfg: Dictionary, escena: Escena) -> void:
 	_terreno = escena.terreno
+	_abajo = float(cfg.get("hondo", MAX_ABAJO))
 	z_index = 1                  # detrás del suelo y del niño, delante del fondo lejano
 	var x0 := float(cfg["x"])
 	var linea := PackedVector2Array()
@@ -30,7 +35,8 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		for k in n:
 			var p := linea[i].lerp(linea[i + 1], float(k) / n)
 			techo.append(Vector2(p.x, _hasta(p, -MAX_ARRIBA) - 6.0))
-			piso.append(Vector2(p.x, _hasta(p, MAX_ABAJO) + 10.0))
+			piso.append(Vector2(p.x, _hasta(p, _abajo) + 10.0))
+	_hondo(piso)
 	_boca(techo, piso)
 	var fondo := PackedVector2Array(piso)
 	techo.reverse()
@@ -42,6 +48,10 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 	if cfg.has("luz"):
 		var l: Array = cfg["luz"]
 		_claro(Vector2(x0 + float(l[0]), float(l[1])), pared.color)
+	if cfg.get("oscura", false):
+		var luz := LuzDeLena.new()
+		pared.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW   # la luz solo pinta la pared de la gruta
+		pared.add_child(luz)
 
 
 ## Las bocas de la gruta no son un corte recto: en los primeros y últimos tramos la pared del
@@ -53,6 +63,16 @@ func _boca(techo: PackedVector2Array, piso: PackedVector2Array) -> void:
 		var f := 1.0 - sqrt(1.0 - pow(1.0 - float(i) / k, 2.0))   # cuarto de círculo
 		for j in [i, n - 1 - i]:
 			techo[j].y = lerpf(techo[j].y, piso[j].y - 20.0, f)
+
+
+## Sobre el borde de una grieta, la pared baja lo que baje la muestra vecina más honda: así
+## entre muestra y muestra no queda una cuña de cielo a la vista junto a la pared de la grieta.
+func _hondo(piso: PackedVector2Array) -> void:
+	var orig := piso.duplicate()
+	for i in piso.size():
+		for j in [i - 1, i + 1]:
+			if j >= 0 and j < orig.size():
+				piso[i].y = maxf(piso[i].y, orig[j].y)
 
 
 ## Hasta dónde llega el terreno desde p en vertical (hacia arriba si d < 0).

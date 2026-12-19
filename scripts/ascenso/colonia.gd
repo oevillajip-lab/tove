@@ -7,8 +7,10 @@ extends Murcielagos
 ## - se los ve colgados del techo y salen de ahí (no de arriba de la pantalla, que es roca);
 ## - en la grava uno se mueve en el techo (el aviso, sin sonido), y mientras aúllan los
 ##   carayás no oyen (Aullido).
+## - "a_oscuras" (una gruta negra): a tientas no hay sigilo que valga, bajan igual; con la
+##   leña encendida en la mano no se acercan (le tienen miedo al fuego).
 ## cfg: {tipo: "colonia", x, zona, retroceso_x, cantidad, piso_y, banda,
-##       techo: [[dx, y], ...] (dónde cuelgan), grava: [dx0, dx1]}
+##       techo: [[dx, y], ...] (dónde cuelgan), grava: [dx0, dx1], a_oscuras}
 
 var _piso := 0.0
 var _banda := 260.0
@@ -17,6 +19,7 @@ var _colgados: Array[Animado] = []
 var _grava := Vector2.ZERO
 var _aviso := 0.0
 var _en_grava := false
+var _oscuras := false
 
 
 func iniciar(cfg: Dictionary, n: Nino) -> void:
@@ -24,6 +27,7 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 	var x0 := float(cfg["x"])
 	_piso = float(cfg.get("piso_y", 0.0))
 	_banda = float(cfg.get("banda", 260.0))
+	_oscuras = bool(cfg.get("a_oscuras", false))
 	var g: Array = cfg.get("grava", [0, 0])
 	_grava = Vector2(x0 + float(g[0]), x0 + float(g[1]))
 	for p in cfg.get("techo", []):
@@ -44,6 +48,12 @@ func _physics_process(delta: float) -> void:
 	if estado == Estado.CUIDAN:
 		_mirar_grava(delta)
 		if absf(nino.global_position.y - _piso) > _banda or Aullido.sonando():
+			return
+		if _oscuras:
+			var x := nino.global_position.x
+			if nino.activo and not nino.lena.tiene and x > _zona.x and x < _zona.y:
+				_bajar()
+			_volar(delta)
 			return
 	super(delta)
 

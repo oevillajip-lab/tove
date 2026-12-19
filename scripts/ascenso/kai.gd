@@ -11,7 +11,9 @@ extends Node2D
 ## los demás siguen en lo suyo) y los ka'i reaccionan cada uno a su manera; de nuevo solo si
 ## se aleja mucho y regresa.
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
-##       carayas: [[dx, y], ...] (en la misma copa), espanta (pedradas para que se vayan todos)}
+##       carayas: [[dx, y], ...] (en la misma copa), espanta (pedradas para que se vayan todos),
+##       huida: [[dx, y], ...] (por dónde se escapan: copa, repisa, bultos, cima, lejos)}
+## Mientras vigilan, cada tanto uno sacude el árbol al azar (así se entiende por qué tiran al niño).
 
 enum Estado { VIGILAN, SACUDEN, SE_FUERON }
 
@@ -38,6 +40,8 @@ var _t := 0.0
 var _soltando := 0.0
 var _arbol: Arbol
 var _cerca: Animado
+var _huida: Array[Vector2] = []
+var _azar := 3.0
 
 
 func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
@@ -51,6 +55,8 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	var al: Array = cfg.get("alto", [60, 380])
 	_alto = Vector2(float(al[0]), float(al[1]))
 	_espanta = int(cfg.get("espanta", 3))
+	for p in cfg.get("huida", []):
+		_huida.append(Vector2(x + float(p[0]), float(p[1])))
 	for m in cfg.get("monos", []):
 		var a := _animal(ANIM, Vector2(x + float(m[0]), float(m[1])), KAI)
 		_monos.append(a)
@@ -107,6 +113,8 @@ func _physics_process(delta: float) -> void:
 		Estado.VIGILAN:
 			if _lo_ven():
 				_sacudir()
+			else:
+				_al_azar(delta)
 		Estado.SACUDEN:
 			if _t > 0.45 and _soltando <= 0.0 and _t < 0.6:
 				_tirar()
@@ -139,24 +147,16 @@ func golpeado(pos: Vector2) -> bool:
 	return false
 
 
-## Grita (de pie, boca abierta), salta dos veces hacia arriba y afuera y se pierde en la copa.
+## Se escapa por el entorno (KaiHuida): de la copa a la repisa del peñasco, arriba y lejos.
 func _huir(a: Animado, espera: float, grita := true) -> void:
 	_rutina(a).parar()
-	var lado := signf(a.position.x - nino.global_position.x + 0.1)
-	var tw := create_tween()
-	tw.tween_interval(espera)
-	if grita:
-		tw.tween_callback(func():
-			a.mirando = -lado
-			a.poner("sacudir", -1, 0.7))
-		tw.tween_interval(0.5)
-	tw.tween_callback(func():
-		a.mirando = lado
-		a.poner("saltar"))
-	tw.tween_property(a, "position", a.position + Vector2(lado * 160.0, -110.0), 0.45)
-	tw.tween_property(a, "position", a.position + Vector2(lado * 380.0, -240.0), 0.45)
-	tw.parallel().tween_property(a, "modulate:a", 0.0, 0.45)
-	tw.tween_callback(a.queue_free)
+	var camino: Array[Vector2] = []
+	for p in _huida:                      # cada uno con su pequeña diferencia: no van en fila exacta
+		camino.append(p + Vector2(randf_range(-14, 14), 0.0))
+	if camino.is_empty():                 # sin camino de huida: hacia arriba y afuera
+		var lado := signf(a.position.x - nino.global_position.x + 0.1)
+		camino = [a.global_position + Vector2(lado * 160.0, -110.0), a.global_position + Vector2(lado * 900.0, -300.0)]
+	KaiHuida.huir(a, espera, grita, camino, signf(nino.global_position.x - a.global_position.x + 0.1))
 
 
 ## La primera vez que llega (o al volver de lejos): aúllan los carayás y los ka'i reaccionan, cada uno a su tiempo.
@@ -230,6 +230,27 @@ func _sacudir() -> void:
 			_reaccion(a, "gritar" if randf() < 0.5 else "saltar", randf_range(0.1, 0.8), randf_range(0.8, 1.5))
 	Ambiente.tocar(self, "hojas", -6.0, 0.8)
 	PiedrasQueCaen.polvo(self, cerca.position + Vector2(0, -20), 160.0, 16, true)
+
+
+## Cada tanto, con el niño cerca, uno se para y sacude su rama: el árbol tiembla y caen hojas.
+func _al_azar(delta: float) -> void:
+	_azar -= delta
+	if _azar > 0.0:
+		return
+	_azar = randf_range(3.5, 8.0)
+	if _monos.is_empty() or absf(nino.global_position.x - x) > 1100.0:
+		return
+	var m: Animado = _monos[randi() % _monos.size()]
+	var r := _rutina(m)
+	r.parar()
+	m.poner("sacudir", -1, 0.7)
+	var arbol := _el_arbol()
+	if arbol:
+		arbol.sacudir(m.global_position, 1.2)
+	Ambiente.tocar(self, "hojas", -12.0, 0.9)
+	get_tree().create_timer(1.2).timeout.connect(func():
+		if is_instance_valid(m) and m in _monos:
+			r.soltar())
 
 
 ## Lo sueltan de la rama: cae hasta el suelo, atravesando las ramas de abajo.

@@ -258,6 +258,9 @@ func _volar(delta: float) -> void:
 			_suelta.global_position.y = y - 3.0
 			_suelta.rotation = 0.15
 			_vel = Vector2.ZERO
+			if _moja >= 1.0:          # se mojó en el aire (un chorro): al caer se apaga
+				apagar()
+				return
 		elif _suelta.global_position.y > Nino.LIMITE_CAIDA:   # cayó a un pozo: se perdió
 			_suelta.queue_free()
 			_suelta = null

@@ -105,6 +105,12 @@ static func paso(juego: Node, args: Dictionary) -> void:
 		p.global_position = Vector2(x - 60.0, n0.global_position.y)
 		p.ir(x, 120.0, "caminar")
 		p.alumbra_a = n0.global_position
+	if args.has("espantar") and _cuadros == int(args["espantar"]):   # tres pedradas a los ka'i (ver cómo escapan)
+		for k in juego.get_tree().get_nodes_in_group("blancos"):
+			if k is Kai:
+				for i in 3:
+					if not k._monos.is_empty():
+						k.golpeado(k._monos[0].position)
 	if args.has("registro") and _cuadros % int(args["registro"]) == 0:
 		print(_cuadros, " ", n0.global_position.round(), " ", n0.get("animado").animation, " ", n0.get("animado").frame, " esc ", snappedf(n0.get("animado").scale.y, 0.01))
 	if str(_cuadros) in String(args.get("fotos", "")).split(",", false):

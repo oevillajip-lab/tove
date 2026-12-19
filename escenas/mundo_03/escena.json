@@ -1,29 +1,41 @@
 {
-	"flora": ["b02", "b09", "b14", "m01", "m06", "m13", "m18"],
+	"flora": [
+		"b02",
+		"b09",
+		"b14",
+		"m01",
+		"m06",
+		"m13",
+		"m18"
+	],
 	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
 	"nombre": "Mundo 3: Teju Jagua · Los pasos ocultos",
-	"largo": 14900,
+	"largo": 16700,
 	"nota_mundo": "Ascenso vertical completo con árboles orgánicos, salientes de roca, grutas, derrumbes, ka'i, harpía, rama partida y encuentro final con Teju Jagua.",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
 		"alto": 150,
 		"sin": [
 			[
-				7400,
-				7800
+				9200,
+				9600
 			]
 		]
 	},
 	"fogatas": [
 		{
-			"nota": "Entrada de Gruta A: permite prender leña para la colonia de murciélagos",
+			"nota": "Entrada de la Gruta A: la cueva larga es oscura (solo con la leña se ve) y tiene murciélagos; muriendo en la cueva se vuelve acá",
 			"x": 3860,
-			"y": -1350
+			"y": -1350,
+			"zona_lena": [
+				3900,
+				7000
+			]
 		}
 	],
 	"objetos": [
 		{
-			"nota": "Tramo 4 · fondo oscuro de Gruta A (oscuridad plena)",
+			"nota": "Tramos 4-6 · fondo de la Gruta A: negro total; la leña encendida lo alumbra un poco a su alrededor",
 			"tipo": "gruta",
 			"x": 3950,
 			"camino": [
@@ -32,55 +44,98 @@
 					-1480
 				],
 				[
-					320,
-					-1530
+					690,
+					-1560
 				],
 				[
-					650,
-					-1680
+					1350,
+					-1700
 				],
 				[
-					1160,
-					-1950
-				]
-			],
-			"color": "#050507"
-		},
-		{
-			"nota": "Tramo 4 · colonia de murciélagos colgados del techo de Gruta A",
-			"tipo": "colonia",
-			"x": 4480,
-			"zona": [
-				4220,
-				4880
-			],
-			"retroceso_x": 3760,
-			"cantidad": 7,
-			"piso_y": -1550,
-			"banda": 300,
-			"techo": [
-				[
-					-160,
+					2050,
 					-1820
 				],
 				[
-					0,
-					-1880
+					2750,
+					-1930
 				],
 				[
-					170,
-					-1960
+					3010,
+					-1980
+				]
+			],
+			"color": "#000000",
+			"hondo": 1000,
+			"oscura": true
+		},
+		{
+			"nota": "Tramo 4 · primera colonia, entre la grieta 1 y la 2: a oscuras bajan aunque pases en sigilo; con la leña encendida en la mano no se acercan",
+			"tipo": "colonia",
+			"x": 5050,
+			"zona": [
+				4800,
+				5400
+			],
+			"retroceso_x": 4200,
+			"cantidad": 7,
+			"piso_y": -1520,
+			"banda": 300,
+			"techo": [
+				[
+					-180,
+					-1800
+				],
+				[
+					0,
+					-1840
+				],
+				[
+					190,
+					-1880
+				]
+			],
+			"grava": [
+				-200,
+				-40
+			],
+			"a_oscuras": true
+		},
+		{
+			"nota": "Tramo 5 · segunda colonia, antes de la grieta 3",
+			"tipo": "colonia",
+			"x": 6150,
+			"zona": [
+				5850,
+				6440
+			],
+			"retroceso_x": 5600,
+			"cantidad": 6,
+			"piso_y": -1735,
+			"banda": 300,
+			"techo": [
+				[
+					-200,
+					-2040
+				],
+				[
+					0,
+					-2080
+				],
+				[
+					200,
+					-2100
 				]
 			],
 			"grava": [
 				-220,
-				-40
-			]
+				-60
+			],
+			"a_oscuras": true
 		},
 		{
 			"nota": "Tramo 5 · cornisa con derrumbes, dos aleros seguros y roca que queda de peldaño",
 			"tipo": "derrumbe",
-			"x": 5700,
+			"x": 7500,
 			"ancho": 1120,
 			"techo_y": -2320,
 			"seguro": 120,
@@ -118,15 +173,22 @@
 			]
 		},
 		{
+			"nota": "Tramo 6 · chorro de agua que cae del labio del primer alero de la cornisa: el paso es por debajo y apaga la leña sí o sí (con fuego los ka'i huirían; hay que descubrir las piedras)",
+			"tipo": "chorro",
+			"x": 7640,
+			"y": -2120,
+			"ancho": 34
+		},
+		{
 			"nota": "Tramo 6 · pedrera al pie de la ladera, bajo el árbol de los ka'i (las piedritas bajan rodando de la ladera): para espantarlos a pedradas",
 			"tipo": "pedrera",
-			"x": 7600,
+			"x": 9400,
 			"y": -2250
 		},
 		{
-			"nota": "Tramo 6 · tropa de ka'i en trepar_4: sacuden la rama si trepás a la vista; se espantan a pedradas (apuntando con el dedo)",
+			"nota": "Tramo 6 · tropa de ka'i en trepar_4: sacuden el árbol al azar y tiran al que trepa a la vista; se espantan a pedradas y escapan hacia atrás por la repisa del peñasco (solo ellos llegan saltando)",
 			"tipo": "kai",
-			"x": 7480,
+			"x": 9280,
 			"suelo_y": -2248,
 			"monos": [
 				[
@@ -169,12 +231,38 @@
 					-2610
 				]
 			],
-			"espanta": 3
+			"espanta": 3,
+			"huida": [
+				[
+					-250,
+					-2860
+				],
+				[
+					-400,
+					-2898
+				],
+				[
+					-522,
+					-3148
+				],
+				[
+					-585,
+					-3306
+				],
+				[
+					-1150,
+					-3405
+				],
+				[
+					-1900,
+					-3390
+				]
+			]
 		},
 		{
 			"nota": "Tramo 7 · liana frágil que se arranca y deja caer a la repisa segura",
 			"tipo": "liana_fragil",
-			"x": 8560,
+			"x": 10360,
 			"y": -4780,
 			"largo": 1655,
 			"suelo": [
@@ -185,7 +273,7 @@
 		{
 			"nota": "Tramo 8 · águila harpía anunciada por los carayás en la copa",
 			"tipo": "harpia",
-			"x": 9750,
+			"x": 11550,
 			"ancho": 1120,
 			"y": -3050,
 			"banda": 360,
@@ -210,16 +298,19 @@
 		{
 			"nota": "Tramo 9 · tronco seco recostado contra el árbol, con el pie al borde del pozo: al trepar el árbol cae hacia adelante y queda de puente",
 			"tipo": "rama_partida",
-			"x": 11625,
+			"x": 13425,
 			"y": -3352,
 			"largo": 490,
 			"recostado": -110,
-			"trepar": [-295, -15]
+			"trepar": [
+				-295,
+				-15
+			]
 		},
 		{
 			"nota": "Tramo 10 · pedrera del Paso del Eco, al pie del paredón de la cima (las piedritas caen de la cima), para soltar la roca del Teju Jagua",
 			"tipo": "pedrera",
-			"x": 13560,
+			"x": 15360,
 			"y": -3352
 		},
 		{
@@ -227,7 +318,7 @@
 			"tipo": "cae",
 			"pieza": "res://objetos/roca_teju.png",
 			"alto": 120,
-			"x": 13790,
+			"x": 15590,
 			"y": -3482,
 			"giro": -6,
 			"disparo": "golpe",
@@ -235,7 +326,7 @@
 			"golpes": 2,
 			"grupo": "teju_roca",
 			"oculta": true,
-			"destino_x": 13790,
+			"destino_x": 15590,
 			"destino_y": -3344,
 			"destino_giro": 0
 		}
@@ -244,10 +335,10 @@
 		{
 			"nota": "Tramo 10 · Teju Jagua asoma en la cima, mira al niño, empuja la roca que queda trabada en el árbol y se va",
 			"tipo": "teju_jagua",
-			"disparo_x": 13420,
+			"disparo_x": 15220,
 			"disparo_y": -3352,
 			"radio": 260,
-			"x": 14400,
+			"x": 16200,
 			"y": -4022,
 			"roca": "teju_roca"
 		}

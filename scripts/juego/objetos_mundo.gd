@@ -52,6 +52,10 @@ func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
 				var lf := LianaFragil.new()
 				juego.add_child(lf)
 				lf.armar(o)
+			"chorro":
+				var ch := Chorro.new()
+				juego.add_child(ch)
+				ch.iniciar(o, juego.nino, terreno)
 			"colonia":
 				var col := Colonia.new()
 				juego.add_child(col)

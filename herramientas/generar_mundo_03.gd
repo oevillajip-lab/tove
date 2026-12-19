@@ -29,64 +29,72 @@ const SUELOS := [
 		[2150, -296], [2153, -332], [2142, -368], [2149, -404], [2154, -413], [2162, -416], [2192, -441], [2222, -461], [2225, -498], [2214, -536], [2221, -574], [2226, -583], [2234, -586], [2262, -604], [2289, -626], [2292, -661], [2283, -697], [2288, -732], [2293, -741], [2301, -744], [2332, -769], [2363, -790], [2366, -829], [2357, -868], [2362, -908], [2367, -917], [2375, -920], [2402, -941], [2430, -960], [2433, -994], [2426, -1029], [2429, -1063], [2434, -1072], [2442, -1075], [2472, -1095], [2502, -1120], [2505, -1157], [2498, -1193], [2501, -1230], [2506, -1239], [2514, -1242], [2539, -1259], [2564, -1280], [2620, -1350], [2720, -1348],
 		[2740, 2200], [2150, 2200]
 	],
-	# 2: Cerro derecho tras la primera liana + piso de Gruta A (sube en rampa suave de -1350 a -1850)
+	# 2: Cerro derecho tras la primera liana + piso de la Gruta A: una cueva larga y oscura que sube
+	#    de a poco (-1350 a -1850) con tres grietas sin fondo (120-130 px: se saltan corriendo, a la
+	#    vista solo con la leña encendida) y dos colonias de murciélagos
 	[
 		[3070, -1352], [3180, -1350], [3460, -1356], [3860, -1348], [4180, -1354],
-		[4520, -1480], [4860, -1660], [5120, -1846], [5620, -1854],
-		[5640, 2200], [3050, 2200]
+		[4420, -1404], [4640, -1452],
+		[4652, -1400], [4634, -1180], [4660, -960], [4642, -760], [4700, -720], [4752, -760], [4770, -980], [4748, -1200], [4766, -1410],   # grieta 1
+		[4770, -1462], [5050, -1522], [5300, -1584], [5420, -1600],
+		[5432, -1550], [5414, -1330], [5440, -1110], [5422, -900], [5480, -860], [5540, -900], [5560, -1120], [5538, -1340], [5556, -1560],   # grieta 2
+		[5552, -1612], [5800, -1676], [6050, -1712], [6250, -1756], [6450, -1776],
+		[6462, -1730], [6444, -1510], [6470, -1290], [6452, -1080], [6510, -1040], [6566, -1080], [6584, -1300], [6562, -1520], [6578, -1740],   # grieta 3
+		[6575, -1790], [6720, -1818], [6920, -1846], [7420, -1854],
+		[7440, 2200], [3050, 2200]
 	],
-	# 3: Techo macizo de Gruta A (envuelve la cueva)
+	# 3: Techo macizo de la Gruta A (envuelve la cueva; por dentro, bultos de roca a 310-360 px del piso)
 	[
-		[3840, -3350], [4300, -3480], [4900, -3420], [5420, -3300], [5600, -2700],
-		[5180, -2140], [4820, -2010],
-		[4450, -1840], [4080, -1720], [3920, -1710], [3860, -2100], [3700, -2700]
+		[3840, -3350], [4300, -3480], [5100, -3520], [6000, -3460], [6700, -3420], [7220, -3300], [7400, -2700],
+		[6980, -2140], [6640, -2132], [6300, -2110], [5950, -2052], [5600, -1962], [5250, -1928],
+		[4900, -1842], [4500, -1772], [4080, -1720], [3920, -1710], [3860, -2100], [3700, -2700]
 	],
 	# 4: Cornisa de derrumbes (tramo 5) + aleros de refugio + ascenso a terraza de los ka'i (-1850 a -2250)
 	[
-		[5620, -1854], [5950, -1870], [6300, -1930], [6650, -2010], [6850, -2050],
-		[6856, -2110], [6849, -2148], [6856, -2160], [6875, -2164], [6905, -2158], [6932, -2166],   # dos peñascos al final de la cornisa
-		[6938, -2210], [6934, -2240], [6946, -2250], [6960, -2248], [7280, -2254], [7680, -2246], [8060, -2252],
-		[8080, 2200], [5620, 2200]
+		[7420, -1854], [7750, -1870], [8100, -1930], [8450, -2010], [8650, -2050],
+		[8656, -2110], [8649, -2148], [8656, -2160], [8675, -2164], [8705, -2158], [8732, -2166],   # dos peñascos al final de la cornisa
+		[8738, -2210], [8734, -2240], [8746, -2250], [8760, -2248], [9080, -2254], [9480, -2246], [9860, -2252],
+		[9880, 2200], [7420, 2200]
 	],
 	# 5: Techo de roca sobre la cornisa (para el derrumbe, con aleros más bajos en los refugios)
 	[
-		[5520, -3350], [6200, -3450], [6900, -3300], [7020, -2900], [6820, -2340],
-		[6500, -2310], [6455, -2215], [6400, -2170], [6330, -2158], [6262, -2182], [6232, -2250], [6215, -2320],   # alero 2
-		[6030, -2305], [5990, -2205], [5935, -2140], [5868, -2122], [5800, -2142], [5760, -2208], [5735, -2285]   # alero 1
+		[7320, -3350], [8000, -3450], [8700, -3300], [8738, -3150], [8778, -3140], [8792, -3020], [8840, -2905], [8912, -2892], [8922, -2862], [8836, -2828], [8620, -2340],   # repisa y bultos: los ka'i escapan por acá
+		[8300, -2310], [8255, -2215], [8200, -2170], [8130, -2158], [8062, -2182], [8032, -2250], [8015, -2320],   # alero 2
+		[7830, -2305], [7790, -2205], [7735, -2140], [7668, -2122], [7600, -2142], [7560, -2208], [7535, -2285]   # alero 1
 	],
 	# 6: Ladera de los ka'i con salientes rocosas (sube de -2250 a -3050 junto a trepar_4)
 	[
-		[7680, -2246], [7730, -2420], [7890, -2428],
-		[7760, -2580], [7930, -2588],
-		[7790, -2740], [7960, -2748],
-		[7810, -2895], [7980, -2902],
-		[7720, -3050], [8060, -3056], [8400, -3048],
+		[9480, -2246], [9530, -2420], [9690, -2428],
+		[9560, -2580], [9730, -2588],
+		[9590, -2740], [9760, -2748],
+		[9610, -2895], [9780, -2902],
+		[9520, -3050], [9860, -3056], [10200, -3048],
 		# dos peñascos para volver a subir desde la repisa de la liana frágil (~130 px cada uno)
-		[8408, -2985], [8396, -2918], [8452, -2912], [8494, -2906],
-		[8506, -2850], [8498, -2782],
-		[8420, 2200], [7680, 2200]
+		[10208, -2985], [10196, -2918], [10252, -2912], [10294, -2906],
+		[10306, -2850], [10298, -2782],
+		[10220, 2200], [9480, 2200]
 	],
 	# 7: Repisa segura debajo de la liana frágil (tramo 7); se vuelve a subir por los peñascos del suelo 6
 	[
-		[8400, -2780], [8580, -2784], [8740, -2776],
-		[8762, -2730], [8650, -2620], [8520, -2520], [8410, -2380]
+		[10200, -2780], [10380, -2784], [10540, -2776],
+		[10562, -2730], [10450, -2620], [10320, -2520], [10210, -2380]
 	],
 	# 8: Meseta alta de los carayás y el águila harpía (tramo 8, con dos hondonadas-refugio)
 	[
-		[8955, -3046], [9100, -3050], [9480, -3054], [9780, -3048],   # el borde, al alcance del vaivén de la liana firme
-		[10020, -3048], [10060, -2985], [10240, -2985], [10280, -3050],   # hondonada refugio 1
-		[10520, -3052], [10560, -2985], [10740, -2985], [10780, -3052],   # hondonada refugio 2
-		[10920, -3190], [11060, -3350], [11650, -3352],
-		[11660, 2200], [8935, 2200]
+		[10755, -3046], [10900, -3050], [11280, -3054], [11580, -3048],   # el borde, al alcance del vaivén de la liana firme
+		[11820, -3048], [11860, -2985], [12040, -2985], [12080, -3050],   # hondonada refugio 1
+		[12320, -3052], [12360, -2985], [12540, -2985], [12580, -3052],   # hondonada refugio 2
+		[12720, -3190], [12860, -3350], [13450, -3352],
+		[13460, 2200], [10735, 2200]
 	],
 	# 9: Terraza del Paso del Eco hasta el pie del árbol y el paredón de la Cima Tranquila
 	# (el paredón no se trepa: se sube por el árbol, desde la roca que empuja el Teju Jagua)
 	[
-		[12020, -3352], [12380, -3358], [12760, -3350], [13150, -3352], [13560, -3350],
-		[13900, -3354], [13985, -3356], [14040, -3410], [14022, -3490], [14068, -3575],
-		[14036, -3655], [14080, -3735], [14048, -3820], [14086, -3895], [14058, -3962],
-		[14050, -4015], [14380, -4026], [14880, -4018],   # paredón con bultos de roca (nada recto), sin repisas
-		[14900, 2200], [12010, 2200]
+		[13820, -3352], [14180, -3358], [14560, -3350], [14950, -3352], [15360, -3350],
+		[15700, -3354], [15785, -3356], [15840, -3410], [15822, -3490], [15868, -3575],
+		[15836, -3655], [15880, -3735], [15848, -3820], [15886, -3895], [15858, -3962],
+		[15850, -4015], [16180, -4026], [16680, -4018],   # paredón con bultos de roca (nada recto), sin repisas
+		[16700, 2200], [13810, 2200]
 	]
 ]
 
@@ -95,29 +103,29 @@ const ARBOLES := [
 	# Tramo 1: gran árbol orgánico del valle al pie del primer montículo
 	{"pieza": "trepar_4", "x": 690.0, "y": 896.0, "alto": 940.0, "espejo": false},
 	# Tramo 2: árbol grande en la meseta de la pedrera (lejos del claro)
-	{"pieza": "trepar_5", "x": 1960.0, "y": -298.0, "alto": 900.0, "espejo": false, "ramas": false},
+	{"pieza": "trepar_5", "x": 1960.0, "y": -298.0, "alto": 900.0, "espejo": false},
 	# Tramo 1: árboles en las laderas del primer cerro (de adorno)
-	{"pieza": "trepar_1", "x": 1035.0, "y": 665.0, "alto": 520.0, "espejo": true, "ramas": false},
-	{"pieza": "trepar_3", "x": 1420.0, "y": 70.0, "alto": 480.0, "espejo": false, "ramas": false},
+	{"pieza": "trepar_1", "x": 1035.0, "y": 665.0, "alto": 520.0, "espejo": true},
+	{"pieza": "trepar_3", "x": 1420.0, "y": 70.0, "alto": 480.0, "espejo": false},
 	# Tramo 2: árboles entre los peñascos del segundo cerro (de adorno)
-	{"pieza": "trepar_2", "x": 2235.0, "y": -587.0, "alto": 420.0, "espejo": false, "ramas": false},
-	{"pieza": "trepar_1", "x": 2450.0, "y": -1080.0, "alto": 460.0, "espejo": true, "ramas": false},
+	{"pieza": "trepar_2", "x": 2235.0, "y": -587.0, "alto": 420.0, "espejo": false},
+	{"pieza": "trepar_1", "x": 2450.0, "y": -1080.0, "alto": 460.0, "espejo": true},
 	# Tramo 6: árbol vigilado por los ka'i + árbol vecino con el racimo de frutas
-	{"pieza": "trepar_4", "x": 7480.0, "y": -2248.0, "alto": 960.0, "espejo": false},
-	{"pieza": "trepar_3", "x": 7920.0, "y": -2250.0, "alto": 680.0, "espejo": true},
+	{"pieza": "trepar_4", "x": 9280.0, "y": -2248.0, "alto": 960.0, "espejo": false},
+	{"pieza": "trepar_3", "x": 9720.0, "y": -2250.0, "alto": 680.0, "espejo": true},
 	# Tramo 8: árbol alto de los carayás (mirando el paso de la harpía)
-	{"pieza": "trepar_5", "x": 9680.0, "y": -3050.0, "alto": 760.0, "espejo": false},
+	{"pieza": "trepar_5", "x": 11480.0, "y": -3050.0, "alto": 760.0, "espejo": false},
 	# Tramo 9: árbol que sube hasta la rama partida (el puente futuro)
-	{"pieza": "trepar_2", "x": 11470.0, "y": -3352.0, "alto": 620.0, "espejo": false},
+	{"pieza": "trepar_2", "x": 13270.0, "y": -3352.0, "alto": 620.0, "espejo": false},
 	# Decorativo en la cima tranquila
-	{"pieza": "trepar_5", "x": 14620.0, "y": -4020.0, "alto": 820.0, "espejo": false}
+	{"pieza": "trepar_5", "x": 16420.0, "y": -4020.0, "alto": 820.0, "espejo": false}
 ]
 
 ## Árboles altos para trepar (ArbolAlto): ramas cada "paso", la primera a "primera" del suelo.
 const ARBOLES_ALTOS := [
 	# Tramo 10: hacia la Cima Tranquila. La primera rama (262) solo se alcanza desde la roca
 	# que empuja el Teju Jagua; la última (661) queda a la altura de la cima, del lado del paredón.
-	{"x": 13860.0, "y": -3352.0, "alto": 800.0, "paso": 133.0, "primera": 262.0, "largo": 190.0, "lado": -1,
+	{"x": 15660.0, "y": -3352.0, "alto": 800.0, "paso": 133.0, "primera": 262.0, "largo": 190.0, "lado": -1,
 	 "alturas": [262.0, 386.0, 524.0, 661.0]}
 ]
 
@@ -126,17 +134,17 @@ const LIANAS := [
 	# Tramo 3: cruce sobre el primer abismo (x 2720..3180)
 	{"x": 2860.0, "y": -3300.0, "largo": 1795.0},
 	# Tramo 7: cruce firme después de la liana frágil (del borde 8400 a la meseta 8955; se alcanza saltando del borde)
-	{"x": 8620.0, "y": -4980.0, "largo": 1775.0}
+	{"x": 10420.0, "y": -4980.0, "largo": 1775.0}
 ]
 
 ## Rocas y vegetación decorativa para que los bordes y terrazas se vean salvajes.
 const PLANTAS := [
 	{"pieza": "res://vegetacion/plantas/bromelia.png", "x": 2665.0, "y": -1350.0, "alto": 90.0},
 	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 3480.0, "y": -1352.0, "alto": 115.0},
-	{"pieza": "res://vegetacion/plantas/costilla_adan.png", "x": 7060.0, "y": -2252.0, "alto": 115.0},
-	{"pieza": "res://vegetacion/plantas/helecho_1.png", "x": 9350.0, "y": -3052.0, "alto": 110.0},
-	{"pieza": "res://vegetacion/suelo/raiz_chica.png", "x": 12260.0, "y": -3354.0, "alto": 100.0},
-	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 14340.0, "y": -4022.0, "alto": 120.0}
+	{"pieza": "res://vegetacion/plantas/costilla_adan.png", "x": 8860.0, "y": -2252.0, "alto": 115.0},
+	{"pieza": "res://vegetacion/plantas/helecho_1.png", "x": 11150.0, "y": -3052.0, "alto": 110.0},
+	{"pieza": "res://vegetacion/suelo/raiz_chica.png", "x": 14060.0, "y": -3354.0, "alto": 100.0},
+	{"pieza": "res://vegetacion/plantas/helecho_2.png", "x": 16140.0, "y": -4022.0, "alto": 120.0}
 ]
 
 ## Guardados en suelo firme antes de cada peligro y después de cada cambio irreversible.
@@ -145,13 +153,13 @@ const GUARDAR := [
 	[1730, -310],
 	[2660, -1360],
 	[3350, -1360],
-	[5280, -1860],
-	[7020, -2260],
-	[7850, -3060],
-	[9280, -3060],
-	[11100, -3360],
-	[12220, -3360],
-	[14250, -4030]
+	[7080, -1860],
+	[8820, -2260],
+	[9650, -3060],
+	[11080, -3060],
+	[12900, -3360],
+	[14020, -3360],
+	[16050, -4030]
 ]
 
 
