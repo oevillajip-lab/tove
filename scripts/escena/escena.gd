@@ -71,12 +71,18 @@ func decorar() -> void:
 		var y := float(d["y"]) if d.has("y") else _apoyo(float(d["x"]), ancho)
 		if is_nan(y):
 			continue
-		var hundir := float(d.get("hundir", 0.1))
+		var hundir := maxf(float(d.get("hundir", 0.1)), 0.1)
 		if d.get("solido", false) and float(d.get("hundir_solidos", 0.1)) > 0.1:
 			# roca, tocón o tronco: apoyado en lo más bajo bajo todo su ancho y bien metido en la base
 			var suelo := _apoyo(float(d["x"]), ancho * 1.25, y - alto * 0.6)   # el piso de abajo de donde está
 			y = y if is_nan(suelo) else maxf(y, suelo)
 			hundir = float(d["hundir_solidos"])
+		elif d.has("y") and not ("/colgantes/" in String(d["pieza"]) or "raiz" in String(d["pieza"])):
+			# lo puesto a mano en el editor baja a la base que tiene debajo (nunca queda hueco);
+			# si está muy arriba es a propósito (otro piso, una rama) y se respeta; lo que cuelga y las raíces de las paredes, no
+			var piso := _apoyo(float(d["x"]), ancho, y - alto * 0.6)
+			if not is_nan(piso) and piso > y and piso - y < maxf(120.0, alto):
+				y = piso
 		s.position = Vector2(float(d["x"]), y + alto * hundir)
 		s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 		s.z_index = int(d.get("z", 7))   # las plantas delante del niño: entre arbustos nunca parece flotar

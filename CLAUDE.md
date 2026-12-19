@@ -66,6 +66,8 @@ subilo**, así la próxima sesión lo sabe.
 13. **Objetos y árboles bien metidos en la base (Oscar, 19/12).** Ningún objeto deja hueco entre su base y el suelo:
    se hunde en la tierra y parte de él queda tapada por matorrales. Los árboles igual: TODAS sus raíces metidas en la
    tierra, nunca flotando.
+   Ya lo hace el juego solo: todo lo puesto a mano en `Plantas` baja a la base que tiene debajo (`Escena.decorar`, hasta
+   ~120 px o su alto; más arriba se respeta) y se hunde al menos 0,1. No bajan lo colgante (`colgantes`) ni las raíces de pared (`raiz_*`).
 14. **Si el árbol del arte no alcanza, no se inventa otro.** Se usa el árbol del arte de Oscar con sus ramas tal cual;
    si con el salto real del niño no se llega a una rama, se agregan lianas, rocas o escalones de roca para llegar.
 15. **Gastar poco.** Pasos mínimos, nada de pruebas o capturas de más: probar solo lo que cambió y lo que puede trabar.
