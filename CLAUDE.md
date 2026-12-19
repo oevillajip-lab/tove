@@ -70,6 +70,11 @@ subilo**, así la próxima sesión lo sabe.
    ~120 px o su alto; más arriba se respeta) y se hunde al menos 0,1. No bajan lo colgante (`colgantes`) ni las raíces de pared (`raiz_*`).
 14. **Si el árbol del arte no alcanza, no se inventa otro.** Se usa el árbol del arte de Oscar con sus ramas tal cual;
    si con el salto real del niño no se llega a una rama, se agregan lianas, rocas o escalones de roca para llegar.
+15b. **Se usan TODOS los árboles del arte (Oscar, 19/12).** Además de `trepar_1..5` y `gigante`, están cortados los 120 de
+   flora (árboles grandes `a01_1…a18_6` y chicos `p01_1…p18_6`, 6 dibujos por especie) en `vegetacion/arboles/`
+   (`herramientas/cortar_flora_arboles.py`). Sus `.json` traen las ramas vacías: se marcan al usarlos para trepar. Si las
+   ramas quedan lejos o no cuadran, se pasa de árbol a árbol con lianas, piedras, cerros, troncos caídos o árboles caídos
+   bien ubicados. Los árboles nunca son un impedimento.
 15. **Gastar poco.** Pasos mínimos, nada de pruebas o capturas de más: probar solo lo que cambió y lo que puede trabar.
 
 ## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)
