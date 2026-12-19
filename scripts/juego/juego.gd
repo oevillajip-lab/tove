@@ -134,7 +134,11 @@ func _despues_de_la_fisica() -> void:
 	for f in escena.datos.get("fogatas", []):
 		var fogata := Fogata.new()
 		var fx := float(f.get("x", 0))
-		fogata.position = Vector2(fx, escena.terreno.altura_en(fx, float(f.get("y", -200.0)) - 300.0) + 4.0)
+		# apoyada en lo más bajo bajo todo su ancho y metida en la tierra: las piedras no quedan al aire
+		var piso := escena._apoyo(fx, fogata.ancho * 1.2, float(f.get("y", -200.0)) - 300.0)
+		if is_nan(piso):
+			piso = escena.terreno.altura_en(fx, float(f.get("y", -200.0)) - 300.0)
+		fogata.position = Vector2(fx, piso + 8.0)
 		fogata.z_index = 9            # delante del pasto: chica, si no el pasto la tapa entera
 		fogata.set_meta("zona_lena", f.get("zona_lena", []))   # muriendo ahí se vuelve a esta fogata
 		add_child(fogata)

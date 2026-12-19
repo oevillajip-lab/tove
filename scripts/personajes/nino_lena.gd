@@ -13,6 +13,7 @@ const TOMAR := 90.0
 
 const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata
 var _fogata: Node2D = null       # la fogata a la que se está acomodando para encender
+var _en_fogata: Fogata = null    # la que está encendiendo: la llama nace en su fuego, no bajo tierra
 var _acomodo := 0.0
 var _moja := 0.0                 # cuánto la mojó la lluvia (0..1)
 var nino: Nino
@@ -84,6 +85,10 @@ func _process(delta: float) -> void:
 			var p: Array = puntas[mini(a.frame, puntas.size() - 1)]
 			var esc := float(cfg.get("escala", 1.0)) * a.tam
 			fuego.global_position = nino.global_position + a.position + Vector2(float(p[0]) * esc * a.mirando, float(p[1]) * esc)
+			if _en_fogata and a.animation == "antorcha_encender":   # la punta se hunde: la llama, en el fuego
+				fuego.global_position.y = minf(fuego.global_position.y, _en_fogata.fuego.global_position.y)
+			elif a.animation != "antorcha_encender":
+				_en_fogata = null
 	if _fogata:
 		_acomodarse(delta)
 		return
@@ -127,6 +132,7 @@ func _acomodarse(delta: float) -> void:
 	nino.guion = 0.0
 	nino.velocity.x = 0.0
 	nino.mirando = lado
+	_en_fogata = _fogata as Fogata
 	_fogata = null
 	nino.manos.hacer("antorcha_encender", func():
 		_olvidar_suelta()          # una leña nueva: la tirada se apaga y queda

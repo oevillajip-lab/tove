@@ -6,6 +6,8 @@ extends Node2D
 
 const SHADER := preload("res://shaders/silueta.gdshader")
 
+static var _raices := {}   # pieza -> fracción del alto que ocupan las raíces (medida del dibujo)
+
 var _materiales: Array[ShaderMaterial] = []
 var _sacudida := 0.0
 
@@ -64,6 +66,40 @@ func _ramas(ramas: Array, tam: Vector2, k: float, espejo: bool) -> void:
 func _punto(p: Array, tam: Vector2, k: float, espejo: bool) -> Vector2:
 	var x := float(p[0]) - tam.x / 2.0
 	return Vector2(-x if espejo else x, float(p[1]) - tam.y) * k
+
+
+## Qué fracción del alto del dibujo (desde abajo) ocupan las raíces abiertas: hasta donde el ancho
+## baja a 1,5 veces el del tronco. Se mide una vez por pieza.
+static func raices(pieza: String) -> float:
+	if _raices.has(pieza):
+		return _raices[pieza]
+	var img := Carga.textura("res://vegetacion/arboles/%s.png" % pieza).get_image()
+	if img.is_compressed():
+		img.decompress()
+	var h := img.get_height()
+	var anchos := []   # [fracción desde abajo, ancho]
+	for i in range(1, 46):
+		var y := h - 1 - int(h * i / 100.0)
+		var x0 := -1
+		var x1 := -1
+		for x in range(0, img.get_width(), 3):
+			if img.get_pixel(x, y).a > 0.5:
+				x1 = x
+				if x0 < 0:
+					x0 = x
+		anchos.append([i / 100.0, x1 - x0 if x0 >= 0 else 0])
+	var tronco := INF
+	for a in anchos:
+		if a[0] >= 0.15 and a[1] > 0:
+			tronco = minf(tronco, a[1])
+	var frac := 0.0
+	for a in anchos:
+		if a[1] > tronco * 1.5:
+			frac = a[0]
+		elif a[0] > 0.1:
+			break
+	_raices[pieza] = frac
+	return frac
 
 
 ## Alguien se colgó o cayó en una rama: la copa se sacude, se calma sola y caen unas hojas.

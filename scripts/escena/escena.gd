@@ -121,7 +121,9 @@ func decorar() -> void:
 		var cfg_a: Dictionary = a.duplicate()
 		if not cfg_a.has("hundir") or float(cfg_a["hundir"]) <= 0.0:
 			# en tierra firme hunde las raíces para que nunca parezca flotar; en agua se ven los tallos
-			cfg_a["hundir"] = alto_a * (0.06 if en_agua else 0.16)
+			# (sin ramas para trepar, hasta donde terminan sus raíces abiertas: ninguna queda a la vista)
+			var raiz := 0.16 if a.get("ramas", true) else maxf(0.16, Arbol.raices(a["pieza"]))
+			cfg_a["hundir"] = alto_a * (0.06 if en_agua else raiz)
 		arbol.armar(cfg_a, y, datos.get("copas", {}).get(a["pieza"], {}))
 
 
