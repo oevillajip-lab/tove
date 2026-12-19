@@ -24,6 +24,10 @@ func armar(a: Animado, acciones: Dictionary) -> void:
 	_ritmo = randf_range(0.8, 1.2)
 	for k in acciones:
 		_acciones.append([k, float(acciones[k])])
+	# sentado no repite su vuelta sin parar: la hace una vez y se queda quieto hasta la próxima acción
+	mono.animation_looped.connect(func():
+		if libre and mono.animation == "sentado":
+			mono.poner("sentado", 0))
 	_sentarse()
 	mono.frame = randi() % maxi(1, mono.cantidad("sentado"))
 	_t = randf_range(0.5, 4.0)          # cada uno empieza a moverse en otro momento
@@ -79,7 +83,7 @@ func hacer(que: String) -> void:
 		"gritar", "aullar", "aullar_patas", "comer":
 			var anim: String = "sacudir" if que == "gritar" else que
 			mono.poner(anim, 0, 1.0)
-			mono.poner(anim, -1, _ritmo * (0.7 if que == "gritar" else 1.0))
+			mono.poner(anim, -1, _ritmo * (0.5 if que == "gritar" else 0.8))
 			var dura := randf_range(1.2, 2.5) if que != "comer" else randf_range(3.0, 6.0)
 			_tw = create_tween()
 			_tw.tween_interval(dura)
@@ -107,7 +111,7 @@ func saltito() -> void:
 
 
 func _sentarse() -> void:
-	var v := _ritmo * randf_range(0.85, 1.15)
+	var v := _ritmo * randf_range(0.5, 0.7)   # sentado se mueve despacio
 	if mono.animation != "sentado":
 		mono.poner("sentado", randi() % maxi(1, mono.cantidad("sentado")))
 	mono.poner("sentado", -1, v)

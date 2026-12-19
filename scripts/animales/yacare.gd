@@ -1,18 +1,23 @@
 class_name Yacare
 extends Node2D
-## Un yacaré en un charco: solo asoman los ojos, la nariz y el lomo. Sigue despacio al
-## niño desde el agua. Si el niño mete los pies en el charco cerca, sale de golpe y lo
+## Un yacaré en un charco: asoma del medio para arriba (lomo y cabeza). Sigue despacio al
+## niño desde el agua y gira lento; si el niño salta cerca, levanta la cabeza con la boca
+## abierta (nunca salta). Si el niño mete los pies en el charco cerca, sale de golpe y lo
 ## muerde: el niño se hunde y vuelve al último punto. El charco se cruza por la liana.
 ## cfg: {agua_x (un punto del charco)}
 
 enum Estado { ACECHA, MUERDE }
 
-const NADA := 55.0              # px/s acechando
+const NADA := 30.0              # px/s acechando: nada lento
+const CABEZA := 5               # cuadro de "morder" con la cabeza más alta y la boca abierta
 const ATACA := 900.0            # px/s cuando sale
 const ALCANCE := 300.0
 
-const SUMERGE := 38.0          # px que va bajo la superficie (el agua, opaca, tapa patas y panza)
+const SUMERGE := 12.0          # px que va bajo la superficie: el agua (opaca) tapa del medio para abajo
 var _girando := false          # dando la vuelta (animación "girar")
+var _giro := 0.0               # tiempo desde el último giro (no gira a cada rato)
+var _nada := false             # nadando (con margen: no alterna nadar/quieto a cada cuadro)
+var _asoma := 0.0              # > 0: con la cabeza levantada (segundos que le quedan)
 var nino: Nino
 var agua: Agua
 var animado: Animado
@@ -42,26 +47,39 @@ func _physics_process(delta: float) -> void:
 	var dx := nino.global_position.x - global_position.x
 	match estado:
 		Estado.ACECHA:
-			if _girando:                       # da la vuelta en el agua; recién después nada
+			_giro += delta
+			if _girando:                       # da la vuelta en el agua, despacio; recién después nada
 				if animado.is_playing():
 					return
 				_girando = false
+				_giro = 0.0
 				animado.mirando = -animado.mirando
-			if absf(dx) > 40.0 and signf(dx) != animado.mirando and absf(dx) < 1200.0:
+			if not nino.is_on_floor() and not nino.en_agua and absf(dx) < 400.0:
+				_asoma = 1.4                   # saltó cerca: levanta la cabeza con la boca abierta
+			if _asoma > 0.0:
+				_asoma -= delta
+				var sube := clampf(minf(1.4 - _asoma, _asoma) / 0.35, 0.0, 1.0)   # sube, se queda, baja
+				animado.poner("morder", int(round(sube * CABEZA)))
+			elif absf(dx) > 160.0 and absf(dx) < 1200.0 and signf(dx) != animado.mirando and _giro > 2.5:
 				_girando = true
 				animado.poner("girar")
 				animado.play("girar")
+				animado.speed_scale = 0.5
 				return
-			var antes := global_position.x
-			if absf(dx) < 1200.0:
-				global_position.x = clampf(global_position.x + clampf(dx, -NADA * delta, NADA * delta), agua.x0 + 90.0, agua.x1 - 90.0)
-			animado.poner("nadar" if absf(global_position.x - antes) > 0.2 else "acecho")
+			else:
+				_nada = absf(dx) > (60.0 if _nada else 120.0) and absf(dx) < 1200.0
+				var antes := global_position.x
+				if _nada:
+					global_position.x = clampf(global_position.x + signf(dx) * NADA * delta, agua.x0 + 90.0, agua.x1 - 90.0)
+				var mueve := absf(global_position.x - antes) > 0.01
+				animado.poner("nadar" if mueve else "acecho", -1, 0.6 if mueve else 1.0)
 			if nino.activo and not nino.trepando and nino.en_agua and absf(dx) < ALCANCE:
 				estado = Estado.MUERDE
 				_t = 0.0
 				_mordio = false
+				_asoma = 0.0
 				animado.mirando = signf(dx) if dx != 0.0 else 1.0
-				animado.poner("morder")
+				animado.poner("morder", 0)
 				animado.play("morder")
 		Estado.MUERDE:
 			# la boca (unos 125 px adelante del ancla) va hasta el niño

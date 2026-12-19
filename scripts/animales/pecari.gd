@@ -85,8 +85,10 @@ func _physics_process(delta: float) -> void:
 	if madre and estado != Estado.RODEA:      # la cría va pegada a la madre
 		var lugar := madre.global_position.x - madre.mirando * 34.0 * madre.tam
 		var rapido := madre._vel > 200.0
-		_ir(lugar, 520.0 if rapido else 130.0, "correr" if rapido else "caminar")
-		if absf(global_position.x - lugar) < 6.0:
+		if absf(global_position.x - lugar) > (6.0 if rapido else 30.0):   # quieta junto a la madre, no a los saltitos
+			_ir(lugar, 520.0 if rapido else 130.0, "correr" if rapido else "caminar")
+		else:
+			_vel = 0.0
 			animado.poner("beber" if madre.estado == Estado.BEBE else "olfatear")
 	_al_suelo()
 
@@ -97,6 +99,11 @@ func perseguir(x: float, delta: float) -> void:
 	estado = Estado.PERSIGUE
 	var en_agua := agua != null and agua.contiene(global_position.x)
 	_vel = velocidad * ritmo * (0.75 if en_agua else 1.0)
+	if absf(x - global_position.x) < 14.0 and not _en_aire:   # ya llegó: espera parado, sin girar a cada rato
+		_vel = 0.0
+		animado.position.y = 0.0
+		animado.poner("grunir" if int(_t * 1.5 + tam * 7.0) % 3 == 0 else "alerta", -1, 1.0)
+		return
 	mirando = signf(x - global_position.x)
 	if not _en_aire and _pozo_adelante():
 		_en_aire = true
