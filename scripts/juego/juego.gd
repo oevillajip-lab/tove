@@ -43,6 +43,8 @@ func _ready() -> void:
 	if escena.prueba_inicio != null and not _prueba.has("x"):   # el punto de Prueba del editor
 		_prueba["x"] = escena.prueba_inicio.x
 		_prueba["y"] = escena.prueba_inicio.y - 100.0
+		for x0 in escena.inicios:   # los eventos de los mundos anteriores no corren (si no, sus escenas cortan el control)
+			if x0 <= escena.prueba_inicio.x: _desde_x = x0
 	var ini: Array = escena.datos.get("inicio", [220, 880])
 	var m_web := _mundo_de_la_pagina()
 	if m_web > 1:   # tove-demo/v2/?mundo=3: arranca al principio de ese mundo (para probar)
