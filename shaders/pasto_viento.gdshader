@@ -2,9 +2,8 @@ shader_type canvas_item;
 // Borde de pasto: silueta de la tira que se mece con el viento.
 // La base (abajo de la tira) queda fija; las puntas se mueven más.
 
-uniform vec4 color : source_color = vec4(0.0, 0.0, 0.0, 1.0);
+#include "res://shaders/pasto_silueta.gdshaderinc"
 uniform float fuerza = 7.0;
-uniform float base_uv = 0.74;    // dónde empieza la parte sólida (0 arriba, 1 abajo)
 uniform bool invertir = false;   // por si la línea se dibuja al revés
 global uniform float rafaga;     // viento de todo el mundo (Viento)
 
@@ -16,8 +15,3 @@ void vertex() {
 	VERTEX.x += fuerza * punta * ((ola + 0.25 * sin(TIME * 6.0 + mundo.x * 0.06)) * (1.0 + rafaga * 0.5) + rafaga * 1.8);
 }
 
-void fragment() {
-	// el borde de arriba de la tira no se repite con el de abajo (evita una línea fina)
-	float corte = smoothstep(0.0, 0.03, UV.y) * smoothstep(1.0, 0.97, UV.y);
-	COLOR = vec4(color.rgb, texture(TEXTURE, UV).a * color.a * corte);
-}

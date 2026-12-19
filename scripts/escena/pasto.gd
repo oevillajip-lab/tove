@@ -3,6 +3,7 @@ class_name Pasto
 ## Lo usan el camino del niño y la base lejana, con distinto alto y color.
 
 const SHADER := preload("res://shaders/pasto_viento.gdshader")
+const SHADER_EDITOR := preload("res://shaders/pasto_quieto.gdshader")   # en el editor, quieto (no gasta)
 const PASO := 24.0   # cada cuánto un vértice (para que se meza suave)
 
 
@@ -28,7 +29,7 @@ static func linea(tramo: PackedVector2Array, cfg: Dictionary, color := Color.BLA
 			l.add_point(a.lerp(b, float(k) / n) + subir)
 	l.add_point(tramo[tramo.size() - 1] + subir)
 	var m := ShaderMaterial.new()
-	m.shader = SHADER
+	m.shader = SHADER_EDITOR if Engine.is_editor_hint() else SHADER
 	m.set_shader_parameter("base_uv", base_uv)
 	m.set_shader_parameter("color", color)
 	m.set_shader_parameter("fuerza", fuerza)
