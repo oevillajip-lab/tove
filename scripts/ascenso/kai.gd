@@ -5,9 +5,11 @@ extends Node2D
 ## sin morir: solo vigilan las ramas bajas, "alto" sobre el suelo). Para pasar hay que
 ## espantarlos a pedradas (piedras de la pedrera de después de la cueva, apuntando con el dedo):
 ## el que recibe la piedra grita y se va por la copa; con "espanta" pedradas se va toda la tropa.
-## Siempre el mismo ka'i (sentado, sacudir, saltar: misma silueta y tamaño), metido entre hojas.
-## La primera vez que el niño llega, todos gritan a la vez con los carayás (que aúllan con la
-## boca abierta lo que dura el aullido); de nuevo solo si se aleja mucho y regresa.
+## Cada mono hace lo suyo, a su ritmo (MonoRutina): sentado, come, camina por la rama, salta,
+## grita; metido entre hojas. Cuando sacuden, se sacude el árbol (la copa y caen hojas).
+## La primera vez que el niño llega, los carayás aúllan (uno sentado, otro en cuatro patas,
+## los demás siguen en lo suyo) y los ka'i reaccionan cada uno a su manera; de nuevo solo si
+## se aleja mucho y regresa.
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
 ##       carayas: [[dx, y], ...] (en la misma copa), espanta (pedradas para que se vayan todos)}
 
@@ -18,6 +20,8 @@ const CORO := 900.0                  # desde acá, la primera vez, gritan todos
 const OLVIDA := 2400.0               # si se aleja más que esto, al volver gritan otra vez
 const AULLIDO := 5.9                 # s que dura sonidos/caraya_aullido.ogg
 const PEGA := 60.0                   # una piedra a esta distancia de un mono le pega
+const KAI := {"sentado": 3.0, "comer": 1.0, "caminar": 1.5, "saltar": 1.0, "gritar": 0.6}
+const CARAYA := {"sentado": 3.0, "caminar": 1.2, "saltar": 0.6, "aullar": 0.4, "aullar_patas": 0.3}
 const HOJAS := ["res://vegetacion/monte/planta_03.png", "res://vegetacion/monte/planta_07.png", "res://vegetacion/monte/planta_11.png"]
 
 var nino: Nino
@@ -32,6 +36,8 @@ var _carayas: Array[Animado] = []
 var _canto := false
 var _t := 0.0
 var _soltando := 0.0
+var _arbol: Arbol
+var _cerca: Animado
 
 
 func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
@@ -46,23 +52,39 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	_alto = Vector2(float(al[0]), float(al[1]))
 	_espanta = int(cfg.get("espanta", 3))
 	for m in cfg.get("monos", []):
-		var a := _animal(ANIM, Vector2(x + float(m[0]), float(m[1])))
+		var a := _animal(ANIM, Vector2(x + float(m[0]), float(m[1])), KAI)
 		_monos.append(a)
 		_hojas(a.position, 60.0)
 	for c in cfg.get("carayas", []):
-		var cy := _animal("res://animales/mono", Vector2(x + float(c[0]), float(c[1])))
+		var cy := _animal("res://animales/mono", Vector2(x + float(c[0]), float(c[1])), CARAYA)
 		_carayas.append(cy)
 		_hojas(cy.position, 75.0)
 
 
-func _animal(carpeta: String, donde: Vector2) -> Animado:
+func _animal(carpeta: String, donde: Vector2, acciones: Dictionary) -> Animado:
 	var a := Animado.new()
 	a.cargar(carpeta)
-	a.mirando = -1.0                     # miran hacia donde viene el niño
-	a.poner("sentado")
+	a.mirando = -1.0 if randf() < 0.75 else 1.0   # casi todos miran hacia donde viene el niño
 	a.position = donde
 	add_child(a)
+	var r := MonoRutina.new()
+	r.name = "Rutina"
+	a.add_child(r)
+	r.armar(a, acciones)
 	return a
+
+
+static func _rutina(a: Animado) -> MonoRutina:
+	return a.get_node_or_null("Rutina") as MonoRutina
+
+
+## El árbol donde están (el más cercano a su x): es el que se sacude.
+func _el_arbol() -> Arbol:
+	if _arbol == null:
+		for n in get_tree().get_nodes_in_group("arboles"):
+			if n is Arbol and absf(n.global_position.x - x) < 200.0:
+				_arbol = n
+	return _arbol
 
 
 ## Un manojo de hojas delante de donde se sienta: le tapa las patas y la cola y lo mete en
@@ -90,8 +112,8 @@ func _physics_process(delta: float) -> void:
 				_tirar()
 			if _t > 1.6:
 				estado = Estado.VIGILAN
-				for a in _monos:
-					a.poner("sentado")
+				if is_instance_valid(_cerca) and _cerca in _monos:
+					_rutina(_cerca).soltar()
 
 
 ## Una piedra tirada pasa por pos: si le pega a un mono, ese se va; con "espanta", todos.
@@ -119,13 +141,14 @@ func golpeado(pos: Vector2) -> bool:
 
 ## Grita (de pie, boca abierta), salta dos veces hacia arriba y afuera y se pierde en la copa.
 func _huir(a: Animado, espera: float, grita := true) -> void:
+	_rutina(a).parar()
 	var lado := signf(a.position.x - nino.global_position.x + 0.1)
 	var tw := create_tween()
 	tw.tween_interval(espera)
 	if grita:
 		tw.tween_callback(func():
 			a.mirando = -lado
-			a.poner("sacudir"))
+			a.poner("sacudir", -1, 0.7))
 		tw.tween_interval(0.5)
 	tw.tween_callback(func():
 		a.mirando = lado
@@ -136,7 +159,7 @@ func _huir(a: Animado, espera: float, grita := true) -> void:
 	tw.tween_callback(a.queue_free)
 
 
-## La primera vez que llega (o al volver de lejos), gritan todos juntos lo que dura el aullido.
+## La primera vez que llega (o al volver de lejos): aúllan los carayás y los ka'i reaccionan, cada uno a su tiempo.
 func _coro() -> void:
 	var d := absf(nino.global_position.x - x)
 	if d > OLVIDA:
@@ -146,19 +169,35 @@ func _coro() -> void:
 	_canto = true
 	Ambiente.tocar(self, "caraya_aullido", 0.0)
 	Aullido.sonar(AULLIDO)
-	for a in _carayas:
-		a.poner("aullar")
-	var gritan: Array[Animado] = []
+	var formas := ["aullar", "aullar_patas"]
+	for i in mini(_carayas.size(), formas.size()):   # uno aúlla sentado, otro en cuatro patas
+		_reaccion(_carayas[i], formas[i], 0.2 + i * 1.1, AULLIDO - 0.6 - i * 1.4)
 	if estado == Estado.VIGILAN:
-		gritan = _monos.duplicate()
-		for a in gritan:
-			a.poner("sacudir")
-	get_tree().create_timer(AULLIDO).timeout.connect(func():
-		for a in _carayas:
-			a.poner("sentado")
-		for a in gritan:
-			if is_instance_valid(a) and estado == Estado.VIGILAN:
-				a.poner("sentado"))
+		var formas_kai := ["gritar", "saltar", "", "gritar", "saltar", ""]
+		formas_kai.shuffle()
+		for i in _monos.size():               # cada ka'i a su manera, en otro momento
+			var que: String = formas_kai[i % formas_kai.size()]
+			if que != "":
+				_reaccion(_monos[i], que, randf_range(0.2, 2.0), randf_range(1.0, 2.0))
+
+
+## Que un mono haga algo (aullar, gritar, saltar) dentro de "espera" s y lo sostenga "dura" s.
+func _reaccion(a: Animado, que: String, espera: float, dura: float) -> void:
+	get_tree().create_timer(espera).timeout.connect(func():
+		if not is_instance_valid(a) or not (a in _monos or a in _carayas):
+			return
+		var r := _rutina(a)
+		r.parar()
+		if que == "saltar":
+			r.libre = true
+			r.saltito()
+			return
+		var anim := "sacudir" if que == "gritar" else que
+		a.poner(anim, 0)
+		a.poner(anim, -1, randf_range(0.6, 0.8) if que == "gritar" else 1.0)
+		get_tree().create_timer(dura).timeout.connect(func():
+			if is_instance_valid(a) and (a in _monos or a in _carayas):
+				r.soltar()))
 
 
 ## Trepando en las ramas bajas, a la vista.
@@ -178,8 +217,17 @@ func _sacudir() -> void:
 	for a in _monos:
 		if a.position.distance_to(nino.global_position) < cerca.position.distance_to(nino.global_position):
 			cerca = a
+	_cerca = cerca
+	_rutina(cerca).parar()
 	cerca.mirando = signf(nino.global_position.x - cerca.position.x + 0.1)
-	cerca.poner("sacudir")
+	cerca.poner("sacudir", -1, 0.7)
+	var arbol := _el_arbol()             # lo que se mueve es el árbol: la copa se sacude y caen hojas
+	if arbol:
+		arbol.sacudir(cerca.global_position, 1.8)
+		get_tree().create_timer(0.5).timeout.connect(func(): arbol.sacudir(cerca.global_position, 1.8))
+	for a in _monos:                     # los otros: uno grita, otro salta, otro sigue en lo suyo
+		if a != cerca and randf() < 0.5:
+			_reaccion(a, "gritar" if randf() < 0.5 else "saltar", randf_range(0.1, 0.8), randf_range(0.8, 1.5))
 	Ambiente.tocar(self, "hojas", -6.0, 0.8)
 	PiedrasQueCaen.polvo(self, cerca.position + Vector2(0, -20), 160.0, 16, true)
 

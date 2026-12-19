@@ -4,7 +4,7 @@ class_name Lanzar
 ## piedra sale con su fuerza máxima en esa dirección y cae antes.
 
 const GRAVEDAD := 1800.0
-const FUERZA := 900.0          # px/s: lo más fuerte que tira un niño
+const FUERZA := 1500.0         # px/s: tope; alcanza a los ka'i de lo alto del árbol (~550 px arriba de la mano)
 
 
 static func hacia(desde: Vector2, destino: Vector2) -> Vector2:

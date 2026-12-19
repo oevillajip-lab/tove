@@ -143,6 +143,9 @@ C. Cómo se ve
 - Tirar apuntando: con algo en la mano, dedo apoyado y deslizado hacia el blanco: va justo ahí (`Lanzar.hacia`).
 - Ka'i (C8): sacuden la rama si trepás a la vista; se espantan a pedradas (3 pedradas y se va toda la tropa).
   La primera vez gritan todos con los carayás (aullido de Oscar, `sonidos/caraya_aullido.ogg`, boca abierta lo que dura).
+- Monos (ka'i y carayás): cada uno con su propia rutina y su ritmo (`MonoRutina`: sentado, come, camina un poco por
+  la rama, salta, grita/aúlla), nunca sincronizados. Cuando sacuden, se sacude el ÁRBOL (`Arbol.sacudir`), no el mono.
+  Carayá más grande que el ka'i. El tiro apuntado llega hasta ~550 px arriba de la mano (`Lanzar.FUERZA` 1500).
 - Nada de pistas con objetos de tamaño irreal (una fruta de 3 cm en el juego son 3–4 px: no sirve de pista).
 
 **Animales y personajes (láminas)**
