@@ -184,7 +184,7 @@ func _process(_delta: float) -> void:
 		nino.manos.hacer("lanzar", func():
 			nino.objeto_en_mano = null
 			o.lanzar(v, escena.terreno))
-	if not _prueba.is_empty():
+	if _prueba.has("captura"):   # solo las pruebas automáticas (el punto de Prueba del editor no)
 		Prueba.paso(self, _prueba)
 
 
