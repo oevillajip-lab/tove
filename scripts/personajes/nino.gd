@@ -29,6 +29,7 @@ const BUFFER := 0.15             # un salto pedido justo antes de tocar el suelo
 const HUNDIR := 12.0             # los pies quedan dentro del pasto
 const CAPA_SUELO := 1
 const CAPA_RAMAS := 2
+const CAPA_ESCALAR := 4          # lianas sobre la pared: se escalan, no se pisan
 
 var mirando := 1.0
 var activo := true
@@ -59,6 +60,7 @@ var _liso_antes := false          # pisaba algo liso el cuadro anterior
 var _empinado: NinoEmpinado       # cuestas: en sigilo se sube, corriendo resbala
 var manos: NinoManos
 var _liana: NinoLiana
+var _escalar: NinoEscalar         # paredes escalables
 var lena: NinoLena                # la leña encendida (Mundo 2)
 
 
@@ -86,8 +88,10 @@ func _ready() -> void:
 	_ramas = NinoRamas.new()
 	manos = NinoManos.new()
 	_liana = NinoLiana.new()
+	_escalar = NinoEscalar.new()
+	_escalar.trepar = _trepar
 	lena = NinoLena.new()
-	for m in [_trepar, _ramas, manos, _liana, lena]:
+	for m in [_trepar, _ramas, manos, _liana, _escalar, lena]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -135,7 +139,7 @@ func _physics_process(delta: float) -> void:
 		_saltando = true
 	elif is_on_floor() and velocity.y >= 0.0:
 		_saltando = false
-	if _saltando and not lena.tiene and (_ramas.agarrar() or _trepar.agarrar(mirando)):   # con la leña no se agarra
+	if _saltando and not lena.tiene and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar()):   # con la leña no se agarra
 		_saltando = false
 		return
 	if not is_on_floor() and not lena.tiene and _liana.agarrar():
@@ -257,6 +261,7 @@ func atrapado(cae: bool) -> void:
 	_trepar.abortar()
 	_ramas.abortar()
 	_liana.abortar()
+	_escalar.abortar()
 	manos.abortar()
 	activo = false
 	velocity = Vector2.ZERO
@@ -269,6 +274,7 @@ func reaparecer(pos: Vector2) -> void:
 	_trepar.abortar()
 	_ramas.abortar()
 	_liana.abortar()
+	_escalar.abortar()
 	manos.abortar()
 	for c in get_collision_exceptions():
 		remove_collision_exception_with(c)
@@ -295,9 +301,9 @@ func _alumbrado() -> void:
 	luz = 0.0
 
 
-## Colgado de una liana que se trepa (los gestos mantienen "arriba" en vez de un toque).
-func en_liana_trepable() -> bool:
-	return _liana.colgado() and _liana.liana.trepable
+## En una liana trepable o una pared escalable (los gestos mantienen "arriba" en vez de un toque).
+func sube_manteniendo() -> bool:
+	return _escalar.activo or (_liana.colgado() and _liana.liana.trepable)
 
 
 ## Va a agarrar una liana: estira los brazos hacia ella (NinoAnim).

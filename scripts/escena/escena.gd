@@ -77,6 +77,8 @@ func decorar() -> void:
 			var suelo := _apoyo(float(d["x"]), ancho * 1.25, y - alto * 0.6)   # el piso de abajo de donde está
 			y = y if is_nan(suelo) else maxf(y, suelo)
 			hundir = float(d["hundir_solidos"])
+		elif d.get("escalable", false):
+			hundir = 0.0   # una liana sobre la pared: queda donde se puso
 		elif d.has("y") and not "/colgantes/" in String(d["pieza"]):
 			# lo puesto a mano en el editor baja a la base que tiene debajo (nunca queda hueco);
 			# si está muy arriba es a propósito (otro piso, una rama) y se respeta; lo que cuelga, no
@@ -90,7 +92,9 @@ func decorar() -> void:
 		s.flip_h = bool(d.get("espejo", false))
 		add_child(s)
 		if d.get("solido", false):
-			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)))
+			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)), bool(d.get("escalable", false)))
+		elif d.get("escalable", false):
+			_escalable(s)
 	var al_paso := MatasAlPaso.new()   # las plantas que roza el niño se mueven
 	add_child(al_paso)
 	al_paso.armar(self)
@@ -128,8 +132,12 @@ func decorar() -> void:
 
 
 ## Una roca o tronco sólido: la forma que se pisa sale del mismo dibujo (su silueta).
-func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
+func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool, escalable := false) -> void:
 	var cuerpo := terreno.cuerpo
+	if escalable and not resbala:   # un cuerpo aparte: el niño reconoce la pared que se escala
+		cuerpo = StaticBody2D.new()
+		cuerpo.add_to_group("escalable")
+		add_child(cuerpo)
 	if resbala:   # un cuerpo aparte: el niño lo reconoce como liso (y puede caerse a través)
 		cuerpo = StaticBody2D.new()
 		cuerpo.add_to_group("resbaloso")
@@ -141,6 +149,20 @@ func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
 		var c := CollisionPolygon2D.new()
 		c.polygon = pts
 		c.one_way_collision = solo_arriba
+		cuerpo.add_child(c)
+
+
+## Una liana (o lo que sea) sobre la pared que se escala sin chocar con ella: su forma, en
+## una capa que el niño no pisa; NinoEscalar la busca para agarrarse y seguirla.
+func _escalable(s: Sprite2D) -> void:
+	var cuerpo := StaticBody2D.new()
+	cuerpo.collision_layer = Nino.CAPA_ESCALAR
+	cuerpo.collision_mask = 0
+	cuerpo.add_to_group("escalable")
+	add_child(cuerpo)
+	for pts in Silueta.formas(s):
+		var c := CollisionPolygon2D.new()
+		c.polygon = pts
 		cuerpo.add_child(c)
 
 

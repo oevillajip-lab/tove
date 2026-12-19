@@ -18,6 +18,7 @@ var _secuencia: Array = []
 var _t := 0.0
 var _esquina := Vector2.ZERO
 var _al_terminar: Callable
+var _anim := "subir"           # la animación de la secuencia (escalando una pared: "escalar_arriba")
 
 
 func iniciar(n: Nino) -> void:
@@ -25,12 +26,17 @@ func iniciar(n: Nino) -> void:
 
 
 ## En el aire: si las manos llegan al borde de delante, se agarra y sube. true si empezó.
-func agarrar(dir: float) -> bool:
-	return nino.animado.tiene("subir") and _probar_subir(dir)
+## anim: con qué animación sube (la de escalar, si viene de una pared escalable).
+func agarrar(dir: float, anim := "subir") -> bool:
+	if not nino.animado.tiene(anim) or not _secuencia.is_empty():
+		return false
+	_anim = anim
+	return _probar_subir(dir)
 
 
 ## Deslizar abajo en un borde: se cuelga y baja. Devuelve true si empezó.
 func bajar(dir: float) -> bool:
+	_anim = "subir"
 	return nino.is_on_floor() and nino.animado.tiene("subir") and _probar_bajar(dir)
 
 
@@ -53,14 +59,14 @@ func _probar_subir(dir: float) -> bool:
 		return false   # no hay lugar arriba
 	# colgado no puede tener los pies bajo tierra: empieza en el primer cuadro que entra
 	var cuadros := []
-	for i in nino.animado.cantidad("subir"):
-		if cuadros.is_empty() and esquina.y + nino.animado.pies_en("subir", i) > abajo + 4.0:
+	for i in nino.animado.cantidad(_anim):
+		if cuadros.is_empty() and esquina.y + nino.animado.pies_en(_anim, i) > abajo + 4.0:
 			continue
 		cuadros.append(i)
 	if cuadros.is_empty():
-		cuadros = [nino.animado.cantidad("subir") - 1]
+		cuadros = [nino.animado.cantidad(_anim) - 1]
 	_empezar(esquina, dir, cuadros, func():
-		var f := nino.animado.fin("subir")    # termina parado arriba, donde quedan sus pies
+		var f := nino.animado.fin(_anim)    # termina parado arriba, donde quedan sus pies
 		nino.global_position = esquina + Vector2(f.x if absf(f.x) > 8.0 else dir * 30.0, -1.0)
 		nino.velocity = Vector2.ZERO)
 	return true
@@ -103,7 +109,7 @@ func _process(delta: float) -> void:
 	if _secuencia.is_empty():
 		return
 	_t += delta
-	if _t >= 1.0 / nino.animado.fps("subir"):
+	if _t >= 1.0 / nino.animado.fps(_anim):
 		_t = 0.0
 		_secuencia.pop_front()
 		if _secuencia.is_empty():
@@ -113,7 +119,7 @@ func _process(delta: float) -> void:
 
 
 func _mostrar() -> void:
-	nino.animado.poner("subir", _secuencia[0])
+	nino.animado.poner(_anim, _secuencia[0])
 
 
 func _terminar() -> void:

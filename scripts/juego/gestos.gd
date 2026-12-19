@@ -16,7 +16,7 @@ const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"
 
 var con_objeto := false
-var en_liana := false         # colgado de una liana trepable: deslizar arriba se mantiene
+var en_liana := false         # en una liana trepable o una pared escalable: deslizar arriba se mantiene
 static var mira := Vector2.ZERO       # dónde soltó el dedo que apuntaba (pantalla)
 static var mira_valida := false       # deslizó mientras apuntaba: tirar hacia "mira"
 var _dedos := {}              # índice -> {ini, pos, t, rol, dir}

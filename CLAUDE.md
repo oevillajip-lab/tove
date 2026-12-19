@@ -213,7 +213,13 @@ C. Cómo se ve
 - Una imagen arrastrada al grupo `Plantas` o `Arboles` se vuelve PiezaPlanta / PiezaArbol sola (`MundoEditable._volver_piezas`).
 - Liana con `trepable` (PiezaLiana): colgado, mantener arriba sube y mantener abajo baja (75 px/s); un toque corto se
   suelta como en las otras. Las lianas viejas no son trepables (no cambia la dificultad). Falta la animación
-  `trepar_liana` (Rope Climb de Mixamo, en el lugar, 40 px/s): se queda en esa pose hasta soltarse. Llegaron también Climbing, Free Hang Hop Left/Right y Freehang Drop (en `fuentes/3d/nino`), sin usar todavía.
+  `trepar_liana` (Rope Climb de Mixamo, en el lugar, 40 px/s): se queda en esa pose hasta soltarse. Llegaron también Climbing, Free Hang Hop Left/Right y Freehang Drop (en `fuentes/3d/nino`).
+- **Paredes escalables** (Oscar eligió esta opción): `escalable` en PiezaSuelo, en PiezaPlanta sólida (roca) o en
+  PiezaPlanta sin sólido (liana sobre la pared: capa `Nino.CAPA_ESCALAR`, se sigue pero no se pisa). `NinoEscalar`:
+  saltando contra ella se agarra; mantener arriba/abajo sube/baja (trepar_liana, 40 px/s); arriba de todo pasa el borde
+  con `escalar_arriba` (Climbing, vía `NinoTrepar.agarrar(dir, anim)`); toque arriba = salta hacia atrás; toque abajo =
+  se suelta (cerca del suelo con `soltar_pared`, Freehang Drop). Los Free Hang Hop no se usan: son de costado al
+  personaje y con la cámara de lado no se ven. `render_3d.py lista destino [nombres]` renderiza solo esas.
 
 ## Marcadores temporales (18/12/2026)
 

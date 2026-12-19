@@ -6,7 +6,7 @@ costado por cuadro, negra y plana (sin luces), siempre con la misma cámara,
 así el personaje mide lo mismo en todas las animaciones.
 
 Uso (necesita bpy: pip install bpy):
-    python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones
+    python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones [nombres...]
 
 animaciones.json: {"<nombre>": {"fbx", "cuadros": [desde, hasta, paso] o [lista],
                    "fps", "bucle", "ancla": "suelo" | "pies" | "manos", "momento"}}
@@ -140,6 +140,8 @@ def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
     if "momento" in cfg:
         datos["momento"] = cfg["momento"]   # el cuadro en que agarra, suelta o lanza
     datos["mano"] = manos          # dónde está la mano en cada cuadro (para llevar objetos)
+    if cfg.get("en_lugar"):        # trepando: las manos quedan siempre en el ancla (sobre la liana)
+        datos["mano"] = [[0, 0]] * len(imgs)
     if cfg.get("ancla") == "manos":
         datos["fin"] = [round(fin[0]), round(fin[1])]
     with open(os.path.join(carpeta, "anim.json"), "w") as f:
@@ -148,12 +150,17 @@ def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
 
 
 def main():
-    lista, destino = sys.argv[-2], sys.argv[-1]
+    lista, destino, solo = sys.argv[1], sys.argv[2], sys.argv[3:]
     origen = os.path.dirname(lista)
     tmp = "/tmp/render_3d"
     os.makedirs(tmp, exist_ok=True)
-    for nombre, cfg in json.load(open(lista)).items():
-        renderizar(nombre, cfg, origen, destino, tmp)
+    todas = json.load(open(lista))
+    if solo:   # solo algunas: el frente igual se mide en la primera de la lista (la cámara no cambia)
+        arm, sc, _ = escena(os.path.join(origen, next(iter(todas.values()))["fbx"]))
+        FRENTE.append(adelante(arm, sc))
+    for nombre, cfg in todas.items():
+        if not solo or nombre in solo:
+            renderizar(nombre, cfg, origen, destino, tmp)
 
 
 if __name__ == "__main__":

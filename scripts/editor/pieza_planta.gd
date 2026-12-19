@@ -26,6 +26,10 @@ extends Sprite2D
 	set(v):
 		solo_arriba = v
 		queue_redraw()
+@export var escalable := false:    ## se escala: saltando contra ella se agarra, sube y baja (una liana sobre la pared: sin "sólido")
+	set(v):
+		escalable = v
+		queue_redraw()
 
 
 func _ready() -> void:
@@ -59,12 +63,12 @@ func _ajustar() -> void:
 
 ## En el editor se nota qué es sólido: un recuadro azul (naranja si resbala) con el cartel.
 func _draw() -> void:
-	if not Engine.is_editor_hint() or not solido or texture == null:
+	if not Engine.is_editor_hint() or not (solido or escalable) or texture == null:
 		return
 	var r := Rect2(offset, texture.get_size())
-	var c := Color(1.0, 0.5, 0.0) if resbala else Color(0.2, 0.5, 1.0)
+	var c := Color(1.0, 0.5, 0.0) if resbala else (Color(0.2, 0.5, 1.0) if solido else Color(0.1, 0.6, 0.2))
 	draw_rect(r, c, false, 3.0 / scale.y)
-	var texto := "SÓLIDO" + (" + RESBALA" if resbala else "") + (" (solo arriba)" if solo_arriba else "")
+	var texto := ("SÓLIDO" if solido else "") + (" + RESBALA" if resbala else "") + (" + ESCALABLE" if escalable and solido else ("ESCALABLE" if escalable else "")) + (" (solo arriba)" if solo_arriba else "")
 	draw_set_transform(r.position + Vector2(8, -10) / scale, 0.0, Vector2.ONE / scale)
 	draw_string(ThemeDB.fallback_font, Vector2.ZERO, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, c)
 
@@ -84,4 +88,6 @@ func datos() -> Dictionary:
 		d["solido"] = true
 		d["resbala"] = resbala
 		d["solo_arriba"] = solo_arriba
+	if escalable:
+		d["escalable"] = true
 	return d

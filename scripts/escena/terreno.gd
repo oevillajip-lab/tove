@@ -21,6 +21,8 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := []) -> v
 		# un tronco liso (corriendo resbalás y caés) o una cuesta empinada (corriendo resbalás
 		# hasta abajo): un cuerpo aparte, en su grupo, así Nino lo reconoce
 		var grupo := "resbaloso" if p["resbala"] else ("empinado" if p.get("empinado", false) else "")
+		if grupo == "" and p.get("escalable", false):
+			grupo = "escalable"   # pared que se escala (NinoEscalar)
 		if grupo != "":
 			var aparte := StaticBody2D.new()
 			aparte.add_to_group(grupo)
