@@ -20,7 +20,7 @@ extends Node2D
 	set(v):
 		radio = v
 		queue_redraw()
-@export var grupo := "":                  ## opcional: para que un evento la encuentre
+@export var grupo := ""                  ## opcional: para que un evento la encuentre
 
 
 func _ready() -> void:

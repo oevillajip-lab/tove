@@ -14,7 +14,7 @@ func _init() -> void:
 func _hacer() -> void:
 	var e := Escena.new()
 	root.add_child(e)
-	e.cargar(JSON_RUTA)
+	e.cargar([JSON_RUTA])
 	await physics_frame
 	await physics_frame
 	var mundo := Node2D.new()
