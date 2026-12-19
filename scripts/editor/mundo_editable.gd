@@ -5,7 +5,7 @@ extends Node2D
 ## - si "ver_como_en_el_juego" está marcado, dibuja el suelo igual que en el juego
 ##   (bordes rugosos y pasto) y lo actualiza solo cuando movés puntos.
 ## - una imagen arrastrada desde el Sistema de archivos al grupo Plantas o Arboles
-##   se vuelve pieza sola (PiezaPlanta / PiezaArbol), con su base en el punto donde cayó.
+##   (o pasada de uno al otro) se vuelve su pieza sola (PiezaPlanta / PiezaArbol), sin moverse.
 ## En el juego no dibuja nada: ahí lo arma la Escena.
 
 const PIEZAS := {"Plantas": preload("res://scripts/editor/pieza_planta.gd"),
@@ -68,13 +68,13 @@ func _redibujar(piezas: Array) -> void:
 			Terreno.dibujar(_vista, d, pasto)
 
 
-## Las imágenes sueltas (Sprite2D sin script) de Plantas y Arboles pasan a ser piezas.
+## Las imágenes sueltas de Plantas y Arboles (o pasadas de un grupo al otro) pasan a ser su pieza.
 func _volver_piezas() -> void:
 	for grupo in PIEZAS:
 		if not has_node(grupo):
 			continue
 		for s in get_node(grupo).get_children():
-			if s is Sprite2D and s.get_script() == null and s.texture:
+			if s is Sprite2D and s.get_script() != PIEZAS[grupo] and s.texture:   # suelta o traída de otro grupo
 				var antes: Vector2 = s.offset - (s.texture.get_size() / 2.0 if s.centered else Vector2.ZERO)
 				var alto: float = s.texture.get_height() * absf(s.scale.y)
 				s.set_script(PIEZAS[grupo])
