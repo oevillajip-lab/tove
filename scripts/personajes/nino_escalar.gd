@@ -12,6 +12,7 @@ const VEL := 40.0              # px/s, lo que avanza la animación trepar_liana
 const MANTENER := 0.2          # s apretado para que sea trepar (menos: un toque)
 const PIES := 100.0            # de las manos a los pies, trepando (piernas encogidas)
 const PEGADO := 16.0           # el cuerpo, a esta distancia de la cara de la pared
+const SOBRE_PRESA := -6.0      # una presa que no se pisa (liana, raíz): las manos quedan sobre ella
 const SUELTA_CERCA := 70.0     # pies a menos de esto del suelo: baja con soltar_pared
 
 var nino: Nino
@@ -31,7 +32,7 @@ func iniciar(n: Nino) -> void:
 
 ## En el aire, saltando contra una pared escalable: se agarra. true si se agarró.
 func agarrar() -> bool:
-	var cara := _pared(nino.global_position.y, nino.mirando)
+	var cara := _pared(nino.global_position.y, nino.mirando, 4.0)   # solo lo que tiene delante
 	if cara.is_empty():
 		return false
 	activo = true
@@ -42,7 +43,7 @@ func agarrar() -> bool:
 	_recien = true
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
-	nino.global_position.x = cara.position.x - _dir * PEGADO
+	nino.global_position.x = _x_de(cara)
 	Ambiente.tocar(nino, "liana", -14.0)
 	_mostrar()
 	return true
@@ -52,11 +53,11 @@ func agarrar() -> bool:
 ## con los pies en y. {} si no hay. Así pasa de presa en presa: si la siguiente piedrita queda
 ## más lejos que eso, no sigue.
 const ALCANCE := Vector2(-50.0, 60.0)   # px desde las manos (negativo: más arriba), probando cada 8 px
-func _pared(pies_y: float, dir: float) -> Dictionary:
+func _pared(pies_y: float, dir: float, atras := 60.0) -> Dictionary:
 	var x := nino.global_position.x
 	for dy in range(int(ALCANCE.x), int(ALCANCE.y) + 1, 8):
 		var y: float = pies_y - PIES + dy
-		var r := _rayo(Vector2(x - dir * 4.0, y), Vector2(x + dir * 46.0, y), true)
+		var r := _rayo(Vector2(x - dir * atras, y), Vector2(x + dir * 46.0, y), true)   # trepando, desde atrás: con las manos sobre la presa ya está encima de ella
 		if not r.is_empty() and absf(r.normal.x) > 0.3 and (r.collider as Node).is_in_group("escalable"):
 			return r
 	return {}
@@ -103,8 +104,14 @@ func _mover(paso: float, delta: float) -> void:
 		return   # sin pared (o sin lugar arriba): no avanza
 	if paso < 0.0 and not _rayo(Vector2(nino.global_position.x, y - PIES - 20.0), Vector2(nino.global_position.x, y - PIES - 60.0)).is_empty():
 		return   # un techo encima de las manos
-	nino.global_position = Vector2(cara.position.x - _dir * PEGADO, y)
+	nino.global_position = Vector2(_x_de(cara), y)
 	_cuadro -= paso * nino.animado.fps("trepar_liana") * delta
+
+
+## Dónde queda el niño frente a lo que agarró: pegado a una pared, o con las manos sobre la presa.
+func _x_de(cara: Dictionary) -> float:
+	var presa := ((cara.collider as CollisionObject2D).collision_layer & Nino.CAPA_SUELO) == 0
+	return cara.position.x - _dir * (SOBRE_PRESA if presa else PEGADO)
 
 
 func _mostrar() -> void:
