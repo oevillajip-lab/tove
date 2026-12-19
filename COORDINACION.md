@@ -1,5 +1,11 @@
 # Coordinación de IAs (Claude + ChatGPT)
 
+> **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
+> `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
+> Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica
+> la demo: https://oevillajip-lab.github.io/tove-demo (V2 en `v2/` y la página para probar por mundos en `mundos.html`).
+
+
 Claude y ChatGPT (Codex) trabajan en paralelo en este repositorio. **Las dos IAs leen, antes de cada tarea,
 este archivo y CLAUDE.md** (las reglas del juego y la forma de trabajar con Oscar valen para las dos).
 

@@ -1,5 +1,11 @@
 # Tové · Don Arandú (Codex)
 
+> **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
+> `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
+> Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica
+> la demo: https://oevillajip-lab.github.io/tove-demo (V2 en `v2/` y la página para probar por mundos en `mundos.html`).
+
+
 Leé COORDINACION.md y CLAUDE.md para recuperar el contexto. Oscar dirige el proyecto.
 Codex trabaja en apoyo/chatgpt. Don Claudio se ocupa del juego en pruebas/mundo-1-cinematico.
 

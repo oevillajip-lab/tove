@@ -2,8 +2,7 @@
 # Se ejecuta desde la raíz de tove. El segundo checkout contiene la portada y ambas demos.
 set -euo pipefail
 case "$GITHUB_REF" in
-  refs/heads/main) destino=.; pagina=main.html ;;
-  refs/heads/pruebas/mundo-1-cinematico) destino=v2; pagina=index.html ;;
+  refs/heads/main) destino=v2; pagina=index.html ;;   # una sola rama (19/12/2026): publica la V2 y la página por mundos
   *) echo "Rama sin demo asignada" >&2; exit 1 ;;
 esac
 

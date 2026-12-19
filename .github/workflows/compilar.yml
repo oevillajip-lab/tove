@@ -5,7 +5,7 @@ name: Compilar Tové
 
 on:
   push:
-    branches: [main, pruebas/mundo-1-cinematico]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,7 +16,7 @@ env:
 
 jobs:
   compilar:
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/pruebas/mundo-1-cinematico'
+    if: github.ref == 'refs/heads/main'
     concurrency:
       group: tove-${{ github.ref }}
       cancel-in-progress: false
@@ -98,7 +98,7 @@ jobs:
         run: bash .github/workflows/publicar-demo.sh
 
       - name: Identificar el APK experimental
-        if: github.ref == 'refs/heads/pruebas/mundo-1-cinematico'
+        if: github.ref == 'refs/heads/main'
         run: |
           sed -i 's/com.ozz.tove"/com.ozz.tove.cinematico"/;s/package\/name="Tové"/package\/name="Tové Cine"/' export_presets.cfg
           grep -qx 'package/unique_name="com.ozz.tove.cinematico"' export_presets.cfg

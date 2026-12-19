@@ -5,6 +5,11 @@ trabajando el juego desde el principio con Oscar (Ozz). Cualquier sesión nueva 
 la web o el teléfono) arranca acá. **Si acordás algo nuevo con Oscar, agregalo a este archivo y
 subilo**, así la próxima sesión lo sabe.
 
+> **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
+> `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
+> Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica
+> la demo: https://oevillajip-lab.github.io/tove-demo (V2 en `v2/` y la página para probar por mundos en `mundos.html`).
+
 ## Con quién trabajás y cómo
 
 - **Equipo (tres IAs, nombres que eligió Oscar):** vos sos **Don Claudio** (Claude: código y juego, rama
@@ -57,6 +62,13 @@ subilo**, así la próxima sesión lo sabe.
    son el camino. Prohibido dibujar ramas con polígonos, palos, barras o tablas lisas (eso hace hoy `ArbolAlto._palo`:
    NO usarlo en tramos nuevos). Prohibido poner ramas a alturas parejas (140, 280, 420…): eso es una escalera.
    Si ningún árbol del arte sirve para la altura que hace falta, se cambia el tramo o se le pide el árbol a Oscar.
+
+13. **Objetos y árboles bien metidos en la base (Oscar, 19/12).** Ningún objeto deja hueco entre su base y el suelo:
+   se hunde en la tierra y parte de él queda tapada por matorrales. Los árboles igual: TODAS sus raíces metidas en la
+   tierra, nunca flotando.
+14. **Si el árbol del arte no alcanza, no se inventa otro.** Se usa el árbol del arte de Oscar con sus ramas tal cual;
+   si con el salto real del niño no se llega a una rama, se agregan lianas, rocas o escalones de roca para llegar.
+15. **Gastar poco.** Pasos mínimos, nada de pruebas o capturas de más: probar solo lo que cambió y lo que puede trabar.
 
 ## Pendientes que pidió Oscar (17/12/2026, todavía sin hacer: aplicar antes de seguir sumando tramos)
 
@@ -181,7 +193,7 @@ Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\G
    ```
    Otras opciones: `--solo=<tipo de evento>`, `--derecha`, `--izquierda`, `--desde`/`--hasta` (segundos), `--sigilo`, `--arriba=<lista>`, `--registro=N`.
    **Mirá las imágenes**: apoyo de cada objeto, nada flotando, nada cortado.
-3. Subir: commit + push a `pruebas/mundo-1-cinematico` (a `main` solo si Oscar lo pide). GitHub Actions (`.github/workflows/compilar.yml`) compila en ~1–2 min:
+3. Subir: commit + push a `main` (rama única). GitHub Actions (`.github/workflows/compilar.yml`) compila en ~1–2 min:
    - APK en **Releases** (la última «Prueba N»).
    - Versión web en el repo público `oevillajip-lab/tove-demo` → https://oevillajip-lab.github.io/tove-demo (usa el secreto `TOKEN_DEMO`).
    - Revisá con `gh run list -L 1` que haya salido bien.
@@ -224,7 +236,7 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 
 ## Acordado con Oscar (17/12/2026, rama `pruebas/mundo-1-cinematico`)
 
-- Se trabaja en `pruebas/mundo-1-cinematico`, no en `main` (sus pushes publican en v2/ de la demo).
+- (Historia: antes se trabajaba en `pruebas/mundo-1-cinematico`; desde el 19/12 todo va en `main`.)
 - Los mundos van de corrido, sin pausa ni fundido: `Recorrido` (scripts/escena/recorrido.gd) junta todos los
   mundos de `Juego.MUNDOS` en un solo recorrido (cada uno empieza donde termina el suelo del anterior; se saca
   la pared final y, si las alturas no coinciden, se agrega una loma suave). Fondo y capas: las del mundo 1.
