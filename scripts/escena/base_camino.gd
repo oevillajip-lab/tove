@@ -41,6 +41,7 @@ func armar(tramos: Array, escena: Escena) -> void:
 				return _sobre(borde, x)
 			Matas.sembrar(self, c, borde[0].x, borde[borde.size() - 1].x, altura, _material(cfg),
 				float(cfg.get("hundir", 0.12)))
+	_al_pie_de_arboles(tramos, escena)
 	var al_paso := MatasAlPaso.new()   # las que el niño roza al pasar se mueven
 	add_child(al_paso)
 	al_paso.armar(self)
@@ -61,6 +62,28 @@ static func _sobre(borde: PackedVector2Array, x: float) -> float:
 		if x >= a.x and x <= b.x and b.x > a.x:
 			return lerpf(a.y, b.y, (x - a.x) / (b.x - a.x))
 	return NAN
+
+
+## Árboles que se trepan con raíces grandes: no se entierran más (bajarían sus ramas), así que
+## matas más altas al pie tapan las raíces que asoman.
+func _al_pie_de_arboles(tramos: Array, escena: Escena) -> void:
+	for a in escena.datos.get("arboles", []):
+		var frac := Arbol.raices(a["pieza"])
+		if not a.get("ramas", true) or frac <= 0.18:
+			continue
+		var cfg := _cfg_en(tramos, float(a["x"]))
+		if cfg.is_empty():
+			continue
+		var alto := float(a.get("alto", 500))
+		var asoma := (frac - 0.16) * alto + 25.0
+		var c := cfg.duplicate()
+		c["alto"] = [asoma * 1.2, asoma * 1.8]
+		c["separacion"] = [35, 70]
+		c["semilla"] = int(a["x"])
+		var desde := float(a.get("y", -200.0)) - 300.0
+		var altura := func(x: float) -> float: return escena.terreno.altura_en(x, desde)
+		var x := float(a["x"])
+		Matas.sembrar(self, c, x - alto * 0.22, x + alto * 0.22, altura, _material(cfg), 0.1)
 
 
 var _materiales := {}
