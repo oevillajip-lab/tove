@@ -5,6 +5,40 @@ Oscar dirige Tové. Respondé breve, en español con voseo. Antes de intervenir,
 Si ya leíste un archivo en esta sesión, no repitas el circuito. Para arte consultá [GEMINI.md](GEMINI.md).
 Si Oscar solo pide mirar el repositorio, revisá el estado y resumilo sin cambiar archivos.
 
+## Dirección de Oscar · Capas, recorrido y vida del monte
+
+### Capas de adelante hacia el fondo
+
+1. **Primerísimo plano.** Árboles, hojas que caen y animales pasan desenfocados
+   frente a la cámara. Incluí cruces ocasionales de animales bien cerca del jugador
+   para que se perciba la profundidad.
+2. **Arbustos de la base.** Van delante del piso, del niño y de los animales.
+   Tapan parcialmente los pies y las patas para disimular imperfecciones del movimiento.
+3. **Piso y acción.** Acá están el terreno, los personajes, los obstáculos y el recorrido jugable.
+4. **Fondo inmediato.** Detrás del terreno van elementos como el chorro de una cascada.
+   El relieve debe ocultar el comienzo del chorro para que el agua parezca salir de la roca.
+
+**Lluvia.** Ya está distribuida entre capas. Conservá su ubicación.
+
+**Fauna en movimiento.** Usá los animales disponibles en cualquiera de las capas.
+Variá al azar los cruces y los momentos de aparición. También tienen que suceder
+cosas al fondo, como el jaguar que persigue y caza a un ciervo mientras el niño avanza.
+
+### Cómo construir un recorrido natural
+
+- Revisá todo el catálogo del proyecto y `fuentes/` antes de elegir. Aprovechá los
+  recursos existentes. No descartes un árbol porque todavía no tenga ramas marcadas.
+- Usá los árboles de Oscar de `vegetacion/arboles/` y sus ramas reales. Los grandes
+  deben ser trepables y los medianos también pueden serlo. Prepará los agarres
+  sobre la silueta y respetá el salto real del niño.
+- Si la primera rama queda alta, resolvé el acceso con piedras, troncos, lianas
+  o el borde de un barranco desde donde se pueda saltar al árbol.
+- El entorno puede abrir el camino. Una ráfaga o un temblor puede hacer caer un
+  tronco apoyado contra un árbol y formar una rampa o un puente. También puede
+  soltarse una liana o rodar una piedra hasta quedar al pie del árbol como apoyo.
+- Integrá cada obstáculo al paisaje. Nada de piedras cuadradas, rectangulares
+  o triangulares, plataformas de palos, ramas equidistantes ni laderas en escalera.
+
 ## Al empezar
 
 1. GitHub es la referencia. El repositorio es `oevillajip-lab/tove` y la única rama de trabajo es
@@ -49,5 +83,3 @@ Para Tripo y Mixamo usá Microsoft Edge, donde Oscar tiene sus sesiones. No uses
 ## Producción de los ocho mundos
 Oscar autorizó coordinar a Don Claudio, Don Germán y Don Arandú para avanzar de forma autónoma. Leé documentacion/ocho-mundos.md. Primero cerrar 2 y 3 y comprobar 1. Avisar por Telegram solo cuando la demo publicada sea jugable y esté verificada. Seguir después con 4 a 8. Antes de publicar un cambio de juego verificá los apoyos con capturas, las decisiones de retroceso y espera y el reintento tras cada puzle.
 Antes de publicar los mundos 2 y 3 aplicá documentacion/correcciones-02-03.md. Tienen prioridad el ritmo y encuadre del Pombero y el ascenso natural sin pilares ni ramas de escalera. Avisá por Telegram del consumo verificable y de bloqueos de cuota, sin inventar cifras.
-
-**Regla fija de Oscar: árboles reales.** Todo árbol que se trepa o forma camino usa el arte de árboles de Oscar (`vegetacion/arboles/`), con sus ramas reales como camino. Nunca ramas rectas, palos, barras, tablas lisas ni ramas a alturas parejas (escalera). Si el arte no alcanza, se cambia el tramo o se le pide el árbol a Oscar. Ver CLAUDE.md, regla 12.
