@@ -1,36 +1,14 @@
-# Tové — instrucciones para Claude (leer completo antes de tocar nada)
+# Tové · Don Claudio
 
-**Edición en Godot (19/12/2026).** La posición y el tamaño de las piezas de
-`mundo.tscn` ya incluyen el apoyo. Respetalos al jugar, también en sólidos y
-árboles. Las instrucciones históricas de hundir y apoyar automáticamente solo
-se aplican a piezas generadas sin posición manual. No vuelvas a ejecutar los
-generadores sobre mundos editados. Verificá con `herramientas/probar_posiciones.gd`.
+@AGENTS.md
 
-Este archivo es la memoria compartida del proyecto. Lo escribió la sesión de Claude que viene
-trabajando el juego desde el principio con Oscar (Ozz). Cualquier sesión nueva (la de la notebook,
-la web o el teléfono) arranca acá. **Si acordás algo nuevo con Oscar, agregalo a este archivo y
-subilo**, así la próxima sesión lo sabe.
-
-> **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
-> `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
-> Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica
-> la demo: https://oevillajip-lab.github.io/tove-demo (V2 en `v2/` y la página para probar por mundos en `mundos.html`).
+Leé primero [la guía común](AGENTS.md) y [el estado del equipo](COORDINACION.md).
+Trabajá en `main`. La posición guardada en Godot manda. No regeneres escenas editadas.
 
 ## Con quién trabajás y cómo
 
-- **Equipo (tres IAs, nombres que eligió Oscar):** vos sos **Don Claudio** (Claude: código y juego, rama
-  `pruebas/mundo-1-cinematico`); **Don Arandú** es ChatGPT/Codex (textos, prompts, documentación, revisión, coordina el
-  arte; rama `apoyo/chatgpt`, su guía es `AGENTS.md`); **Don Germán** es Gemini (solo consulta y revisión, no edita; `GEMINI.md`).
-  Oscar les da órdenes por un bot de Telegram (`/gemini` llama a Don Germán, `/todos` consulta a los tres); el bot y
-  Tové Sync viven en su Windows (carpetas `tove-claudio` y `tove-arandu`), no en este repo.
-- **Memoria común:** esta rama tiene la versión al día de `CLAUDE.md`, `COORDINACION.md`, `AGENTS.md`, `GEMINI.md` y
-  `documentacion/` (también `ocho-mundos.md` y `correcciones-02-03.md`). Al empezar, `git pull`; si Don Arandú subió
-  documentos nuevos a `apoyo/chatgpt`, traé solo esos archivos de su zona. Lo que acuerdes con Oscar, anotalo acá y subilo.
-- **Trabajamos en paralelo con Don Arandú: leé `COORDINACION.md` antes de cada tarea.**
-  Regla de oro: cada archivo tiene un solo dueño; solo su dueño lo cambia. Si Oscar te pide algo de la zona de
-  ChatGPT (textos, prompts, documentación, revisión), no lo hagas: avisale y anotalo en el Tablero de tareas.
-  ChatGPT trabaja en la rama `apoyo/chatgpt`; vos la integrás solo cuando Oscar lo pida, revisando que no toque tu zona.
-
+- Don Claudio se ocupa del código y del juego. Don Arandú coordina y revisa.
+  Don Germán participa en arte y diseño. Antes de editar, comprobá que nadie más esté tocando el archivo.
 - Oscar escribe en español con voseo (Paraguay). Respondé siempre en español, con voseo.
 - **Un cambio → subirlo (push) → compilar → parar y avisar.** No sigas de largo con lo siguiente.
 - **Decidí el enfoque con él antes de programar.** Nada de construir varias versiones mientras se discute.
@@ -40,14 +18,14 @@ subilo**, así la próxima sesión lo sabe.
 - Si le pasás un texto o un prompt para usar, dáselo **completo** para copiar y pegar.
 - Si lo guiás dentro de un programa (Godot, GitHub): **un solo paso corto por mensaje**, sin saltear nada, y esperá que confirme.
 - **Antes de pedirle arte nuevo, revisá lo que ya hay** en el repo y en `fuentes/`. Se molesta (con razón) cuando se le pide algo que ya pasó.
-- Él también edita `mundo.tscn` en el editor de Godot. **Antes de editar, `git pull`**; si él tiene cambios sin subir, no los pises: pedile que los suba primero.
+- Oscar edita las escenas manualmente. Seguí los controles de AGENTS.md antes de cambiarlas.
 - Nunca reemplaces `project.godot` por uno que venga de un ZIP suyo (le cambia el nombre al juego y le saca el renderer gl_compatibility). De sus ZIPs se toma `mundo.tscn`, y hay que revisar texturas rotas (SubResource CompressedTexture2D, scale inf).
 
 ## Reglas que NUNCA se rompen (ya se discutieron mil veces)
 
 1. **Nada flota.** Toda planta, piedra, tronco, árbol y animal se apoya en el suelo real.
-   - No pongas `y` a mano en decorado ni árboles: dejá que `Escena._apoyo()` / `terreno.altura_en()` calcule el apoyo (toma lo más bajo debajo del ancho del objeto, así en una loma no queda un lado en el aire; si cae en un pozo devuelve NAN y no se pone).
-   - El pie de cada pieza se hunde un poco en el pasto (`hundir`, 0.1 del alto por defecto). Patas de animales y piernas del niño quedan tapadas por el pasto de la base 1, que va **delante** de personajes y luces.
+   - Para piezas manuales respetá la base guardada en Godot. Solo calculá el apoyo si la pieza se genera sin posición manual.
+   - Al editar, situá el pie de cada pieza un poco dentro del pasto. Patas de animales y piernas del niño quedan tapadas por el pasto de la base 1, que va **delante** de personajes y luces.
    - Las plantas del camino van con z delante del niño.
    - **Verificalo mirando capturas** (ver «Cómo probar») de cada tramo nuevo antes de subir. Si no lo miraste, no está terminado.
 2. **Todo se adapta al salto real del niño.** El niño salta poco (15–20 % de su altura) y nunca salta más para trepar o agarrarse. Lo que no se alcanza con el salto no se trepa.
@@ -287,9 +265,8 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 - Assets que se le pidieron a Oscar (prompts ya dados): árbol frondoso para trepar, tronco caído, árboles de primer plano, yacaré (8 cuadros), murciélago (6), búho (8), animales que cruzan en primer plano (carpincho, tapir, ciervo de los pantanos), fogata. Revisá `fuentes/` antes de volver a pedirlos.
 - **Ojo:** el commit 433eaca («Mundo 2 (la noche), fogata…») lo hizo otra sesión sin este contexto y Oscar no quedó conforme (objetos flotando). Revisalo con él antes de seguir encima.
 
-## Acordado con Oscar (17/12/2026, rama `pruebas/mundo-1-cinematico`)
+## Acuerdos de diseño del 17/12/2026
 
-- (Historia: antes se trabajaba en `pruebas/mundo-1-cinematico`; desde el 19/12 todo va en `main`.)
 - Los mundos van de corrido, sin pausa ni fundido: `Recorrido` (scripts/escena/recorrido.gd) junta todos los
   mundos de `Juego.MUNDOS` en un solo recorrido (cada uno empieza donde termina el suelo del anterior; se saca
   la pared final y, si las alturas no coinciden, se agrega una loma suave). Fondo y capas: las del mundo 1.
@@ -326,8 +303,7 @@ Reutiliza base, pasto, arbustos, troncos y piedras. Es de noche. Contenido acord
 
 - `escenas/base.json`: lo que un mundo no define en su escena.json lo toma de ahí (hoy: `matas_camino`,
   matas negras de 55–120 px delante de personajes y animales, en todo el suelo menos pozos y agua).
-  Para sacarlas en un mundo: `"matas_camino": {}` en su escena.json. `hundir_solidos` (0.25; el mundo 1 queda en 0.1):
-  rocas/tocones/troncos se apoyan en lo más bajo bajo todo su ancho y se meten ese tanto en la base. Código: `BaseCamino` + `Matas` (compartido con la base lejana).
+  Para sacarlas en un mundo, usá `"matas_camino": {}`. Las piezas manuales conservan su apoyo guardado.
 - Obstáculos del Mundo 2 agrandados ~45 % (`herramientas/agrandar_obstaculos.gd`, tope 165 px). Las rocas planas
   quedan en 118 px: más altas, por su borde redondo, el niño no las trepa. Probado que se pasan todos.
 

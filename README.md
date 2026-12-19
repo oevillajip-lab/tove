@@ -1,5 +1,7 @@
 # Tové
 
+> **Si sos un asistente de IA, empezá por [AGENTS.md](AGENTS.md).** Ahí están las reglas de trabajo, las pruebas y la protección de las posiciones guardadas en Godot. Consultá también [el estado del equipo](COORDINACION.md).
+
 Juego de plataformas en silueta, ambientado en el monte paraguayo y en la mitología guaraní. Hecho en Godot 4.8.
 
 Juego desarrollado por Ozz.
@@ -103,10 +105,10 @@ Si al empezar no se toca nada por 8 segundos, aparece una vez el trazo tenue de 
 
 ## Editar el mundo a mano (en Godot)
 
-Abrí `escenas/mundo_01/mundo.tscn`. Ahí está el mundo 1 visible:
+Abrí `escenas/mundo_XX/mundo.tscn` (01 a 04). La base que guardás en el editor se respeta al jugar.
 - **Suelo**: cada pedazo es un polígono negro. Seleccionalo y arrastrá sus puntos (clic sobre una línea agrega un punto). Los celestes son colisión invisible; los marrones resbalan.
 - **Arboles**: arrastralos; el punto del nodo es la base del tronco. En el Inspector: `alto`, `espejo`, `ramas`.
-- **Plantas**: plantas, rocas y troncos; el punto es la base (el juego calcula el apoyo). `alto`, `ancho`, `viento`, y `Z Index` (7 = delante del niño).
+- **Plantas**: plantas, rocas y troncos; el punto es la base y vos elegís el apoyo. `alto`, `ancho`, `viento`, y `Z Index` (7 = delante del niño).
 - **Lianas**: el punto naranja es de donde cuelga; `largo` hasta dónde llega.
 - **Eventos**: cada uno es una línea roja con su nombre (jaguar, tala, manada...): el niño la pasa y empieza. Arrastrala. Sus marcas naranjas son los lugares que usa (dónde espera el Jasy, el árbol que cae y su pared, el árbol del urutau, el bebedero...): arrastralas. El resto de los valores, en `ajustes` en el Inspector.
 - **Puntos**: azules = puntos de control (donde reaparecés); verde = inicio; violeta = **Prueba**: marcá `activo` y al apretar F5 arrancás ahí (desmarcalo antes de subir); amarillas = luz (desde ahí la hora va llegando a `valor`: 0 siesta, 1 noche).

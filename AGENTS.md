@@ -1,55 +1,44 @@
-# Tové · Don Arandú (Codex)
+# Tové · Guía de entrada para cualquier asistente
 
-**Edición en Godot (19/12/2026).** En los cuatro mundos, la posición guardada en
-`mundo.tscn` manda. Los árboles, plantas, rocas y troncos editables ya incluyen
-el apoyo en el suelo. No vuelvas a desplazarlos, hundirlos ni agrandarlos al jugar.
-La colocación automática se reserva para piezas sin posición manual. Revisá el
-apoyo visual al editar y ejecutá `godot --headless --path . --script res://herramientas/probar_posiciones.gd`.
+Oscar dirige Tové. Respondé breve, en español con voseo. Antes de intervenir, leé esta guía,
+[el estado del equipo](COORDINACION.md) y [las reglas de juego y pruebas](CLAUDE.md).
+Si ya leíste un archivo en esta sesión, no repitas el circuito. Para arte consultá [GEMINI.md](GEMINI.md).
+Si Oscar solo pide mirar el repositorio, revisá el estado y resumilo sin cambiar archivos.
 
-> **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
-> `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
-> Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica
-> la demo: https://oevillajip-lab.github.io/tove-demo (V2 en `v2/` y la página para probar por mundos en `mundos.html`).
+## Al empezar
 
+1. GitHub es la referencia. El repositorio es `oevillajip-lab/tove` y la única rama de trabajo es
+   **`main`**. Las referencias a otras ramas en mensajes históricos ya no se aplican.
+2. Antes de editar, verificá `git remote get-url origin`, `git status -sb`, `git fetch origin main`
+   y `git rev-list --left-right --count HEAD...origin/main`. Si la copia está limpia en `main`
+   y solo avanzó GitHub, actualizá con `git merge --ff-only origin/main`.
+3. Oscar también edita en Godot. Revisá los cambios locales y quién trabaja en cada archivo.
+   Preservá lo ajeno. Si hay cambios incompatibles, detené solo la parte afectada y avisá.
+   Nunca fuerces un envío, descartes trabajo ni borres la copia local por rutina.
+4. Verificá el estado real en el código y en GitHub. Los planes y mensajes viejos no prueban
+   que una función esté implementada. Si no tenés acceso a una copia, decilo.
 
-Leé COORDINACION.md y CLAUDE.md para recuperar el contexto. Oscar dirige el proyecto.
-Codex trabaja en apoyo/chatgpt. Don Claudio se ocupa del juego en pruebas/mundo-1-cinematico.
+## La escena guardada manda
 
-## Cuando Oscar diga «sincronizá»
+- Godot 4.8, GL Compatibility. Abrí `escenas/mundo_XX/mundo.tscn`. A1, B4, C20 y D1
+  identifican tramos de 1000 px de los mundos 1, 2, 3 y 4 respectivamente.
+- Respetá la posición y el tamaño guardados, incluido el desplazamiento del grupo.
+  El apoyo de árboles, plantas, rocas y troncos editables ya está incorporado.
+  No los vuelvas a desplazar, hundir ni agrandar al ejecutar. La colocación automática
+  se reserva para piezas sin posición manual. No regeneres mundos editados ni reemplaces
+  `project.godot` con el de un ZIP.
+- Si tocás escenas o la carga de piezas, ejecutá desde la raíz
+  `godot --headless --path . --script res://herramientas/probar_posiciones.gd`.
+  Esperá cero diferencias. Revisá también capturas de 780 × 360 y probá el tramo en juego.
 
-Ejecutá la sincronización de la copia abierta con la misma rama de GitHub.
-Esta operación es independiente de integrar los avances de Don Claudio.
-**Regla de oro de Oscar. GitHub es la referencia para retomar el trabajo desde cualquier equipo.**
-Al empezar, actualizá tu rama. Al terminar en la web, publicá los cambios autorizados en GitHub
-y verificá el commit remoto. Una sesión web o un borrador sin publicar no llegan a la notebook.
-En Windows, Tové Sync comprueba las cuatro ramas cada minuto mientras la sesión esté activa.
-Cada rama tiene su propia carpeta. El bot usa tove-arandu y tove-claudio. El servicio descarga
-por avance directo y sube cambios estables admitidos. Antes de apagar verificá el estado reciente.
-Si hay conflicto, preservá ambas versiones. Nunca publiques secretos, cachés ni archivos privados.
-No pidas a Oscar que ejecute comandos.
+## Al terminar
 
-1. Identificá el equipo, la carpeta, la rama y el remoto. Comprobá que origin corresponda
-   a oevillajip-lab/tove y que estés en apoyo/chatgpt. No modifiques main, la rama de
-   Don Claudio ni tove-demo. Preservá cualquier trabajo local ajeno.
-2. Actualizá las referencias con git fetch origin. Comprobá el estado, los cambios preparados,
-   sin preparar y archivos nuevos. Revisá los commits pendientes. Compará el historial con
-   origin/apoyo/chatgpt, nunca las fechas de archivos.
-3. Si solo GitHub avanzó, actualizá por avance directo con git merge --ff-only origin/apoyo/chatgpt.
-   Si solo avanzó esta copia, subí los commits revisados con git push origin HEAD:refs/heads/apoyo/chatgpt.
-   Si hay cambios sin confirmar, revisá y confirmá por separado solo los terminados y autorizados
-   para Tové. Excluí credenciales, archivos privados, borradores y resultados temporales.
-4. Si ambas copias avanzaron, revisá ambas diferencias y combiná cambios compatibles en
-   apoyo/chatgpt, probá el resultado y publicalo. Si hay conflictos o trabajo de procedencia
-   incierta, conservá ambas versiones y consultá únicamente la decisión pendiente.
-   Nunca fuerces un push, descartes archivos o reescribas el historial para sincronizar.
-5. Verificá de nuevo la referencia remota y el estado local. Informá brevemente qué bajaste,
-   qué subiste, el commit y cualquier archivo pendiente. Aclarar si se usó Windows o la nube.
-   Solo se puede verificar una copia en un equipo al que la sesión tiene acceso.
-
-## Don Germán (Gemini)
-Oscar eligió el nombre Don Germán para Gemini. Participa en consultas y revisiones de Tové.
-En Telegram, /gemini lo convoca y /todos consulta a los tres asistentes por separado.
-Leé también GEMINI.md para su rol.
+- Registrá decisiones compartidas en esta guía y avances comprobados en `COORDINACION.md`.
+  No copies la misma política en cada archivo. Separá lo probado de lo pendiente.
+- Publicá solo cambios autorizados y revisados en `main`. Comprobá el commit remoto.
+  Para cambios del juego, verificá la compilación y la [demo por mundos](https://oevillajip-lab.github.io/tove-demo/mundos.html)
+  antes de anunciar que se puede probar. En cambios exclusivos de documentación usá `[skip ci]`.
+- No publiques secretos, cachés ni archivos privados. Mantené la respuesta breve y enlazá los detalles.
 
 ## Producción de arte y ahorro de créditos
 Oscar delega la preparación de recursos en el equipo. Don Arandú coordina y revisa primero el repositorio y fuentes/. Reutilizá modelos, esqueletos y movimientos. Priorizá una silueta clara y movimiento natural vistos de costado a 780 × 360. Evitá detalles que se pierden en negro.

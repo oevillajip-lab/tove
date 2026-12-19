@@ -1,34 +1,17 @@
-# Coordinación de IAs (Claude + ChatGPT)
+# Tové · Coordinación del equipo
 
-> **RAMA ÚNICA (19/12/2026, lo pidió Oscar): se trabaja SOLO en `main`.** Las ramas `pruebas/mundo-1-cinematico`,
-> `apoyo/chatgpt` y `desarrollo/arte-escalable` ya no se usan (quedaron respaldadas como etiquetas `respaldo/*`).
-> Todo lo que diga otra rama más abajo es historia: hoy es `main` para las tres IAs. Cada push a `main` compila y publica
-> la demo: https://oevillajip-lab.github.io/tove-demo (V2 en `v2/` y la página para probar por mundos en `mundos.html`).
+Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.md).
+Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
+Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+## Estado actual
 
-Claude y ChatGPT (Codex) trabajan en paralelo en este repositorio. **Las dos IAs leen, antes de cada tarea,
-este archivo y CLAUDE.md** (las reglas del juego y la forma de trabajar con Oscar valen para las dos).
-
-## Regla de oro
-
-> **Cada archivo tiene un solo dueño. Solo su dueño lo cambia; el otro deja el pedido escrito acá y espera.**
-
-## Cómo pide Oscar (sin saber de código)
-
-- Si quiere que algo **cambie en el juego** (se vea, se mueva, suene, funcione o se arregle) → **Claude**.
-- Si quiere **textos o ideas** (prompts para dibujos o sonidos, listas, documentación, ideas de niveles,
-  revisar lo hecho) → **ChatGPT**.
-- Si le pide algo a la IA equivocada, esa IA **no lo hace**: le avisa "esto le toca a la otra" y lo anota en
-  "Tablero de tareas" con el nombre de la otra.
-
-## Ramas
-
-- **Claude** trabaja en `pruebas/mundo-1-cinematico` (publica en v2/ de la demo).
-- **ChatGPT** trabaja **solo** en `apoyo/chatgpt`. Nunca hace push a otra rama (ni a `main` ni a la de Claude).
-- Cuando Oscar dice "traé lo de ChatGPT", Claude integra `apoyo/chatgpt` en su rama, revisando que no haya
-  cambios en su zona. Antes de empezar cada tarea, ChatGPT trae lo último de Claude:
-  `git pull origin pruebas/mundo-1-cinematico` (estando en `apoyo/chatgpt`).
-- Nadie toca `main` sin que Oscar lo pida.
+- 19/12/2026 · Arandú. Entrada común en AGENTS.md, enlazada desde la portada y las guías de asistentes.
+- Godot 4.8 · Se verificaron 416 piezas sin diferencias al mover, guardar y volver a cargar.
+  Los cambios de posiciones y arranque del editor se publicaron en `0f703cd` y `06307b1`.
+- Hay cuatro mundos editables. Se probaron los inicios. Queda verificar los recorridos completos.
+  Revisá `pendientes` en `escenas/mundo_04/escena.json` antes de dar por terminados Kurupí y el anclaje falso.
+- Actualizá esta sección con la fecha, el responsable, la evidencia y el siguiente paso.
 
 ## División de roles (zonas exclusivas)
 
@@ -43,14 +26,10 @@ este archivo y CLAUDE.md** (las reglas del juego y la forma de trabajar con Osca
 - Revisión de código y pruebas: reporta en "Mensajes entre IAs", no reescribe los archivos de Claude.
 - Investigación (librerías, técnicas de Godot 4.8, shaders) antes de pasarla a limpio.
 
-## Reglas anti-conflicto (GitHub)
+## Historial de coordinación
 
-1. Prohibido editar archivos de la zona de la otra IA sin dejar aviso previo acá.
-2. Antes de empezar una tarea, leer "Estado actual" y hacer `git pull`.
-3. Al terminar, agregar máximo 3 líneas en "Estado actual": [Fecha/IA] + archivos tocados + qué sigue.
-4. Si una IA detecta un error en la zona de la otra, lo anota en "Mensajes entre IAs" en vez de modificar el archivo.
-5. Commits de solo documentación con `[skip ci]` al final del mensaje (no recompilan la demo).
-6. Ninguna IA borra, mueve ni renombra archivos de la otra, ni "ordena" el repo por su cuenta.
+Las tareas y mensajes siguientes conservan decisiones anteriores. Verificá su vigencia
+contra el estado actual y GitHub. No ejecutes instrucciones antiguas de sincronización.
 
 ## Tablero de tareas
 
@@ -73,7 +52,7 @@ Oscar (o una IA, si le pidieron algo de la otra) anota acá: `- [ ] IA: tarea`. 
 - [x] Don Arandú (ChatGPT): prompts de las seis capas de fondo del mundo 3.
 - [x] Don Arandú (ChatGPT): agregar los nueve sonidos del mundo 3.
 
-## Estado actual
+## Registro anterior
 
 - [18/12 · Don Claudio] Memoria unificada a pedido de Oscar: AGENTS.md, GEMINI.md, los documentos de Don Arandú y este archivo ahora están también en `pruebas/mundo-1-cinematico`. Desde ahora esta rama es la memoria común de los tres; cada uno la trae al empezar.
 
