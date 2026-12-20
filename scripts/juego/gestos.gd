@@ -109,15 +109,16 @@ func _deslizar(i: int, d: Dictionary) -> void:
 
 
 func _deslizar_liana(d: Dictionary, v: Vector2) -> void:
-	if absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
+	# En liana: prioridad al balanceo/salto lateral (umbral ágil de 22 px); solo trepa si el gesto es claramente vertical.
+	if absf(v.x) > 22.0 and absf(v.x) >= absf(v.y) * 0.75:
 		var dir := int(signf(v.x))
 		if d.dir != dir:
 			_soltar_eje(d.dir)
 			Input.action_press("derecha" if dir > 0 else "izquierda")
 			d.dir = dir
 		_soltar_vertical(d)
-		d.ini = d.pos - Vector2(dir * UMBRAL, 0)
-	elif absf(v.y) > UMBRAL and absf(v.y) > absf(v.x):
+		d.ini = d.pos - Vector2(dir * 22.0, 0)
+	elif absf(v.y) > UMBRAL and absf(v.y) > absf(v.x) * 1.35:
 		var acc := "saltar" if v.y < 0.0 else "bajar"
 		if d.v_acc != acc:
 			_soltar_vertical(d)
@@ -151,8 +152,11 @@ func _poner(i: int, accion: String) -> void:
 func _soltar(i: int) -> void:
 	var d: Dictionary = _dedos[i]
 	_dedos.erase(i)
-	if en_liana and d.dir != 0:
-		solto_liana_dir = float(d.dir)
+	if en_liana:
+		if d.dir != 0:
+			solto_liana_dir = float(d.dir)
+		elif absf(d.pos.x - d.ini.x) > 14.0:
+			solto_liana_dir = signf(d.pos.x - d.ini.x)
 	_soltar_eje(d.dir)
 	_soltar_vertical(d)
 	match d.rol:
@@ -197,7 +201,7 @@ func _actualizar_agarre() -> void:
 		if d.rol == "bajar" and d.t >= DEMORA_AGARRE:
 			agarrando = true
 			return
-		if d.rol == "" and d.en_aire_ini and d.t >= 0.04:
+		if d.rol == "" and d.en_aire_ini:
 			agarrando = true
 			return
 	agarrando = false

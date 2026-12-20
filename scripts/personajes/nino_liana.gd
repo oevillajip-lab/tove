@@ -7,11 +7,11 @@ extends Node
 ## - Al soltar el dedo: si deslizó hacia un costado, salta hacia ese lado; si no, cae.
 ## - La base manda: colgado, el cuerpo nunca atraviesa el suelo ni los bordes del pozo.
 
-const AGARRE := 28.0            # las manos tienen que llegar al tallo (el que se ve, con su curva)
-const IMPULSO := 0.34           # cuánto empuja balancearse hacia un lado (rad/s²): realista, gana potencia de a poco
-const MAX_AMPLITUD := 0.21      # vaivén realista con un poco más de recorrido al impulsarse
-const SUAVE := 0.45             # desde acá la liana frena de a poco (no rebota contra un tope)
-const TOMA := 0.5               # cuánto del envión se lleva la liana al agarrarla
+const AGARRE := 48.0            # rango cómodo en el aire; las manos apoyan exacto sobre el tallo negro real
+const IMPULSO := 0.82           # empuje real al balancearse hacia un lado (rad/s²), arranca incluso desde quieto
+const MAX_AMPLITUD := 0.38      # vaivén natural (~22°) con envión real para saltar entre lianas
+const SUAVE := 0.48             # desde acá la liana frena de a poco (no rebota contra un tope)
+const TOMA := 0.65              # cuánto del envión se lleva la liana al agarrarla
 const PIES := 136.0             # colgado de las manos, los pies quedan acá abajo
 const REBOTE := 0.25            # cuánto del vaivén le queda al chocar contra la roca
 const VEL_TREPA := 55.0         # px/s subiendo o bajando por la liana
@@ -109,11 +109,11 @@ func _physics_process(delta: float) -> void:
 	var acel := -Liana.GRAVEDAD / _dist * sin(a)
 	var w2 := Liana.GRAVEDAD / _dist
 	var amplitud := sqrt(a * a + liana.vel_ang * liana.vel_ang / w2)
-	if e * liana.vel_ang < 0.0 and amplitud < MAX_AMPLITUD:
+	if absf(e) > 0.1 and amplitud < MAX_AMPLITUD and e * liana.vel_ang <= 0.06:
 		acel -= e * IMPULSO
 	if absf(a) > SUAVE:
 		acel -= signf(a) * 12.0 * (absf(a) - SUAVE)
-	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.05 * delta)
+	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.03 * delta)
 	_mover(delta)
 	_trepar(delta)
 	nino.animado.mirando = nino.mirando
@@ -165,7 +165,7 @@ func _limite(lia: Liana, dist: float) -> float:
 	while d > 120.0:
 		var libre := true
 		for k in 5:
-			if _choca(_pies(lia, d, lerpf(-MAX_AMPLITUD, MAX_AMPLITUD, k / 4.0))):
+			if _choca(_pies(lia, d, lerpf(-0.18, 0.18, k / 4.0))):
 				libre = false
 				break
 		if libre:
@@ -206,15 +206,20 @@ func soltar(saltando: bool, dir := 0.0) -> void:
 	nino.animado.position.y = Nino.HUNDIR
 	nino.global_position += Vector2(0, 136.0)
 	nino.trepando = false
-	v = v.limit_length(455.0)
+	v = v.limit_length(510.0)
+	# Si soltó sin dirección explícita pero la liana ya llevaba balanceo claro, aprovecha ese envión para saltar
+	if not saltando and absf(v.x) > 75.0:
+		saltando = true
+		dir = signf(v.x)
 	if saltando and dir != 0.0:
 		nino.mirando = dir
-		var vx := clampf(v.x + dir * 300.0, -455.0, 455.0)
-		if vx * dir < 290.0:
-			vx = dir * 290.0
-		nino.velocity = Vector2(vx, -385.0)
+		var vx := clampf(v.x + dir * 355.0, -510.0, 510.0)
+		if vx * dir < 365.0:
+			vx = dir * 365.0
+		var vy := -435.0 - clampf(absf(v.x) * 0.14, 0.0, 55.0)
+		nino.velocity = Vector2(vx, vy)
 	else:
-		nino.velocity = v + (Vector2(0, -330.0) if saltando else Vector2.ZERO)
+		nino.velocity = v + (Vector2(0, -370.0) if saltando else Vector2.ZERO)
 		if absf(nino.velocity.x) > 10.0:
 			nino.mirando = signf(nino.velocity.x)
 
