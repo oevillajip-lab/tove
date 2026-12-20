@@ -91,25 +91,10 @@
 			"y": -4370
 		},
 		{
-			"nota": "D11 · claro limpio con piedras vivas antes del derrumbe",
+			"nota": "D11 · claro limpio con piedras vivas",
 			"tipo": "pedrera",
 			"x": 10980,
 			"y": -4365
-		},
-		{
-			"nota": "D11-D12 · derrumbe sorpresa de rocas con polvo de aviso y zona segura al medio",
-			"tipo": "derrumbe",
-			"x": 11120,
-			"ancho": 860,
-			"techo_y": -4860,
-			"piso": [
-				[0, -4365],
-				[860, -4365]
-			],
-			"refugios": [
-				[310, 510]
-			],
-			"seguro": 60
 		},
 		{
 			"nota": "D24 · colonia de murciélagos que exige sigilo para cruzar",
@@ -119,22 +104,6 @@
 			"piso_y": -4620,
 			"retroceso_x": 23650,
 			"cantidad": 6
-		},
-		{
-			"nota": "D34-D35 · segundo derrumbe en altura con dos refugios entre tandas",
-			"tipo": "derrumbe",
-			"x": 34220,
-			"ancho": 920,
-			"techo_y": -4830,
-			"piso": [
-				[0, -4330],
-				[920, -4330]
-			],
-			"refugios": [
-				[260, 440],
-				[640, 810]
-			],
-			"seguro": 50
 		}
 	],
 	"eventos": [

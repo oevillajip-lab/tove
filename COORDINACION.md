@@ -6,6 +6,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 20/12/2026 · Don Germán (Antigravity) + Don Claudio (Claude Opus low) + Don Arandú (Codex low).
+  - **Mundo 4:** retirados los 2 derrumbes sin techo visible (`escenas/mundo_04/escena.json`).
+  - **Mundo 5 (Mbói Tu'ĩ · El estero vivo, E1–E26):** reconstruido al estilo *Limbo*/*Inside* con 6 tramos naturales (`PanalTapir`, pendiente resbalosa hacia abismo con liana, `CharcoPiranas` con tronco empujable, y `EventoMboiTui` articulado nadando y cruzando al niño sobre su lomo sin cortes ni rocas mágicas).
+  - **Mundo 6 (Ao Ao · El árbol que resiste, F1–F26):** creado de cero (`escenas/mundo_06/mundo.tscn`, `escena.json`, `scripts/mitos/evento_ao_ao.gd`, `mitos/ao_ao/silueta.png`, `web/mundos.html`), con desfiladero bajo techo rocoso orgánico real, estero, pared escalable, bajada resbalosa y la persecución de la manada de Ao Ao hasta el pindó sagrado que resiste.
+  - **Verificación Godot 4.8:** `probar_posiciones.gd` = **0 diferencias** en los 6 mundos (126 árboles, 425 plantas, 45 lianas), `probar_monte.gd` = **0 errores**, y capturas 780×360 revisadas visualmente.
 - 20/12/2026 · Don Germán (Antigravity) + Don Arandú (Codex). **Mundo 5 (Mbói Tu'ĩ · La bóveda del eco, E1–E26)** construido, verificado con capturas 780×360 y publicado en `main` (`escenas/mundo_05/mundo.tscn`, `escena.json`, `mitos/mboi_tui/silueta.png`, `scripts/mitos/evento_mboi_tui.gd`, `web/mundos.html`). Nota de cuota: Claude Code alcanzó su límite semanal (se reinicia el 24/12 a las 14:00).
 - 19/12/2026 · Arandú. Entrada común en AGENTS.md, enlazada desde la portada y las guías de asistentes.
 - Godot 4.8 · Se verificaron 416 piezas sin diferencias al mover, guardar y volver a cargar.

@@ -1,0 +1,144 @@
+{
+	"flora": [
+		"b02",
+		"b07",
+		"b11",
+		"m03",
+		"m09",
+		"m15"
+	],
+	"nota_flora": "especies de flora propias del Mundo 6 (Ao Ao · El árbol que resiste)",
+	"nombre": "Mundo 6: Ao Ao · El árbol que resiste",
+	"largo": 26000,
+	"nota_mundo": "Recorrido intenso de supervivencia: estampida de pecaríes, troncos inclinados sobre barrancos, desfiladero bajo techo rocoso real, estero del yacaré, pared escalable, bajada resbalosa al abismo y la persecución de la manada de Ao Ao hasta el pindó sagrado.",
+	"pasto": {
+		"archivo": "res://vegetacion/pasto/tira.png",
+		"alto": 150
+	},
+	"aguas": [
+		{
+			"x0": 14030,
+			"x1": 15170,
+			"y": -4732
+		}
+	],
+	"objetos": [
+		{
+			"nota": "F3-F4 · tronco inclinado a la derecha contra el árbol trepable de x=3430: cae a favor de su inclinación formando puente",
+			"tipo": "rama_partida",
+			"x": 3590,
+			"y": -4520,
+			"largo": 480,
+			"trepar": [
+				-280,
+				20
+			],
+			"recostado": -112
+		},
+		{
+			"nota": "F6-F7 · segundo tronco inclinado a la derecha sobre la grieta",
+			"tipo": "rama_partida",
+			"x": 6160,
+			"y": -4520,
+			"largo": 510,
+			"trepar": [
+				-280,
+				20
+			],
+			"recostado": -110
+		},
+		{
+			"nota": "F10-F11 · desprendimiento de rocas incrustadas en el techo rocoso real Suelo_Techo_F10 con dos refugios seguros",
+			"tipo": "derrumbe",
+			"x": 9750,
+			"ancho": 1350,
+			"techo_y": -5055,
+			"piso": [
+				[
+					0,
+					-4520
+				],
+				[
+					1350,
+					-4520
+				]
+			],
+			"refugios": [
+				[
+					340,
+					540
+				],
+				[
+					860,
+					1060
+				]
+			],
+			"seguro": 65
+		},
+		{
+			"nota": "F12 · pedrera en claro limpio frente al escalón alto",
+			"tipo": "pedrera",
+			"x": 11960,
+			"y": -4520
+		},
+		{
+			"nota": "F12-F13 · roca apoyada en el borde real del escalón: con 2 pedradas cae al pie para poder trepar",
+			"tipo": "cae",
+			"pieza": "res://objetos/piedras/piedra_7.png",
+			"pieza_final": "res://objetos/piedras/piedra_7.png",
+			"alto": 135,
+			"x": 12550,
+			"y": -4722,
+			"giro": -14,
+			"disparo": "golpe",
+			"sin_cuna": true,
+			"golpes": 2,
+			"destino_x": 12410,
+			"destino_y": -4510,
+			"destino_giro": 8
+		},
+		{
+			"nota": "F18-F19 · colonia de murciélagos en la loma alta antes de la bajada resbalosa",
+			"tipo": "colonia",
+			"x": 17450,
+			"zona": [
+				17450,
+				18550
+			],
+			"piso_y": -5140,
+			"retroceso_x": 17050,
+			"cantidad": 6
+		}
+	],
+	"eventos": [
+		{
+			"nota": "F2 · estampida de pecaríes cruzando el claro inicial",
+			"tipo": "manada",
+			"disparo_x": 1150,
+			"zona": [
+				1350,
+				2950
+			],
+			"bebedero": [
+				1900,
+				2400
+			],
+			"cantidad": 5
+		},
+		{
+			"nota": "F14-F15 · yacaré acechando en el estero bajo las lianas",
+			"tipo": "yacare",
+			"disparo_x": 13900,
+			"x": 14600,
+			"y": -4732
+		},
+		{
+			"nota": "F22-F25 · Manada de Ao Ao persigue al niño hasta el pindó sagrado que resiste sus garras",
+			"tipo": "ao_ao",
+			"disparo_x": 21680,
+			"x": 21160,
+			"arbol_x": 23650,
+			"suelo_y": -4620
+		}
+	]
+}

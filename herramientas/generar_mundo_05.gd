@@ -1,6 +1,6 @@
 extends SceneTree
-## Convierte la imagen de Mbói Tu'ĩ a una silueta negra 100% plena (sello de tinta, cero detalles internos)
-## en res://mitos/mboi_tui/silueta.png y genera escenas/mundo_05/mundo.tscn editable para Godot.
+## Convierte la imagen de Mbói Tu'ĩ a silueta negra plena en res://mitos/mboi_tui/silueta.png
+## y genera escenas/mundo_05/mundo.tscn editable para Godot con los 6 tramos naturales.
 ## Uso: godot --headless --path . --script res://herramientas/generar_mundo_05.gd
 
 const SRC_MITO := "res://fuentes/mitos/mboi_tui_silueta.jpg"
@@ -62,54 +62,60 @@ func _generar_escena() -> void:
 	var g_lia := Node2D.new(); g_lia.name = "Lianas"; raiz.add_child(g_lia); g_lia.owner = raiz
 	var g_pts := Node2D.new(); g_pts.name = "Puntos"; raiz.add_child(g_pts); g_pts.owner = raiz
 
-	# --- 1) Suelos orgánicos (sin bordes rectos ni cuadrados) ---
-	# Tramo E1-E3 (0..2260): entrada descendente suave hacia la bóveda
-	_suelo(raiz, g_suelo, "Suelo_E1_E3", _franja([[ -300, -4600], [400, -4600], [1100, -4510], [1750, -4410], [2260, -4380]], -3200))
-	# Tramo E3-E5 (2740..4160): isla entre la primera liana y el puente de tronco
+	# --- 1) Suelos orgánicos (6 tramos naturales, sin cortes rectos artificiales) ---
+	# Tramo 1 (E1-E3): entrada al estero hasta primera liana
+	_suelo(raiz, g_suelo, "Suelo_E1_E3", _franja([[-300, -4600], [400, -4600], [1100, -4510], [1750, -4410], [2260, -4380]], -3200))
+	# Isla E3-E5: hasta tronco recostado contra árbol trepable
 	_suelo(raiz, g_suelo, "Suelo_E3_E5", _franja([[2740, -4380], [3200, -4365], [3750, -4355], [4160, -4350]], -3200))
-	# Tramo E5-E10 (4580..10600): claro de pedrera, colonia de murciélagos y escalón del bloque con cuña
+	# Tramo 2 (E5-E10): claro de pedrera, alero, panal + tapir + escalón alto (-4590) y colonia en sigilo
 	_suelo(raiz, g_suelo, "Suelo_E5_E10", _franja([
-		[4580, -4350], [5300, -4350], [6300, -4350], [7400, -4350], [8060, -4350],
-		[8100, -4590], [8750, -4595], [9600, -4590], [10600, -4590]
+		[4580, -4350], [5300, -4350], [6000, -4350], [6730, -4350],
+		[6780, -4590], [7400, -4592], [8500, -4590], [9450, -4590]
 	], -3200))
-	# Tramo E11-E12: fondo del charco del yacaré (10600..11550)
-	_suelo(raiz, g_suelo, "Suelo_Charco_E11", _franja([
-		[10540, -4590], [10720, -4410], [11080, -4380], [11420, -4405], [11610, -4590]
+	# Tramo 3 (E10-E11): charco del yacaré (9450..10350)
+	_suelo(raiz, g_suelo, "Suelo_Charco_Yacare", _franja([
+		[9410, -4590], [9580, -4410], [9900, -4380], [10220, -4405], [10390, -4590]
 	], -3200))
-	# Tramo E12-E16 (11550..15000): orilla tras el yacaré + pared escalable en x=12900 hasta cornisa -5010
-	_suelo(raiz, g_suelo, "Suelo_E12_E16", _franja([
-		[11550, -4590], [12200, -4590], [12880, -4590],
-		[12915, -5010], [13700, -5015], [14600, -5010], [15050, -5010]
+	# Orilla E11-E14 + pared escalable en x=11500 hasta cornisa -5010
+	_suelo(raiz, g_suelo, "Suelo_E11_E14", _franja([
+		[10350, -4590], [10950, -4590], [11480, -4590],
+		[11515, -5010], [12400, -5015], [13400, -5010], [14220, -5010]
 	], -3200))
-	# Tramo E16-E20 (15000..19100): cornisa del derrumbe + pendiente resbalosa hacia el abismo
-	_suelo(raiz, g_suelo, "Suelo_E16_E20", _franja([
-		[15000, -5010], [16000, -5010], [17050, -5010], [17750, -5010],
-		[18250, -4820], [18750, -4640], [19120, -4520]
+	# Tramo 4 (E14-E16): pendiente resbalosa real hacia el abismo (resbala=true)
+	_suelo(raiz, g_suelo, "Suelo_Pendiente_E15", _franja([
+		[14180, -5010], [14620, -4820], [15020, -4640], [15360, -4520]
+	], -3200), true)
+	# Tramo 5 (E16-E19): llegada tras liana + claro de pedrera + charco de pirañas (17120..18380)
+	_suelo(raiz, g_suelo, "Suelo_E16_E17", _franja([
+		[15940, -4520], [16450, -4520], [17150, -4520]
 	], -3200))
-	# Tramo E20-E21 (19680..21220): orilla de llegada al lago de Mbói Tu'ĩ
-	_suelo(raiz, g_suelo, "Suelo_E20_E21", _franja([
-		[19680, -4520], [20250, -4520], [20780, -4520], [21220, -4520]
+	_suelo(raiz, g_suelo, "Suelo_Charco_Piranas", _franja([
+		[17110, -4520], [17320, -4180], [17750, -4140], [18180, -4180], [18390, -4520]
 	], -3200))
-	# Tramo E22-E24: lecho profundo del lago de Mbói Tu'ĩ (21160..23160)
+	_suelo(raiz, g_suelo, "Suelo_E19_E21", _franja([
+		[18350, -4520], [19150, -4525], [20050, -4520], [20810, -4520]
+	], -3200))
+	# Tramo 6 (E21-E24): lecho profundo del lago de Mbói Tu'ĩ (20780..23140)
 	_suelo(raiz, g_suelo, "Suelo_Lago_MboiTui", _franja([
-		[21160, -4520], [21380, -4120], [22150, -4060], [22940, -4120], [23160, -4520]
+		[20760, -4520], [21020, -4120], [21950, -4060], [22900, -4120], [23160, -4520]
 	], -3200))
-	# Tramo E24-E26 (23100..26000): orilla final tras cruzar sobre las rocas reveladas por Mbói Tu'ĩ
+	# Orilla final tras cruzar sobre Mbói Tu'ĩ (23100..26000)
 	_suelo(raiz, g_suelo, "Suelo_E24_E26", _franja([
 		[23100, -4520], [23850, -4525], [24800, -4515], [26000, -4520]
 	], -3200))
 
-	# --- 2) Árboles reales de Oscar (vegetacion/arboles/), SIEMPRE con las raíces bien hundidas en el suelo ---
+	# --- 2) Árboles reales de Oscar (vegetacion/arboles/), SIEMPRE con raíces hundidas en el suelo ---
 	var arboles_cfg := [
 		[750, "res://vegetacion/arboles/trepar_1.png", 520.0, false],
 		[1620, "res://vegetacion/arboles/a01_2.png", 540.0, true],
-		[3980, "res://vegetacion/arboles/trepar_3.png", 520.0, false],   # sostiene el tronco recostado de E4-E5
-		[6550, "res://vegetacion/arboles/a02_3.png", 560.0, true],
-		[9150, "res://vegetacion/arboles/trepar_4.png", 530.0, false],
-		[10480, "res://vegetacion/arboles/trepar_2.png", 550.0, false],
-		[11850, "res://vegetacion/arboles/a05_2.png", 520.0, true],
-		[14100, "res://vegetacion/arboles/trepar_5.png", 540.0, false],
-		[20050, "res://vegetacion/arboles/a01_5.png", 550.0, false],
+		[3980, "res://vegetacion/arboles/trepar_3.png", 520.0, false],   # sostiene tronco recostado E4-E5
+		[5680, "res://vegetacion/arboles/a02_3.png", 560.0, false],      # copa/alero natural para refugiarse de las avispas
+		[7120, "res://vegetacion/arboles/trepar_4.png", 530.0, false],
+		[9180, "res://vegetacion/arboles/trepar_2.png", 550.0, false],
+		[10680, "res://vegetacion/arboles/a05_2.png", 520.0, true],
+		[12850, "res://vegetacion/arboles/trepar_5.png", 540.0, false],
+		[16180, "res://vegetacion/arboles/a01_5.png", 550.0, false],
+		[19500, "res://vegetacion/arboles/trepar_2.png", 540.0, true],
 		[23550, "res://vegetacion/arboles/trepar_1.png", 560.0, true],
 		[24650, "res://vegetacion/arboles/a02_5.png", 530.0, false],
 		[25450, "res://vegetacion/arboles/trepar_3.png", 520.0, true],
@@ -119,25 +125,24 @@ func _generar_escena() -> void:
 		var ax := float(a[0])
 		var alto := float(a[2])
 		var y_base := _altura_suelo(g_suelo, ax)
-		# Raíces bien metidas dentro de la base sólida (nunca flotando ni a la vista sobre tierra)
 		_arbol(raiz, g_arb, "Arbol_E_%d" % i, Vector2(ax, y_base + maxf(alto * 0.14, 70.0)), a[1], alto, a[3])
 
 	# --- 3) Lianas naturales ---
 	_liana(raiz, g_lia, "Liana_E3", Vector2(2500, -5250), 860.0, true)
-	_liana(raiz, g_lia, "Liana_E11_A", Vector2(10920, -5450), 860.0, true)
-	_liana(raiz, g_lia, "Liana_E11_B", Vector2(11260, -5450), 860.0, true)
-	_liana(raiz, g_lia, "Liana_E19", Vector2(19390, -5380), 850.0, true)
+	_liana(raiz, g_lia, "Liana_E10_A", Vector2(9740, -5450), 860.0, true)
+	_liana(raiz, g_lia, "Liana_E10_B", Vector2(10080, -5450), 860.0, true)
+	_liana(raiz, g_lia, "Liana_E16", Vector2(15640, -5380), 850.0, true)
 
-	# --- 4) Presas escalables en la pared de E13 (x = 12892, y = -4650 .. -4985) ---
+	# --- 4) Presas escalables en la pared de E12 (x = 11495, y = -4655 .. -4985) ---
 	for k in 8:
 		var py := -4655.0 - k * 46.0
 		var tex := "res://objetos/piedras/piedra_%d.png" % ((k % 6) + 1)
-		_planta(raiz, g_pl, "Presa_E13_%d" % k, Vector2(12894.0 + (k % 2) * 5.0, py), tex, 15.0, false, true)
+		_planta(raiz, g_pl, "Presa_E12_%d" % k, Vector2(11495.0 + (k % 2) * 4.0, py), tex, 24.0, false, true)
 
 	# --- 5) Puntos de control ---
 	var controles := [
-		[220, -4600], [4850, -4350], [9550, -4590],
-		[14550, -5010], [20200, -4520], [23400, -4520]
+		[220, -4600], [4850, -4350], [7050, -4590],
+		[11900, -5010], [16250, -4520], [20250, -4520], [23400, -4520]
 	]
 	for i in controles.size():
 		_punto(raiz, g_pts, "Control_E_%d" % i, Vector2(controles[i][0], controles[i][1]))
@@ -169,17 +174,17 @@ func _franja(arriba: Array, fondo_y: float) -> PackedVector2Array:
 	return pts
 
 
-func _suelo(raiz: Node, padre: Node, nombre: String, poly: PackedVector2Array) -> void:
+func _suelo(raiz: Node, padre: Node, nombre: String, poly: PackedVector2Array, resbala: bool = false) -> void:
 	var n := Polygon2D.new()
 	n.name = nombre
 	n.set_script(load("res://scripts/editor/pieza_suelo.gd"))
 	n.polygon = poly
 	n.color = Color.BLACK
+	n.set("resbala", resbala)
 	padre.add_child(n)
 	n.owner = raiz
 
 
-## Mide la altura real más baja del suelo bajo el tronco (x ± 35 px) para hundir siempre las raíces.
 func _altura_suelo(g_suelo: Node, x: float) -> float:
 	var peor := -INF
 	for dx in [-35.0, 0.0, 35.0]:
