@@ -65,22 +65,20 @@
 			"y": -4350
 		},
 		{
-			"nota": "E8 · bloque sostenido por cuña: al tirarle una piedra cae y arma el escalón al nivel -4590",
+			"nota": "E8-E9 · roca real irregular apoyada en el borde de la cornisa (sin cuña flotando): con 2 pedradas cae al pie del escalón y permite subir",
 			"tipo": "cae",
-			"pieza": "res://objetos/bloque/sostenido.png",
-			"pieza_final": "res://objetos/bloque/asentado.png",
+			"pieza": "res://objetos/piedras/piedra_5.png",
+			"pieza_final": "res://objetos/piedras/piedra_5.png",
 			"alto": 135,
-			"x": 7985,
-			"y": -4540,
-			"giro": -8,
+			"x": 8115,
+			"y": -4572,
+			"giro": -14,
 			"disparo": "golpe",
-			"cuna": [
-				-58,
-				-10
-			],
+			"sin_cuna": true,
+			"golpes": 2,
 			"destino_x": 7985,
-			"destino_y": -4348,
-			"destino_giro": 0
+			"destino_y": -4340,
+			"destino_giro": 6
 		},
 		{
 			"nota": "E16-E17 · derrumbe sorpresa en la bóveda con dos zonas seguras",
