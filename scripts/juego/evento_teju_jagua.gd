@@ -27,6 +27,7 @@ var _t := 0.0
 var _roca := "teju_roca"
 var _empujo := false
 var _piso := 0.0
+var _vel := 0.0
 
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
@@ -43,6 +44,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado = Animado.new()
 	animado.cargar("res://mitos/teju_jagua")
 	animado.mirando = 1.0                # el dibujo ya mira a la izquierda, hacia el niño
+	animado.giro_suave = 0.65            # giro lento y pesado
 	add_child(animado)
 	animado.poner("asomar")
 	_piso = global_position.y
@@ -76,12 +78,15 @@ func _physics_process(delta: float) -> void:
 			if _t >= VUELO + DESPUES:
 				_a(Paso.GIRA, "mirar")
 				animado.stop()
-		Paso.GIRA:                           # un momento quieto y se da vuelta
+		Paso.GIRA:                           # un momento quieto y se da vuelta suavemente
 			if _t >= 0.6:
 				animado.mirando = -1.0
+				_vel = 0.0
 				_a(Paso.SE_VA, "caminar")
 		Paso.SE_VA:                          # se va caminando por la cima hasta salir de cuadro
-			global_position.x += CAMINA * delta
+			if not animado.girando():
+				_vel = move_toward(_vel, CAMINA, 90.0 * delta)
+				global_position.x += _vel * delta
 			if _fuera_de_cuadro():
 				nino.congelado = false
 				var cam := get_viewport().get_camera_2d() as Camara

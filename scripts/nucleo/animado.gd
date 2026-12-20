@@ -8,8 +8,11 @@ const SHADER := preload("res://shaders/silueta.gdshader")
 
 var datos := {}        # animación -> anim.json
 var mirando := 1.0
+var giro_suave := 0.0  # > 0: s que tarda en girar suavemente al cambiar `mirando` (mitos)
 var tam := 1.0         # para que animales iguales tengan distinto tamaño
 var _pies := {}        # cuadro -> altura de los pies (medida una vez)
+var _cara := 1.0       # dirección actual mostrada (-1..1)
+var _cara_ini := false
 
 
 static var _cache := {}       # carpeta -> [SpriteFrames, datos]: varios animales iguales comparten cuadros
@@ -69,13 +72,38 @@ func poner(nombre: String, cuadro := -1, velocidad := 1.0) -> void:
 		var a: Array = cfg.get("ancla", [0, 0])
 		offset = -Vector2(a[0], a[1])
 	var esc := float(datos[nombre].get("escala", 1.0))
-	scale = Vector2(esc * mirando, esc) * tam
+	if not _cara_ini or giro_suave <= 0.0:
+		_cara = mirando
+		_cara_ini = true
+	scale = Vector2(esc * _cara_visual(), esc) * tam
 	speed_scale = velocidad
 	if cuadro >= 0:
 		stop()
 		frame = cuadro
 	elif not is_playing():
 		play(nombre)
+
+
+func _process(delta: float) -> void:
+	if giro_suave <= 0.0 or not datos.has(animation):
+		return
+	if absf(_cara - mirando) > 0.001:
+		_cara = move_toward(_cara, mirando, delta * 2.0 / giro_suave)
+		var esc := float(datos[animation].get("escala", 1.0))
+		scale = Vector2(esc * _cara_visual(), esc) * tam
+
+
+func _cara_visual() -> float:
+	if giro_suave <= 0.0:
+		return mirando
+	# Curva suave en S (sin salto en 0) para un giro natural en silueta
+	var t := clampf((_cara + 1.0) * 0.5, 0.0, 1.0)
+	var s := -cos(t * PI)
+	return (0.06 if s >= 0.0 else -0.06) if absf(s) < 0.06 else s
+
+
+func girando() -> bool:
+	return giro_suave > 0.0 and absf(_cara - mirando) > 0.05
 
 
 func cantidad(nombre: String) -> int:

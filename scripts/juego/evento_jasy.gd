@@ -19,6 +19,7 @@ var _fase := "agachado"          # agachado, aparece, viene, mira, corre
 var _t := 0.0
 var _terreno: Terreno
 var _quiere_venir := false
+var _vel := 0.0
 
 
 func iniciar(x: float, n: Nino, t: Terreno) -> void:
@@ -29,6 +30,7 @@ func iniciar(x: float, n: Nino, t: Terreno) -> void:
 	animado.cargar("res://personajes/jasy_jatere")
 	add_child(animado)
 	animado.mirando = -1.0          # mira hacia donde viene el niño
+	animado.giro_suave = 0.45       # giro sutil y natural
 	animado.poner("aparecer", 0)    # agachado, quieto entre el pasto
 	global_position = Vector2(x, 0)
 	_apoyar()
@@ -57,21 +59,26 @@ func _process(delta: float) -> void:
 				_fase = "viene"
 				_t = 0.0
 		"viene":
-			global_position.x -= PASO * delta
+			_vel = move_toward(_vel, PASO, 160.0 * delta)
+			global_position.x -= _vel * delta
 			animado.poner("caminar")
 			if _t > PASOS * DURA_PASO:
 				_fase = "mira"
 				_t = 0.0
+				_vel = 0.0
 				animado.poner("aparecer", animado.cantidad("aparecer") - 1)   # parado, mirándolo
 		"mira":
-			if _t > 0.9:   # se da vuelta y sale corriendo, riéndose
+			if _t > 0.9:   # se da vuelta suavemente y sale corriendo, riéndose
 				_fase = "corre"
+				_vel = 0.0
 				animado.mirando = 1.0
 				if ResourceLoader.exists("res://sonidos/jasy_risa.ogg"):
 					Ambiente.tocar(self, "jasy_risa", -8.0)
 		"corre":
-			global_position.x += CORRE * delta
-			animado.poner("correr")
+			if not animado.girando():
+				_vel = move_toward(_vel, CORRE, 420.0 * delta)
+				global_position.x += _vel * delta
+				animado.poner("correr")
 			var vp := get_viewport()
 			var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
 			if global_position.x > r.end.x + 150.0:   # recién fuera de la pantalla

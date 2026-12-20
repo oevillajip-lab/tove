@@ -40,6 +40,7 @@ var _freno := 0.0
 var _t := 0.0                  # lo que falta de la espera o de los pasos
 var _reloj := 0.0              # s de simulación desde que se cortó el control (para las trazas)
 var _sale := 0.0               # _reloj al empezar a irse
+var _vel := 0.0                # velocidad actual al caminar (arranque y frenado suaves)
 
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
@@ -52,6 +53,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado = Animado.new()
 	animado.cargar("res://personajes/pombero")
 	animado.mirando = -1.0       # mira hacia donde viene el niño
+	animado.giro_suave = 0.55    # gira lento y natural, nunca de golpe en un cuadro
 	add_child(animado)
 	animado.poner("levantarse", 0)
 
@@ -110,6 +112,8 @@ func _paso_guion(i: int) -> void:
 func _fase(p: Paso, mirar: float, anim: String, dura := 0.0) -> void:
 	paso = p
 	_t = dura
+	if anim != "caminar":
+		_vel = 0.0
 	animado.mirando = mirar
 	if anim != "":
 		animado.poner(anim)
@@ -117,7 +121,11 @@ func _fase(p: Paso, mirar: float, anim: String, dura := 0.0) -> void:
 
 
 func _caminar(delta: float) -> void:
-	var nx := global_position.x + CAMINA * animado.mirando * delta
+	if animado.girando():
+		_vel = move_toward(_vel, 0.0, 220.0 * delta)
+		return
+	_vel = move_toward(_vel, CAMINA, 130.0 * delta)
+	var nx := global_position.x + _vel * animado.mirando * delta
 	var y := _terreno.altura_en(nx, global_position.y - 120.0)
 	global_position = Vector2(nx, global_position.y if is_nan(y) else y + 10.0)
 

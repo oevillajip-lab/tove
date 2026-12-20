@@ -57,6 +57,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	add_child(_gato)
 	_gato.cargar("res://animales/jaguar")
 	_gato.mirando = -1
+	_gato.giro_suave = 0.45
 	_gato.poner("correr")
 	_piedra.texture = preload("res://objetos/piedras/piedra_1.png")
 	_piedra.modulate = Color.BLACK
@@ -67,15 +68,19 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	_animar(0.0)
 
 func _animar(t: float) -> void:
-	var entrada := maxf(0, 1 - t / 2.8)
-	var salida := clampf((t - 7.6) / 2.4, 0, 1)
+	var entrada := smoothstep(0.0, 1.0, maxf(0.0, 1.0 - t / 2.8))
+	var salida := smoothstep(0.0, 1.0, clampf((t - 7.6) / 2.4, 0.0, 1.0))
 	var marcha := maxf(entrada, salida)
 	_luz.modulate.a = smoothstep(0.0, 2.2, t) * (1 - smoothstep(7.4, 10, t))
 	_guardian.position.x = 584 * marcha
-	_guardian.flip_h = t < 3.35
+	# giro suave de Kurupí en lugar de flip brusco en un solo cuadro
+	var giro := lerpf(-1.0, 1.0, smoothstep(3.05, 3.65, t))
+	_guardian.flip_h = false
+	_guardian.scale.x = 1.3 * ((0.06 if giro >= 0.0 else -0.06) if absf(giro) < 0.06 else giro)
 	_guardian.frame = int(t * 20 / 1.4) % 20 if marcha > 0 else 20 + clampi(int((t-3.35)*13),0,59)
 	_guardian.modulate.a = 1 - smoothstep(0.72, 1, marcha)
-	_gato.position.x = -174 + 747 * maxf(maxf(0,1 - t / 2.35), salida)
+	var gato_ent := smoothstep(0.0, 1.0, maxf(0.0, 1.0 - t / 2.35))
+	_gato.position.x = -174 + 747 * maxf(gato_ent, salida)
 	_gato.position.y = 5 - _gato.pies_en(_gato.animation, _gato.frame)
 	_gato.modulate.a = smoothstep(0, 0.34, t) * (1 - smoothstep(9.25, 10, t))
 	if t >= 5.65 and t < 6.4:
