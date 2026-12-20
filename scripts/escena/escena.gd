@@ -209,7 +209,7 @@ func _capa(c: Dictionary) -> void:
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
 				s.flip_h = i % 2 == 1   # cada copia espejada: no se nota que se repite
-				s.modulate.a = 0.46   # deja ver la ribera entre las siluetas de la lámina
+				s.z_index = -1          # 100 % opaco (sin transparencia) detrás de la acción de BaseLejana
 				var m: ShaderMaterial = s.material
 				m.set_shader_parameter("viento", float(c.get("viento", 10.0)))
 				m.set_shader_parameter("arbol", true)
@@ -219,6 +219,7 @@ func _capa(c: Dictionary) -> void:
 				_arboles.append(m)
 			if c.has("base"):
 				lejana = BaseLejana.new()
+				lejana.z_index = 1
 				bosque.add_child(lejana)
 				lejana.armar(c["base"], largo * p.scroll_scale.x + 3000.0, datos.get("pasto", {}))
 				fondo_vivo = FondoVivo.new()

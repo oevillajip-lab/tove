@@ -45,8 +45,11 @@ profundidad, extendé el fondo hasta la octava o novena capa.
 - **Primero el suelo.** En cada plano donde vaya a caminar fauna, construí una base
   continua bajo su recorrido. Apoyá ahí los árboles y arbustos del catálogo.
   Las patas deben seguir el relieve durante todo el cruce, incluso a lo lejos.
-- **Un color por plano.** Usá el tono que corresponde a esa profundidad para
-  el suelo, la vegetación y los animales que pasan por esa misma base.
+- **Un color por plano, sin transparencias.** Nunca uses transparencia (`modulate.a < 1`)
+  en capas de escenografía: son planos opacos superpuestos de adelante hacia atrás con
+  escalas decrecientes que dan profundidad real y dejan ver la luna. Los arbustos y árboles
+  chicos de cada base reaccionan al paso de la fauna del fondo, y hay cruces ocasionales
+  de fauna y aves desenfocadas en primerísimo plano.
 - **Una escena de fauna a la vez en todo el fondo.** Puede intervenir un animal
   solo, una manada o varios animales que interactúan. Evitá que se crucen especies
   sin reaccionar entre sí, como un jaguar y un aguará guazú que se ignoran.

@@ -14,11 +14,12 @@ const ENCUADRE_ZOOM := 0.75          # se abre la cámara: se ve la cima y el á
 const ENCUADRE_SUBE := 330.0         # y sube: el Teju Jagua entero, arriba de la cima
 const CAMINA := 70.0                 # px/s yéndose (sin apuro)
 const HUNDIDO := 220.0               # px debajo del borde de la cima al empezar
-const MIRA := 1.6                    # s mirando antes de empujar
-const DESPUES := 1.4                 # s mirando después de que la roca queda trabada
-const VUELO := 1.0                   # s que tarda la roca en llegar al árbol
+const MIRA := 2.2                    # s mostrándose con calma antes de acercarse a la roca
+const ACERCA := 1.1                  # s acercándose despacio a la roca
+const DESPUES := 1.6                 # s mirando después de que la roca queda trabada
+const VUELO := 2.4                   # s: rueda con esfuerzo, cae con ruido, rebota y se traba
 
-enum Paso { ASOMA, MIRA, EMPUJA, MIRA_2, GIRA, SE_VA }
+enum Paso { ASOMA, MIRA, ACERCA, EMPUJA, MIRA_2, GIRA, SE_VA }
 
 var nino: Nino
 var animado: Animado
@@ -62,17 +63,23 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	match paso:
 		Paso.ASOMA:                          # sube desde atrás del borde, no aparece de la nada
-			global_position.y = lerpf(_piso + HUNDIDO, _piso, minf(1.0, _t / 1.2))
-			if not animado.is_playing() and _t >= 1.2:
+			global_position.y = lerpf(_piso + HUNDIDO, _piso, minf(1.0, _t / 1.4))
+			if not animado.is_playing() and _t >= 1.4:
 				_a(Paso.MIRA, "mirar")
 		Paso.MIRA:
 			if _t >= MIRA:
+				_a(Paso.ACERCA, "caminar")
+		Paso.ACERCA:                         # se acerca despacio a la roca grande antes de empujarla
+			global_position.x -= CAMINA * 0.65 * delta
+			if _t >= ACERCA:
 				_a(Paso.EMPUJA, "empujar")
+				animado.speed_scale = 0.72   # empuje pausado y con esfuerzo
 		Paso.EMPUJA:
-			if not _empujo and animado.frame >= animado.cantidad("empujar") / 2:
+			if not _empujo and animado.frame >= animado.cantidad("empujar") / 3:
 				_empujo = true
 				_lanzar_roca()
 			if not animado.is_playing():
+				animado.speed_scale = 1.0
 				_a(Paso.MIRA_2, "mirar")
 		Paso.MIRA_2:
 			if _t >= VUELO + DESPUES:

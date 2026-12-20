@@ -128,6 +128,7 @@ func _process(delta: float) -> void:
 			a.position.y = -220.0 + 34 * sin(_t * 0.9 + i * 0.5) - absf(i - 1) * 48
 		else:
 			a.position.y = _plano.altura(a.position.x) - a.pies_en(a.animation, a.frame) + 4
+			_plano.rozar(a.position.x, _rumbo)
 		if _tipo == "pecari" and not _sono and absf(ultimo) < 540:
 			Ambiente.tocar(self, "pecari_grunido_1", -23.0)
 			_sono = true

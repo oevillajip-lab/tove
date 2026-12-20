@@ -362,7 +362,7 @@
 			"nota": "Tramo 10 · roca que el Teju Jagua empuja: queda trabada en el árbol; con dos piedras cae al pie y es el escalón a la primera rama",
 			"tipo": "cae",
 			"pieza": "res://objetos/roca_teju.png",
-			"alto": 120,
+			"alto": 170,
 			"x": 15590,
 			"y": -3482,
 			"giro": -6,

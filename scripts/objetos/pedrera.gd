@@ -12,6 +12,16 @@ func armar(x: float, terreno: Terreno, desde := -500.0) -> void:
 	add_to_group("pedreras")
 	_terreno = terreno
 	var base_y := terreno.altura_en(x, desde)
+	if is_nan(base_y):
+		for dx in [-60.0, 60.0, -120.0, 120.0]:
+			var h := terreno.altura_en(x + dx, desde)
+			if not is_nan(h):
+				x += dx
+				base_y = h
+				break
+	if is_nan(base_y):
+		_sin_ladera = true
+		base_y = 0.0
 	position = Vector2(x, base_y + 4.0)
 	z_index = 9
 	# montículo principal de grava bien visible en el claro
@@ -25,6 +35,7 @@ func armar(x: float, terreno: Terreno, desde := -500.0) -> void:
 		p.position = Vector2(float(k[0]), 2.0)
 		p.flip_h = bool(k[2])
 		add_child(p)
+		_piedras_claro.append(p)
 
 
 ## Cada tanto se desprende una piedrita de la ladera de arriba: baja rodando por la roca,
@@ -37,11 +48,14 @@ const FORMAS := "res://objetos/piedras"
 var _terreno: Terreno
 var _caen := 1.0
 var _sueltas: Array[Sprite2D] = []
+var _piedras_claro: Array[Sprite2D] = []
+var _aviso_paso := 0.0
 var _ladera := Vector2.ZERO            # de dónde vienen (local)
 var _sin_ladera := false               # sin ladera cerca no cae ninguna: nunca salen del aire
 
 
 func _process(delta: float) -> void:
+	_avisar_al_paso(delta)
 	if _terreno == null:
 		return
 	if _ladera == Vector2.ZERO and not _sin_ladera:
@@ -105,3 +119,26 @@ func _camino(desde: Vector2, hasta_x: float) -> Array[Vector2]:
 		y = s - position.y
 		pts.append(Vector2(x, y - 6.0))
 	return pts
+
+
+## Al pasar el niño cerca de la pedrera, algunas piedritas se mueven apenas y suenan (indican que se pueden agarrar).
+func _avisar_al_paso(delta: float) -> void:
+	_aviso_paso = maxf(0.0, _aviso_paso - delta)
+	if _aviso_paso > 0.0 or _piedras_claro.is_empty():
+		return
+	var nino: Nino = get_tree().get_first_node_in_group("nino")
+	if nino == null or not nino.activo or absf(nino.velocity.x) < 25.0:
+		return
+	if nino.global_position.distance_to(global_position) > 210.0:
+		return
+	_aviso_paso = 4.5
+	Ambiente.tocar(self, "aterrizar", -20.0, 2.2)
+	var dir := signf(nino.velocity.x)
+	for i in mini(2, _piedras_claro.size()):
+		var p: Sprite2D = _piedras_claro[(randi() + i) % _piedras_claro.size()]
+		var orig := p.position
+		var tw := p.create_tween()
+		tw.tween_property(p, "position", orig + Vector2(dir * 5.0, -5.0), 0.09).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(p, "rotation", dir * 0.25, 0.09)
+		tw.tween_property(p, "position", orig + Vector2(dir * 7.0, 0.0), 0.11).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(p, "rotation", dir * 0.12, 0.11)

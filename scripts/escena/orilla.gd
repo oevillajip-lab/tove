@@ -6,6 +6,7 @@ var tono := Color.BLACK
 var centro := 0.0
 var posaderos: Array[Sprite2D] = []
 var primer_matorral := 0
+var _arbustos: Array[Sprite2D] = []
 var _lejos: bool
 var _agua: Color
 var _brillo: Color
@@ -29,31 +30,59 @@ func armar(largo: float, lejos: bool) -> void:
 	var x := -2200.0
 	var i := 0
 	while x < largo + 2600:
-		var h := rng.randf_range(125, 320) if lejos else rng.randf_range(240, 530)
+		var h := rng.randf_range(115, 290) if lejos else rng.randf_range(230, 500)
 		var especie := rng.randi_range(1, 6)
 		var ruta := "res://vegetacion/monte/arbol_%02d.png" % especie
 		var con_ramas := not lejos and i % 3 == 0
+		var chico := i % 4 == 2
 		if con_ramas:
 			ruta = "res://vegetacion/arboles/trepar_%d.png" % rng.randi_range(1, 5)
-			h = rng.randf_range(390, 540)
+			h = rng.randf_range(380, 520)
+		elif chico:
+			var p_ruta := "res://vegetacion/arboles/p%02d_%d.png" % [rng.randi_range(1, 18), rng.randi_range(1, 6)]
+			if ResourceLoader.exists(p_ruta):
+				ruta = p_ruta
+				h = rng.randf_range(65, 130) if lejos else rng.randf_range(110, 210)
 		var s := Sprite2D.new()
 		s.texture = Carga.textura(ruta)
 		s.centered = false
 		s.offset = -s.texture.get_size() * Vector2(0.5, 1)
 		s.scale = Vector2.ONE * h / s.texture.get_height()
 		s.flip_h = rng.randf() < 0.5
-		s.material = _copas
+		s.material = _hojas if chico else _copas
 		var pie := h * 0.1
 		s.position = Vector2(x, maxf(altura(x), maxf(altura(x - pie), altura(x + pie))) + h * 0.16)
 		add_child(s)
 		if con_ramas:
 			posaderos.append(s)
-		x += rng.randf_range(105, 255) if lejos else rng.randf_range(255, 520)
+		elif chico:
+			_arbustos.append(s)
+		x += rng.randf_range(120, 275) if lejos else rng.randf_range(265, 535)
 		i += 1
 	var cfg := {"carpetas": ["res://vegetacion/plantas"], "semilla": rng.seed,
 		"alto": [25, 65] if lejos else [35, 90], "separacion": [95, 192]}
 	primer_matorral = get_child_count()
 	Matas.sembrar(self, cfg, -2100, largo + 2300, altura, _hojas, 0.19)
+	for j in range(primer_matorral, get_child_count()):
+		var c := get_child(j)
+		if c is Sprite2D:
+			_arbustos.append(c)
+
+
+## Sacude suavemente los arbustos y árboles chicos del fondo cuando pasa un animal corriendo.
+func rozar(x_local: float, dir: float) -> void:
+	var ahora := Time.get_ticks_msec() * 0.001
+	for s in _arbustos:
+		if absf(s.position.x - x_local) > 62.0:
+			continue
+		if float(s.get_meta("rozado", -9.0)) + 0.7 > ahora:
+			continue
+		s.set_meta("rozado", ahora)
+		var ang := dir * (0.07 if _lejos else 0.11)
+		var tw := s.create_tween()
+		tw.tween_property(s, "rotation", ang, 0.14).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(s, "rotation", -ang * 0.45, 0.18).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(s, "rotation", 0.0, 0.22).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func altura(x: float) -> float:

@@ -363,7 +363,18 @@
 			}
 		]
 	},
-	"objetos": [],
+	"objetos": [
+		{
+			"nota": "Claro limpio antes de los pecaríes: piedritas que suenan y se mueven al pasar para enseñar que se pueden agarrar",
+			"tipo": "pedrera",
+			"x": 5050
+		},
+		{
+			"nota": "Claro limpio a mitad del mundo 1 con piedras agarrables",
+			"tipo": "pedrera",
+			"x": 11200
+		}
+	],
 	"aguas": [
 		{
 			"x0": 5650,

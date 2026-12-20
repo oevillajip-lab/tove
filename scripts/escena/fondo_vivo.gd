@@ -15,9 +15,14 @@ var _prueba := ""
 var _talas: Array[EventoTala] = []
 var _lugares: Array[float] = []
 var _ultimo := -INF
+var _esc: Escena
+var _espera_frente := 12.0
+var _cruce_frente: Node2D = null
+var _turnos_frente: Array[String] = []
 
 
 func armar(esc: Escena, bosque: Node2D) -> void:
+	_esc = esc
 	_base = esc.lejana
 	_bosque = bosque
 	_rng.randomize()
@@ -104,6 +109,7 @@ func _process(delta: float) -> void:
 		return
 	if _ultimo == -INF or (_ultimo < _proxima_caza and _proxima_caza - _ultimo < 3800):
 		return
+	_actualizar_frente(delta)
 	_espera -= delta
 	if _espera > 0:
 		return
@@ -117,3 +123,43 @@ func _process(delta: float) -> void:
 	_fauna = FaunaFondo.new()
 	plano.add_child(_fauna)
 	_fauna.iniciar(tipo, plano, -1.0 if _rng.randf() < 0.5 else 1.0)
+
+
+## Cruces ocasionales en primerísimo plano (capa 1, desenfocados): aves reconocibles y fauna.
+func _actualizar_frente(delta: float) -> void:
+	if is_instance_valid(_cruce_frente):
+		return
+	var nino: Nino = get_tree().get_first_node_in_group("nino")
+	if nino == null or nino.congelado or not nino.activo:
+		return
+	_espera_frente -= delta
+	if _espera_frente > 0.0:
+		return
+	_espera_frente = _rng.randf_range(15.0, 26.0)
+	if _turnos_frente.is_empty():
+		_turnos_frente.assign(["garza", "buho", "ciervo", "tapir", "pecari"])
+	var tipo: String = _turnos_frente.pop_at(_rng.randi_range(0, _turnos_frente.size() - 1))
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return
+	var dir := -1.0 if _rng.randf() < 0.5 else 1.0
+	var c := cam.get_screen_center_position()
+	var medio_x := get_viewport().get_visible_rect().size.x / cam.zoom.x * 0.65 + 260.0
+	var vuelo := tipo in ["garza", "buho"]
+	var a := Animado.new()
+	a.cargar("res://animales/" + tipo, Color.BLACK, 4.5)
+	a.tam = 1.45 if vuelo else 1.75
+	a.mirando = dir
+	a.z_index = 20
+	a.poner("volar" if vuelo else "correr", -1, 0.9 if vuelo else 1.1)
+	var y_ini := c.y + (_rng.randf_range(-190.0, -40.0) if vuelo else 150.0)
+	a.global_position = Vector2(c.x - dir * medio_x, y_ini)
+	_esc.add_child(a)
+	_cruce_frente = a
+	var vel := 560.0 if vuelo else 640.0
+	var dist := medio_x * 2.2
+	var tw := a.create_tween()
+	tw.tween_property(a, "global_position:x", a.global_position.x + dir * dist, dist / vel)
+	if vuelo:
+		tw.parallel().tween_property(a, "global_position:y", y_ini + _rng.randf_range(-60.0, 40.0), dist / vel).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(a.queue_free)

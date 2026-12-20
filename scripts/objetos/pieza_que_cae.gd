@@ -81,18 +81,45 @@ func _dibujo(ruta: String) -> void:
 		_cuerpo.add_child(c)
 
 
-## Un evento la trae volando desde `desde` hasta donde queda trabada.
+## Un evento la trae con esfuerzo: primero rueda 2-3 veces en el borde, luego cae con ruido,
+## rebota entre las ramas y queda trabada a punto de caer tirando partículas.
 func traer(desde: Vector2, dura: float) -> void:
 	visible = true
 	var hasta := _desde.origin
+	var borde := desde + Vector2(-95.0, 12.0)
+	var rebote := desde.lerp(hasta, 0.62) + Vector2(26.0, -35.0)
 	var tw := create_tween()
+	# 1) Esfuerzo en el borde: se mueve un poco, gira 2-3 veces y recién cae
+	tw.tween_callback(func() -> void:
+		Ambiente.tocar(self, "rama_cruje", -6.0, 0.55)
+		_polvo(desde, 0.9))
 	tw.tween_method(func(f: float) -> void:
-		position = desde.lerp(hasta, f) + Vector2(0, -160.0 * sin(PI * f) * (1.0 - f))
-		rotation = _desde.get_rotation() + (1.0 - f) * 6.0, 0.0, 1.0, dura)
+		var t := f * f
+		position = desde.lerp(borde, t) + Vector2(randf_range(-2.0, 2.0), 0.0)
+		rotation = _desde.get_rotation() - t * TAU * 1.4, 0.0, 1.0, dura * 0.55)
+	# 2) Cae con mucho ruido y rebota entre los árboles
+	tw.tween_callback(func() -> void:
+		Ambiente.tocar(self, "arbol_cae", -3.0, 0.65)
+		var cam := get_viewport().get_camera_2d()
+		if cam and cam.has_method("temblar"):
+			cam.temblar(7.0, 0.45))
+	tw.tween_method(func(f: float) -> void:
+		position = borde.lerp(rebote, f) + Vector2(0, -60.0 * sin(PI * f))
+		rotation = _desde.get_rotation() - TAU * (1.4 + f * 1.1), 0.0, 1.0, dura * 0.25)
+	tw.tween_callback(func() -> void:
+		Ambiente.tocar(self, "rama_cruje", -2.0, 0.7)
+		_polvo(rebote, 1.3))
+	# 3) Rebote final y queda atrapada entre las ramas, a punto de caer
+	tw.tween_method(func(f: float) -> void:
+		position = rebote.lerp(hasta, f) + Vector2(0, -75.0 * sin(PI * f))
+		rotation = _desde.get_rotation() - TAU * (2.5 + f * 0.5), 0.0, 1.0, dura * 0.25)
 	tw.tween_callback(func() -> void:
 		transform = _desde
-		Ambiente.tocar(self, "rama_cruje", -4.0, 0.8)
-		_polvo(_sprite.global_position, 0.8)
+		Ambiente.tocar(self, "arbol_cae", -5.0, 0.95)
+		_polvo(_sprite.global_position, 1.4)
+		var cam := get_viewport().get_camera_2d()
+		if cam and cam.has_method("temblar"):
+			cam.temblar(6.0, 0.35)
 		add_to_group("blancos")
 		set_physics_process(true))
 
