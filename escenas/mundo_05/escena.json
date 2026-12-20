@@ -1,0 +1,151 @@
+{
+	"flora": [
+		"b03",
+		"b08",
+		"b12",
+		"m04",
+		"m11",
+		"m16"
+	],
+	"nota_flora": "especies de flora propias del Mundo 5 (Mbói Tu'ĩ · La bóveda del eco)",
+	"nombre": "Mundo 5: Mbói Tu'ĩ · La bóveda del eco",
+	"largo": 26000,
+	"nota_mundo": "Estero, bóveda resonante, colonia de murciélagos, pared escalable, derrumbe y el encuentro con Mbói Tu'ĩ revelando los lomos de piedra sumergidos.",
+	"pasto": {
+		"archivo": "res://vegetacion/pasto/tira.png",
+		"alto": 150
+	},
+	"aguas": [
+		{
+			"x0": 10580,
+			"x1": 11570,
+			"y": -4582
+		},
+		{
+			"x0": 21190,
+			"x1": 23130,
+			"y": -4510
+		}
+	],
+	"objetos": [
+		{
+			"nota": "E4-E5 · tronco recostado que cae y forma puente sobre el barranco",
+			"tipo": "rama_partida",
+			"x": 4140,
+			"y": -4350,
+			"largo": 460,
+			"trepar": [
+				-340,
+				-15
+			],
+			"recostado": -108,
+			"golpes": 1
+		},
+		{
+			"nota": "E5 · pedrera en claro limpio al entrar a la bóveda",
+			"tipo": "pedrera",
+			"x": 5300,
+			"y": -4350
+		},
+		{
+			"nota": "E6-E7 · colonia de murciélagos que exige sigilo para cruzar",
+			"tipo": "colonia",
+			"x": 6050,
+			"zona": [
+				6050,
+				7150
+			],
+			"piso_y": -4350,
+			"retroceso_x": 5550,
+			"cantidad": 6
+		},
+		{
+			"nota": "E8 · pedrera frente al escalón alto para soltar la cuña del bloque",
+			"tipo": "pedrera",
+			"x": 7640,
+			"y": -4350
+		},
+		{
+			"nota": "E8 · bloque sostenido por cuña: al tirarle una piedra cae y arma el escalón al nivel -4590",
+			"tipo": "cae",
+			"pieza": "res://objetos/bloque/sostenido.png",
+			"pieza_final": "res://objetos/bloque/asentado.png",
+			"alto": 135,
+			"x": 7985,
+			"y": -4540,
+			"giro": -8,
+			"disparo": "golpe",
+			"cuna": [
+				-58,
+				-10
+			],
+			"destino_x": 7985,
+			"destino_y": -4348,
+			"destino_giro": 0
+		},
+		{
+			"nota": "E16-E17 · derrumbe sorpresa en la bóveda con dos zonas seguras",
+			"tipo": "derrumbe",
+			"x": 15600,
+			"ancho": 1280,
+			"techo_y": -5520,
+			"piso": [
+				[
+					0,
+					-5010
+				],
+				[
+					1280,
+					-5010
+				]
+			],
+			"refugios": [
+				[
+					320,
+					520
+				],
+				[
+					820,
+					1020
+				]
+			],
+			"seguro": 60
+		},
+		{
+			"nota": "E21 · pedrera en claro limpio antes del lago de Mbói Tu'ĩ",
+			"tipo": "pedrera",
+			"x": 20760,
+			"y": -4520
+		}
+	],
+	"eventos": [
+		{
+			"nota": "E11 · yacaré vigilando el charco bajo las lianas",
+			"tipo": "yacare",
+			"disparo_x": 10550,
+			"x": 11080,
+			"y": -4582
+		},
+		{
+			"nota": "E21-E24 · Mbói Tu'ĩ emerge del lago, lo atraviesa ondulando y revela los lomos de piedra sumergidos",
+			"tipo": "mboi_tui",
+			"disparo_x": 21060,
+			"disparo_y": -4520,
+			"radio": 240,
+			"x": 21200,
+			"ancho": 1920,
+			"agua_y": -4510,
+			"pasos": [
+				200,
+				390,
+				585,
+				780,
+				975,
+				1170,
+				1365,
+				1560,
+				1740
+			]
+		}
+	]
+}

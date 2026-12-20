@@ -79,9 +79,9 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var m := Murcielagos.new()
 				juego.add_child(m)
 				m.iniciar(e, nino)
-			"yacare", "buho", "pombero", "lluvia", "teju_jagua", "kurupi":
+			"yacare", "buho", "pombero", "lluvia", "teju_jagua", "kurupi", "mboi_tui":
 				var cls: Dictionary = {
-					"kurupi": EventoKurupi,
+					"kurupi": EventoKurupi, "mboi_tui": EventoMboiTui,
 					"yacare": Yacare, "buho": Buho, "pombero": EventoPombero,
 					"lluvia": Lluvia, "teju_jagua": EventoTejuJagua
 				}
