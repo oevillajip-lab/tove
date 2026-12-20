@@ -7,6 +7,19 @@ Si Oscar solo pide mirar el repositorio, revisá el estado y resumilo sin cambia
 
 ## Dirección de Oscar · Capas, recorrido y vida del monte
 
+### Reglas innegociables · Estilo Limbo / Inside, 3D real y física con sentido
+
+Aplica a **Gemini (Antigravity), Claude y Codex (GPT)** sin excepción:
+
+- **Estilo *Limbo* / *Inside* (Playdead):** prohibido rellenar mundos con "correr → liana → barranco → liana" repetido. Cada tramo debe tener una idea propia, tensión, sorpresa física o acertijo natural legible sin texto.
+- **Personaje principal y TODOS los mitos (Mundos 1 a 7) en 3D con esqueleto real:** todos los personajes que actúan (niño y mitos) se hacen con modelo 3D + esqueleto interno (Tripo / Mixamo / Blender) renderizado a silueta negra plena animada. **Nunca** poner un mito como una sola imagen estática moviéndose como cartón.
+- **Física y causa real siempre (cero magia):**
+  - Nunca caen piedras ni rocas de la nada: si algo cae, tiene que verse claramente el techo de roca, ladera, pendiente o tronco de donde se desprende y la causa (temblor, sacudida, impacto).
+  - Respetar la gravedad y la inclinación: un tronco inclinado hacia la izquierda **nunca** cae hacia la derecha por vibración; un niño no mueve troncos gigantes.
+  - Todo animal o personaje que camina, corre o salta necesita una base o apoyo real (nunca flotando).
+- **Encuentro de Mbói Tu'ĩ (Mundo 5, con modelo 3D + esqueleto):** viene nadando con movimiento real de serpiente (cuerpo parcialmente oculto en el agua/matorrales), se acerca y se agacha mirando al niño, hace el gesto con la cabeza para que suba, el niño trepa automático a su cabeza/lomo, Mbói Tu'ĩ gira lentamente y lo cruza por el agua (~3–4 s), baja la cabeza para que el niño baje a la otra orilla, se levanta imponente y se sumerge o sigue su viaje.
+- **Modelos acordados para ahorrar cuota:** Claude = **Opus en esfuerzo bajo** (`--model opus --effort low`); Codex = **modelo máximo en esfuerzo bajo** (`model_reasoning_effort="low"`); Antigravity = **Medium**.
+
 ### Capas de adelante hacia el fondo
 
 Tomá como referencia seis o siete capas en total. Si el paisaje necesita más
