@@ -36,7 +36,8 @@ var _agua: Agua
 func iniciar(datos: Dictionary, n: Nino, t: Terreno, a: Agua) -> void:
 	cfg = datos
 	nino = n
-	add_to_group("miedo_fuego")   # la leña encendida los hace huir (NinoLena)
+	add_to_group("miedo_fuego")   # solo huyen al sacudir la leña (espantar), nunca por llevarla quieta
+	add_to_group("oyentes")       # si les tirás piedras, vienen a atacar directo
 	_terreno = t
 	_agua = a
 	var adultos: Array[Pecari] = []
@@ -63,8 +64,6 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	if not nino.activo:
 		return
-	if nino.lena.encendida() and _lejos_de(nino.lena.llama()) < NinoLena.MIEDO_RADIO:
-		_huir_del_fuego()
 	if _huyen:
 		_borrar_lejanos()
 		return
@@ -114,13 +113,12 @@ func _irse() -> void:
 				p.estado = Pecari.Estado.SE_VA
 				p.meta_x = p.madre.meta_x - 30.0
 	_cerca = _cerca + get_physics_process_delta_time() if _lejos() < CERCA else maxf(0.0, _cerca - get_physics_process_delta_time())
-	if _cerca > CANSANCIO:   # se cansaron: se van para siempre, lejos del niño
-		var lado := signf(_centro() - nino.global_position.x)
-		lado = lado if lado != 0.0 else -1.0
+	if _cerca > CANSANCIO:   # se cansaron: se van para siempre hacia donde hay camino libre
+		var lado := _direccion_huida()
 		for p in miembros:
 			if not p.es_cria():
 				p.estado = Pecari.Estado.HUYE
-				p.meta_x = nino.global_position.x + lado * 8000.0
+				p.meta_x = p.global_position.x + lado * 8000.0
 	_borrar_lejanos()
 
 
@@ -193,18 +191,61 @@ func _lejos() -> float:
 	return d
 
 
-## El fuego cerca: todos (las crías con su madre) huyen lejos y no vuelven.
+## Sacudir la antorcha cerca: todos (las crías con su madre) huyen hacia donde hay salida libre.
 func _huir_del_fuego() -> void:
 	if _huyen or miembros.is_empty():
 		return
 	_huyen = true
 	Ambiente.tocar(self, "pecari_alarma", -6.0)
-	var lado := signf(_centro() - nino.global_position.x)
-	lado = lado if lado != 0.0 else 1.0
+	var lado := _direccion_huida()
 	for p in miembros:
 		if not p.es_cria():
 			p.estado = Pecari.Estado.HUYE
-			p.meta_x = nino.global_position.x + lado * 8000.0
+			p.meta_x = p.global_position.x + lado * 8000.0
+
+
+## Si les tirás una piedra cerca, NO huyen: se alertan y vienen a atacar directo.
+func oir(pos: Vector2, _fuerza: float) -> void:
+	if _huyen or not nino.activo or miembros.is_empty():
+		return
+	if _lejos_de(pos) < 650.0:
+		_alarma = _t - 0.5
+		_arriba = 0.0
+		Ambiente.tocar(self, "pecari_alarma", -6.0)
+
+
+## Elige hacia qué lado huir sin chocar ni atravesar muros; si hay comedero a la izquierda (Mundo 1), sale a la izquierda.
+func _direccion_huida() -> float:
+	var cx := _centro()
+	var cy := nino.global_position.y
+	if not miembros.is_empty():
+		cy = miembros[0].global_position.y
+	var libre_izq := _camino_libre(cx, cy, -1.0)
+	var libre_der := _camino_libre(cx, cy, 1.0)
+	if libre_izq and not libre_der:
+		return -1.0
+	if libre_der and not libre_izq:
+		return 1.0
+	if cfg.has("comedero") and cfg.has("bebedero"):
+		var com: Array = cfg["comedero"]
+		var beb: Array = cfg["bebedero"]
+		if float(com[0]) < float(beb[0]):
+			return -1.0
+	var lado := signf(cx - nino.global_position.x)
+	return lado if lado != 0.0 else -1.0
+
+
+func _camino_libre(x0: float, y0: float, dir: float) -> bool:
+	var y_prev := _terreno.altura_en(x0, y0 - 160.0)
+	for paso in range(1, 28):
+		var x := x0 + dir * paso * 60.0
+		var y := _terreno.altura_en(x, (y0 if is_nan(y_prev) else y_prev) - 160.0)
+		if is_nan(y):
+			continue   # los pozos los saltan
+		if not is_nan(y_prev) and y_prev - y > 130.0:
+			return false   # muro o pared alta que bloquea el paso
+		y_prev = y
+	return true
 
 
 func espantar(desde: Vector2, radio: float) -> void:

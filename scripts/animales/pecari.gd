@@ -27,8 +27,9 @@ var _vel := 0.0
 var _rodeo := 0.0              # lugar alrededor del niño cuando lo rodean
 var _mordida := -1.0           # tiempo desde que llegó a morder (-1 = todavía no)
 var _vy := 0.0                 # saltando un pozo
+var _salto_vx := 0.0           # velocidad horizontal garantizada durante el salto de un barranco
 var _en_aire := false
-const SALTO := -560.0
+const SALTO := -580.0
 const GRAVEDAD := 2000.0
 
 
@@ -84,13 +85,18 @@ func _physics_process(delta: float) -> void:
 			_vel = 0.0
 			_morder(delta)
 	if madre and estado != Estado.RODEA:      # la cría va pegada a la madre
-		var lugar := madre.global_position.x - madre.mirando * 34.0 * madre.tam
-		var rapido := madre._vel > 200.0
-		if absf(global_position.x - lugar) > (6.0 if rapido else 30.0):   # quieta junto a la madre, no a los saltitos
-			_ir(lugar, 520.0 if rapido else 130.0, "correr" if rapido else "caminar")
+		if _en_aire:
+			global_position.x += mirando * _salto_vx * delta
+			animado.mirando = mirando
+			animado.poner("correr", -1, ritmo)
 		else:
-			_vel = 0.0
-			animado.poner("beber" if madre.estado == Estado.BEBE else "olfatear")
+			var lugar := madre.global_position.x - madre.mirando * 34.0 * madre.tam
+			var rapido := madre._vel > 200.0 or madre._en_aire
+			if absf(global_position.x - lugar) > (6.0 if rapido else 30.0):
+				_ir(lugar, 520.0 if rapido else 130.0, "correr" if rapido else "caminar")
+			else:
+				_vel = 0.0
+				animado.poner("beber" if madre.estado == Estado.BEBE else "olfatear")
 	_al_suelo()
 
 
@@ -109,9 +115,14 @@ func perseguir(x: float, delta: float) -> void:
 		return
 	mirando = signf(x - global_position.x)
 	if not _en_aire and _pozo_adelante():
-		_en_aire = true
-		_vy = SALTO
-	global_position.x += mirando * minf(_vel * delta, absf(x - global_position.x))
+		_iniciar_salto_pozo(_vel)
+	var vx := _salto_vx if _en_aire else _vel
+	var paso_x := mirando * minf(vx * delta, absf(x - global_position.x))
+	if not _en_aire and _muro_adelante(global_position.x + paso_x):
+		_vel = 0.0
+		animado.poner("alerta")
+		return
+	global_position.x += paso_x
 	animado.mirando = mirando
 	animado.poner("correr", -1, ritmo)
 	if not _en_aire and not en_agua:   # galope: cada tranco un saltito
@@ -119,9 +130,37 @@ func perseguir(x: float, delta: float) -> void:
 
 
 func _pozo_adelante() -> bool:
-	var x := global_position.x + mirando * (CUERPO * 0.6 * tam + 20.0)
+	var x := global_position.x + mirando * (CUERPO * 0.55 * tam + 24.0)
 	var y := terreno.altura_en(x, global_position.y - 120.0)
 	return is_nan(y) or y - global_position.y > 70.0
+
+
+func _muro_adelante(sig_x: float) -> bool:
+	var y := terreno.altura_en(sig_x, global_position.y - 120.0)
+	return not is_nan(y) and global_position.y - y > 110.0
+
+
+## Calcula un salto largo que cruza entero el barranco (para adultos y crías por igual).
+func _iniciar_salto_pozo(vel_base: float) -> void:
+	_en_aire = true
+	var destino_x := global_position.x + mirando * 300.0
+	var destino_y := global_position.y
+	var paso := 24.0
+	var empezo_pozo := false
+	for k in range(1, 40):
+		var x := global_position.x + mirando * k * paso
+		var y := terreno.altura_en(x, global_position.y - 200.0)
+		if is_nan(y) or y - global_position.y > 70.0:
+			empezo_pozo = true
+		elif empezo_pozo:
+			destino_x = x + mirando * 55.0
+			destino_y = y + 10.0 * tam
+			break
+	var dist := maxf(absf(destino_x - global_position.x), 220.0)
+	var t_vuelo := clampf(dist / maxf(vel_base, 440.0), 0.54, 1.15)
+	_salto_vx = dist / t_vuelo
+	var dy := destino_y - global_position.y
+	_vy = minf((dy - 0.5 * GRAVEDAD * t_vuelo * t_vuelo) / t_vuelo, SALTO)
 
 
 ## Llegó al niño: una mordida hacia abajo (sacude la cabeza) y se queda quieto.
@@ -157,16 +196,29 @@ func rodear(x: float, mira: float) -> void:
 
 
 func _ir(x: float, vel: float, anim: String) -> void:
+	if _en_aire:
+		global_position.x += mirando * _salto_vx * get_physics_process_delta_time()
+		animado.mirando = mirando
+		animado.poner("correr", -1, ritmo)
+		return
 	var d := x - global_position.x
 	if absf(d) < 4.0:
 		_vel = 0.0
 		return
 	mirando = signf(d)
-	if not _en_aire and _pozo_adelante():   # nunca se cae: salta el pozo
-		_en_aire = true
-		_vy = SALTO
+	if _pozo_adelante():   # nunca se cae: salta entero el barranco
+		_iniciar_salto_pozo(maxf(vel, 440.0))
+		global_position.x += mirando * _salto_vx * get_physics_process_delta_time()
+		animado.mirando = mirando
+		animado.poner("correr", -1, ritmo)
+		return
+	var paso_x := mirando * minf(vel * get_physics_process_delta_time(), absf(d))
+	if _muro_adelante(global_position.x + paso_x):
+		_vel = 0.0
+		animado.poner("alerta")
+		return
 	_vel = vel
-	global_position.x += mirando * minf(vel * get_physics_process_delta_time(), absf(d))
+	global_position.x += paso_x
 	animado.mirando = mirando
 	animado.poner(anim, -1, ritmo)
 

@@ -19,5 +19,10 @@
 	"lanzar": {"fbx": "Throw_Object.fbx", "cuadros": [52, 100, 2], "fps": 30, "bucle": false, "momento": 10},
 	"trepar_liana": {"fbx": "Rope_Climb.fbx", "cuadros": [1, 77, 2], "fps": 44, "ancla": "manos", "en_lugar": true, "limpiar": 100},
 	"escalar_arriba": {"fbx": "Climbing.fbx", "cuadros": [1, 115, 3], "fps": 30, "bucle": false, "ancla": "manos", "limpiar": 100},
-	"soltar_pared": {"fbx": "Freehang_Drop.fbx", "cuadros": [1, 41, 2], "fps": 30, "bucle": false, "ancla": "manos", "limpiar": 100}
+	"soltar_pared": {"fbx": "Freehang_Drop.fbx", "cuadros": [1, 41, 2], "fps": 30, "bucle": false, "ancla": "manos", "limpiar": 100},
+	"empujar": {"fbx": "Pushing.fbx", "cuadros": [1, 60, 2], "fps": 24, "en_lugar": true},
+	"estirar": {"fbx": "Pull_Heavy_Object.fbx", "cuadros": [1, 60, 2], "fps": 24, "en_lugar": true},
+	"caer_frente": {"fbx": "Fall_Flat.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
+	"tropezar_atras": {"fbx": "Stumble_Backwards.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
+	"desplomar": {"fbx": "Falling_Down.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false}
 }

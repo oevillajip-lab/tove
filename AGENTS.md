@@ -82,6 +82,14 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - Hacé que el niño observe, pruebe, vuelva sobre sus pasos y vea qué cambió.
   Una liana corta puede colgar de una rama real. Un tronco puede ceder al trepar
   o al golpearlo con piedras. Dejá una salida para reintentar desde el fondo del pozo.
+- **No es un juego de solo correr, saltar y sortear obstáculos:** avanzar requiere
+  descubrir situaciones vivas del monte, 100 % naturales (nada construido por humanos).
+  Incluí sorpresas físicas y de fauna: rocas o troncos que caen de golpe, animales que
+  asustan y obligan a escapar, laderas/barrancos donde el niño se desliza rápido hacia
+  un abismo y debe saltar justo antes para agarrarse a una liana, piedritas bien visibles
+  para tirar y resolver pasos, e interacciones encadenadas de la naturaleza (ej.: usar un
+  peligro del entorno como abejas/avispas y refugiarse en el agua o agachado para que
+  espanten a un animal que bloquea el camino).
 - Evitá armas, luces artificiales, escaleras, muebles y objetos fabricados.
   Las ideas de la cabaña, insectos y natación quedan para evaluar más adelante.
 - Cada mito entra de manera memorable y ayuda con una acción visible que el niño
@@ -105,6 +113,7 @@ El dedo representa la mano / el agarre del niño. Implementado en `gestos.gd`, `
 - **Doble toque.** Agarra objeto disponible (piedra, leña) o enciende la fogata. Con leña/palo en mano: doble toque (y toques seguidos) golpea/defiende. Con piedra en mano: doble toque la suelta. Junto a una pared escalable (con presas): doble toque se agarra y queda en posición de escalar.
 - **Pared escalable.** Al soltar el dedo queda quieto (no cae). Deslizar arriba y mantener = sube; abajo y mantener = baja (al tocar el piso se suelta solo); abajo y soltar = se suelta y cae desde cualquier altura; hacia atrás (lado opuesto a la pared) = se suelta y salta hacia ese lado.
 - **Lanzar objetos.** Todo lo agarrado con doble toque (piedra, leña, etc.) se lanza manteniendo presionado, deslizando en la dirección deseada (adelante, atrás, arriba, abajo, diagonal) y soltando, sin mira en pantalla.
+- **Empujar y estirar (pendiente de animaciones de Oscar).** Avanzar contra un objeto sin saltar y seguir manteniendo hacia adelante = empuja; estando pegado al objeto y deslizando hacia atrás = estira/jala. Si el objeto es movible (tronco chico, piedra liviana) se mueve; si es pesado/fijo hace el gesto de esfuerzo sin moverlo.
 
 ## Al empezar
 
