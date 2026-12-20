@@ -8,8 +8,8 @@ extends Node
 ## - La base manda: colgado, el cuerpo nunca atraviesa el suelo ni los bordes del pozo.
 
 const AGARRE := 28.0            # las manos tienen que llegar al tallo (el que se ve, con su curva)
-const IMPULSO := 0.28           # cuánto empuja balancearse hacia un lado (rad/s²): suave, la liana pesa
-const MAX_AMPLITUD := 0.15      # el vaivén justo para cruzar: controlado, sin pasarse de largo
+const IMPULSO := 0.33           # cuánto empuja balancearse hacia un lado (rad/s²): realista, gana potencia de a poco
+const MAX_AMPLITUD := 0.20      # vaivén realista con un poco más de recorrido al impulsarse
 const SUAVE := 0.45             # desde acá la liana frena de a poco (no rebota contra un tope)
 const TOMA := 0.5               # cuánto del envión se lleva la liana al agarrarla
 const PIES := 136.0             # colgado de las manos, los pies quedan acá abajo
@@ -30,6 +30,7 @@ var _trepo := false             # ya trepó en esta liana: conserva la pose de t
 var _cuadro := 0.0              # por dónde va trepar_liana (bajando, va para atrás)
 var _colgado := 0.0             # tiempo colgado (para salto con teclado)
 var _sube_k := 0.0              # duración de "saltar" en teclado (corto = saltar de la liana)
+var _hojas_trepa := 0.0         # distancia trepada desde las últimas hojitas sueltas
 
 
 func iniciar(n: Nino) -> void:
@@ -69,12 +70,14 @@ func _tomar(lia: Liana, c: Vector2) -> void:
 	lia.ocupada = true
 	Gestos.solto_liana_dir = 0.0
 	Ambiente.tocar(nino, "liana", -12.0)
+	lia.sacudir(1.0, c.y)
 	_dist = clampf(c.distance_to(lia.global_position), 80.0, lia.largo)
 	var tangente := Vector2(-cos(lia.angulo), -sin(lia.angulo))
 	lia.vel_ang = clampf(nino.velocity.dot(tangente) * TOMA / _dist, -0.35, 0.35)
 	nino.trepando = true
 	_colgado = 0.0
 	_sube_k = 0.0
+	_hojas_trepa = 0.0
 	nino.velocity = Vector2.ZERO
 	nino.animado.position.y = 0.0
 	nino.animado.poner("colgado", 0)
@@ -137,6 +140,10 @@ func _trepar(delta: float) -> void:
 	_dist = d
 	if trepando:
 		_trepo = true
+		_hojas_trepa += absf(paso * VEL_TREPA * delta)
+		if _hojas_trepa >= 110.0:
+			_hojas_trepa = 0.0
+			liana.sacudir(0.45, liana.punto(_dist).y)
 		if nino.animado.cantidad("trepar_liana") > 0:
 			_cuadro -= paso * nino.animado.fps("trepar_liana") * delta
 

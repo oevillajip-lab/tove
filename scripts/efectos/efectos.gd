@@ -27,6 +27,16 @@ func hojitas(pos: Vector2, cuantas: int, fuerza := 1.0, hacia := 0.0) -> void:
 		_soltar(h.tex, alto, pos, Vector2(randf_range(-140, 140) + hacia, -randf_range(180, 400)) * fuerza, h.caida, h.espejo)
 
 
+## Hojitas muy chicas que caen desde arriba (al agarrarse o mover una liana).
+func hojitas_caen(pos: Vector2, cuantas: int, hasta_y: float, ancho := 55.0) -> void:
+	for i in cuantas:
+		var h := Hojas.sacar()
+		var alto := randf_range(9.0, 15.0)
+		var inicio := pos + Vector2(randf_range(-ancho, ancho), randf_range(-24.0, 24.0))
+		var vel := Vector2(randf_range(-45.0, 45.0), randf_range(10.0, 65.0))
+		_soltar(h.tex, alto, inicio, vel, h.caida, h.espejo, hasta_y + randf_range(-20.0, 40.0))
+
+
 ## Gotas sueltas de una salpicadura o de un forcejeo en el agua.
 func gotas(pos: Vector2, cuantas: int, fuerza := 1.0) -> void:
 	for i in cuantas:
@@ -51,7 +61,7 @@ func salpicar(pos: Vector2, tipo: String, escala := 1.0) -> void:
 		gotas(pos + Vector2(0, -10), 7, escala)
 
 
-func _soltar(tex: Texture2D, alto: float, pos: Vector2, vel: Vector2, caida: Dictionary, espejo: bool) -> void:
+func _soltar(tex: Texture2D, alto: float, pos: Vector2, vel: Vector2, caida: Dictionary, espejo: bool, piso := NAN) -> void:
 	var s := Sprite2D.new()
 	s.texture = tex
 	s.scale = Vector2.ONE * alto / tex.get_height()
@@ -60,7 +70,8 @@ func _soltar(tex: Texture2D, alto: float, pos: Vector2, vel: Vector2, caida: Dic
 	s.position = pos
 	s.rotation = randf() * TAU
 	add_child(s)
-	_vivas.append([s, vel, randf_range(-9.0, 9.0), pos.y + randf_range(-4, 10), caida, randf() * TAU])
+	var fin_y := (pos.y + randf_range(-4.0, 10.0)) if is_nan(piso) else piso
+	_vivas.append([s, vel, randf_range(-9.0, 9.0), fin_y, caida, randf() * TAU])
 
 
 func _process(delta: float) -> void:
