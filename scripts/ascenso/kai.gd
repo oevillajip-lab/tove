@@ -42,6 +42,7 @@ var _arbol: Arbol
 var _cerca: Animado
 var _huida: Array[Vector2] = []
 var _azar := 3.0
+var _piedras: PiedrasQueCaen
 
 
 func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
@@ -49,6 +50,8 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	process_physics_priority = -10       # antes que el niño: lo suelta en el mismo cuadro
 	z_index = 3
 	add_to_group("blancos")
+	_piedras = PiedrasQueCaen.new()
+	add_child(_piedras)
 	x = float(cfg["x"])
 	suelo = float(cfg.get("suelo_y", 0.0))
 	_ancho = float(cfg.get("ancho", 260.0))
@@ -134,6 +137,7 @@ func golpeado(pos: Vector2) -> bool:
 			_huir(a, 0.0)
 			_espanta -= 1
 			Ambiente.tocar(self, "hojas", -4.0, 1.3)
+			_soltar_rocas_zona(a.position, 2)
 			if _espanta <= 0 or _monos.is_empty():
 				estado = Estado.SE_FUERON
 				for i in _monos.size():
@@ -230,6 +234,15 @@ func _sacudir() -> void:
 			_reaccion(a, "gritar" if randf() < 0.5 else "saltar", randf_range(0.1, 0.8), randf_range(0.8, 1.5))
 	Ambiente.tocar(self, "hojas", -6.0, 0.8)
 	PiedrasQueCaen.polvo(self, cerca.position + Vector2(0, -20), 160.0, 16, true)
+	_soltar_rocas_zona(cerca.position + Vector2(0, -30), 3)
+
+
+func _soltar_rocas_zona(desde: Vector2, cuantas: int) -> void:
+	if _piedras == null:
+		return
+	for i in cuantas:
+		var origen := desde + Vector2(randf_range(-90.0, 90.0), randf_range(-40.0, 10.0))
+		_piedras.soltar(origen, suelo, randf_range(16.0, 28.0), false)
 
 
 ## Cada tanto, con el niño cerca, uno se para y sacude su rama: el árbol tiembla y caen hojas.

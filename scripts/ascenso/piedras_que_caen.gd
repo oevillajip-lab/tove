@@ -1,50 +1,75 @@
 class_name PiedrasQueCaen
 extends Node2D
-## Piedras sueltas que caen (cornisa, temblores, derrumbes): rocas negras irregulares (cada
-## una distinta) que caen con gravedad desde el techo hasta el piso dado, levantan polvo y
-## QUEDAN ahí tiradas. Si una le cae encima al niño, lo aplasta (gesto de muerte rápido).
-## También hace el polvo que cae antes de las piedras (el aviso que se ve sin sonido).
+## Piedras y rocas sueltas que caen (cornisa, zona de monos, temblores, derrumbes):
+## usa las siluetas reales de rocas de Oscar (objetos/piedras/), con gravedad, giro,
+## rebotes físicos y sonido de impacto al caer. Si mata = true y cae sobre el niño, lo aplasta.
 
-const GRAVEDAD := 1600.0
+const GRAVEDAD := 1650.0
+const CARPETA := "res://objetos/piedras"
 
-var _vivas: Array = []          # [roca, velocidad, piso, tamaño] mientras caen
+static var _texturas: Array[Texture2D] = []
+var _vivas: Array = []          # [sprite, vel, giro, piso, tam, mata, rebotes]
 
 
 func _ready() -> void:
 	z_index = 9                      # delante del pasto: las rocas caídas se ven en el suelo
+	if _texturas.is_empty():
+		for r in Carga.archivos(CARPETA, ".png"):
+			var t := Carga.textura(r)
+			if t:
+				_texturas.append(t)
 
 
-## Una piedra que cae desde "desde" hasta la altura "piso" (y del suelo donde pega).
-func soltar(desde: Vector2, piso: float, tam := 30.0, mata := true) -> void:
-	var s := Polygon2D.new()
-	var lados := randi_range(7, 10)
-	var pts := PackedVector2Array()
-	for i in lados:   # una roca irregular: radio distinto en cada punta, un poco aplastada
-		var a := TAU * i / lados + randf_range(-0.25, 0.25)
-		pts.append(Vector2(cos(a), sin(a) * 0.75) * tam * 0.5 * randf_range(0.65, 1.1))
-	s.polygon = pts
-	s.color = Color.BLACK
+## Una roca que cae desde "desde" hasta la altura "piso" (y del suelo donde rebota y queda).
+func soltar(desde: Vector2, piso: float, tam := 30.0, mata := true, vx := NAN) -> void:
+	if _texturas.is_empty():
+		for r in Carga.archivos(CARPETA, ".png"):
+			var t := Carga.textura(r)
+			if t:
+				_texturas.append(t)
+	var s := Sprite2D.new()
+	if not _texturas.is_empty():
+		var tex: Texture2D = _texturas[randi() % _texturas.size()]
+		s.texture = tex
+		var lado := maxf(float(tex.get_width()), float(tex.get_height()))
+		s.scale = Vector2.ONE * (tam / maxf(lado, 1.0))
 	s.position = desde
 	s.rotation = randf() * TAU
 	add_child(s)
-	_vivas.append([s, Vector2(randf_range(-30, 30), randf_range(0, 60)), piso, tam, mata])
+	var vel_x := randf_range(-45.0, 45.0) if is_nan(vx) else vx
+	var giro := randf_range(-6.0, 6.0)
+	_vivas.append([s, Vector2(vel_x, randf_range(0.0, 60.0)), giro, piso, tam, mata, 0])
 
 
 func _process(delta: float) -> void:
 	var quedan := []
 	var nino: Nino = get_tree().get_first_node_in_group("nino")
 	for p in _vivas:
-		var s: Polygon2D = p[0]
-		p[1].y += GRAVEDAD * delta
-		s.position += p[1] * delta
-		s.rotation += delta * 4.0
-		if p[4] and nino and nino.activo and s.position.distance_to(nino.global_position + Vector2(0, -70)) < p[3] * 0.5 + 22.0:
+		var s: Sprite2D = p[0]
+		var vel: Vector2 = p[1]
+		vel.y += GRAVEDAD * delta
+		s.position += vel * delta
+		s.rotation += float(p[2]) * delta
+		p[1] = vel
+		var tam: float = p[4]
+		if p[5] and nino and nino.activo and s.position.distance_to(nino.global_position + Vector2(0, -70)) < tam * 0.5 + 20.0:
 			nino.morir()                   # le cayó encima: aplastado
 			nino.atrapado(true)
 			nino.animado.speed_scale = 1.8
-		if s.position.y >= p[2] - p[3] * 0.25:
-			s.position.y = p[2] - p[3] * 0.25   # queda tirada en el suelo, un poco hundida
-			polvo(self, Vector2(s.position.x, p[2]), p[3], 6)
+		var suelo_y: float = p[3] - tam * 0.25
+		if s.position.y >= suelo_y and vel.y > 0.0:
+			s.position.y = suelo_y
+			var rebotes: int = p[6]
+			var vol := lerpf(-22.0, -8.0, clampf(tam / 55.0, 0.0, 1.0)) - rebotes * 5.0
+			var tono := lerpf(2.1, 0.75, clampf(tam / 55.0, 0.0, 1.0)) + randf_range(-0.1, 0.1)
+			Ambiente.tocar(self, "aterrizar", vol, tono)
+			if rebotes == 0:
+				polvo(self, Vector2(s.position.x, p[3]), tam, maxi(4, int(tam * 0.18)))
+			if rebotes < 2 and vel.y > 190.0:
+				p[1] = Vector2(vel.x * 0.65 + randf_range(-35.0, 35.0), -vel.y * 0.34)
+				p[2] = float(p[2]) * 0.55
+				p[6] = rebotes + 1
+				quedan.append(p)
 		else:
 			quedan.append(p)
 	_vivas = quedan
