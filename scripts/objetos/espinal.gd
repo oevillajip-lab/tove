@@ -84,7 +84,7 @@ func _prender() -> void:
 	# un solo fuego grande (no lenguas sueltas): la mata queda adentro del fuego y adelante solo
 	# se ve el pasto del camino, que tapa la base; arranca chiquito y crece
 	_incendio = Node2D.new()
-	_incendio.position = Vector2(0, -_alto * 0.12)
+	_incendio.position = Vector2(0, 14.0)   # bien metido en la base donde pisa el niño, nunca flotando
 	_incendio.scale = Vector2.ONE * 0.1
 	_incendio.z_as_relative = false
 	_incendio.z_index = 7            # delante de la mata que arde (queda adentro del fuego), detrás del pasto del camino (8)

@@ -144,11 +144,13 @@ func _acomodarse(delta: float) -> void:
 	nino.mirando = lado
 	_en_fogata = _fogata as Fogata
 	_fogata = null
-	nino.manos.hacer("antorcha_encender", func():
-		_olvidar_suelta()          # una leña nueva: la tirada se apaga y queda
+	# Se agacha SIN palo (agarrar 0..17); abajo toma la leña de la fogata y se levanta ya encendida (antorcha_encender 32..fin)
+	nino.manos.hacer_tramo("agarrar", 0, 17, func():
+		_olvidar_suelta()
 		tiene = true
 		fuego.visible = true
-		fuego.encender(true))
+		fuego.encender(true)
+		nino.manos.hacer_tramo("antorcha_encender", 32, -1))
 
 
 ## Cuánto adelante de los pies queda la punta de la leña cuando toca el fuego (el cuadro más bajo).
