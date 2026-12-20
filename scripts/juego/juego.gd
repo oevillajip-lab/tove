@@ -167,6 +167,10 @@ func _process(_delta: float) -> void:
 	var x := nino.global_position.x
 	var agua := escena.agua_en(x)   # solo si los pies tocan el agua (no desde una rama)
 	nino.en_agua = agua != null and nino.global_position.y > agua.superficie - 6.0
+	if nino.activo and not nino.trepando and agua != null and nino.global_position.y > agua.superficie + 105.0:
+		nino.ruido_extra = 3.0
+		_piso_agua(nino.global_position, true)
+		nino.morir()
 	gestos.con_objeto = nino.objeto_en_mano != null or nino.lena.tiene
 	gestos.en_liana = nino.en_liana()
 	gestos.en_colgado = nino.esta_colgado()
