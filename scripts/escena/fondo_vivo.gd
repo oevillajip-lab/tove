@@ -125,7 +125,9 @@ func _process(delta: float) -> void:
 	_fauna.iniciar(tipo, plano, -1.0 if _rng.randf() < 0.5 else 1.0)
 
 
-## Cruces ocasionales en primerísimo plano (capa 1, desenfocados): aves reconocibles y fauna.
+## Cruces ocasionales en primerísimo plano (capa 1, desenfocados):
+## - Aves (búho, garza) volando arriba a velocidad reconocible.
+## - Fauna terrestre (ciervo, tapir, pecarí) gigante y desenfocada al borde inferior (solo de la mitad para arriba, nunca flotando).
 func _actualizar_frente(delta: float) -> void:
 	if is_instance_valid(_cruce_frente):
 		return
@@ -135,31 +137,34 @@ func _actualizar_frente(delta: float) -> void:
 	_espera_frente -= delta
 	if _espera_frente > 0.0:
 		return
-	_espera_frente = _rng.randf_range(15.0, 26.0)
+	_espera_frente = _rng.randf_range(16.0, 26.0)
 	if _turnos_frente.is_empty():
-		_turnos_frente.assign(["garza", "buho", "ciervo", "tapir", "pecari"])
+		_turnos_frente.assign(["buho", "garza", "ciervo", "tapir", "pecari"])
 	var tipo: String = _turnos_frente.pop_at(_rng.randi_range(0, _turnos_frente.size() - 1))
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
 	var dir := -1.0 if _rng.randf() < 0.5 else 1.0
 	var c := cam.get_screen_center_position()
-	var medio_x := get_viewport().get_visible_rect().size.x / cam.zoom.x * 0.65 + 260.0
+	var vis := get_viewport().get_visible_rect().size / cam.zoom
+	var medio_x := vis.x * 0.65 + 260.0
+	var medio_y := vis.y * 0.5
 	var vuelo := tipo in ["garza", "buho"]
 	var a := Animado.new()
-	a.cargar("res://animales/" + tipo, Color.BLACK, 4.5)
-	a.tam = 1.45 if vuelo else 1.75
+	a.cargar("res://animales/" + tipo, Color.BLACK, 4.8)
+	a.tam = 1.45 if vuelo else 2.25
 	a.mirando = dir
 	a.z_index = 20
-	a.poner("volar" if vuelo else "correr", -1, 0.9 if vuelo else 1.1)
-	var y_ini := c.y + (_rng.randf_range(-190.0, -40.0) if vuelo else 150.0)
+	a.poner("volar" if vuelo else "correr", -1, 0.85 if vuelo else 1.05)
+	# Terrestres: bien abajo en el borde inferior de cámara (solo lomo/cabeza desenfocados, jamás volando)
+	var y_ini := c.y + (_rng.randf_range(-medio_y * 0.65, -medio_y * 0.15) if vuelo else (medio_y + 95.0))
 	a.global_position = Vector2(c.x - dir * medio_x, y_ini)
 	_esc.add_child(a)
 	_cruce_frente = a
-	var vel := 560.0 if vuelo else 640.0
+	var vel := 470.0 if vuelo else 590.0
 	var dist := medio_x * 2.2
 	var tw := a.create_tween()
 	tw.tween_property(a, "global_position:x", a.global_position.x + dir * dist, dist / vel)
 	if vuelo:
-		tw.parallel().tween_property(a, "global_position:y", y_ini + _rng.randf_range(-60.0, 40.0), dist / vel).set_trans(Tween.TRANS_SINE)
+		tw.parallel().tween_property(a, "global_position:y", y_ini + _rng.randf_range(-55.0, 35.0), dist / vel).set_trans(Tween.TRANS_SINE)
 	tw.tween_callback(a.queue_free)

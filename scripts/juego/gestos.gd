@@ -51,7 +51,7 @@ func _input(e: InputEvent) -> void:
 		if e.pressed:
 			_dedos[e.index] = {
 				"ini": e.position, "pos": e.position, "t": 0.0, "t_agarre": 0.0,
-				"en_aire_ini": en_aire, "rol": "", "dir": 0, "y_ref": e.position.y, "v_acc": "",
+				"en_aire_ini": en_aire, "salto_mov": false, "rol": "", "dir": 0, "y_ref": e.position.y, "v_acc": "",
 			}
 			_actualizar_agarre()
 		elif _dedos.has(e.index):
@@ -80,10 +80,12 @@ func _deslizar(i: int, d: Dictionary) -> void:
 	if en_escalar:
 		_deslizar_escalar(i, d, v)
 		return
-	if d.rol == "mover":   # el mismo dedo que corre puede saltar con un tirón hacia arriba
+	if d.rol == "mover":   # el mismo dedo que corre puede saltar con un tirón hacia arriba (y si sigue apoyado, se sujeta)
 		d.y_ref = maxf(d.y_ref, d.pos.y)
 		if d.y_ref - d.pos.y > UMBRAL * 1.3:
 			_pulsar("saltar")
+			d.salto_mov = true
+			d.t_agarre = 0.0
 			d.y_ref = d.pos.y
 	if d.rol == "sigilo" and absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
 		d.rol = "sigilo_mover"   # mantiene sigilo y avanza despacito
@@ -189,6 +191,9 @@ func _actualizar_agarre() -> void:
 		if d.rol == "agarre" and d.t_agarre >= DEMORA_AGARRE:
 			agarrando = true
 			return
+		if d.rol == "mover" and d.salto_mov and en_aire and d.t_agarre >= 0.12:
+			agarrando = true
+			return
 		if d.rol == "bajar" and d.t >= DEMORA_AGARRE:
 			agarrando = true
 			return
@@ -233,8 +238,10 @@ func _process(delta: float) -> void:
 	for i in _dedos:
 		var d: Dictionary = _dedos[i]
 		d.t += delta
-		if d.rol == "agarre":
+		if d.rol == "agarre" or d.salto_mov:
 			d.t_agarre += delta
+		if not en_aire and d.salto_mov and d.t_agarre > 0.25:
+			d.salto_mov = false
 		if d.rol == "" and d.t > QUIETO and d.pos.distance_to(d.ini) < 20.0:
 			if en_liana or en_colgado or en_escalar or en_aire:
 				continue

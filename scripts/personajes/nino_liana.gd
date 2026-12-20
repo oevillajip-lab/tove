@@ -8,8 +8,8 @@ extends Node
 ## - La base manda: colgado, el cuerpo nunca atraviesa el suelo ni los bordes del pozo.
 
 const AGARRE := 28.0            # las manos tienen que llegar al tallo (el que se ve, con su curva)
-const IMPULSO := 0.33           # cuánto empuja balancearse hacia un lado (rad/s²): realista, gana potencia de a poco
-const MAX_AMPLITUD := 0.20      # vaivén realista con un poco más de recorrido al impulsarse
+const IMPULSO := 0.34           # cuánto empuja balancearse hacia un lado (rad/s²): realista, gana potencia de a poco
+const MAX_AMPLITUD := 0.21      # vaivén realista con un poco más de recorrido al impulsarse
 const SUAVE := 0.45             # desde acá la liana frena de a poco (no rebota contra un tope)
 const TOMA := 0.5               # cuánto del envión se lleva la liana al agarrarla
 const PIES := 136.0             # colgado de las manos, los pies quedan acá abajo
@@ -206,15 +206,15 @@ func soltar(saltando: bool, dir := 0.0) -> void:
 	nino.animado.position.y = Nino.HUNDIR
 	nino.global_position += Vector2(0, 136.0)
 	nino.trepando = false
-	v = v.limit_length(430.0)
+	v = v.limit_length(455.0)
 	if saltando and dir != 0.0:
 		nino.mirando = dir
-		var vx := clampf(v.x + dir * 280.0, -430.0, 430.0)
-		if vx * dir < 260.0:
-			vx = dir * 260.0
-		nino.velocity = Vector2(vx, -360.0)
+		var vx := clampf(v.x + dir * 300.0, -455.0, 455.0)
+		if vx * dir < 290.0:
+			vx = dir * 290.0
+		nino.velocity = Vector2(vx, -385.0)
 	else:
-		nino.velocity = v + (Vector2(0, -310.0) if saltando else Vector2.ZERO)
+		nino.velocity = v + (Vector2(0, -330.0) if saltando else Vector2.ZERO)
 		if absf(nino.velocity.x) > 10.0:
 			nino.mirando = signf(nino.velocity.x)
 

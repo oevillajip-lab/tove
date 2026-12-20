@@ -29,17 +29,16 @@
 	],
 	"objetos": [
 		{
-			"nota": "E4-E5 · tronco recostado que cae y forma puente sobre el barranco",
+			"nota": "E4-E5 · tronco recostado contra el árbol trepable de x=3980: al trepar el árbol cae y forma puente sobre el barranco",
 			"tipo": "rama_partida",
 			"x": 4140,
 			"y": -4350,
-			"largo": 460,
+			"largo": 470,
 			"trepar": [
-				-340,
-				-15
+				-280,
+				20
 			],
-			"recostado": -108,
-			"golpes": 1
+			"recostado": -112
 		},
 		{
 			"nota": "E5 · pedrera en claro limpio al entrar a la bóveda",

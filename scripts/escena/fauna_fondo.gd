@@ -29,9 +29,11 @@ func iniciar(tipo: String, plano: Orilla, rumbo: float) -> void:
 			_velocidad = 144.0
 			for i in 4:
 				_crear(tipo, "correr", 0.23 + 0.02 * (i % 3))
+			_plano.move_child(self, _plano.primer_matorral)   # detrás de los matorrales de su base: tapan las patas
 		"tapir":
 			_velocidad = 185.0
 			_crear(tipo, "correr", 0.34)
+			_plano.move_child(self, _plano.primer_matorral)
 		"aguara_guasu":
 			_crear(tipo, "caminar", 0.32)
 			_velocidad = 100.0 * _grupo[0].tam * 1.5

@@ -99,24 +99,28 @@ func _generar_escena() -> void:
 		[23100, -4520], [23850, -4525], [24800, -4515], [26000, -4520]
 	], -3200))
 
-	# --- 2) Árboles reales de Oscar (vegetacion/arboles/) ---
+	# --- 2) Árboles reales de Oscar (vegetacion/arboles/), SIEMPRE con las raíces bien hundidas en el suelo ---
 	var arboles_cfg := [
-		[750, -4550, "res://vegetacion/arboles/trepar_1.png", 520.0, false],
-		[1620, -4420, "res://vegetacion/arboles/a01_2.png", 540.0, true],
-		[3350, -4360, "res://vegetacion/arboles/trepar_3.png", 510.0, false],
-		[6550, -4350, "res://vegetacion/arboles/a02_3.png", 560.0, true],
-		[9150, -4590, "res://vegetacion/arboles/trepar_4.png", 530.0, false],
-		[10480, -4590, "res://vegetacion/arboles/trepar_2.png", 550.0, false],
-		[11850, -4590, "res://vegetacion/arboles/a05_2.png", 520.0, true],
-		[14100, -5010, "res://vegetacion/arboles/trepar_5.png", 540.0, false],
-		[20050, -4520, "res://vegetacion/arboles/a01_5.png", 550.0, false],
-		[23550, -4520, "res://vegetacion/arboles/trepar_1.png", 560.0, true],
-		[24650, -4515, "res://vegetacion/arboles/a02_5.png", 530.0, false],
-		[25450, -4520, "res://vegetacion/arboles/trepar_3.png", 520.0, true],
+		[750, "res://vegetacion/arboles/trepar_1.png", 520.0, false],
+		[1620, "res://vegetacion/arboles/a01_2.png", 540.0, true],
+		[3980, "res://vegetacion/arboles/trepar_3.png", 520.0, false],   # sostiene el tronco recostado de E4-E5
+		[6550, "res://vegetacion/arboles/a02_3.png", 560.0, true],
+		[9150, "res://vegetacion/arboles/trepar_4.png", 530.0, false],
+		[10480, "res://vegetacion/arboles/trepar_2.png", 550.0, false],
+		[11850, "res://vegetacion/arboles/a05_2.png", 520.0, true],
+		[14100, "res://vegetacion/arboles/trepar_5.png", 540.0, false],
+		[20050, "res://vegetacion/arboles/a01_5.png", 550.0, false],
+		[23550, "res://vegetacion/arboles/trepar_1.png", 560.0, true],
+		[24650, "res://vegetacion/arboles/a02_5.png", 530.0, false],
+		[25450, "res://vegetacion/arboles/trepar_3.png", 520.0, true],
 	]
 	for i in arboles_cfg.size():
 		var a: Array = arboles_cfg[i]
-		_arbol(raiz, g_arb, "Arbol_E_%d" % i, Vector2(a[0], a[1]), a[2], a[3], a[4])
+		var ax := float(a[0])
+		var alto := float(a[2])
+		var y_base := _altura_suelo(g_suelo, ax)
+		# Raíces bien metidas dentro de la base sólida (nunca flotando ni a la vista sobre tierra)
+		_arbol(raiz, g_arb, "Arbol_E_%d" % i, Vector2(ax, y_base + maxf(alto * 0.14, 70.0)), a[1], alto, a[3])
 
 	# --- 3) Lianas naturales ---
 	_liana(raiz, g_lia, "Liana_E3", Vector2(2500, -5250), 860.0, true)
@@ -173,6 +177,25 @@ func _suelo(raiz: Node, padre: Node, nombre: String, poly: PackedVector2Array) -
 	n.color = Color.BLACK
 	padre.add_child(n)
 	n.owner = raiz
+
+
+## Mide la altura real más baja del suelo bajo el tronco (x ± 35 px) para hundir siempre las raíces.
+func _altura_suelo(g_suelo: Node, x: float) -> float:
+	var peor := -INF
+	for dx in [-35.0, 0.0, 35.0]:
+		var tx: float = x + float(dx)
+		for child in g_suelo.get_children():
+			if not (child is Polygon2D):
+				continue
+			var pts: PackedVector2Array = child.polygon
+			for i in pts.size() - 2:
+				var a := pts[i]
+				var b := pts[i + 1]
+				if (a.x <= tx and tx <= b.x) or (b.x <= tx and tx <= a.x):
+					if absf(b.x - a.x) > 0.01:
+						var f: float = (tx - a.x) / (b.x - a.x)
+						peor = maxf(peor, lerpf(a.y, b.y, f))
+	return peor if peor > -1e8 else -4500.0
 
 
 func _arbol(raiz: Node, padre: Node, nombre: String, pos: Vector2, ruta: String, alto: float, espejo: bool) -> void:
