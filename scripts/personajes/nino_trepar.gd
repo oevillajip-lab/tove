@@ -93,10 +93,16 @@ func _probar_bajar(dir: float) -> bool:
 	var esquina := Vector2(cara.position.x, p.y)
 	_esquina = esquina
 	_mirar = -dir
-	_cuadros_subir = range(1, nino.animado.cantidad("subir"))
-	_empezar(esquina, -dir, [3, 2, 1], func():
+	var total := nino.animado.cantidad("subir")
+	_cuadros_subir = range(1, total)
+	var rev: Array = []
+	for i in range(total - 1, 0, -2):
+		rev.append(i)
+	if rev.is_empty():
+		rev = [1]
+	_empezar(esquina, -dir, rev, func():
 		if nino.agarrando():
-			_quedar_colgado(esquina, -dir, 1)
+			_quedar_colgado(esquina, -dir, 0)
 		else:
 			_soltar_borde())
 	return true

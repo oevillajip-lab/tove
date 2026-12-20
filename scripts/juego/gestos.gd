@@ -4,9 +4,9 @@ extends Control
 ##   deslizar a un lado y mantener ......... correr hacia ese lado
 ##   mantener quieto ....................... agacharse (sin objeto) / apuntar (con objeto)
 ##   mantener quieto y luego deslizar ...... sigilo (sin objeto) / tirar en esa dirección (con objeto)
-##   deslizar arriba y soltar .............. saltar sin agarrarse
+##   deslizar arriba y soltar .............. saltar SIN agarrarse a nada
 ##   deslizar arriba y mantener (o tocar y mantener en el aire) .. agarrarse a liana, rama o borde
-##   colgado de rama/borde: deslizar arriba = subir; soltar = caer
+##   colgado de rama/borde: deslizar otra vez arriba = subir; soltar = caer
 ##   arriba de rama/borde: deslizar abajo y soltar = bajar y caer; mantener = bajar y quedar colgado
 ##   en liana: mantener = colgado; deslizar lados = balanceo; arriba/abajo = subir/bajar;
 ##             deslizar a un lado y soltar = saltar hacia ese lado
@@ -15,6 +15,7 @@ extends Control
 
 const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"
+const DEMORA_AGARRE := 0.16   # s manteniendo tras deslizar arriba para confirmar que quiere sujetarse
 
 var con_objeto := false
 var en_liana := false
@@ -24,14 +25,16 @@ var en_aire := false
 var doble_toque := false
 var _intervalo := 0.0
 var _anterior := Vector2.ZERO
+var _era_colgado := false
+var _era_liana := false
 static var tactil := false             # true cuando se juega con pantalla táctil
-static var agarrando := false          # hay un dedo apoyado sujetando (la mano del niño)
-static var subir_colgado := false      # colgado de rama o borde: deslizó hacia arriba para subir
+static var agarrando := false          # hay un dedo manteniendo el agarre (la mano del niño)
+static var subir_colgado := false      # colgado de rama o borde: deslizó otra vez hacia arriba para subir
 static var solto_liana_dir := 0.0      # al soltar en una liana, hacia qué costado deslizó (-1, 0, 1)
 static var mira := Vector2.ZERO        # dónde soltó el dedo que apuntaba (pantalla)
 static var mira_dir := Vector2.ZERO    # dirección de deslizamiento al apuntar
 static var mira_valida := false        # deslizó mientras apuntaba
-var _dedos := {}              # índice -> {ini, pos, t, rol, dir, y_ref, v_acc}
+var _dedos := {}              # índice -> {ini, pos, t, t_agarre, en_aire_ini, rol, dir, y_ref, v_acc}
 var _pulsos := {}             # acción -> segundos que le quedan apretada (saltar)
 
 
@@ -47,8 +50,8 @@ func _input(e: InputEvent) -> void:
 		tactil = true
 		if e.pressed:
 			_dedos[e.index] = {
-				"ini": e.position, "pos": e.position, "t": 0.0,
-				"rol": "", "dir": 0, "y_ref": e.position.y, "v_acc": "",
+				"ini": e.position, "pos": e.position, "t": 0.0, "t_agarre": 0.0,
+				"en_aire_ini": en_aire, "rol": "", "dir": 0, "y_ref": e.position.y, "v_acc": "",
 			}
 			_actualizar_agarre()
 		elif _dedos.has(e.index):
@@ -96,7 +99,8 @@ func _deslizar(i: int, d: Dictionary) -> void:
 		d.y_ref = d.pos.y
 	elif d.rol == "" and v.y < -UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_pulsar("saltar")
-		d.rol = "agarre"         # si mantiene apoyado, se agarra al pasar; si suelta, no
+		d.rol = "agarre"         # solo activa agarre si sigue manteniendo >= DEMORA_AGARRE; si suelta, solo salta
+		d.t_agarre = 0.0
 		d.ini = d.pos
 	elif d.rol == "" and v.y > UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_poner(i, "bajar")
@@ -175,7 +179,28 @@ func _soltar_vertical(d: Dictionary) -> void:
 
 
 func _actualizar_agarre() -> void:
-	agarrando = not _dedos.is_empty()
+	if _dedos.is_empty():
+		agarrando = false
+		return
+	if en_liana or en_colgado:
+		agarrando = true
+		return
+	for d in _dedos.values():
+		if d.rol == "agarre" and d.t_agarre >= DEMORA_AGARRE:
+			agarrando = true
+			return
+		if d.rol == "bajar" and d.t >= DEMORA_AGARRE:
+			agarrando = true
+			return
+		if d.rol == "" and d.en_aire_ini and d.t >= 0.04:
+			agarrando = true
+			return
+	agarrando = false
+
+
+func _reiniciar_origen_dedos() -> void:
+	for d in _dedos.values():
+		d.ini = d.pos
 
 
 func _alguno(rol: String) -> bool:
@@ -192,8 +217,14 @@ func _pulsar(accion: String) -> void:
 
 
 func _process(delta: float) -> void:
+	if en_colgado and not _era_colgado:
+		_reiniciar_origen_dedos()
+		subir_colgado = false
+	if en_liana and not _era_liana:
+		_reiniciar_origen_dedos()
+	_era_colgado = en_colgado
+	_era_liana = en_liana
 	_intervalo = maxf(0.0, _intervalo - delta)
-	_actualizar_agarre()
 	for a in _pulsos.keys():
 		_pulsos[a] -= delta
 		if _pulsos[a] <= 0.0:
@@ -202,6 +233,8 @@ func _process(delta: float) -> void:
 	for i in _dedos:
 		var d: Dictionary = _dedos[i]
 		d.t += delta
+		if d.rol == "agarre":
+			d.t_agarre += delta
 		if d.rol == "" and d.t > QUIETO and d.pos.distance_to(d.ini) < 20.0:
 			if en_liana or en_colgado or en_escalar or en_aire:
 				continue
@@ -212,3 +245,4 @@ func _process(delta: float) -> void:
 				_poner(i, "apuntar")
 			else:
 				_poner(i, "sigilo")
+	_actualizar_agarre()
