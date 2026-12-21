@@ -52,25 +52,46 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 			"prox": randf_range(1.4, 3.2),
 		})
 
-	# Matorral denso y alto de ramas/espinas que impide pasar (imposible de saltar o trepar; solo los tapires lo rompen)
+	# Barricada natural grande: troncos cruzados, ramas caídas y matorral enredado (solo los tapires la rompen)
 	var my := terreno.altura_en(_matorral_x, y0 - 200.0)
 	_matorral = Node2D.new()
 	_matorral.position = Vector2(_matorral_x, y0 if is_nan(my) else my)
 	_matorral.z_index = 6
 	add_child(_matorral)
-	for k in [[-70.0, 175.0, false], [0.0, 235.0, true], [70.0, 185.0, false], [-28.0, 210.0, true], [34.0, 215.0, false]]:
-		var sp := Silueta.crear("res://vegetacion/frente/matorral.png", float(k[1]))
+	# Base tupida de arbustos y matorrales grandes
+	for k in [
+		["res://vegetacion/frente/matorral.png", -85.0, 210.0, false, 0.0],
+		["res://vegetacion/frente/arbusto.png", 0.0, 290.0, true, 0.0],
+		["res://vegetacion/frente/matorral.png", 80.0, 225.0, false, 0.0],
+		["res://vegetacion/frente/matorral.png", -25.0, 255.0, true, -6.0],
+	]:
+		var sp := Silueta.crear(String(k[0]), float(k[2]))
 		sp.offset = Vector2(-sp.texture.get_width() * 0.5, -sp.texture.get_height() * 0.88)
-		sp.position = Vector2(float(k[0]), 8.0)
-		sp.flip_h = bool(k[2])
+		sp.position = Vector2(float(k[1]), 10.0)
+		sp.flip_h = bool(k[3])
+		sp.rotation_degrees = float(k[4])
+		_matorral.add_child(sp)
+	# Troncos pequeños y ramas secas cruzadas enredadas entre el matorral
+	for r in [
+		["res://objetos/tronco_chico.png", -55.0, -55.0, 72.0, -28.0, false],
+		["res://objetos/tronco_chico.png", 48.0, -75.0, 68.0, 32.0, true],
+		["res://objetos/rama/entera.png", -15.0, -135.0, 38.0, -42.0, false],
+		["res://objetos/rama/entera.png", 25.0, -165.0, 34.0, 36.0, true],
+		["res://objetos/rama/entera.png", -65.0, -180.0, 30.0, -18.0, false],
+	]:
+		var sp := Silueta.crear(String(r[0]), float(r[3]))
+		sp.offset = Vector2(-sp.texture.get_width() * 0.5, -sp.texture.get_height() * 0.5)
+		sp.position = Vector2(float(r[1]), float(r[2]))
+		sp.rotation_degrees = float(r[4])
+		sp.flip_h = bool(r[5])
 		_matorral.add_child(sp)
 	_matorral_col = StaticBody2D.new()
 	_matorral_col.collision_layer = Nino.CAPA_SUELO
 	var col := CollisionShape2D.new()
 	var forma := RectangleShape2D.new()
-	forma.size = Vector2(180.0, 620.0)   # alto hasta arriba: nunca crea un "borde saliente" agarrable en el aire
+	forma.size = Vector2(220.0, 640.0)   # alto hasta arriba: nunca crea un "borde saliente" agarrable en el aire
 	col.shape = forma
-	col.position = Vector2(0.0, -310.0)
+	col.position = Vector2(0.0, -320.0)
 	_matorral_col.add_child(col)
 	_matorral.add_child(_matorral_col)
 
