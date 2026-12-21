@@ -13,17 +13,21 @@ extends Node2D
 
 enum Paso { ACOSTADO, LEVANTA, GUION, SE_VA }
 
-## Lo que hace después de levantarse. Entre cada movimiento (pararse, girar, caminar, el gesto)
-## queda 1 s parado neutro ("quieto": respira, se mueve apenas). [qué hace, mira (-1 al niño), segundos]
+## Lo que hace después de levantarse. Entre cada movimiento (pararse, girar 3D real, caminar, el gesto)
+## siempre hay una pausa quieto. [qué hace, mira (-1 al niño), segundos]
+## Nota: "girar" (Left_Turn 3D) gira de perfil mirando en `mirando` hacia el lado opuesto (180° reales).
 const GUION := [
-	["quieto", -1.0, 1.0],     # se levantó: quieto mirándolo
-	["quieto", 1.0, 1.0],      # gira, y quieto un segundo
+	["quieto", -1.0, 1.0],     # se levantó: pausa quieto mirándolo
+	["girar", -1.0, 0.0],      # giro 3D real (izquierda -> derecha)
+	["quieto", 1.0, 0.8],      # pausa quieto mirando a la derecha
 	["caminar", 1.0, 0.0],     # camina sus pasos
-	["quieto", 1.0, 1.0],      # para: quieto
-	["quieto", -1.0, 1.0],     # gira hacia el niño: quieto un segundo
-	["mostrar", -1.0, 0.0],    # el gesto de la llama
-	["quieto", -1.0, 1.0],     # baja los brazos: quieto mirándolo
-	["quieto", 1.0, 1.0],      # gira: quieto un segundo, y se va caminando
+	["quieto", 1.0, 0.9],      # para: pausa quieto
+	["girar", 1.0, 0.0],       # giro 3D real (derecha -> izquierda, hacia el niño)
+	["quieto", -1.0, 0.8],     # pausa quieto mirando al niño
+	["mostrar", -1.0, 0.0],    # el gesto de agarrar la leña
+	["quieto", -1.0, 0.9],     # pausa quieto mirándolo
+	["girar", -1.0, 0.0],      # giro 3D real (izquierda -> derecha)
+	["quieto", 1.0, 0.7],      # pausa quieto antes de irse caminando
 ]
 
 const CAMINA := 75.0           # px/s: lento, nunca corre
@@ -53,7 +57,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado = Animado.new()
 	animado.cargar("res://personajes/pombero")
 	animado.mirando = -1.0       # mira hacia donde viene el niño
-	animado.giro_suave = 0.55    # gira lento y natural, nunca de golpe en un cuadro
+	animado.giro_suave = 0.0     # usa la animación 3D real "girar" (Left_Turn), nunca volteo plano tipo hoja
 	add_child(animado)
 	animado.poner("levantarse", 0)
 
@@ -78,7 +82,7 @@ func _physics_process(delta: float) -> void:
 			var g: Array = GUION[_i]
 			if g[0] == "caminar":
 				_caminar(delta)
-			var listo: bool = (not animado.is_playing()) if g[0] == "mostrar" else _t <= 0.0
+			var listo: bool = (not animado.is_playing()) if (g[0] in ["mostrar", "girar"]) else _t <= 0.0
 			if listo:
 				if _i + 1 < GUION.size():
 					_paso_guion(_i + 1)
