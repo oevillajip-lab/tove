@@ -6,7 +6,7 @@ extends Node2D
 ## mantener y soltar = la lanza hacia arriba (queda en el suelo, encendida, y se
 ## vuelve a tomar tocando cerca). La llama va en la punta de cada cuadro (anim.json "punta").
 
-const GOLPE_RADIO := 280.0          # hasta dónde espanta un golpe
+const GOLPE_RADIO := 460.0          # hasta dónde espanta sacudir la antorcha (pecaríes y murciélagos)
 const MIEDO_RADIO := 300.0          # la llama encendida cerca: los pecaríes no se acercan
 const LANZA := Vector2(370.0, -1060.0)
 const TOMAR := 90.0
@@ -113,6 +113,7 @@ func tocar() -> bool:
 	if nino.objeto_en_mano:   # con una piedra en la mano, doble toque es soltarla (ObjetosMundo)
 		return false
 	if tiene:
+		_golpe()   # espanta al instante al sacudir la antorcha (sin esperar al final de la animación)
 		nino.manos.hacer("antorcha_golpe", _golpe)
 		return true
 	if _suelta and _suelta.global_position.distance_to(nino.global_position) < TOMAR:

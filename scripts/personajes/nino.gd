@@ -153,11 +153,11 @@ func _physics_process(delta: float) -> void:
 		tope *= EN_AGUA
 	if lento > 0.0:
 		tope *= lerpf(1.0, 0.45, lento / TRASTABILLA)
-	var acel := ACELERACION if is_on_floor() else CONTROL_AIRE
+	var acel := ACELERACION if is_on_floor() else (CONTROL_AIRE if absf(e) >= 0.1 else 45.0)
 	if absf(e) < 0.1 and is_on_floor():
 		acel = FRENADO
 	var antes := absf(velocity.x)
-	velocity.x = move_toward(velocity.x, e * tope, acel * delta)
+	velocity.x = move_toward(velocity.x, e * tope if (is_on_floor() or absf(e) >= 0.1) else 0.0, acel * delta)
 	if antes < 40.0 and absf(velocity.x) >= 40.0 and is_on_floor() and not sigilo():
 		arranco.emit(global_position)
 	_empinado.ajustar(delta)

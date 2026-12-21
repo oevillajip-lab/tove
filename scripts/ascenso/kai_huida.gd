@@ -5,8 +5,8 @@ extends RefCounted
 ## saliente (soltando polvo) y vuelve a saltar hasta subir la cima y salir corriendo bien
 ## fuera de pantalla antes de liberarse.
 
-const SALTO := 0.44               # s por salto
-const CORRE := 280.0              # px/s corriendo por arriba hasta salir de cuadro
+const SALTO := 0.28               # salto rápido y ágil de mono huyendo
+const CORRE := 440.0              # px/s corriendo rápido por la cima hasta salir de cuadro
 
 
 static func huir(a: Animado, espera: float, grita: bool, camino: Array[Vector2], hacia_nino: float) -> void:
@@ -32,10 +32,10 @@ static func huir(a: Animado, espera: float, grita: bool, camino: Array[Vector2],
 			var alto := clampf(d0.distance_to(hasta) * 0.35, 45.0, 145.0)
 			tw.tween_method(func(t: float):
 				a.position = d0.lerp(hasta, t) + Vector2(0, -sin(t * PI) * alto), 0.0, 1.0, SALTO)
-			# se sujeta/apoya un instante en la saliente antes del siguiente salto
+			# se impulsa un instante agarrándose a la rama/liana (nunca "sentado" flotando)
 			tw.tween_callback(func():
-				a.poner("sentado")
-				PiedrasQueCaen.polvo(a, a.global_position + Vector2(0, 6.0), 24.0, 5))
-			tw.tween_interval(randf_range(0.14, 0.28))
+				a.poner("trepar" if a.datos.has("trepar") else ("correr" if a.datos.has("correr") else "saltar"))
+				PiedrasQueCaen.polvo(a, a.global_position + Vector2(0, 6.0), 22.0, 5))
+			tw.tween_interval(0.06)
 		desde = hasta
 	tw.tween_callback(a.queue_free)

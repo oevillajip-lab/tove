@@ -21,19 +21,25 @@ func armar(x: float, terreno: Terreno, desde := -500.0) -> void:
 				break
 	if is_nan(base_y):
 		_sin_ladera = true
-		base_y = 0.0
-	position = Vector2(x, base_y + 4.0)
+		queue_free()   # nunca dejar una pedrera flotando si no hay terreno sólido debajo
+		return
+	position = Vector2(x, base_y + 2.0)
 	z_index = 9
-	# montículo principal de grava bien visible en el claro
-	var s := Silueta.crear(GRAVA, 58.0)
-	s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
-	add_child(s)
-	# piedras sueltas alrededor para que el jugador reconozca enseguida que se pueden agarrar
-	for k in [[-52.0, 26.0, false], [48.0, 30.0, true], [-22.0, 20.0, true], [26.0, 22.0, false]]:
-		var p := Silueta.crear(PIEDRAS, float(k[1]))
-		p.offset = Vector2(-p.texture.get_width() / 2.0, -p.texture.get_height())
-		p.position = Vector2(float(k[0]), 2.0)
-		p.flip_h = bool(k[2])
+	# 6 piedritas sueltas de distintos tamaños apoyadas sobre la base real (sin montículo artificial)
+	var formas := Carga.archivos(FORMAS, ".png")
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(absf(x)) + 17
+	var offsets := [-78.0, -46.0, -16.0, 14.0, 44.0, 74.0]
+	for idx in offsets.size():
+		var dx: float = offsets[idx] + rng.randf_range(-6.0, 6.0)
+		var hy := terreno.altura_en(x + dx, desde)
+		if is_nan(hy):
+			continue   # nunca colocar una piedra sobre el vacío
+		var tex: String = formas[rng.randi() % formas.size()] if not formas.is_empty() else PIEDRAS
+		var p := Silueta.crear(tex, rng.randf_range(13.0, 23.0))
+		p.offset = Vector2(-p.texture.get_width() * 0.5, -p.texture.get_height() * 0.85)
+		p.position = Vector2(dx, (hy - base_y) + 2.0)
+		p.flip_h = rng.randf() < 0.5
 		add_child(p)
 		_piedras_claro.append(p)
 
@@ -129,16 +135,15 @@ func _avisar_al_paso(delta: float) -> void:
 	var nino: Nino = get_tree().get_first_node_in_group("nino")
 	if nino == null or not nino.activo or absf(nino.velocity.x) < 25.0:
 		return
-	if nino.global_position.distance_to(global_position) > 210.0:
+	if nino.global_position.distance_to(global_position) > 135.0:
 		return
-	_aviso_paso = 4.5
-	Ambiente.tocar(self, "aterrizar", -20.0, 2.2)
+	_aviso_paso = 2.6
+	Ambiente.tocar(self, "aterrizar", -18.0, randf_range(2.1, 2.5))
 	var dir := signf(nino.velocity.x)
-	for i in mini(2, _piedras_claro.size()):
+	for i in mini(3, _piedras_claro.size()):
 		var p: Sprite2D = _piedras_claro[(randi() + i) % _piedras_claro.size()]
 		var orig := p.position
 		var tw := p.create_tween()
-		tw.tween_property(p, "position", orig + Vector2(dir * 5.0, -5.0), 0.09).set_ease(Tween.EASE_OUT)
-		tw.parallel().tween_property(p, "rotation", dir * 0.25, 0.09)
-		tw.tween_property(p, "position", orig + Vector2(dir * 7.0, 0.0), 0.11).set_ease(Tween.EASE_IN)
-		tw.parallel().tween_property(p, "rotation", dir * 0.12, 0.11)
+		tw.tween_property(p, "position", orig + Vector2(dir * randf_range(4.0, 8.0), -randf_range(3.0, 6.0)), 0.09).set_ease(Tween.EASE_OUT)
+		tw.parallel().tween_property(p, "rotation", p.rotation + dir * randf_range(0.25, 0.55), 0.09)
+		tw.tween_property(p, "position", orig + Vector2(dir * randf_range(5.0, 9.0), 0.0), 0.11).set_ease(Tween.EASE_IN)

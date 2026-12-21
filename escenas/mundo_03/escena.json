@@ -8,424 +8,196 @@
 		"m13",
 		"m18"
 	],
-	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
-	"nombre": "Mundo 3: Teju Jagua · Los pasos ocultos",
-	"largo": 49000,
-	"nota_mundo": "Ascenso vertical completo con árboles orgánicos, salientes de roca, grutas, derrumbes, ka'i, harpía, rama partida y encuentro final con Teju Jagua.",
+	"nota_flora": "especies de flora propias del Mundo 3 (Teju Jagua · 7 láminas de Oscar)",
+	"nombre": "Mundo 3: Teju Jagua",
+	"largo": 21800,
+	"nota_mundo": "Reconstruido según las 7 láminas de Oscar: liana y escalón con lianas, tapires rompiendo matorral, águila, pecaríes con secreto superior y resbalón al charco, 3 árboles en ascenso, tronco flojo empujable, bajada a fogata, cueva de murciélagos con grieta, cascada fluida, zona de monos, bajada con lianas, balsa de tronco de 10 s y Teju Jagua con roca RigidBody2D trancada en lianas.",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
 		"alto": 150,
 		"sin": [
 			[
-				9200,
-				9600
+				3160,
+				3560
+			],
+			[
+				7300,
+				8170
+			],
+			[
+				12440,
+				15220
+			],
+			[
+				15280,
+				15660
+			],
+			[
+				17280,
+				19780
 			]
 		]
 	},
+	"aguas": [
+		{
+			"x0": 7320,
+			"x1": 8150,
+			"y": 745
+		},
+		{
+			"x0": 17320,
+			"x1": 19760,
+			"y": 752
+		}
+	],
 	"fogatas": [
 		{
-			"nota": "Entrada de la Gruta A: la cueva larga es oscura (solo con la leña se ve) y tiene murciélagos; muriendo en la cueva se vuelve acá",
-			"x": 3860,
-			"y": -1350,
+			"nota": "Lámina 4 · fogata en la entrada de la cueva de murciélagos",
+			"x": 12560,
+			"y": 760,
 			"zona_lena": [
-				3900,
-				7000
+				12580,
+				15200
 			]
 		}
 	],
 	"objetos": [
 		{
-			"nota": "Tramos 4-6 · fondo de la Gruta A: negro total; la leña encendida lo alumbra un poco a su alrededor",
+			"nota": "Lámina 1 · piedras sueltas en claro limpio (sin pasto) para espantar a los tapires",
+			"tipo": "pedrera",
+			"x": 3350,
+			"y": 580
+		},
+		{
+			"nota": "Lámina 1 · pareja de tapires + cría comiendo frente al matorral cerrado; al tirarles piedra corren y lo rompen",
+			"tipo": "tapires_matorral",
+			"x": 3820,
+			"y": 580,
+			"matorral_x": 4180
+		},
+		{
+			"nota": "Lámina 1 · águila (harpía) vigilando desde los árboles antes de la pared con lianas",
+			"tipo": "harpia",
+			"x": 4580,
+			"ancho": 680,
+			"y": 580
+		},
+		{
+			"nota": "Lámina 3 · tronco flojo atado con lianas balanceándose al borde del barranco: empujar para derribarlo y formar puente",
+			"tipo": "rama_partida",
+			"x": 10460,
+			"y": 220,
+			"largo": 540,
+			"empujar": true,
+			"recostado": -66,
+			"trepar": [
+				-240,
+				20
+			]
+		},
+		{
+			"nota": "Lámina 5 · cueva oscura de murciélagos",
 			"tipo": "gruta",
-			"x": 3950,
+			"x": 12680,
 			"camino": [
 				[
 					0,
-					-1480
+					760
 				],
 				[
-					690,
-					-1560
+					1200,
+					760
 				],
 				[
-					1350,
-					-1700
-				],
-				[
-					2050,
-					-1820
-				],
-				[
-					2750,
-					-1930
-				],
-				[
-					3010,
-					-1980
+					2460,
+					760
 				]
 			],
 			"color": "#000000",
-			"hondo": 1000,
+			"hondo": 560,
 			"oscura": true
 		},
 		{
-			"nota": "Tramo 4 · primera colonia, entre la grieta 1 y la 2: a oscuras bajan aunque pases en sigilo; con la leña encendida en la mano no se acercan",
+			"nota": "Lámina 5 · colonia de murciélagos dentro de la cueva",
 			"tipo": "colonia",
-			"x": 5050,
+			"x": 13150,
 			"zona": [
-				4800,
-				5400
+				13050,
+				14750
 			],
-			"retroceso_x": 4200,
+			"retroceso_x": 12520,
+			"piso_y": 760,
 			"cantidad": 7,
-			"piso_y": -1520,
-			"banda": 300,
+			"banda": 320,
 			"techo": [
 				[
 					-180,
-					-1800
+					330
 				],
 				[
-					0,
-					-1840
-				],
-				[
-					190,
-					-1880
-				]
-			],
-			"grava": [
-				-200,
-				-40
-			],
-			"a_oscuras": true
-		},
-		{
-			"nota": "Tramo 5 · segunda colonia, antes de la grieta 3",
-			"tipo": "colonia",
-			"x": 6150,
-			"zona": [
-				5850,
-				6440
-			],
-			"retroceso_x": 5600,
-			"cantidad": 6,
-			"piso_y": -1735,
-			"banda": 300,
-			"techo": [
-				[
-					-200,
-					-2040
-				],
-				[
-					0,
-					-2080
-				],
-				[
-					200,
-					-2100
-				]
-			],
-			"grava": [
-				-220,
-				-60
-			],
-			"a_oscuras": true
-		},
-		{
-			"nota": "Tramo 5 · cornisa con derrumbes, dos aleros seguros y roca que queda de peldaño",
-			"tipo": "derrumbe",
-			"x": 7500,
-			"ancho": 1120,
-			"techo_y": -2320,
-			"seguro": 120,
-			"piso": [
-				[
-					0,
-					-1858
-				],
-				[
-					320,
-					-1890
-				],
-				[
-					640,
-					-1940
-				],
-				[
-					950,
-					-2010
-				],
-				[
-					1120,
-					-2050
-				]
-			],
-			"refugios": [
-				[
-					100,
-					260
-				],
-				[
-					560,
-					720
+					1700,
+					330
 				]
 			]
 		},
 		{
-			"nota": "Tramo 6 · cascada pequeña: el agua brota arriba de la roca grande (C9), se junta en un desnivel, se desliza a la grieta de la izquierda, baja por ella hasta la abertura de C8 y cae al camino de la salida de la cueva; abajo se filtra por la rendija del suelo. Al niño solo lo salpica, pero la leña que la cruza (en la mano o tirada) se apaga sí o sí: con fuego los ka'i huirían, hay que descubrir las piedras",
-			"tipo": "chorro",
-			"x": 7404,
-			"y": -2702,
-			"ancho": 40,
-			"rendija": 900,
-			"charco": [
-				-8,
-				-644,
-				76
-			],
-			"cauce": [
-				[
-					66,
-					-678
-				],
-				[
-					48,
-					-666
-				],
-				[
-					21,
-					-648
-				],
-				[
-					-8,
-					-644
-				],
-				[
-					-39,
-					-648
-				],
-				[
-					-59,
-					-660
-				],
-				[
-					-80,
-					-652
-				],
-				[
-					-82,
-					-598
-				],
-				[
-					-82,
-					-448
-				],
-				[
-					-82,
-					-273
-				],
-				[
-					-59,
-					-193
-				],
-				[
-					-39,
-					-126
-				],
-				[
-					-19,
-					-60
-				],
-				[
-					0,
-					0
-				]
-			]
+			"nota": "Lámina 5 · cascada fluida cayendo a la salida de la cueva (apaga la antorcha)",
+			"tipo": "cascada",
+			"x": 15120,
+			"y0": -120,
+			"y1": 765,
+			"ancho": 76
 		},
 		{
-			"nota": "Tramo 6 · pedrera al pie de la ladera, bajo el árbol de los ka'i (las piedritas bajan rodando de la ladera): para espantarlos a pedradas",
+			"nota": "Lámina 5 · piedras sueltas en claro limpio frente a la zona de monos",
 			"tipo": "pedrera",
-			"x": 9400,
-			"y": -2250
+			"x": 15460,
+			"y": 760
 		},
 		{
-			"nota": "Tramo 6 · tropa de ka'i en trepar_4: sacuden el árbol al azar y tiran al que trepa a la vista; se espantan a pedradas y escapan hacia atrás por la repisa del peñasco (solo ellos llegan saltando)",
+			"nota": "Lámina 5 · zona de monos (ka'i) junto al árbol que sube a la meseta",
 			"tipo": "kai",
-			"x": 9280,
-			"suelo_y": -2248,
-			"monos": [
-				[
-					-90,
-					-2520
-				],
-				[
-					85,
-					-2640
-				],
-				[
-					-50,
-					-2760
-				],
-				[
-					150,
-					-2560
-				],
-				[
-					-170,
-					-2660
-				],
-				[
-					30,
-					-2880
-				]
-			],
-			"ancho": 260,
-			"alto": [
-				60,
-				420
-			],
-			"carayas": [
-				[
-					140,
-					-2700
-				],
-				[
-					-150,
-					-2610
-				]
-			],
-			"espanta": 3,
-			"huida": [
-				[
-					-250,
-					-2680
-				],
-				[
-					-740,
-					-2660
-				],
-				[
-					-680,
-					-2980
-				],
-				[
-					-600,
-					-3305
-				],
-				[
-					-1680,
-					-3420
-				],
-				[
-					-2900,
-					-3420
-				]
+			"x": 15920,
+			"y": 760,
+			"zona": [
+				15580,
+				16120
 			]
 		},
 		{
-			"nota": "Tramo 7 · liana frágil que se arranca y deja caer a la repisa segura",
-			"tipo": "liana_fragil",
-			"x": 10360,
-			"y": -4780,
-			"largo": 1655,
-			"suelo": [
-				20,
-				-2780
-			]
+			"nota": "Lámina 6 · tronco empujable en la orilla del río para cruzar flotando ~10 segundos",
+			"tipo": "tronco_rio",
+			"x": 17320,
+			"destino_x": 19740,
+			"agua_y": 752,
+			"duracion": 10.0
 		},
 		{
-			"tipo": "harpia",
-			"x": 11550,
-			"ancho": 1120,
-			"y": -3050
-		},
-		{
-			"nota": "Tramo 9 · tronco seco recostado contra el árbol, con el pie al borde del pozo: al trepar el árbol cae hacia adelante y queda de puente",
-			"tipo": "rama_partida",
-			"x": 13425,
-			"y": -3352,
-			"largo": 490,
-			"recostado": -110,
-			"trepar": [
-				-295,
-				-15
-			]
-		},
-		{
-			"nota": "Tramo 10 · pedrera del Paso del Eco, al pie del paredón de la cima (las piedritas caen de la cima), para soltar la roca del Teju Jagua",
-			"tipo": "pedrera",
-			"x": 15360,
-			"y": -3352
-		},
-		{
-			"nota": "Tramo 10 · roca que el Teju Jagua empuja: queda trabada en el árbol; con dos piedras cae al pie y es el escalón a la primera rama",
-			"tipo": "cae",
-			"pieza": "res://objetos/roca_teju.png",
-			"alto": 170,
-			"x": 15590,
-			"y": -3482,
-			"giro": -6,
-			"disparo": "golpe",
-			"sin_cuna": true,
-			"golpes": 2,
-			"grupo": "teju_roca",
-			"oculta": true,
-			"destino_x": 15590,
-			"destino_y": -3344,
-			"destino_giro": 0
-		},
-		{
-			"tipo": "rama_partida",
-			"x": 20143,
-			"y": -4143,
-			"largo": 460,
-			"trepar": [
-				-345,
-				-15
-			],
-			"recostado": -109
-		},
-		{
-			"tipo": "harpia",
-			"x": 22469,
-			"ancho": 1300,
-			"y": -4053
-		},
-		{
-			"tipo": "rama_partida",
-			"x": 35121,
-			"y": -3948,
-			"largo": 460,
-			"trepar": [
-				-345,
-				-15
-			],
-			"recostado": -109,
-			"golpes": 2
-		},
-		{
-			"tipo": "harpia",
-			"x": 40007,
-			"ancho": 1300,
-			"y": -3983
-		},
-		{
-			"tipo": "pedrera",
-			"x": 34589,
-			"y": -3948
+			"nota": "Lámina 7 · Teju Jagua empuja roca RigidBody2D que queda trancada en lianas; estirar la liana colgante, apartarse al crujir y subir sobre la roca hasta la cima",
+			"tipo": "roca_teju",
+			"x": 20960,
+			"cima_y": 200,
+			"suelo_y": 760,
+			"arbol_x": 20760,
+			"disparo_x": 20280
 		}
 	],
 	"eventos": [
 		{
-			"nota": "Tramo 10 · Teju Jagua asoma en la cima, mira al niño, empuja la roca que queda trabada en el árbol y se va",
-			"tipo": "teju_jagua",
-			"disparo_x": 15220,
-			"disparo_y": -3352,
-			"radio": 260,
-			"x": 16200,
-			"y": -4022,
-			"roca": "teju_roca"
+			"nota": "Lámina 2 · manada de pecaríes comiendo arriba (esperar 3-5 s a que huyan por la saliente superior)",
+			"tipo": "manada",
+			"disparo_x": 5250,
+			"desde_x": 5720,
+			"bebedero": [
+				5620,
+				6120
+			],
+			"se_van_tras": [
+				3.0,
+				5.0
+			],
+			"cantidad": 4,
+			"crias": 2
 		}
 	]
 }

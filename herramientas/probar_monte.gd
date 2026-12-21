@@ -1,5 +1,5 @@
 extends SceneTree
-## Godot --headless --fixed-fps 60 --path . --script res://herramientas/probar_monte.gd -- --captura=prueba --mundo=3 --x=11560 --y=-3100
+## Godot --headless --fixed-fps 60 --path . --script res://herramientas/probar_monte.gd -- --captura=prueba --mundo=3 --x=4560 --y=540
 var errores := 0
 
 func _initialize():
@@ -40,12 +40,12 @@ func _probar():
 			retrocedio = true
 	comprobar(retrocedio and n.activo and n.guion == 0 and rama != h._indice, "Retirada y cambio de árbol")
 	Input.action_release("derecha")
-	n.reaparecer(Vector2(x + 11560, -3060))
+	n.reaparecer(Vector2(x + 4560, 540))
 	Input.action_press("sigilo")
 	Input.action_press("derecha")
-	for k in 765:
+	for k in 560:
 		await physics_frame
-	comprobar(n.position.x > x + 12670 and n.activo and h._fase == Harpia.Fase.POSADA, "Paso en sigilo")
+	comprobar(n.position.x > x + 5200 and n.activo and h._fase == Harpia.Fase.POSADA, "Paso en sigilo")
 	Input.action_release("sigilo")
 	Input.action_release("derecha")
 	n.reaparecer(Vector2(j.escena.inicios[3] + 47240, -4378))

@@ -68,6 +68,22 @@ func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
 				var pi := CharcoPiranas.new()
 				juego.add_child(pi)
 				pi.iniciar(o, juego.nino, terreno)
+			"cascada":
+				var ca := CascadaFluida.new()
+				juego.add_child(ca)
+				ca.iniciar(o, juego.nino, terreno)
+			"tapires_matorral":
+				var tm := TapiresMatorral.new()
+				juego.add_child(tm)
+				tm.iniciar(o, juego.nino, terreno)
+			"tronco_rio":
+				var tr := TroncoRio.new()
+				juego.add_child(tr)
+				tr.iniciar(o, juego.nino, terreno)
+			"roca_teju":
+				var rt := RocaTeju.new()
+				juego.add_child(rt)
+				rt.iniciar(o, juego.nino, terreno)
 			var tipo:
 				var obj := _nuevo(tipo)
 				obj.position = Vector2(x, terreno.altura_en(x, desde))

@@ -132,6 +132,10 @@
 		"alto": 190,
 		"sin": [
 			[
+				4860,
+				5240
+			],
+			[
 				5640,
 				6670
 			]
@@ -365,14 +369,9 @@
 	},
 	"objetos": [
 		{
-			"nota": "Claro limpio antes de los pecaríes: piedritas que suenan y se mueven al pasar para enseñar que se pueden agarrar",
+			"nota": "Claro limpio (sin pasto) antes de los pecaríes: piedritas sueltas que suenan y se mueven al pasar",
 			"tipo": "pedrera",
 			"x": 5050
-		},
-		{
-			"nota": "Claro limpio a mitad del mundo 1 con piedras agarrables",
-			"tipo": "pedrera",
-			"x": 11200
 		}
 	],
 	"aguas": [

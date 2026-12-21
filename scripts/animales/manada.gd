@@ -28,7 +28,8 @@ var cfg := {}
 var _alarma := -1.0
 var _t := 0.0
 var _arriba := 0.0
-var _se_van := INF            # cuándo se van (desde que llegan)
+var _se_van := INF            # cuándo se van del bebedero (3-5 s)
+var _se_van_final := INF      # tras la segunda parada en el comedero, corren y se van solos
 var _terreno: Terreno
 var _agua: Agua
 
@@ -98,27 +99,33 @@ func _physics_process(delta: float) -> void:
 ## se cansan y huyen lejos (saltando pozos); se borran al quedar lejos de todo.
 func _irse() -> void:
 	if _se_van == INF and miembros.any(func(p): return p.estado == Pecari.Estado.BEBE):
-		var r: Array = cfg.get("se_van_tras", [14, 20])
-		_se_van = _t + randf_range(float(r[0]), float(r[1]))
+		var r: Array = cfg.get("se_van_tras", [3.0, 5.0])
+		_se_van = _t + minf(randf_range(float(r[0]), float(r[1])), 5.0)
 	if _alarma >= 0.0:
 		return
-	if _t >= _se_van and cfg.has("comedero"):
+	if _t >= _se_van and cfg.has("comedero") and _se_van_final == INF:
 		var c: Array = cfg["comedero"]
+		var movio := false
 		for p in miembros:
-			if p.estado == Pecari.Estado.BEBE and not p.es_cria() and absf(p.bebe_x - float(c[0])) > 1.0 and p.bebe_x > float(c[1]):
+			if p.estado == Pecari.Estado.BEBE and not p.es_cria() and absf(p.bebe_x - float(c[0])) > 1.0:
 				p.estado = Pecari.Estado.SE_VA
 				p.meta_x = randf_range(float(c[0]), float(c[1]))
+				movio = true
 		for p in miembros:   # las crías se van con su madre (no quedan escondidas en el agua)
 			if p.es_cria() and p.madre.estado == Pecari.Estado.SE_VA and p.estado != Pecari.Estado.SE_VA:
 				p.estado = Pecari.Estado.SE_VA
 				p.meta_x = p.madre.meta_x - 30.0
+		if movio:
+			_se_van_final = _t + 9.0   # tras parar un rato en el comedero, corren y se van solos
+	elif _t >= _se_van and not cfg.has("comedero"):
+		_huir_del_fuego()
+		return
+	if _t >= _se_van_final:
+		_huir_del_fuego()
+		return
 	_cerca = _cerca + get_physics_process_delta_time() if _lejos() < CERCA else maxf(0.0, _cerca - get_physics_process_delta_time())
 	if _cerca > CANSANCIO:   # se cansaron: se van para siempre hacia donde hay camino libre
-		var lado := _direccion_huida()
-		for p in miembros:
-			if not p.es_cria():
-				p.estado = Pecari.Estado.HUYE
-				p.meta_x = p.global_position.x + lado * 8000.0
+		_huir_del_fuego()
 	_borrar_lejanos()
 
 

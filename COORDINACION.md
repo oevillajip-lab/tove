@@ -6,6 +6,10 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 20/12/2026 · Don Germán (Antigravity) + equipo.
+  - **Física y controles base:** liana devuelta a balanceo normal con salto real e inercia horizontal conservada en el aire (`nino.gd`, `nino_liana.gd`); antorcha espanta pecaríes al instante (`GOLPE_RADIO=460`) y cae al suelo encendida si te atrapan (`nino_lena.gd`, `juego.gd`); pecaríes beben 3–5 s y se retiran solos (`manada.gd`); piedras sueltas sin montículo ni pasto encima (`pedrera.gd`, eliminada A12 flotante en Mundo 1); partículas físicas `CPUParticles2D` en salpicaduras de agua (`efectos.gd`); tronco flojo empujable atado con lianas (`rama_partida.gd`); huida ágil de monos sin quedar sentados (`kai_huida.gd`).
+  - **Mundo 3 · Teju Jagua (21 800 px, 7 láminas de Oscar):** reconstruido completo (`escenas/mundo_03/mundo.tscn`, `escena.json`, `herramientas/generar_mundo_03.gd`), con `TapiresMatorral` (pareja + cría rompiendo matorral), secreto superior XP, resbalón a charco seguro, 3 árboles de menor a mayor, tronco flojo empujable, cueva de murciélagos con `CascadaFluida` (shader ahumado + bruma + gotas), paredes escalables con lianas visibles, `TroncoRio` (~10 s flotando) y cierre con `RocaTeju` (`RigidBody2D` real trancada en lianas + estirar liana para soltarla y subir).
+  - **Verificación Godot 4.8:** `probar_posiciones.gd` = **0 diferencias** en los 6 mundos, `probar_monte.gd` = **0 errores**, 5 capturas 780×360 verificadas visualmente.
 - 20/12/2026 · Don Germán (Antigravity) + Don Claudio (Claude Opus low) + Don Arandú (Codex low).
   - **Mundo 4:** retirados los 2 derrumbes sin techo visible (`escenas/mundo_04/escena.json`).
   - **Mundo 5 (Mbói Tu'ĩ · El estero vivo, E1–E26):** reconstruido al estilo *Limbo*/*Inside* con 6 tramos naturales (`PanalTapir`, pendiente resbalosa hacia abismo con liana, `CharcoPiranas` con tronco empujable, y `EventoMboiTui` articulado nadando y cruzando al niño sobre su lomo sin cortes ni rocas mágicas).

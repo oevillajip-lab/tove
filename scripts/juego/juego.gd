@@ -279,6 +279,8 @@ func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool, al_fina
 	if _capturado or _volviendo:
 		return
 	_capturado = true
+	if nino.lena.tiene:
+		nino.lena._al_morir()   # la antorcha cae físicamente al suelo y sigue prendida (nunca flotando)
 	var c := Captura.new()
 	add_child(c)
 	c.iniciar(nino, captores, cae, ancho, efectos, escena.agua_en(nino.global_position.x), alboroto)

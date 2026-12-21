@@ -7,11 +7,11 @@ extends Node
 ## - Al soltar el dedo: si deslizó hacia un costado, salta hacia ese lado; si no, cae.
 ## - La base manda: colgado, el cuerpo nunca atraviesa el suelo ni los bordes del pozo.
 
-const AGARRE := 48.0            # rango cómodo en el aire; las manos apoyan exacto sobre el tallo negro real
-const IMPULSO := 0.82           # empuje real al balancearse hacia un lado (rad/s²), arranca incluso desde quieto
-const MAX_AMPLITUD := 0.38      # vaivén natural (~22°) con envión real para saltar entre lianas
-const SUAVE := 0.48             # desde acá la liana frena de a poco (no rebota contra un tope)
-const TOMA := 0.65              # cuánto del envión se lleva la liana al agarrarla
+const AGARRE := 44.0            # rango cómodo en el aire; las manos apoyan exacto sobre el tallo negro real
+const IMPULSO := 0.36           # balanceo normal y realista (lo justo para tomar envión)
+const MAX_AMPLITUD := 0.22      # vaivén normal (~13°), sin péndulo exagerado
+const SUAVE := 0.45             # desde acá la liana frena de a poco (no rebota contra un tope)
+const TOMA := 0.5               # cuánto del envión se lleva la liana al agarrarla
 const PIES := 136.0             # colgado de las manos, los pies quedan acá abajo
 const REBOTE := 0.25            # cuánto del vaivén le queda al chocar contra la roca
 const VEL_TREPA := 55.0         # px/s subiendo o bajando por la liana
@@ -206,20 +206,20 @@ func soltar(saltando: bool, dir := 0.0) -> void:
 	nino.animado.position.y = Nino.HUNDIR
 	nino.global_position += Vector2(0, 136.0)
 	nino.trepando = false
-	v = v.limit_length(510.0)
+	v = v.limit_length(440.0)
 	# Si soltó sin dirección explícita pero la liana ya llevaba balanceo claro, aprovecha ese envión para saltar
 	if not saltando and absf(v.x) > 75.0:
 		saltando = true
 		dir = signf(v.x)
 	if saltando and dir != 0.0:
 		nino.mirando = dir
-		var vx := clampf(v.x + dir * 355.0, -510.0, 510.0)
-		if vx * dir < 365.0:
-			vx = dir * 365.0
-		var vy := -435.0 - clampf(absf(v.x) * 0.14, 0.0, 55.0)
-		nino.velocity = Vector2(vx, vy)
+		# Mismo impulso y alcance real que corriendo + saltar (y nino.gd conserva la inercia en el aire)
+		var vx := clampf(v.x + dir * Nino.CORRER, -440.0, 440.0)
+		if vx * dir < Nino.CORRER:
+			vx = dir * Nino.CORRER
+		nino.velocity = Vector2(vx, Nino.SALTO)
 	else:
-		nino.velocity = v + (Vector2(0, -370.0) if saltando else Vector2.ZERO)
+		nino.velocity = v + (Vector2(0, Nino.SALTO * 0.85) if saltando else Vector2.ZERO)
 		if absf(nino.velocity.x) > 10.0:
 			nino.mirando = signf(nino.velocity.x)
 

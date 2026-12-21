@@ -57,6 +57,24 @@ func salpicar(pos: Vector2, tipo: String, escala := 1.0) -> void:
 	a.poner(tipo)
 	a.scale *= escala
 	a.animation_finished.connect(a.queue_free)
+	# Partículas físicas reales de agua (gotas con gravedad y dispersión)
+	var cp := CPUParticles2D.new()
+	cp.one_shot = true
+	cp.explosiveness = 0.85
+	cp.amount = int(18 * escala) if tipo == "grande" else int(9 * escala)
+	cp.lifetime = 0.55
+	cp.position = pos + Vector2(0, -4.0)
+	cp.direction = Vector2(0, -1)
+	cp.spread = 58.0
+	cp.gravity = Vector2(0, 1450.0)
+	cp.initial_velocity_min = 160.0 * escala
+	cp.initial_velocity_max = (390.0 if tipo == "grande" else 240.0) * escala
+	cp.scale_amount_min = 2.5
+	cp.scale_amount_max = 5.5
+	cp.color = Color(0.68, 0.78, 0.88, 0.78)
+	cp.emitting = true
+	add_child(cp)
+	get_tree().create_timer(0.8).timeout.connect(cp.queue_free)
 	if tipo == "grande":
 		gotas(pos + Vector2(0, -10), 7, escala)
 
