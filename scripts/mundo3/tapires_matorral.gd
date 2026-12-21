@@ -52,25 +52,25 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 			"prox": randf_range(1.4, 3.2),
 		})
 
-	# Matorral denso cerrado que impide el paso
+	# Matorral denso y alto de ramas/espinas que impide pasar (imposible de saltar o trepar; solo los tapires lo rompen)
 	var my := terreno.altura_en(_matorral_x, y0 - 200.0)
 	_matorral = Node2D.new()
 	_matorral.position = Vector2(_matorral_x, y0 if is_nan(my) else my)
 	_matorral.z_index = 6
 	add_child(_matorral)
-	for k in [[-55.0, 145.0, false], [0.0, 175.0, true], [55.0, 150.0, false]]:
+	for k in [[-70.0, 175.0, false], [0.0, 235.0, true], [70.0, 185.0, false], [-28.0, 210.0, true], [34.0, 215.0, false]]:
 		var sp := Silueta.crear("res://vegetacion/frente/matorral.png", float(k[1]))
 		sp.offset = Vector2(-sp.texture.get_width() * 0.5, -sp.texture.get_height() * 0.88)
-		sp.position = Vector2(float(k[0]), 6.0)
+		sp.position = Vector2(float(k[0]), 8.0)
 		sp.flip_h = bool(k[2])
 		_matorral.add_child(sp)
 	_matorral_col = StaticBody2D.new()
 	_matorral_col.collision_layer = Nino.CAPA_SUELO
 	var col := CollisionShape2D.new()
 	var forma := RectangleShape2D.new()
-	forma.size = Vector2(180.0, 210.0)
+	forma.size = Vector2(180.0, 620.0)   # alto hasta arriba: nunca crea un "borde saliente" agarrable en el aire
 	col.shape = forma
-	col.position = Vector2(0.0, -95.0)
+	col.position = Vector2(0.0, -310.0)
 	_matorral_col.add_child(col)
 	_matorral.add_child(_matorral_col)
 
