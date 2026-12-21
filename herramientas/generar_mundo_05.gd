@@ -8,6 +8,9 @@ const DST_MITO := "res://mitos/mboi_tui/silueta.png"
 const DST_TSCN := "res://escenas/mundo_05/mundo.tscn"
 
 
+const OCULTO := 1000.0  # lianas colgantes: cuánto sube el amarre por encima del cuadro
+
+
 func _initialize() -> void:
 	call_deferred("_generar")
 
@@ -138,10 +141,10 @@ func _generar_escena() -> void:
 		var s := Sprite2D.new()
 		s.name = "LianaPared_E12_%d" % k
 		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
-		s.position = Vector2(11472.0, -5010.0 + 210.0 * float(k + 1))
+		s.position = Vector2(11487.0, -5010.0 + 210.0 * float(k + 1))
 		s.texture = load("res://vegetacion/frente/lianas.png")
-		s.set("alto", 240.0)
-		s.set("ancho", 130.0)
+		s.set("alto", 280.0)
+		s.set("ancho", 70.0)
 		s.set("solido", false)
 		s.set("escalable", true)
 		s.set("viento", 0.0)
@@ -244,8 +247,8 @@ func _liana(raiz: Node, padre: Node, nombre: String, pos: Vector2, largo: float,
 	var l := Node2D.new()
 	l.name = nombre
 	l.set_script(load("res://scripts/editor/pieza_liana.gd"))
-	l.position = pos
-	l.set("largo", largo)
+	l.position = pos - Vector2(0, OCULTO)  # amarre fuera de cuadro: nunca se ve dónde termina
+	l.set("largo", largo + OCULTO)
 	l.set("trepable", trepable)
 	padre.add_child(l)
 	l.owner = raiz

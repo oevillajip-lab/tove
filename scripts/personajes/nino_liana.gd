@@ -16,6 +16,8 @@ const PIES := 136.0             # colgado de las manos, los pies quedan acá aba
 const REBOTE := 0.25            # cuánto del vaivén le queda al chocar contra la roca
 const VEL_TREPA := 55.0         # px/s subiendo o bajando por la liana
 const ARRIBA_MIN := 80.0        # no sube más cerca del amarre que esto
+const TOPE_TREPA := 0.75        # lianas largas (amarre fuera de cuadro): sube como mucho el 25 % de abajo
+const LARGA := 1000.0           # desde este largo rige el tope (las sogas cortas, como la de Kurupi, se trepan enteras)
 const ESTIRA := 90.0            # a esta distancia ya estira los brazos hacia la liana
 
 var nino: Nino
@@ -133,7 +135,10 @@ func _trepar(delta: float) -> void:
 	trepando = false
 	if paso == 0.0:
 		return
-	var d := clampf(_dist + paso * VEL_TREPA * delta, ARRIBA_MIN, liana.largo)
+	var tope := ARRIBA_MIN
+	if liana.largo >= LARGA:
+		tope = minf(liana.largo * TOPE_TREPA, _dist)  # si se agarró más arriba, no sube más
+	var d := clampf(_dist + paso * VEL_TREPA * delta, tope, liana.largo)
 	if paso > 0.0 and _choca(_pies(liana, d, liana.angulo)):
 		return
 	trepando = d != _dist

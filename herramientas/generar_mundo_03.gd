@@ -6,6 +6,9 @@ extends SceneTree
 const DST_TSCN := "res://escenas/mundo_03/mundo.tscn"
 
 
+const OCULTO := 1000.0  # lianas colgantes: cuánto sube el amarre por encima del cuadro
+
+
 func _initialize() -> void:
 	call_deferred("_generar")
 
@@ -108,9 +111,9 @@ func _generar() -> void:
 	# --- 3) Lianas colgantes y lianas pegadas a paredes escalables (bien visibles!) ---
 	_liana(raiz, g_lia, "Liana_L1_Barranco", Vector2(1115, 110), 740.0, true)
 	# Lianas pegadas a la pared en escalón L1 (x=1896), pared alta L1 (x=5396) y bajada L6 (x=17104)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 1874.0, 580.0, 820.0, false)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Alta", 5374.0, 140.0, 580.0, false)
-	_pared_lianas(raiz, g_pl, "LianaPared_L6_Bajada", 17126.0, 180.0, 760.0, true)
+	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 1896.0, 580.0, 820.0, false)
+	_pared_lianas(raiz, g_pl, "LianaPared_L1_Alta", 5396.0, 140.0, 580.0, false)
+	_pared_lianas(raiz, g_pl, "LianaPared_L6_Bajada", 17104.0, 180.0, 760.0, true)
 	# Lianas de escape visibles en la zona de monos (L5)
 	_liana(raiz, g_lia, "Liana_Monos_Escape", Vector2(16050, 160), 540.0, true)
 
@@ -130,7 +133,8 @@ func _generar() -> void:
 	quit(0)
 
 
-## Pone un tapiz visible de lianas (vegetacion/frente/lianas.png) sobresaliendo por fuera de la pared vertical escalable.
+## Lianas pegadas a la pared: x = borde del muro (espejo = muro a la izquierda); nacen dentro del borde de arriba
+## y caen por la roca, asomando solo un flequillo de ~20 px.
 func _pared_lianas(raiz: Node, padre: Node, prefijo: String, x: float, y_arriba: float, y_abajo: float, espejo: bool = false) -> void:
 	var h_total := y_abajo - y_arriba
 	var tramos := maxi(1, int(ceil(h_total / 240.0)))
@@ -140,10 +144,10 @@ func _pared_lianas(raiz: Node, padre: Node, prefijo: String, x: float, y_arriba:
 		var s := Sprite2D.new()
 		s.name = "%s_%d" % [prefijo, k]
 		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
-		s.position = Vector2(x, y_base)
+		s.position = Vector2(x + (-15.0 if espejo else 15.0), y_base)
 		s.texture = load("res://vegetacion/frente/lianas.png")
-		s.set("alto", paso + 35.0)
-		s.set("ancho", 130.0)
+		s.set("alto", paso + 60.0)
+		s.set("ancho", 70.0)
 		s.flip_h = espejo
 		s.set("solido", false)
 		s.set("escalable", true)
@@ -229,8 +233,8 @@ func _liana(raiz: Node, padre: Node, nombre: String, pos: Vector2, largo: float,
 	var l := Node2D.new()
 	l.name = nombre
 	l.set_script(load("res://scripts/editor/pieza_liana.gd"))
-	l.position = pos
-	l.set("largo", largo)
+	l.position = pos - Vector2(0, OCULTO)  # amarre fuera de cuadro: nunca se ve dónde termina
+	l.set("largo", largo + OCULTO)
 	l.set("trepable", trepable)
 	padre.add_child(l)
 	l.owner = raiz
