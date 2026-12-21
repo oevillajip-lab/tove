@@ -20,6 +20,7 @@ var _cima_y := 0.0
 var _suelo_y := 0.0
 var _arbol_x := 0.0
 var _disparo_x := 0.0
+var _cam: Camara
 var _trancada_pos := Vector2.ZERO
 var _t := 0.0
 var _estiro := 0.0
@@ -36,13 +37,15 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	_trancada_pos = Vector2(_arbol_x + 12.0, _suelo_y - 210.0)
 	z_index = 6
 
-	# Teju Jagua esperando en la cima
+	# Teju Jagua imponente en la cima: mirando = 1.0 porque el arte ya mira hacia la izquierda (de frente al niño)
 	_teju = Animado.new()
 	_teju.cargar("res://mitos/teju_jagua")
 	_teju.tam = 1.15
-	_teju.mirando = -1.0
-	_teju.position = Vector2(_x_cima + 140.0, _cima_y + 8.0)
-	_teju.poner("quieto", 0)
+	_teju.mirando = 1.0
+	_teju.giro_suave = 0.65
+	_teju.position = Vector2(_x_cima + 145.0, _cima_y + 210.0)   # asoma desde detrás del borde
+	_teju.z_index = -3                                           # detrás de la tierra al asomar
+	_teju.poner("asomar" if _teju.datos.has("asomar") else "quieto", 0)
 	add_child(_teju)
 
 	# Roca grande con física real RigidBody2D + rebote y fricción
@@ -114,6 +117,18 @@ func _physics_process(delta: float) -> void:
 				_polvo.emitting = true
 				Ambiente.tocar(self, "rama_cruje", -2.0, 0.75)
 				PiedrasQueCaen.polvo(self, _trancada_pos, 75.0, 14)
+				# Al caer y trancarse la roca, devuelve control y la cámara vuelve suave al niño
+				nino.congelado = false
+				if _cam:
+					_cam.soltar(self)
+				# Teju Jagua mira un instante más, gira suave y se retira caminando
+				var tw_fin := create_tween()
+				tw_fin.tween_interval(1.1)
+				tw_fin.tween_callback(func():
+					_teju.mirando = -1.0
+					_teju.poner("caminar", -1, 0.75))
+				tw_fin.tween_property(_teju, "position:x", _x_cima + 950.0, 7.5)
+				tw_fin.tween_callback(_teju.queue_free)
 
 		Estado.TRANCADA:
 			# Vibra de a ratos indicando que está a punto de caer
@@ -168,20 +183,36 @@ func _physics_process(delta: float) -> void:
 
 
 func _secuencia_teju() -> void:
+	# Se abre y sube la cámara para mostrar a Teju Jagua imponente de frente arriba
+	nino.congelado = true
+	nino.velocity.x = 0.0
+	nino.mirando = 1.0
+	_cam = get_viewport().get_camera_2d() as Camara
+	if _cam:
+		_cam.encuadrar(self, 310.0, 0.72, 300.0)
+	Ambiente.tocar(self, "arbol_cae", -12.0, 0.45)
+
 	var tw := create_tween()
-	tw.tween_callback(func(): _teju.poner("caminar", -1, 0.9))
-	tw.tween_property(_teju, "position:x", _x_cima + 42.0, 1.3)
+	# 1) Asoma imponente desde el borde mirando de frente al niño
+	tw.tween_property(_teju, "position:y", _cima_y + 8.0, 1.35).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(func():
-		_teju.poner("quieto", 0)
+		_teju.z_index = 0
+		_teju.poner("mirar" if _teju.datos.has("mirar") else "quieto"))
+	tw.tween_interval(1.4)
+	# 2) Se acerca despacio a la roca y empuja con la cabeza
+	tw.tween_callback(func(): _teju.poner("caminar", -1, 0.85))
+	tw.tween_property(_teju, "position:x", _x_cima + 48.0, 1.05)
+	tw.tween_callback(func():
+		_teju.poner("empujar" if _teju.datos.has("empujar") else "mirar")
 		Ambiente.tocar(self, "aterrizar", -6.0, 0.55))
-	# Primer empujón con esfuerzo
+	# Primer empujón con la cabeza
 	tw.tween_property(_roca, "position:x", _x_cima - 48.0, 0.45).set_trans(Tween.TRANS_SINE)
 	tw.parallel().tween_property(_roca, "rotation", -0.35, 0.45)
 	tw.tween_interval(0.35)
 	# Segundo empujón: la roca se libera con física real RigidBody2D y rueda cayendo por el borde!
 	tw.tween_callback(func():
 		_roca.freeze = false
-		_roca.linear_velocity = Vector2(-190.0, -40.0)
+		_roca.linear_velocity = Vector2(-195.0, -40.0)
 		_roca.angular_velocity = -4.2
 		Ambiente.tocar(self, "arbol_cae", -4.0, 0.75)
 		PiedrasQueCaen.polvo(self, _roca.position, 80.0, 12))
