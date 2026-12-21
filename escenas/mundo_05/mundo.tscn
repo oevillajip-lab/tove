@@ -13,75 +13,75 @@
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_5.png" id="11_awy6q"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/a01_5.png" id="12_nwp6w"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/a02_5.png" id="13_qsfvo"]
-[ext_resource type="Texture2D" path="res://vegetacion/frente/lianas.png" id="14_7755i"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana.png" id="14_7755i"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_planta.gd" id="15_gin3v"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="16_lmjcn"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="17_fvf3m"]
 
-[node name="Mundo05" type="Node2D" unique_id=1022900850]
+[node name="Mundo05" type="Node2D" unique_id=249927764]
 script = ExtResource("1_vjqbp")
 
-[node name="Suelo" type="Node2D" parent="." unique_id=567667009]
+[node name="Suelo" type="Node2D" parent="." unique_id=1405669599]
 
-[node name="Suelo_E1_E3" type="Polygon2D" parent="Suelo" unique_id=1973680266]
+[node name="Suelo_E1_E3" type="Polygon2D" parent="Suelo" unique_id=1147290795]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(-300, -4600, -125, -4596.9883, 50, -4595.6846, 225, -4595.052, 400, -4600, 575, -4572.949, 750, -4557.772, 925, -4526.553, 1100, -4510, 1262.5, -4481.314, 1425, -4458.0366, 1587.5, -4430.2627, 1750, -4410, 1920, -4405.459, 2090, -4384.9185, 2260, -4380, 2260, -3200, -300, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_E3_E5" type="Polygon2D" parent="Suelo" unique_id=1644785660]
+[node name="Suelo_E3_E5" type="Polygon2D" parent="Suelo" unique_id=743475247]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(2740, -4380, 2970, -4377.6094, 3200, -4365, 3383.3333, -4357.524, 3566.6667, -4356.19, 3750, -4355, 3955, -4355.3315, 4160, -4350, 4160, -3200, 2740, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_E5_E10" type="Polygon2D" parent="Suelo" unique_id=338130866]
+[node name="Suelo_E5_E10" type="Polygon2D" parent="Suelo" unique_id=864708834]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(4580, -4350, 4760, -4344.306, 4940, -4354.0063, 5120, -4351.3403, 5300, -4350, 5475, -4354.2783, 5650, -4351.8584, 5825, -4353.4067, 6000, -4350, 6182.5, -4350.941, 6365, -4355.288, 6547.5, -4344.022, 6730, -4350, 6780, -4590, 6986.6665, -4593.707, 7193.3335, -4596.236, 7400, -4592, 7583.3335, -4595.7354, 7766.6665, -4588.9297, 7950, -4587.482, 8133.3335, -4595.376, 8316.667, -4591.767, 8500, -4590, 8690, -4588.754, 8880, -4593.1284, 9070, -4594.9614, 9260, -4590.999, 9450, -4590, 9450, -3200, 4580, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_Charco_Yacare" type="Polygon2D" parent="Suelo" unique_id=52898118]
+[node name="Suelo_Charco_Yacare" type="Polygon2D" parent="Suelo" unique_id=823000399]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(9410, -4590, 9580, -4410, 9740, -4391.916, 9900, -4380, 10060, -4391.6753, 10220, -4405, 10390, -4590, 10390, -3200, 9410, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_E11_E14" type="Polygon2D" parent="Suelo" unique_id=1332047218]
+[node name="Suelo_E11_E14" type="Polygon2D" parent="Suelo" unique_id=1416128134]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(10350, -4590, 10550, -4588.1704, 10750, -4584.3237, 10950, -4590, 11126.667, -4591.914, 11303.333, -4592.8145, 11480, -4590, 11515, -5010, 11692, -5011.3887, 11869, -5006.847, 12046, -5012.459, 12223, -5016.1855, 12400, -5015, 12566.667, -5019.839, 12733.333, -5018.073, 12900, -5014.9644, 13066.667, -5015.638, 13233.333, -5006.703, 13400, -5010, 13564, -5007.8047, 13728, -5014.0605, 13892, -5006.68, 14056, -5013.0933, 14220, -5010, 14220, -3200, 10350, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_Pendiente_E15" type="Polygon2D" parent="Suelo" unique_id=972827607]
+[node name="Suelo_Pendiente_E15" type="Polygon2D" parent="Suelo" unique_id=846533857]
 color = Color(0.45, 0.25, 0.1, 0.8)
 polygon = PackedVector2Array(14180, -5010, 14400, -4920.2666, 14620, -4820, 14820, -4729.5522, 15020, -4640, 15190, -4579.1304, 15360, -4520, 15360, -3200, 14180, -3200)
 script = ExtResource("2_nnacr")
 resbala = true
 
-[node name="Suelo_E16_E17" type="Polygon2D" parent="Suelo" unique_id=974240223]
+[node name="Suelo_E16_E17" type="Polygon2D" parent="Suelo" unique_id=770811866]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(15940, -4520, 16110, -4524.163, 16280, -4515.203, 16450, -4520, 16625, -4519.231, 16800, -4519.1626, 16975, -4524.415, 17150, -4520, 17150, -3200, 15940, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_Charco_Piranas" type="Polygon2D" parent="Suelo" unique_id=186937448]
+[node name="Suelo_Charco_Piranas" type="Polygon2D" parent="Suelo" unique_id=868080476]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(17110, -4520, 17215, -4354.9214, 17320, -4180, 17535, -4164.0156, 17750, -4140, 17965, -4155.733, 18180, -4180, 18285, -4344.003, 18390, -4520, 18390, -3200, 17110, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_E19_E21" type="Polygon2D" parent="Suelo" unique_id=119589667]
+[node name="Suelo_E19_E21" type="Polygon2D" parent="Suelo" unique_id=1261412022]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(18350, -4520, 18510, -4522.1255, 18670, -4525.675, 18830, -4520.9517, 18990, -4526.538, 19150, -4525, 19330, -4528.6924, 19510, -4518.622, 19690, -4525.918, 19870, -4515.538, 20050, -4520, 20240, -4514.0347, 20430, -4525.0776, 20620, -4515.575, 20810, -4520, 20810, -3200, 18350, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_Lago_MboiTui" type="Polygon2D" parent="Suelo" unique_id=736044803]
+[node name="Suelo_Lago_MboiTui" type="Polygon2D" parent="Suelo" unique_id=328874912]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(20760, -4520, 20890, -4315.114, 21020, -4120, 21206, -4103.326, 21392, -4097.9043, 21578, -4081.3552, 21764, -4069.7593, 21950, -4060, 22140, -4068.263, 22330, -4082.6367, 22520, -4101.557, 22710, -4105.561, 22900, -4120, 23030, -4317.4336, 23160, -4520, 23160, -3200, 20760, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Suelo_E24_E26" type="Polygon2D" parent="Suelo" unique_id=481635478]
+[node name="Suelo_E24_E26" type="Polygon2D" parent="Suelo" unique_id=1824440359]
 color = Color(0, 0, 0, 0.35)
 polygon = PackedVector2Array(23100, -4520, 23287.5, -4527.2456, 23475, -4519.471, 23662.5, -4518.631, 23850, -4525, 24040, -4523.594, 24230, -4523.5083, 24420, -4519.3857, 24610, -4518.739, 24800, -4515, 24971.428, -4519.6675, 25142.857, -4512.0347, 25314.285, -4516.005, 25485.715, -4518.7207, 25657.143, -4519.842, 25828.572, -4521.098, 26000, -4520, 26000, -3200, 23100, -3200)
 script = ExtResource("2_nnacr")
 
-[node name="Arboles" type="Node2D" parent="." unique_id=1133080295]
+[node name="Arboles" type="Node2D" parent="." unique_id=1869403997]
 
-[node name="Arbol_E_0" type="Sprite2D" parent="Arboles" unique_id=410079838]
+[node name="Arbol_E_0" type="Sprite2D" parent="Arboles" unique_id=1392900023]
 position = Vector2(750, -4478.728)
 scale = Vector2(0.4475043, 0.4475043)
 texture = ExtResource("3_t2qar")
@@ -89,7 +89,7 @@ offset = Vector2(-363.5, -1162)
 script = ExtResource("4_7ipdd")
 alto = 520.0
 
-[node name="Arbol_E_1" type="Sprite2D" parent="Arboles" unique_id=1655411383]
+[node name="Arbol_E_1" type="Sprite2D" parent="Arboles" unique_id=764449160]
 position = Vector2(1620, -4346.246)
 scale = Vector2(1.6167665, 1.6167665)
 texture = ExtResource("5_3anxb")
@@ -98,7 +98,7 @@ flip_h = true
 script = ExtResource("4_7ipdd")
 alto = 540.0
 
-[node name="Arbol_E_2" type="Sprite2D" parent="Arboles" unique_id=1993223314]
+[node name="Arbol_E_2" type="Sprite2D" parent="Arboles" unique_id=1540655831]
 position = Vector2(3980, -4280.971)
 scale = Vector2(0.47882137, 0.47882137)
 texture = ExtResource("6_nhu3p")
@@ -106,7 +106,7 @@ offset = Vector2(-426.5, -1086)
 script = ExtResource("4_7ipdd")
 alto = 520.0
 
-[node name="Arbol_E_3" type="Sprite2D" parent="Arboles" unique_id=1802755352]
+[node name="Arbol_E_3" type="Sprite2D" parent="Arboles" unique_id=590750054]
 position = Vector2(5680, -4273.5273)
 scale = Vector2(2.1052632, 2.1052632)
 texture = ExtResource("7_2cpj2")
@@ -114,7 +114,7 @@ offset = Vector2(-171, -266)
 script = ExtResource("4_7ipdd")
 alto = 560.0
 
-[node name="Arbol_E_4" type="Sprite2D" parent="Arboles" unique_id=75676460]
+[node name="Arbol_E_4" type="Sprite2D" parent="Arboles" unique_id=292868267]
 position = Vector2(7120, -4520.7104)
 scale = Vector2(0.4981203, 0.4981203)
 texture = ExtResource("8_b88i8")
@@ -122,7 +122,7 @@ offset = Vector2(-341, -1064)
 script = ExtResource("4_7ipdd")
 alto = 530.0
 
-[node name="Arbol_E_5" type="Sprite2D" parent="Arboles" unique_id=756045097]
+[node name="Arbol_E_5" type="Sprite2D" parent="Arboles" unique_id=1480575251]
 position = Vector2(9180, -4514.9375)
 scale = Vector2(0.47250858, 0.47250858)
 texture = ExtResource("9_lo73r")
@@ -130,7 +130,7 @@ offset = Vector2(-391, -1164)
 script = ExtResource("4_7ipdd")
 alto = 550.0
 
-[node name="Arbol_E_6" type="Sprite2D" parent="Arboles" unique_id=1632339237]
+[node name="Arbol_E_6" type="Sprite2D" parent="Arboles" unique_id=1407139115]
 position = Vector2(10680, -4512.197)
 scale = Vector2(1.6, 1.6)
 texture = ExtResource("10_d7gh6")
@@ -139,7 +139,7 @@ flip_h = true
 script = ExtResource("4_7ipdd")
 alto = 520.0
 
-[node name="Arbol_E_7" type="Sprite2D" parent="Arboles" unique_id=419108937]
+[node name="Arbol_E_7" type="Sprite2D" parent="Arboles" unique_id=347079826]
 position = Vector2(12850, -4939.644)
 scale = Vector2(0.50751877, 0.50751877)
 texture = ExtResource("11_awy6q")
@@ -147,7 +147,7 @@ offset = Vector2(-398.5, -1064)
 script = ExtResource("4_7ipdd")
 alto = 540.0
 
-[node name="Arbol_E_8" type="Sprite2D" parent="Arboles" unique_id=1063051421]
+[node name="Arbol_E_8" type="Sprite2D" parent="Arboles" unique_id=659294432]
 position = Vector2(16180, -4441.629)
 scale = Vector2(1.9434628, 1.9434628)
 texture = ExtResource("12_nwp6w")
@@ -155,7 +155,7 @@ offset = Vector2(-168, -283)
 script = ExtResource("4_7ipdd")
 alto = 550.0
 
-[node name="Arbol_E_9" type="Sprite2D" parent="Arboles" unique_id=407744964]
+[node name="Arbol_E_9" type="Sprite2D" parent="Arboles" unique_id=419729496]
 position = Vector2(19500, -4443.5815)
 scale = Vector2(0.46391752, 0.46391752)
 texture = ExtResource("9_lo73r")
@@ -164,7 +164,7 @@ flip_h = true
 script = ExtResource("4_7ipdd")
 alto = 540.0
 
-[node name="Arbol_E_10" type="Sprite2D" parent="Arboles" unique_id=1942649235]
+[node name="Arbol_E_10" type="Sprite2D" parent="Arboles" unique_id=1175013355]
 position = Vector2(23550, -4440.578)
 scale = Vector2(0.48192772, 0.48192772)
 texture = ExtResource("3_t2qar")
@@ -173,7 +173,7 @@ flip_h = true
 script = ExtResource("4_7ipdd")
 alto = 560.0
 
-[node name="Arbol_E_11" type="Sprite2D" parent="Arboles" unique_id=819080777]
+[node name="Arbol_E_11" type="Sprite2D" parent="Arboles" unique_id=1767615962]
 position = Vector2(24650, -4443.063)
 scale = Vector2(1.6825397, 1.6825397)
 texture = ExtResource("13_qsfvo")
@@ -181,7 +181,7 @@ offset = Vector2(-158, -315)
 script = ExtResource("4_7ipdd")
 alto = 530.0
 
-[node name="Arbol_E_12" type="Sprite2D" parent="Arboles" unique_id=360008972]
+[node name="Arbol_E_12" type="Sprite2D" parent="Arboles" unique_id=2060068056]
 position = Vector2(25450, -4444.8003)
 scale = Vector2(0.47882137, 0.47882137)
 texture = ExtResource("6_nhu3p")
@@ -190,84 +190,72 @@ flip_h = true
 script = ExtResource("4_7ipdd")
 alto = 520.0
 
-[node name="Plantas" type="Node2D" parent="." unique_id=1111271325]
+[node name="Plantas" type="Node2D" parent="." unique_id=46103005]
 
-[node name="LianaPared_E12_0" type="Sprite2D" parent="Plantas" unique_id=1489885365]
+[node name="LianaPared_E12" type="Sprite2D" parent="Plantas" unique_id=95365441]
 z_index = 4
-position = Vector2(11487, -4800)
-scale = Vector2(0.07874016, 0.51660514)
+position = Vector2(11484, -4584)
+scale = Vector2(0.45714286, 0.46818182)
 texture = ExtResource("14_7755i")
-offset = Vector2(-444.5, -542)
+offset = Vector2(-70, -880)
 script = ExtResource("15_gin3v")
-alto = 280.0
-ancho = 70.0
+alto = 412.0
+ancho = 64.0
 viento = 0.0
 escalable = true
 
-[node name="LianaPared_E12_1" type="Sprite2D" parent="Plantas" unique_id=1968105941]
-z_index = 4
-position = Vector2(11487, -4590)
-scale = Vector2(0.07874016, 0.51660514)
-texture = ExtResource("14_7755i")
-offset = Vector2(-444.5, -542)
-script = ExtResource("15_gin3v")
-alto = 280.0
-ancho = 70.0
-viento = 0.0
-escalable = true
+[node name="Lianas" type="Node2D" parent="." unique_id=1804264133]
 
-[node name="Lianas" type="Node2D" parent="." unique_id=332768410]
-
-[node name="Liana_E3" type="Node2D" parent="Lianas" unique_id=1421647920]
+[node name="Liana_E3" type="Node2D" parent="Lianas" unique_id=133040506]
 position = Vector2(2500, -6250)
 script = ExtResource("16_lmjcn")
 largo = 1860.0
 trepable = true
 
-[node name="Liana_E10_A" type="Node2D" parent="Lianas" unique_id=2096624618]
+[node name="Liana_E10_A" type="Node2D" parent="Lianas" unique_id=1410290022]
 position = Vector2(9740, -6450)
 script = ExtResource("16_lmjcn")
 largo = 1860.0
 trepable = true
 
-[node name="Liana_E10_B" type="Node2D" parent="Lianas" unique_id=1120846540]
+[node name="Liana_E10_B" type="Node2D" parent="Lianas" unique_id=1801807171]
 position = Vector2(10080, -6450)
 script = ExtResource("16_lmjcn")
 largo = 1860.0
 trepable = true
 
-[node name="Liana_E16" type="Node2D" parent="Lianas" unique_id=886442774]
+[node name="Liana_E16" type="Node2D" parent="Lianas" unique_id=1259085946]
 position = Vector2(15640, -6380)
 script = ExtResource("16_lmjcn")
 largo = 1850.0
 trepable = true
 
-[node name="Puntos" type="Node2D" parent="." unique_id=1046171327]
+[node name="Puntos" type="Node2D" parent="." unique_id=848970280]
 
-[node name="Control_E_0" type="Marker2D" parent="Puntos" unique_id=424050935]
+[node name="Control_E_0" type="Marker2D" parent="Puntos" unique_id=837660690]
 position = Vector2(220, -4600)
 script = ExtResource("17_fvf3m")
 
-[node name="Control_E_1" type="Marker2D" parent="Puntos" unique_id=646769221]
+[node name="Control_E_1" type="Marker2D" parent="Puntos" unique_id=1046276312]
 position = Vector2(4850, -4350)
 script = ExtResource("17_fvf3m")
 
-[node name="Control_E_2" type="Marker2D" parent="Puntos" unique_id=1006248314]
+[node name="Control_E_2" type="Marker2D" parent="Puntos" unique_id=636718704]
 position = Vector2(7050, -4590)
 script = ExtResource("17_fvf3m")
 
-[node name="Control_E_3" type="Marker2D" parent="Puntos" unique_id=1506466541]
+[node name="Control_E_3" type="Marker2D" parent="Puntos" unique_id=503091773]
 position = Vector2(11900, -5010)
 script = ExtResource("17_fvf3m")
 
-[node name="Control_E_4" type="Marker2D" parent="Puntos" unique_id=176694231]
+[node name="Control_E_4" type="Marker2D" parent="Puntos" unique_id=1351661003]
 position = Vector2(16250, -4520)
 script = ExtResource("17_fvf3m")
 
-[node name="Control_E_5" type="Marker2D" parent="Puntos" unique_id=600499586]
+[node name="Control_E_5" type="Marker2D" parent="Puntos" unique_id=2076590423]
 position = Vector2(20250, -4520)
 script = ExtResource("17_fvf3m")
 
-[node name="Control_E_6" type="Marker2D" parent="Puntos" unique_id=2007296402]
+[node name="Control_E_6" type="Marker2D" parent="Puntos" unique_id=312901697]
 position = Vector2(23400, -4520)
 script = ExtResource("17_fvf3m")

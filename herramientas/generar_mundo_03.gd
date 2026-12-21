@@ -36,20 +36,21 @@ func _generar() -> void:
 		[5400, 140], [6520, 140]
 	], 2000))
 
-	# Lámina 2: saliente superior secreta (XP curiosidad) + pared al final (2 polígonos convexos limpios)
+	# Lámina 2: saliente superior secreta con borde inferior rocoso orgánico irregular + pared al final
 	_techo(raiz, g_suelo, "Suelo_L2_Secreto", PackedVector2Array([
-		Vector2(6740, 128), Vector2(8420, 118), Vector2(8420, 225), Vector2(6760, 195)
+		Vector2(6740, 128), Vector2(7320, 122), Vector2(7900, 118), Vector2(8420, 118),
+		Vector2(8420, 235), Vector2(7980, 212), Vector2(7520, 265), Vector2(7110, 230), Vector2(6790, 175)
 	]), true)
 	_techo(raiz, g_suelo, "Suelo_L2_SecretoPared", PackedVector2Array([
-		Vector2(8390, -450), Vector2(8680, -450), Vector2(8680, 225), Vector2(8390, 225)
+		Vector2(8390, -450), Vector2(8680, -450), Vector2(8680, 235), Vector2(8390, 235)
 	]), false)
 	_suelo(raiz, g_suelo, "Suelo_L2_Pendiente", _franja([
-		[6500, 140], [6850, 380], [7150, 620], [7350, 760]
-	], 2000), true)
-	# Charco seguro (poco profundo: no morís al resbalar)
+		[6500, 140], [6790, 390], [7080, 630], [7330, 760]
+	], 2000), true, false)
+	# Charco seguro (poco profundo: no morís al resbalar; sin pasto en el lecho)
 	_suelo(raiz, g_suelo, "Suelo_L2_Charco", _franja([
-		[7320, 760], [7520, 825], [7950, 825], [8160, 760]
-	], 2000))
+		[7300, 760], [7520, 835], [7950, 835], [8170, 760]
+	], 2000), false, false)
 	# Base de los 3 árboles crecientes + pared hasta meseta alta de Lámina 3
 	_suelo(raiz, g_suelo, "Suelo_L2_L3", _franja([
 		[8140, 760], [8750, 755], [9390, 760],
@@ -81,7 +82,7 @@ func _generar() -> void:
 	], 2000))
 	_suelo(raiz, g_suelo, "Suelo_L6_Rio", _franja([
 		[17310, 760], [17550, 1080], [18550, 1120], [19520, 1080], [19780, 760]
-	], 2000))
+	], 2000), false, false)
 	_suelo(raiz, g_suelo, "Suelo_L7_Final", _franja([
 		[19740, 760], [20400, 760], [20905, 760],
 		[20935, 200], [21800, 200]
@@ -133,28 +134,24 @@ func _generar() -> void:
 	quit(0)
 
 
-## Lianas pegadas a la pared: x = borde del muro (espejo = muro a la izquierda); nacen dentro del borde de arriba
-## y caen por la roca, asomando solo un flequillo de ~20 px.
+## UNA sola pieza continua de lianas finas reales (pared_liana.png) naciendo desde el borde superior de la pared
+## y cayendo pegada hacia abajo por la roca (sin cortes horizontales, sin piezas apiladas y sin sobresalir arriba).
 func _pared_lianas(raiz: Node, padre: Node, prefijo: String, x: float, y_arriba: float, y_abajo: float, espejo: bool = false) -> void:
-	var h_total := y_abajo - y_arriba
-	var tramos := maxi(1, int(ceil(h_total / 240.0)))
-	var paso := h_total / float(tramos)
-	for k in tramos:
-		var y_base := y_arriba + paso * float(k + 1)
-		var s := Sprite2D.new()
-		s.name = "%s_%d" % [prefijo, k]
-		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
-		s.position = Vector2(x + (-15.0 if espejo else 15.0), y_base)
-		s.texture = load("res://vegetacion/frente/lianas.png")
-		s.set("alto", paso + 60.0)
-		s.set("ancho", 70.0)
-		s.flip_h = espejo
-		s.set("solido", false)
-		s.set("escalable", true)
-		s.set("viento", 0.0)
-		s.z_index = 4
-		padre.add_child(s)
-		s.owner = raiz
+	var h_total := maxf(80.0, y_abajo - y_arriba - 6.0)
+	var s := Sprite2D.new()
+	s.name = prefijo
+	s.set_script(load("res://scripts/editor/pieza_planta.gd"))
+	s.position = Vector2(x + (12.0 if espejo else -12.0), y_abajo + 6.0)
+	s.texture = load("res://vegetacion/lianas/pared_liana.png")
+	s.set("alto", h_total)
+	s.set("ancho", 64.0)
+	s.flip_h = espejo
+	s.set("solido", false)
+	s.set("escalable", true)
+	s.set("viento", 0.0)
+	s.z_index = 4
+	padre.add_child(s)
+	s.owner = raiz
 
 
 func _franja(arriba: Array, fondo_y: float) -> PackedVector2Array:
@@ -177,13 +174,14 @@ func _franja(arriba: Array, fondo_y: float) -> PackedVector2Array:
 	return pts
 
 
-func _suelo(raiz: Node, padre: Node, nombre: String, poly: PackedVector2Array, resbala: bool = false) -> void:
+func _suelo(raiz: Node, padre: Node, nombre: String, poly: PackedVector2Array, resbala: bool = false, con_pasto: bool = true) -> void:
 	var n := Polygon2D.new()
 	n.name = nombre
 	n.set_script(load("res://scripts/editor/pieza_suelo.gd"))
 	n.polygon = poly
 	n.color = Color.BLACK
 	n.set("resbala", resbala)
+	n.set("pasto", con_pasto)
 	padre.add_child(n)
 	n.owner = raiz
 

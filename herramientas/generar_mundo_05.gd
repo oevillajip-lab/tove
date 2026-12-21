@@ -136,21 +136,20 @@ func _generar_escena() -> void:
 	_liana(raiz, g_lia, "Liana_E10_B", Vector2(10080, -5450), 860.0, true)
 	_liana(raiz, g_lia, "Liana_E16", Vector2(15640, -5380), 850.0, true)
 
-	# --- 4) Tapiz de lianas escalables bien visibles en la pared de E12 (x = 11472, y = -5010 .. -4590) ---
-	for k in 2:
-		var s := Sprite2D.new()
-		s.name = "LianaPared_E12_%d" % k
-		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
-		s.position = Vector2(11487.0, -5010.0 + 210.0 * float(k + 1))
-		s.texture = load("res://vegetacion/frente/lianas.png")
-		s.set("alto", 280.0)
-		s.set("ancho", 70.0)
-		s.set("solido", false)
-		s.set("escalable", true)
-		s.set("viento", 0.0)
-		s.z_index = 4
-		g_pl.add_child(s)
-		s.owner = raiz
+	# --- 4) Una sola pieza continua de lianas finas reales en la pared de E12 (y = -5010 .. -4590) ---
+	var lp := Sprite2D.new()
+	lp.name = "LianaPared_E12"
+	lp.set_script(load("res://scripts/editor/pieza_planta.gd"))
+	lp.position = Vector2(11484.0, -4584.0)
+	lp.texture = load("res://vegetacion/lianas/pared_liana.png")
+	lp.set("alto", 412.0)
+	lp.set("ancho", 64.0)
+	lp.set("solido", false)
+	lp.set("escalable", true)
+	lp.set("viento", 0.0)
+	lp.z_index = 4
+	g_pl.add_child(lp)
+	lp.owner = raiz
 
 	# --- 5) Puntos de control ---
 	var controles := [
