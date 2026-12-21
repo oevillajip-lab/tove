@@ -91,11 +91,21 @@ func _generar() -> void:
 	_liana(raiz, g_lia, "Liana_F21", Vector2(20810, -5450), 840.0, true)
 	_liana(raiz, g_lia, "Liana_Pindo_F24", Vector2(23470, -5260), 540.0, true)
 
-	# --- 4) Presas escalables en la pared de F16 (x = 16100, y = -4805 .. -5115) ---
-	for k in 8:
-		var py := -4805.0 - k * 44.0
-		var tex := "res://objetos/piedras/piedra_%d.png" % ((k % 6) + 1)
-		_planta(raiz, g_pl, "Presa_F16_%d" % k, Vector2(16100.0 + (k % 2) * 4.0, py), tex, 24.0, false, true)
+	# --- 4) Tapiz de lianas escalables bien visibles en la pared de F16 (x = 16076, y = -5140 .. -4740) ---
+	for k in 2:
+		var s := Sprite2D.new()
+		s.name = "LianaPared_F16_%d" % k
+		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
+		s.position = Vector2(16076.0, -5140.0 + 200.0 * float(k + 1))
+		s.texture = load("res://vegetacion/frente/lianas.png")
+		s.set("alto", 230.0)
+		s.set("ancho", 130.0)
+		s.set("solido", false)
+		s.set("escalable", true)
+		s.set("viento", 0.0)
+		s.z_index = 4
+		g_pl.add_child(s)
+		s.owner = raiz
 
 	# Troncos bajos para saltar durante la persecución de Ao Ao (F22-F23)
 	_planta(raiz, g_pl, "Tronco_Salto_F22", Vector2(22180.0, -4614.0), "res://objetos/tronco_chico.png", 38.0, true, false)

@@ -26,11 +26,11 @@ func _generar() -> void:
 	# Lámina 1: entrada -> barranco con liana alcanzable (950..1290) -> escalón con lianas (1900) -> árbol -> grieta saltable (2520..2675 = 155 px!) -> piedras -> lomada -> pareja de tapires -> matorral -> águila -> pared alta con lianas
 	_suelo(raiz, g_suelo, "Suelo_L1_A", _franja([[-300, 820], [450, 820], [950, 820]], 2000))
 	_suelo(raiz, g_suelo, "Suelo_L1_B", _franja([
-		[1290, 820], [1880, 820], [1910, 580], [2520, 580]
+		[1290, 820], [1896, 820], [1900, 580], [2520, 580]
 	], 2000))
 	_suelo(raiz, g_suelo, "Suelo_L1_C", _franja([
-		[2675, 580], [2950, 575], [3350, 540], [3650, 580], [4350, 580], [5380, 580],
-		[5410, 140], [6520, 140]
+		[2675, 580], [2950, 575], [3350, 540], [3650, 580], [4350, 580], [5396, 580],
+		[5400, 140], [6520, 140]
 	], 2000))
 
 	# Lámina 2: saliente superior secreta (XP curiosidad) + pared al final (2 polígonos convexos limpios)
@@ -107,10 +107,10 @@ func _generar() -> void:
 
 	# --- 3) Lianas colgantes y lianas pegadas a paredes escalables (bien visibles!) ---
 	_liana(raiz, g_lia, "Liana_L1_Barranco", Vector2(1115, 110), 740.0, true)
-	# Lianas pegadas a la pared en escalón L1 (x=1895), pared alta L1 (x=5390) y bajada L6 (x=17115)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 1895.0, 615.0, 795.0)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Alta", 5390.0, 175.0, 555.0)
-	_pared_lianas(raiz, g_pl, "LianaPared_L6_Bajada", 17115.0, 215.0, 735.0)
+	# Lianas pegadas a la pared en escalón L1 (x=1896), pared alta L1 (x=5396) y bajada L6 (x=17104)
+	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 1874.0, 580.0, 820.0, false)
+	_pared_lianas(raiz, g_pl, "LianaPared_L1_Alta", 5374.0, 140.0, 580.0, false)
+	_pared_lianas(raiz, g_pl, "LianaPared_L6_Bajada", 17126.0, 180.0, 760.0, true)
 	# Lianas de escape visibles en la zona de monos (L5)
 	_liana(raiz, g_lia, "Liana_Monos_Escape", Vector2(16050, 160), 540.0, true)
 
@@ -130,27 +130,27 @@ func _generar() -> void:
 	quit(0)
 
 
-## Pone tramos de liana real pegados a una pared vertical para que el jugador vea claro que es escalable.
-func _pared_lianas(raiz: Node, padre: Node, prefijo: String, x: float, y_arriba: float, y_abajo: float) -> void:
-	var y := y_abajo
-	var k := 0
-	while y >= y_arriba:
-		var tex := "res://vegetacion/lianas/tramo_0_00.png" if (k % 2 == 0) else "res://vegetacion/lianas/tramo_1_00.png"
+## Pone un tapiz visible de lianas (vegetacion/frente/lianas.png) sobresaliendo por fuera de la pared vertical escalable.
+func _pared_lianas(raiz: Node, padre: Node, prefijo: String, x: float, y_arriba: float, y_abajo: float, espejo: bool = false) -> void:
+	var h_total := y_abajo - y_arriba
+	var tramos := maxi(1, int(ceil(h_total / 240.0)))
+	var paso := h_total / float(tramos)
+	for k in tramos:
+		var y_base := y_arriba + paso * float(k + 1)
 		var s := Sprite2D.new()
 		s.name = "%s_%d" % [prefijo, k]
 		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
-		s.position = Vector2(x + (k % 2) * 5.0, y)
-		s.texture = load(tex)
-		s.rotation_degrees = 90.0
-		s.set("alto", 95.0)
+		s.position = Vector2(x, y_base)
+		s.texture = load("res://vegetacion/frente/lianas.png")
+		s.set("alto", paso + 35.0)
+		s.set("ancho", 130.0)
+		s.flip_h = espejo
 		s.set("solido", false)
 		s.set("escalable", true)
 		s.set("viento", 0.0)
 		s.z_index = 4
 		padre.add_child(s)
 		s.owner = raiz
-		y -= 68.0
-		k += 1
 
 
 func _franja(arriba: Array, fondo_y: float) -> PackedVector2Array:

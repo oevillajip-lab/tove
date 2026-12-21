@@ -133,11 +133,21 @@ func _generar_escena() -> void:
 	_liana(raiz, g_lia, "Liana_E10_B", Vector2(10080, -5450), 860.0, true)
 	_liana(raiz, g_lia, "Liana_E16", Vector2(15640, -5380), 850.0, true)
 
-	# --- 4) Presas escalables en la pared de E12 (x = 11495, y = -4655 .. -4985) ---
-	for k in 8:
-		var py := -4655.0 - k * 46.0
-		var tex := "res://objetos/piedras/piedra_%d.png" % ((k % 6) + 1)
-		_planta(raiz, g_pl, "Presa_E12_%d" % k, Vector2(11495.0 + (k % 2) * 4.0, py), tex, 24.0, false, true)
+	# --- 4) Tapiz de lianas escalables bien visibles en la pared de E12 (x = 11472, y = -5010 .. -4590) ---
+	for k in 2:
+		var s := Sprite2D.new()
+		s.name = "LianaPared_E12_%d" % k
+		s.set_script(load("res://scripts/editor/pieza_planta.gd"))
+		s.position = Vector2(11472.0, -5010.0 + 210.0 * float(k + 1))
+		s.texture = load("res://vegetacion/frente/lianas.png")
+		s.set("alto", 240.0)
+		s.set("ancho", 130.0)
+		s.set("solido", false)
+		s.set("escalable", true)
+		s.set("viento", 0.0)
+		s.z_index = 4
+		g_pl.add_child(s)
+		s.owner = raiz
 
 	# --- 5) Puntos de control ---
 	var controles := [
