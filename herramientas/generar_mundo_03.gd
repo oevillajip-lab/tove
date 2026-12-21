@@ -23,13 +23,13 @@ func _generar() -> void:
 	var g_pts := Node2D.new(); g_pts.name = "Puntos"; raiz.add_child(g_pts); g_pts.owner = raiz
 
 	# --- 1) Suelos de las 7 láminas ---
-	# Lámina 1: entrada -> primer barranco con liana -> escalón con lianas -> árbol y grieta -> tapires + águila -> pared alta con lianas
+	# Lámina 1: entrada -> barranco con liana alcanzable (950..1290) -> escalón con lianas (1900) -> árbol -> grieta saltable (2520..2675 = 155 px!) -> piedras -> lomada -> pareja de tapires -> matorral -> águila -> pared alta con lianas
 	_suelo(raiz, g_suelo, "Suelo_L1_A", _franja([[-300, 820], [450, 820], [950, 820]], 2000))
 	_suelo(raiz, g_suelo, "Suelo_L1_B", _franja([
-		[1500, 820], [2130, 820], [2160, 580], [2720, 580]
+		[1290, 820], [1880, 820], [1910, 580], [2520, 580]
 	], 2000))
 	_suelo(raiz, g_suelo, "Suelo_L1_C", _franja([
-		[3080, 580], [3650, 575], [4350, 580], [5380, 580],
+		[2675, 580], [2950, 575], [3350, 540], [3650, 580], [4350, 580], [5380, 580],
 		[5410, 140], [6520, 140]
 	], 2000))
 
@@ -86,7 +86,7 @@ func _generar() -> void:
 
 	# --- 2) Árboles reales de Oscar con raíces bien hundidas en el suelo ---
 	var arboles_cfg := [
-		[2560, "res://vegetacion/arboles/a01_2.png", 440.0, false],      # L1 borde de grieta
+		[2360, "res://vegetacion/arboles/a01_2.png", 440.0, false],      # L1 borde de grieta saltable (155 px)
 		[4820, "res://vegetacion/arboles/trepar_2.png", 520.0, false],   # L1 posadero águila 1
 		[5160, "res://vegetacion/arboles/trepar_4.png", 510.0, true],    # L1 posadero águila 2
 		[5950, "res://vegetacion/arboles/a02_3.png", 440.0, false],      # L2 árbol de pecaríes
@@ -106,9 +106,9 @@ func _generar() -> void:
 		_arbol(raiz, g_arb, "Arbol_L_%d" % i, Vector2(ax, y_base + maxf(alto * 0.14, 70.0)), a[1], alto, a[3])
 
 	# --- 3) Lianas colgantes y lianas pegadas a paredes escalables (bien visibles!) ---
-	_liana(raiz, g_lia, "Liana_L1_Barranco", Vector2(1225, 110), 740.0, true)
-	# Lianas pegadas a la pared en escalón L1 (x=2145), pared alta L1 (x=5395) y bajada L6 (x=17115)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 2140.0, 615.0, 795.0)
+	_liana(raiz, g_lia, "Liana_L1_Barranco", Vector2(1115, 110), 740.0, true)
+	# Lianas pegadas a la pared en escalón L1 (x=1895), pared alta L1 (x=5390) y bajada L6 (x=17115)
+	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 1895.0, 615.0, 795.0)
 	_pared_lianas(raiz, g_pl, "LianaPared_L1_Alta", 5390.0, 175.0, 555.0)
 	_pared_lianas(raiz, g_pl, "LianaPared_L6_Bajada", 17115.0, 215.0, 735.0)
 	# Lianas de escape visibles en la zona de monos (L5)

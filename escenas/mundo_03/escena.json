@@ -17,8 +17,8 @@
 		"alto": 150,
 		"sin": [
 			[
-				3160,
-				3560
+				2740,
+				3160
 			],
 			[
 				7300,
@@ -63,17 +63,17 @@
 	],
 	"objetos": [
 		{
-			"nota": "Lámina 1 · piedras sueltas en claro limpio (sin pasto) para espantar a los tapires",
+			"nota": "Lámina 1 · piedras sueltas en claro limpio (sin pasto) tras saltar la grieta",
 			"tipo": "pedrera",
-			"x": 3350,
+			"x": 2940,
 			"y": 580
 		},
 		{
-			"nota": "Lámina 1 · pareja de tapires + cría comiendo frente al matorral cerrado; al tirarles piedra corren y lo rompen",
+			"nota": "Lámina 1 · tras la lomada, pareja de tapires + cría comiendo frente al matorral cerrado; al tirarles piedra corren y lo rompen",
 			"tipo": "tapires_matorral",
-			"x": 3820,
+			"x": 3880,
 			"y": 580,
-			"matorral_x": 4180
+			"matorral_x": 4340
 		},
 		{
 			"nota": "Lámina 1 · águila (harpía) vigilando desde los árboles antes de la pared con lianas",

@@ -27,11 +27,11 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 	add_to_group("oyentes")
 	add_to_group("blancos")
 
-	# Pareja de tapires + cría caminando y bajando la cabeza para comer
+	# Pareja de tapires bien separados + cría comiendo tranquilos
 	var familia := [
-		{"dx": -70.0, "tam": 1.05, "mir": 1.0, "fase": 0.0},
-		{"dx": 55.0, "tam": 0.96, "mir": -1.0, "fase": 2.1},
-		{"dx": -8.0, "tam": 0.55, "mir": 1.0, "fase": 4.0},   # cría
+		{"dx": -145.0, "tam": 1.08, "mir": 1.0, "fase": 0.0},
+		{"dx": 115.0, "tam": 1.0, "mir": -1.0, "fase": 2.1},
+		{"dx": -15.0, "tam": 0.56, "mir": 1.0, "fase": 4.0},   # cría entre ambos
 	]
 	for f in familia:
 		var a := Animado.new()
