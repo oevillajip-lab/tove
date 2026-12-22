@@ -224,9 +224,9 @@ func _monos() -> void:
 	await _cuadros(100)
 	comprobar(n.global_position.y > 700.0 and n.activo, "sacuden el árbol y lo tiran sin matarlo (y %d)" % n.global_position.y)
 	n.global_position.x = x0 + 15650.0
-	for i in 3:
-		k.golpeado(k._monos[0].position)
-		await _cuadros(20)
+	await _vaiven(k)
+	var tiros := await _pedradas(k)
+	comprobar(tiros < 15, "tirando de verdad se les pega 3 veces (%d tiros)" % tiros)
 	comprobar(k.estado == Kai.Estado.SE_FUERON, "con 3 pedradas se van")
 	for i in 4:
 		await _foto("monos_%d" % (i + 2))
@@ -236,6 +236,52 @@ func _monos() -> void:
 	n.global_position = Vector2(x0 + 15868.0, 440.0)
 	await _cuadros(60)
 	comprobar(n.en_rama, "sin monos, el niño se queda en la rama")
+
+
+## 40 s mirándolos: nunca pasa mucho rato sin un mono quieto a tiro, y suben y bajan.
+func _vaiven(k: Kai) -> void:
+	var sin := 0
+	var peor := 0
+	var veces := 0
+	for i in 2400:
+		await _cuadros(1)
+		var a_tiro := k._monos.any(func(m): return m.position.y > 440.0 and not Kai._rutina(m).viajando)
+		if a_tiro and sin > 0:
+			veces += 1
+		sin = 0 if a_tiro else sin + 1
+		peor = maxi(peor, sin)
+		if i % 300 == 0:
+			await _foto("vaiven_%d" % (i / 300))
+	comprobar(peor < 360 and veces >= 2, "bajan a tiro cada tanto (%d veces, a lo sumo %.1f s arriba)" % [veces, peor / 60.0])
+
+
+## Tira piedras desde el suelo con la fuerza real del dedo, apuntando al mono más bajo.
+func _pedradas(k: Kai) -> int:
+	var tiros := 0
+	for i in 3600:
+		await _cuadros(1)
+		if k.estado == Kai.Estado.SE_FUERON or tiros >= 15:
+			break
+		var abajo := k._monos.filter(func(m): return m.position.y > 440.0 and not Kai._rutina(m).viajando)
+		if i % 90 != 0 or abajo.is_empty():
+			continue
+		var blanco: Vector2 = abajo[0].position + Vector2(0, -30)
+		var mano := n.global_position + Vector2(54, -101)
+		var mejor := Vector2.ZERO
+		var falta := INF
+		for g in range(20, 90, 2):              # como quien prueba el ángulo del dedo
+			var v := Lanzar.en_direccion(Vector2.from_angle(deg_to_rad(-g)) * 200.0)
+			var t := (blanco.x - mano.x) / v.x
+			var d := absf(mano.y + v.y * t + 900.0 * t * t - blanco.y)
+			if d < falta:
+				falta = d
+				mejor = v
+		var o := Objeto.new()
+		j.add_child(o)
+		o.position = mano
+		o.lanzar(mejor, j.escena.terreno)
+		tiros += 1
+	return tiros
 
 
 func _liana() -> void:

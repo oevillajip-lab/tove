@@ -11,6 +11,8 @@ const PASEO := 32.0                    # cuánto camina por la rama, a cada lado
 var mono: Animado
 var casa := Vector2.ZERO
 var libre := true
+var viajando := false                  # saltando hacia otra rama: nada lo interrumpe salvo una pedrada
+var paseo := PASEO
 var _acciones: Array = []              # [nombre de la acción, peso]
 var _ritmo := 1.0                      # cada mono, su velocidad
 var _t := 0.0
@@ -37,17 +39,22 @@ func parar() -> void:
 	libre = false
 	if _tw and _tw.is_valid():
 		_tw.kill()
+	if viajando:                        # le pegaron en el aire: sigue desde ahí
+		viajando = false
+		return
 	mono.position.y = casa.y            # si estaba en medio de un saltito, vuelve a la rama
 
 
 func soltar() -> void:
+	if viajando:
+		return
 	libre = true
 	_sentarse()
 	_t = randf_range(1.0, 3.0)
 
 
 func _process(delta: float) -> void:
-	if not libre:
+	if not libre or viajando:
 		return
 	_t -= delta
 	if _t <= 0.0:
@@ -70,7 +77,7 @@ func hacer(que: String) -> void:
 	match que:
 		"caminar":
 			var anim := "caminar" if mono.tiene("caminar") else "correr"
-			var x := casa.x + randf_range(-PASEO, PASEO)
+			var x := casa.x + randf_range(-paseo, paseo)
 			mono.mirando = signf(x - mono.position.x + 0.01)
 			mono.poner(anim, -1, 0.55 * _ritmo)
 			var dura := absf(x - mono.position.x) / 28.0 + 0.4
@@ -99,7 +106,7 @@ func hacer(que: String) -> void:
 
 ## Un saltito en la rama: sube, cae a su lugar (o un poco al costado) y se sienta.
 func saltito() -> void:
-	var x := casa.x + randf_range(-PASEO, PASEO) * 0.7
+	var x := casa.x + randf_range(-paseo, paseo) * 0.7
 	mono.mirando = signf(x - mono.position.x + 0.01)
 	mono.poner("saltar", 0)
 	mono.poner("saltar", -1, _ritmo)
@@ -108,6 +115,33 @@ func saltito() -> void:
 	_tw.tween_property(mono, "position", Vector2((mono.position.x + x) * 0.5, casa.y - 34.0), 0.22).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	_tw.tween_property(mono, "position", Vector2(x, casa.y), 0.22).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
 	_tw.tween_callback(_sentarse)
+
+
+## Se muda a otra rama saltando por cada punto del camino; el último es su nueva casa.
+func viajar(camino: Array[Vector2], nuevo_paseo: float) -> void:
+	if _tw and _tw.is_valid():
+		_tw.kill()
+	viajando = true
+	_tw = create_tween()
+	var desde := mono.position
+	for hasta in camino:
+		var a := desde
+		var alto := 22.0 + absf(hasta.x - a.x) * 0.15
+		_tw.tween_callback(func():
+			mono.mirando = signf(hasta.x - a.x + 0.01)
+			mono.poner("saltar", 0)
+			mono.poner("saltar", -1, _ritmo))
+		_tw.tween_method(func(t: float):
+			mono.position = a.lerp(hasta, t) + Vector2(0.0, -sin(t * PI) * alto),
+			0.0, 1.0, clampf(a.distance_to(hasta) / 420.0, 0.28, 0.6))
+		_tw.tween_callback(_sentarse)
+		_tw.tween_interval(randf_range(0.15, 0.4))
+		desde = hasta
+	_tw.tween_callback(func():
+		viajando = false
+		casa = desde
+		paseo = nuevo_paseo
+		hacer(["gritar", "sentado", "comer", "saltar"].pick_random()))
 
 
 func _sentarse() -> void:

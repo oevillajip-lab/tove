@@ -12,6 +12,7 @@ extends Node2D
 ## se aleja mucho y regresa.
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
 ##       carayas: [[dx, y], ...] (en la misma copa), espanta (pedradas para que se vayan todos),
+##       altos, bajos: [[dx, y], ...] (más ramas por donde se mueven; a las bajas llega la piedra: KaiVaiven),
 ##       huida: [[dx, y], ...] (por dónde se escapan: copa, repisa, bultos, cima, lejos)}
 ## Mientras vigilan, cada tanto uno sacude el árbol al azar (así se entiende por qué tiran al niño).
 
@@ -19,6 +20,7 @@ enum Estado { VIGILAN, SACUDEN, SE_FUERON }
 
 const ANIM := "res://animales/mono_capuchino"
 const CORO := 900.0                  # desde acá, la primera vez, gritan todos
+const CERCA := 1100.0                # desde acá se mueven por el árbol y lo sacuden
 const OLVIDA := 2400.0               # si se aleja más que esto, al volver gritan otra vez
 const AULLIDO := 5.9                 # s que dura sonidos/caraya_aullido.ogg
 const PEGA := 60.0                   # una piedra a esta distancia de un mono le pega
@@ -43,6 +45,7 @@ var _cerca: Animado
 var _huida: Array[Vector2] = []
 var _azar := 3.0
 var _piedras: PiedrasQueCaen
+var _vaiven := KaiVaiven.new()
 
 
 func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
@@ -54,16 +57,15 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	add_child(_piedras)
 	x = float(cfg["x"])
 	suelo = float(cfg.get("suelo_y", 0.0))
-	_ancho = float(cfg.get("ancho", 260.0))
-	var al: Array = cfg.get("alto", [60, 380])
-	_alto = Vector2(float(al[0]), float(al[1]))
-	_espanta = int(cfg.get("espanta", 3))
-	for p in cfg.get("huida", []):
-		_huida.append(Vector2(x + float(p[0]), float(p[1])))
+	_ancho = float(cfg.get("ancho", _ancho))
+	_alto = Vector2(cfg["alto"][0], cfg["alto"][1]) if cfg.has("alto") else _alto
+	_espanta = int(cfg.get("espanta", _espanta))
+	_huida = KaiVaiven.puntos(cfg.get("huida", []), x)
 	for m in cfg.get("monos", []):
 		var a := _animal(ANIM, Vector2(x + float(m[0]), float(m[1])), KAI)
 		_monos.append(a)
 		_hojas(a.position, 60.0)
+	_vaiven.iniciar(_monos, KaiVaiven.puntos(cfg.get("altos", []), x), KaiVaiven.puntos(cfg.get("bajos", []), x), suelo)
 	for c in cfg.get("carayas", []):
 		var cy := _animal("res://animales/mono", Vector2(x + float(c[0]), float(c[1])), CARAYA)
 		_carayas.append(cy)
@@ -112,6 +114,10 @@ func _physics_process(delta: float) -> void:
 	_soltar(delta)
 	_coro()
 	_t += delta
+	if estado != Estado.SE_FUERON and absf(nino.global_position.x - x) < CERCA:
+		var baja := _vaiven.paso(_monos, delta)
+		if baja and _el_arbol():
+			_el_arbol().sacudir(baja.global_position, 0.7)
 	match estado:
 		Estado.VIGILAN:
 			if _lo_ven():
@@ -173,9 +179,8 @@ func _coro() -> void:
 	_canto = true
 	Ambiente.tocar(self, "caraya_aullido", 0.0)
 	Aullido.sonar(AULLIDO)
-	var formas := ["aullar", "aullar_patas"]
-	for i in mini(_carayas.size(), formas.size()):   # uno aúlla sentado, otro en cuatro patas
-		_reaccion(_carayas[i], formas[i], 0.2 + i * 1.1, AULLIDO - 0.6 - i * 1.4)
+	for i in mini(_carayas.size(), 2):               # uno aúlla sentado, otro en cuatro patas
+		_reaccion(_carayas[i], ["aullar", "aullar_patas"][i], 0.2 + i * 1.1, AULLIDO - 0.6 - i * 1.4)
 	if estado == Estado.VIGILAN:
 		var formas_kai := ["gritar", "saltar", "", "gritar", "saltar", ""]
 		formas_kai.shuffle()
@@ -191,6 +196,8 @@ func _reaccion(a: Animado, que: String, espera: float, dura: float) -> void:
 		if not is_instance_valid(a) or not (a in _monos or a in _carayas):
 			return
 		var r := _rutina(a)
+		if r.viajando:
+			return
 		r.parar()
 		if que == "saltar":
 			r.libre = true
@@ -211,14 +218,20 @@ func _lo_ven() -> bool:
 	return nino.activo and absf(p.x - x) < _ancho and h > _alto.x and h < _alto.y and (nino.en_rama or nino.trepando)
 
 
+## Los que no están en el aire, saltando a otra rama.
+func _quietos() -> Array[Animado]:
+	return _monos.filter(func(m): return not _rutina(m).viajando)
+
+
 ## El más cercano se para y sacude la rama.
 func _sacudir() -> void:
-	if _monos.is_empty():
+	var quietos := _quietos()
+	if quietos.is_empty():
 		return
 	estado = Estado.SACUDEN
 	_t = 0.0
-	var cerca: Animado = _monos[0]
-	for a in _monos:
+	var cerca: Animado = quietos[0]
+	for a in quietos:
 		if a.position.distance_to(nino.global_position) < cerca.position.distance_to(nino.global_position):
 			cerca = a
 	_cerca = cerca
@@ -251,9 +264,10 @@ func _al_azar(delta: float) -> void:
 	if _azar > 0.0:
 		return
 	_azar = randf_range(3.5, 8.0)
-	if _monos.is_empty() or absf(nino.global_position.x - x) > 1100.0:
+	var quietos := _quietos()
+	if quietos.is_empty() or absf(nino.global_position.x - x) > CERCA:
 		return
-	var m: Animado = _monos[randi() % _monos.size()]
+	var m: Animado = quietos.pick_random()
 	var r := _rutina(m)
 	r.parar()
 	m.poner("sacudir", -1, 0.7)
