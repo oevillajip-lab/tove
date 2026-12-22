@@ -48,7 +48,17 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
      - Desde la **izquierda** entra Kurupí, con porte imponente. Después de un rato aparece el **Jasy Jateré desde la derecha**. (Esto aclara de qué lado viene cada uno.)
      - Kurupí se pone en posición de correr, con la lanza, y arranca hacia el niño. Ahí hay que correr.
   9. **Persecución desenfrenada** (Oscar): persiguen a la vez **Kurupí, los arbustos** (los Yvy Póra se van levantando y se suman) **y el jaguar de Kurupí**.
-  10. **Sigue:** Oscar quiere enfatizar algo de esta parte. Esperar su próximo audio; falta el final.
+  10. **El polvo del Jasy: correr más rápido** (Oscar). Va antes de que arranque la persecución. El Jasy se acerca y con un gesto (mano amplia o plegaria) le tira unos polvitos mágicos al niño, que queda brillando un poco.
+      - El brillo tiene el mismo nivel que el del fuego, pero **blanco**, como la luz de la luna.
+      - Se tiene que entender que es una ayuda: a velocidad normal no se escapa. El Jasy, Kurupí, los jaguares y todos los demás corren muy rápido.
+  11. **Quiénes persiguen, "un quilombo":** Kurupí, los Yvy Póra que se levantan de los matorrales, su jaguar y **otros dos jaguares** (cada uno con su propio ritmo, nunca iguales) y **murciélagos** detrás.
+  12. **La laguna de yacarés:** se llega corriendo y no hay salida. Cuando ya alcanzaron al niño, **se corta el control**: él y el Jasy caminan unos pasos y se quedan. Todos se frenan detrás.
+      - Los Yvy Póra vuelven a ser arbustos. Los jaguares caminan un poquito, se quedan, retroceden y se van corriendo. Los yacarés giran, se hunden y se van. Queda todo quieto.
+  13. **Mbói Tu'ĩ:** saca del agua su cabeza enorme, mira y hace un gesto de rabia o sacudida. **Kurupí se da vuelta y se va corriendo.** El Jasy se desvanece de a poco.
+      - Mbói Tu'ĩ baja la cabeza, el niño se sube, gira despacito y lo lleva por el agua muchos segundos, con la luz de la luna de fondo.
+      - Del otro lado baja la cabeza, el niño se baja y gira hacia él. Se levanta imponente, lo mira, se gira y se hunde despacito. Vuelve el control. **Fin del mundo 4.**
+  - **A decidir:** este encuentro con Mbói Tu'ĩ es hoy el final del mundo 5 (E21 a E24). Hay que ver qué queda allá.
+  - **Falta arte:** el gesto del Jasy tirando el polvo.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra antes del mundo 4** (Oscar). En los mundos 1 y 3 pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
@@ -60,6 +70,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   En el mundo 4 el arbusto se agita más, y ahí sí se levanta y ataca.
   **Escondido no puede parecer un ser** (Oscar, mundos 2 y 4): el cuerpo va bien oculto y solo asoma la parte más alta de su cabeza de hojas, como una mata más.
   Cómo: agachado (último cuadro de Standing_To_Crouched) y hundido en la tierra, con matas delante que tapen hombros, brazos y espalda. Mirarlo en capturas 780×360 antes de subir.
+- 22/12/2026 · **ANOTADO, sin hacer: la luz de la luna tiene que ser blanca, en todos los mundos** (Oscar). Hoy el brillo sobre el niño sale amarillo. El del fuego sigue cálido.
 - 22/12/2026 · **ANOTADO, sin hacer: animales desenfocados en primer plano, todos los mundos** (Oscar). Los terrestres a veces cruzan por el medio de la pantalla, como volando.
   Solo pueden pasar con una base: arbustos o árboles gigantes desenfocados en primer plano, y ellos entre esas matas. Nunca cuando el niño está en altura. Las aves están bien.
   Causa en `FondoVivo._actualizar_frente`: la altura se fija al aparecer y no sigue a la cámara cuando sube o baja; tampoco mira si el niño está trepando o en lo alto.
