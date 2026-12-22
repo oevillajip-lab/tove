@@ -152,6 +152,15 @@ func agua_en(x: float) -> Agua:
 	return null
 
 
+## El color de las gotas en x: el del agua de ahí (o de la más cercana), más claro.
+func color_agua(x: float) -> Color:
+	var cerca: Agua = null
+	for a in aguas:
+		if cerca == null or absf(x - clampf(x, a.x0, a.x1)) < absf(x - clampf(x, cerca.x0, cerca.x1)):
+			cerca = a
+	return (cerca.claro if cerca else Color(0.78, 0.78, 0.8)).lerp(Color.WHITE, 0.35)
+
+
 func _capa(c: Dictionary) -> void:
 	_z += 5
 	var p := Parallax2D.new()

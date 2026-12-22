@@ -60,7 +60,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   - **Decidido por Oscar, un mito por mundo:** 1 Jasy Jateré · 2 Pombero · 3 Teju Jagua · 4 Kurupí · 5 Mbói Tu'ĩ.
     El mundo 4 termina cuando Kurupí huye y Mbói Tu'ĩ lo hace cruzar. **Con ese cruce empieza el mundo 5.** El encuentro se muda de E21-E24 al comienzo del mundo 5; ese tramo queda libre y el mundo 5 necesita otro final (sin definir).
   - **Falta arte (pedido a Oscar):** el gesto del Jasy tirando el polvo, y un modelo 3D con esqueleto de Mbói Tu'ĩ (hoy es una silueta plana).
-  - **Relato completo.** Falta su visto bueno para empezar a programar, de a un tramo.
+  - **Oscar dio el visto bueno (22/12): armar el mundo 4 completo sin esperar.** Por ahora termina en la laguna: los yacarés atrapan y matan al niño. Cuando lo apruebe y pase el modelo 3D con esqueleto, se agrega Mbói Tu'ĩ (que gire, se hunda y se mueva como serpiente de verdad, con el nivel del Teju Jagua).
+- 22/12/2026 · **Agua más real (Oscar), HECHO:** el niño no se sujeta de una orilla al ras del agua: se cae al agua. Chapuzón al caer o deslizarse, salpicaduras al caminar, ondas al correr y oleaje, en todas las aguas de todos los mundos.
+  Un solo módulo para todo el juego: `scripts/juego/agua_nino.gd` (entrar, pasos, estela, goteo, ahogarse); la superficie ondula en `shaders/agua.gdshader`. Prueba: `herramientas/probar_agua.gd`.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra antes del mundo 4** (Oscar). En los mundos 1 y 3 pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.

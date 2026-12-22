@@ -88,7 +88,7 @@ func _probar_subir(dir: float, directo: bool) -> bool:
 		if not lomo.is_empty():
 			esquina.y = lomo.position.y
 	var suelo := _rayo(p + Vector2(0, -4), p + Vector2(0, 600))
-	var abajo: float = suelo.position.y if not suelo.is_empty() else p.y
+	var abajo: float = minf(suelo.position.y if not suelo.is_empty() else p.y, _superficie(p.x))   # sobre el agua, desde la superficie: de una orilla al ras no se agarra, cae al agua
 	if abajo - esquina.y < MIN_BORDE:
 		return false
 	if not _rayo(esquina + Vector2(dir * 24, -40), esquina + Vector2(dir * 24, -150)).is_empty():
@@ -115,6 +115,8 @@ func _probar_bajar(dir: float) -> bool:
 	var adelante := p.x + dir * 30.0
 	if not _rayo(Vector2(adelante, p.y - 10), Vector2(adelante, p.y + BAJAR_MIN)).is_empty():
 		return false   # todavía hay suelo adelante o es un escalón bajo
+	if _superficie(adelante) < p.y + MIN_BORDE:
+		return false   # la orilla del agua no es un borde: se entra caminando
 	var cara := _rayo(Vector2(adelante + dir * 10, p.y + 8), Vector2(p.x - dir * 10, p.y + 8))
 	if cara.is_empty():
 		return false
@@ -136,6 +138,13 @@ func _probar_bajar(dir: float) -> bool:
 		else:
 			_soltar_borde())
 	return true
+
+
+## La altura del agua en x (INF si no hay).
+func _superficie(x: float) -> float:
+	var esc := get_tree().get_first_node_in_group("escena") as Escena
+	var agua := esc.agua_en(x) if esc else null
+	return agua.superficie if agua else INF
 
 
 func _al_subir() -> void:

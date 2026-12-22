@@ -68,7 +68,9 @@ func _ready() -> void:
 	add_child(efectos)
 	nino.arranco.connect(func(p): if not nino.en_agua and not nino.en_rama: efectos.hojitas(p, 4, 0.7, -nino.mirando * 90.0))
 	nino.aterrizo.connect(_aterrizo)
-	nino.piso_agua.connect(_piso_agua)
+	var mojado := AguaNino.new()
+	add_child(mojado)
+	mojado.iniciar(nino, escena, efectos)
 	camara = Camara.new()
 	add_child(camara)
 	camara.seguir(nino, escena.largo, float(escena.datos.get("arriba", -400.0)))
@@ -165,12 +167,6 @@ func _acciones() -> void:
 
 func _process(_delta: float) -> void:
 	var x := nino.global_position.x
-	var agua := escena.agua_en(x)   # solo si los pies tocan el agua (no desde una rama)
-	nino.en_agua = agua != null and nino.global_position.y > agua.superficie - 6.0
-	if nino.activo and not nino.trepando and agua != null and nino.global_position.y > agua.superficie + 105.0:
-		nino.ruido_extra = 3.0
-		_piso_agua(nino.global_position, true)
-		nino.morir()
 	gestos.con_objeto = nino.objeto_en_mano != null or nino.lena.tiene
 	gestos.en_liana = nino.en_liana()
 	gestos.en_colgado = nino.esta_colgado()
@@ -224,18 +220,6 @@ func _aterrizo(p: Vector2, f: float) -> void:
 		return
 	efectos.hojitas(p, 3 if f < 0.5 else 9, 0.6 + f * 0.6)
 	Ambiente.tocar(self, "aterrizar", -16.0 + f * 6.0)
-
-
-func _piso_agua(p: Vector2, fuerte: bool) -> void:
-	var a := escena.agua_en(p.x)
-	if a == null:
-		return
-	if nino.ruido_extra > 2.0:
-		Ambiente.tocar(self, "chapuzon", -8.0)
-	else:
-		Ambiente.tocar(self, "paso_agua", -14.0 if fuerte else -24.0)
-	efectos.salpicar(Vector2(p.x, a.superficie), "grande" if nino.ruido_extra > 2.0 else "chica", 1.0 if fuerte else 0.5)
-	a.onda(p.x, 1.4 if nino.ruido_extra > 2.0 else (0.8 if fuerte else 0.5))
 
 
 func _puntos_de_control() -> void:
