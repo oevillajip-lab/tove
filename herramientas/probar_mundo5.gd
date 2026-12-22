@@ -31,6 +31,13 @@ func _empujar() -> void:
 	await _poner(_x5() + 3850, y5 - 4400)
 	await _foto("1_atado")
 	for k in 3:
+		n.reaparecer(Vector2(t.cara_empuje().x - 80.0, t.cara_empuje().y - 10.0))
+		await _cuadros(20)
+		for i in 2:                    # doble toque: se pone en posición
+			_toque(DEDO, true)
+			await _cuadros(3)
+			_toque(DEDO, false)
+			await _cuadros(4)
 		await _deslizar(Vector2(120, 0))
 		await _cuadros(300 if k == 0 else 220)
 		if k == 1:

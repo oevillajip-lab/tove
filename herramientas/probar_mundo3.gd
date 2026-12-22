@@ -170,33 +170,49 @@ func _pecaries() -> void:
 	await _soltar_dedo()
 
 
+func _doble_toque() -> void:
+	for i in 2:
+		_toque(DEDO, true)
+		await _cuadros(3)
+		_toque(DEDO, false)
+		await _cuadros(4)
+
+
 func _arbol() -> void:
 	await _poner(10050, 180)
 	var t: TroncoAtado = _objeto(TroncoAtado)
 	await _foto("arbol_1")
 	await _deslizar(Vector2(120, 0))
-	await _cuadros(85)
-	comprobar(n._empujar.activo, "avanzando contra el árbol, empuja (x %d)" % mio(n.global_position.x))
+	var empujo := false
+	for i in 200:
+		await _cuadros(1)
+		empujo = empujo or n._empujar.activo or t._fuerza > 0.0
+		if not n.activo:
+			break
 	await _soltar_dedo()
-	await _cuadros(90)
-	comprobar(t.estado == RamaPartida.Estado.RECOSTADO and n.activo, "si suelta antes, el árbol aguanta")
-	await _deslizar(Vector2(120, 0))      # sin soltar nunca: se corta una sola liana
-	await _cuadros(600)
-	comprobar(t._rotas() == 1 and t.estado == RamaPartida.Estado.RECOSTADO, "manteniendo sin soltar corta una sola (%d)" % t._rotas())
+	comprobar(not empujo and not n.activo, "solo avanzando no empuja nada: cae al barranco")
+	await _cuadros(200)
+	comprobar(n.activo, "y reaparece (x %d)" % mio(n.global_position.x))
+	await _poner(t.cara_empuje().x - x0 - 80.0, 180)
+	await _doble_toque()
+	await _cuadros(60)
+	comprobar(n._empujar.activo and t._fuerza == 0.0, "doble toque: queda en posición, sin empujar todavía")
 	await _foto("arbol_2")
+	await _deslizar(Vector2(-120, 0))
+	await _cuadros(20)
 	await _soltar_dedo()
-	await _cuadros(30)
-	for k in 2:
-		for i in 2:   # doble toque: un esfuerzo
-			_toque(DEDO, true)
-			await _cuadros(3)
-			_toque(DEDO, false)
-			await _cuadros(4)
+	comprobar(not n._empujar.activo, "hacia atrás lo suelta")
+	await _poner(t.cara_empuje().x - x0 - 80.0, 180)
+	await _doble_toque()
+	for k in 3:                        # un solo doble toque alcanza para los tres esfuerzos
+		await _deslizar(Vector2(120, 0))
 		await _cuadros(60)
-		comprobar(n._empujar.activo and t._rotas() == k + 1, "intento %d: con doble toque también empuja" % (k + 2))
+		comprobar(n._empujar.activo and t._rotas() == k, "esfuerzo %d: hacia adelante, empuja" % (k + 1))
 		await _foto("arbol_%d" % (k + 3))
-		await _cuadros(190)
-		comprobar(t._rotas() == k + 2, "intento %d corta otra liana" % (k + 2))
+		await _cuadros(330 if k == 0 else 150)
+		comprobar(n.activo and t._rotas() == k + 1, "esfuerzo %d: aunque no suelte, corta una sola liana (%d) y no se cae" % [k + 1, t._rotas()])
+		await _soltar_dedo()
+		await _cuadros(60)
 	await _cuadros(140)
 	comprobar(t.estado == RamaPartida.Estado.PUENTE and n.activo and not n.congelado, "el árbol cae de puente y el niño sigue vivo (x %d)" % mio(n.global_position.x))
 	await _deslizar(Vector2(120, 0))
@@ -325,10 +341,16 @@ func _liana() -> void:
 func _rio() -> void:
 	await _poner(17150, 700)
 	var t: TroncoRio = _objeto(TroncoRio)
+	var quieto: float = t._tronco.position.x
 	await _foto("rio_0")
 	await _deslizar(Vector2(120, 0))
 	await _cuadros(55)
-	comprobar(n._empujar.activo, "empuja el tronco de la orilla")
+	comprobar(not n._empujar.activo and t._tronco.position.x == quieto, "solo avanzando no mueve el tronco")
+	await _soltar_dedo()
+	await _doble_toque()
+	await _deslizar(Vector2(120, 0))
+	await _cuadros(30)
+	comprobar(n._empujar.activo, "con doble toque empuja el tronco de la orilla")
 	await _foto("rio_1")
 	for i in 400:
 		await _cuadros(1)

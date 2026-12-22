@@ -1,8 +1,8 @@
 class_name TroncoAtado
 extends RamaPartida
 ## Un árbol seco a medio caer al borde del barranco (Mundo 3, C11): ya no lo sostienen sus raíces,
-## lo aguantan unas lianas que cuelgan del árbol vivo de al lado. Tapa el paso. Empujándolo
-## (NinoEmpujar) se inclina y las lianas se tensan. Es pesado para un niño: con cada esfuerzo sostenido
+## lo aguantan unas lianas que cuelgan del árbol vivo de al lado. No tapa el paso: el que
+## avanza de largo cae al barranco. Empujándolo (doble toque, NinoEmpujar) se inclina y las lianas se tensan. Es pesado para un niño: con cada esfuerzo sostenido
 ## se corta una sola liana, el árbol rebota y lo echa atrás; hay que soltar y volver a empujar. Con la
 ## última cae y queda de puente. Si afloja antes de que se corte, el árbol vuelve a donde estaba.
 ## Mientras cae el niño se queda mirando: nunca corre al vacío antes de que haya puente.
@@ -19,7 +19,6 @@ const DESCANSO := 1.0            # s sin poder empujar después del rebote
 const LIANAS := ["res://vegetacion/lianas/tramo_0_00.png", "res://vegetacion/lianas/tramo_6_00.png", "res://vegetacion/lianas/tramo_3_00.png"]
 
 var _lianas: Array[Dictionary] = []    # {linea, ancla, dist, rota}
-var _cuerpo: StaticBody2D
 var _reloj := 0.0
 var _fuerza := 0.0                     # el esfuerzo de ahora (0..1): al llegar a 1 se corta una liana
 var _inclina := 0.0                    # cuánto está inclinado (0..1), con su rebote
@@ -46,16 +45,6 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 		l.z_index = 2
 		add_child(l)
 		_lianas.append({"linea": l, "ancla": Vector2(float(cfg["arbol_x"]), y), "dist": position.y - y + 24.0 + i * 8.0, "rota": -1.0})
-	_cuerpo = StaticBody2D.new()       # parado tapa el paso; recién caído se pisa (RamaPartida._asentar)
-	_cuerpo.collision_layer = Nino.CAPA_SUELO
-	_cuerpo.collision_mask = 0
-	var forma := RectangleShape2D.new()
-	forma.size = Vector2(_largo, MADERA * 2.0)
-	var c := CollisionShape2D.new()
-	c.shape = forma
-	c.position = Vector2(_largo * 0.5, MADERA)
-	_cuerpo.add_child(c)
-	add_child(_cuerpo)
 
 
 ## El árbol seco acostado hacia +x: el lomo a ras de y = 0, el pie un poco metido en la tierra.
@@ -79,7 +68,7 @@ func _vestir() -> void:
 
 
 func se_empuja() -> bool:
-	return estado == Estado.RECOSTADO and _descansa <= 0.0 and not _soltar
+	return estado == Estado.RECOSTADO
 
 
 func cara_empuje() -> Vector2:
@@ -88,6 +77,8 @@ func cara_empuje() -> Vector2:
 
 
 func empujar(delta: float) -> void:
+	if _descansa > 0.0 or _soltar:            # recién rebotó: hay que aflojar y volver a empujar
+		return
 	_empujado = true
 	_fuerza += delta / float(ESFUERZO[mini(_rotas(), ESFUERZO.size() - 1)])
 
@@ -115,7 +106,6 @@ func _physics_process(delta: float) -> void:
 		_rebotar()
 		return
 	_recostado = rotation_degrees
-	_cuerpo.queue_free()
 	nino.congelado = true
 	_caer()
 

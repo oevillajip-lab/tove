@@ -2,7 +2,7 @@ class_name CharcoPiranas
 extends Node2D
 ## Tramo 5 del Mundo 5: charco profundo con pirañas.
 ## Al acercarte cae un fruto y el agua hierve (aviso sin texto).
-## Hay un tronco liviano en la orilla izquierda que el niño empuja al agua avanzando contra él;
+## Hay un tronco liviano en la orilla izquierda que el niño empuja al agua con doble toque y avanzando;
 ## el tronco flota y se traba como puente (se hunde despacio si te quedás parado encima).
 ## Tirando una piedra hacia la otra punta del charco, las pirañas se amontonan allá unos segundos
 ## para dejarte cruzar sin peligro.

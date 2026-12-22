@@ -136,7 +136,7 @@ El dedo representa la mano / el agarre del niño. Implementado en `gestos.gd`, `
 - **Liana de ladera.** Al soltar el dedo queda quieto (no cae). Deslizar arriba y mantener = sube; abajo y mantener = baja (al tocar el piso se suelta solo); abajo y soltar = se suelta y cae, salvo que la caída lo mate (ahí sigue sujeto y hay que mantener abajo para bajar); hacia atrás (lado opuesto a la pared) = se suelta y salta hacia ese lado.
 - **Lanzar objetos.** Todo lo agarrado con doble toque (piedra, leña, etc.) se lanza manteniendo presionado, deslizando en la dirección deseada (adelante, atrás, arriba, abajo, diagonal) y soltando, sin mira en pantalla.
 - **Bajar por una liana de ladera.** Parado en el borde, deslizar abajo = baja y queda sujeto a la liana; mantener abajo = sigue bajando hasta el piso.
-- **Empujar (hecho, `nino_empujar.gd`) y estirar (pendiente).** Avanzar contra un objeto sin saltar y seguir manteniendo hacia adelante, o doble toque al lado = empuja; estando pegado al objeto y deslizando hacia atrás = estira/jala. Si el objeto es movible (tronco chico, piedra liviana) se mueve; si es pesado/fijo hace el gesto de esfuerzo sin moverlo.
+- **Empujar y estirar (Oscar, 22/12): solo con doble toque.** Avanzar contra un objeto no empuja nada. Doble toque al lado = apoya las manos y queda en posición; desde ahí, mantener hacia adelante empuja (`nino_empujar.gd`, hecho) y mantener hacia atrás estira (pendiente: falta la animación; por ahora lo suelta). Saltar u otro doble toque lo suelta. Si es pesado/fijo hace el gesto de esfuerzo sin moverlo.
 
 ## Al empezar
 
