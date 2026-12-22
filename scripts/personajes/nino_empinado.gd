@@ -5,7 +5,8 @@ extends RefCounted
 ## resbala agachado hasta abajo, sin control. Lo plano del mismo suelo (arriba de la loma)
 ## no resbala: solo donde la cuesta pasa de PENDIENTE.
 ## Con "desliza", el que pisa la cuesta resbala siempre hasta abajo, también en sus bultos;
-## solo en sigilo y hacia arriba se puede remontar.
+## solo en sigilo y hacia arriba se puede remontar. Resbalando se puede saltar: si la cuesta
+## termina en un abismo, hay que saltar justo antes y agarrarse de la liana.
 
 const PENDIENTE := 0.36         # seno del ángulo (~21°) desde el que la cuesta resbala
 const SUBIR := 0.55             # en sigilo, cuesta arriba va a esta parte de su paso
@@ -20,6 +21,7 @@ const AIRE := 0.12              # s en el aire que cuentan como salto (no un bac
 
 var n: Nino
 var resbalando := false
+var envion := 0.0               # saltó resbalando: en el aire conserva esta velocidad
 var _en := false                # pisaba la cuesta el cuadro anterior
 var _abajo := 0.0               # hacia dónde baja la cuesta (-1 / 1)
 var _aire := 0.0
@@ -35,10 +37,18 @@ func _init(nino: Nino) -> void:
 	n = nino
 
 
-## Antes de moverse: resbalando no hay control (golpe lo agacha y no lo deja saltar);
+## Antes de moverse: resbalando no hay control (golpe lo agacha), salvo saltar en un tobogán;
 ## en sigilo, cuesta arriba, despacio.
 func ajustar(delta: float) -> void:
 	_levanta = maxf(0.0, _levanta - delta)
+	if n.is_on_floor():
+		envion = 0.0
+	if resbalando and _tobogan and n.quiere_saltar() and n.puede_saltar():
+		resbalando = false
+		envion = RESBALA
+		n.golpe = 0.0
+		n.saltar()
+		return
 	if resbalando:
 		_t += delta
 		n.mirando = _abajo
@@ -97,6 +107,7 @@ func _pisa_cuesta() -> bool:
 
 func reiniciar() -> void:
 	resbalando = false
+	envion = 0.0
 	_levanta = 0.0
 	_giro = 0.0
 	_aire = 0.0

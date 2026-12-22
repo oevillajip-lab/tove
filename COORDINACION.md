@@ -8,7 +8,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 - 22/12/2026 · Don Claudio. **Deslizarse por la pendiente:** animación `deslizar` (Mixamo Running Slide, espalda recostada en Blender con `echar_atras`).
   En toda cuesta `empinado` el niño se tira, baja sentado inclinado como la cuesta y se levanta abajo (`nino_empinado.gd`).
-  Probado con `probar_mundo3.gd --solo=deslizar`, `probar_c6.gd` y `probar_monte.gd` sin errores. Las cuestas E15 y F20 siguen con `resbala`: falta pasarlas a `empinado` + `desliza`.
+  Probado con `probar_mundo3.gd --solo=deslizar`, `probar_c6.gd` y `probar_monte.gd` sin errores. Las cuestas E15 y F20 ya usan lo mismo.
+- **Cuestas E15 y F20 (22/12):** pasaron de `resbala` a `empinado` + `desliza`, con relieve irregular y matas sueltas (sin pasto alto, que
+  tapaba al niño). Resbalando se puede saltar (`NinoEmpinado`, conserva la velocidad en el aire) para agarrar la liana del abismo. Las lianas
+  no se alcanzaban: E16 ahora en x 15700 (pozo 15500–15870) y F21 en x 20860 (pozo 20660–21030). Ida, vuelta y subida en sigilo:
+  `probar_cuestas.gd` sin errores.
 - 22/12/2026 · Don Claudio. **Del mundo 3 al 4 sin pausa.** Los mundos 4, 5 y 6 bajan 3719 px al cargar (`corrida_y` en la escena.json del 4,
   `corrida_y.gd`); en Godot sus posiciones guardadas no cambian. Al final del campo del Teju Jagua se trepa por una liana (400 px) y se entra a D1.
   Probado con `probar_union.gd` (3 a 4, 4 a 5 y 5 a 6), `probar_monte.gd` sin errores y `probar_posiciones.gd` 0 diferencias.
@@ -41,7 +45,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   - Harpía: su zona termina en x 5060 y no ataca al niño trepando; cuando pasó, vuelve al árbol lejano.
   - Con la liana nueva (676d1e5), el tramo entero C5 a C9 pasa de corrido.
   - Probado: `herramientas/probar_c6.gd` y `probar_monte.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
-  - Pendiente: las cuestas E15 (mundo 5) y F20 (mundo 6) siguen con `resbala`, el mismo problema de atravesar el suelo.
+  - Las cuestas E15 (mundo 5) y F20 (mundo 6) tenían el mismo problema: corregidas.
 - 20/12/2026 · Don Germán (Antigravity) + equipo.
   - **Física y controles base:** liana devuelta a balanceo normal con salto real e inercia horizontal conservada en el aire (`nino.gd`, `nino_liana.gd`); antorcha espanta pecaríes al instante (`GOLPE_RADIO=460`) y cae al suelo encendida si te atrapan (`nino_lena.gd`, `juego.gd`); pecaríes beben 3–5 s y se retiran solos (`manada.gd`); piedras sueltas sin montículo ni pasto encima (`pedrera.gd`, eliminada A12 flotante en Mundo 1); partículas físicas `CPUParticles2D` en salpicaduras de agua (`efectos.gd`); tronco flojo empujable atado con lianas (`rama_partida.gd`); huida ágil de monos sin quedar sentados (`kai_huida.gd`).
   - **Mundo 3 · Teju Jagua (21 800 px, 7 láminas de Oscar):** reconstruido completo (`escenas/mundo_03/mundo.tscn`, `escena.json`, `herramientas/generar_mundo_03.gd`), con `TapiresMatorral` (pareja + cría rompiendo matorral), secreto superior XP, resbalón a charco seguro, 3 árboles de menor a mayor, tronco flojo empujable, cueva de murciélagos con `CascadaFluida` (shader ahumado + bruma + gotas), paredes escalables con lianas visibles, `TroncoRio` (~10 s flotando) y cierre con `RocaTeju` (`RigidBody2D` real trancada en lianas + estirar liana para soltarla y subir).

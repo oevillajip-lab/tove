@@ -120,6 +120,23 @@ func sigilo() -> bool:
 	return activo and not congelado and Input.is_action_pressed("sigilo")
 
 
+## Recién pidió saltar (vale unos cuadros).
+func quiere_saltar() -> bool:
+	return _buffer > 0.0
+
+
+## Pisa el suelo o lo acaba de dejar.
+func puede_saltar() -> bool:
+	return _coyote > 0.0
+
+
+func saltar() -> void:
+	velocity.y = SALTO
+	_buffer = 0.0
+	_coyote = 0.0
+	_saltando = true
+
+
 func _physics_process(delta: float) -> void:
 	golpe = maxf(0.0, golpe - delta)
 	lento = maxf(0.0, lento - delta)
@@ -134,11 +151,8 @@ func _physics_process(delta: float) -> void:
 		velocity.y = minf(velocity.y + g * delta, CAIDA_MAX)
 	_coyote = COYOTE if is_on_floor() else _coyote - delta
 	_buffer = BUFFER if activo and not congelado and Input.is_action_just_pressed("saltar") else _buffer - delta
-	if _buffer > 0.0 and golpe <= 0.0 and _coyote > 0.0:
-		velocity.y = SALTO
-		_buffer = 0.0
-		_coyote = 0.0
-		_saltando = true
+	if quiere_saltar() and golpe <= 0.0 and puede_saltar():
+		saltar()
 	elif is_on_floor() and velocity.y >= 0.0:
 		_saltando = false
 	if not is_on_floor() and not lena.tiene:
@@ -155,6 +169,7 @@ func _physics_process(delta: float) -> void:
 		tope *= EN_AGUA
 	if lento > 0.0:
 		tope *= lerpf(1.0, 0.45, lento / TRASTABILLA)
+	tope = maxf(tope, _empinado.envion)
 	var acel := ACELERACION if is_on_floor() else (CONTROL_AIRE if absf(e) >= 0.1 else 45.0)
 	if absf(e) < 0.1 and is_on_floor():
 		acel = FRENADO
