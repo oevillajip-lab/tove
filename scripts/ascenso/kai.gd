@@ -115,7 +115,7 @@ func _physics_process(delta: float) -> void:
 	_coro()
 	_t += delta
 	if estado != Estado.SE_FUERON and absf(nino.global_position.x - x) < CERCA:
-		var baja := _vaiven.paso(_monos, delta)
+		var baja := _vaiven.paso(_monos, nino.global_position, delta)
 		if baja and _el_arbol():
 			_el_arbol().sacudir(baja.global_position, 0.7)
 	match estado:
@@ -133,13 +133,19 @@ func _physics_process(delta: float) -> void:
 					_rutina(_cerca).soltar()
 
 
+## A dónde puede apuntar una piedra (Lanzar.apuntado): el cuerpo de cada mono.
+func dianas() -> Array:
+	return (_monos + _carayas).map(func(a): return a.global_position + Vector2(0, -30))
+
+
 ## Una piedra tirada pasa por pos: si le pega a un mono, ese se va; con "espanta", todos.
 func golpeado(pos: Vector2) -> bool:
 	if estado == Estado.SE_FUERON:
 		return false
-	for a in _monos:
+	for a in _monos + _carayas:
 		if a.position.distance_to(pos) < PEGA:
 			_monos.erase(a)
+			_carayas.erase(a)
 			_huir(a, 0.0)
 			_espanta -= 1
 			Ambiente.tocar(self, "hojas", -4.0, 1.3)
@@ -160,20 +166,14 @@ func golpeado(pos: Vector2) -> bool:
 ## Se escapa por el entorno (KaiHuida): de la copa a la repisa del peñasco, arriba y lejos.
 func _huir(a: Animado, espera: float, grita := true) -> void:
 	_rutina(a).parar()
-	var camino: Array[Vector2] = []
-	for p in _huida:                      # cada uno con su pequeña diferencia: no van en fila exacta
-		camino.append(p + Vector2(randf_range(-14, 14), 0.0))
-	if camino.is_empty():                 # sin camino de huida: hacia arriba y afuera
-		var lado := signf(a.position.x - nino.global_position.x + 0.1)
-		camino = [a.global_position + Vector2(lado * 160.0, -110.0), a.global_position + Vector2(lado * 900.0, -300.0)]
+	var camino := KaiHuida.camino(a.global_position, _huida, nino.global_position, suelo)
 	KaiHuida.huir(a, espera, grita, camino, signf(nino.global_position.x - a.global_position.x + 0.1))
 
 
 ## La primera vez que llega (o al volver de lejos): aúllan los carayás y los ka'i reaccionan, cada uno a su tiempo.
 func _coro() -> void:
 	var d := absf(nino.global_position.x - x)
-	if d > OLVIDA:
-		_canto = false
+	_canto = _canto and d <= OLVIDA
 	if _canto or d > CORO or not nino.activo:
 		return
 	_canto = true
@@ -218,7 +218,7 @@ func _lo_ven() -> bool:
 	return nino.activo and absf(p.x - x) < _ancho and h > _alto.x and h < _alto.y and (nino.en_rama or nino.trepando)
 
 
-## Los que no están en el aire, saltando a otra rama.
+## Los que no están en el aire.
 func _quietos() -> Array[Animado]:
 	return _monos.filter(func(m): return not _rutina(m).viajando)
 

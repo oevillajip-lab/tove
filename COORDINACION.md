@@ -6,10 +6,12 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
-- 22/12/2026 · Don Claudio. **Ka'i de C17 siempre alcanzables** (pedido de Oscar). La piedra tirada con el dedo sube hasta y ≈ 365 y cuatro de los
-  seis monos vivían más arriba: con 3 pedradas necesarias no se podía pasar. Ahora saltan de rama en rama (`kai_vaiven.gd`): cambian de lugar
-  arriba y, tras 1,5 a 3 s sin nadie abajo, bajan uno o dos a tiro, se quedan 4,5 a 7,5 s y vuelven a subir. Ramas en `altos` y `bajos` de la escena.json.
-  Probado con `probar_mundo3.gd --solo=monos` (40 s de vaivén y tiros con la fuerza real del dedo) y `probar_posiciones.gd` 0 diferencias.
+- 22/12/2026 · Don Claudio. **Ka'i de C17 siempre alcanzables** (pedido de Oscar; la primera versión, Prueba 207, no alcanzó: bajaban a ramas
+  tapadas por las hojas y no se veía). Ahora saltan por el árbol y cada 1 a 2 s sin nadie abajo bajan dos o tres bien a la vista: al pasto, al pie del
+  árbol, o a ramas peladas (`bajos`). Se quedan 5 a 8 s y suben; si el niño se acerca a menos de 190 px, suben enseguida (`kai_vaiven.gd`).
+  - Tiro: deslizando hacia un mono la piedra va a él aunque el deslizón sea corto (`Lanzar.apuntado`; antes la fuerza dependía del largo
+    y no llegaba). Los carayás también cuentan para las 3 pedradas. Lo usa solo el blanco que tenga `dianas()`.
+  - Probado con `probar_mundo3.gd` (agarrar y tirar con el dedo) y `probar_posiciones.gd`, capturas miradas.
 - 22/12/2026 · Don Claudio. **Deslizarse por la pendiente:** animación `deslizar` (Mixamo Running Slide, espalda recostada en Blender con `echar_atras`).
   En toda cuesta `empinado` el niño se tira, baja sentado inclinado como la cuesta y se levanta abajo (`nino_empinado.gd`).
   Probado con `probar_mundo3.gd --solo=deslizar`, `probar_c6.gd` y `probar_monte.gd` sin errores. Las cuestas E15 y F20 ya usan lo mismo.

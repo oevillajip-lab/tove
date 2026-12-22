@@ -1,14 +1,15 @@
 class_name KaiVaiven
 extends RefCounted
 ## El ir y venir de los ka'i por el árbol: saltan de rama en rama, cambian de lugar arriba y,
-## cada tanto, uno o dos bajan a las ramas donde llega la piedra, se quedan unos segundos y
-## vuelven a subir. Pueden estar todos arriba, pero nunca por mucho rato: siempre hay otra
+## cada tanto, dos o tres bajan bien a la vista (ramas peladas o el pasto, al pie del árbol), se
+## quedan unos segundos y vuelven a subir. Si el niño se les acerca, suben enseguida. Pueden estar todos arriba, pero nunca por mucho rato: siempre hay otra
 ## oportunidad de pegarles.
-## Lugares: donde arranca cada mono más "altos" y "bajos" de la cfg ([dx, y], sobre ramas del dibujo).
+## Lugares: donde arranca cada mono más "altos" y "bajos" de la cfg ([dx, y], sobre ramas del dibujo o el suelo).
 
 const ALCANCE := 360.0                    # px sobre el suelo: más arriba la piedra ya no llega
-const ARRIBA := Vector2(1.5, 3.0)         # s con todos arriba antes de que baje alguno
-const ABAJO := Vector2(4.5, 7.5)          # s que se queda abajo, a tiro
+const ARRIBA := Vector2(1.0, 2.2)         # s con todos arriba antes de que baje alguno
+const ABAJO := Vector2(5.0, 8.0)          # s que se queda abajo, a tiro
+const SUSTO := 190.0                      # px: con el niño más cerca que esto no bajan ahí
 const CAMBIAN := Vector2(1.2, 2.6)        # s entre un cambio de lugar y otro, arriba
 
 var _altos: Array[Vector2] = []
@@ -40,7 +41,7 @@ func iniciar(monos: Array[Animado], altos: Array[Vector2], bajos: Array[Vector2]
 
 
 ## Devuelve el mono que recién salió hacia abajo (o null): Kai sacude un poco el árbol.
-func paso(monos: Array[Animado], delta: float) -> Animado:
+func paso(monos: Array[Animado], nino: Vector2, delta: float) -> Animado:
 	for m in _lugar.keys():               # los espantados dejan su lugar libre
 		if not m in monos:
 			_lugar.erase(m)
@@ -48,6 +49,8 @@ func paso(monos: Array[Animado], delta: float) -> Animado:
 	for m in _queda.keys():
 		if not _rutina(m).viajando:
 			_queda[m] -= delta
+			if m.position.distance_to(nino) < SUSTO:
+				_queda[m] = 0.0
 		if _queda[m] <= 0.0 and _mover(m, _altos):
 			_queda.erase(m)
 	_cambian -= delta
@@ -61,9 +64,10 @@ func paso(monos: Array[Animado], delta: float) -> Animado:
 	if _bajan > 0.0:
 		return null
 	var baja: Animado = null
-	for i in randi_range(1, 2):
+	var lejos: Array[Vector2] = _bajos.filter(func(p): return p.distance_to(nino) > SUSTO)
+	for i in randi_range(2, 3):
 		var m := _uno_de_arriba(monos)
-		if _mover(m, _bajos):
+		if _mover(m, lejos):
 			_queda[m] = randf_range(ABAJO.x, ABAJO.y)
 			baja = m
 	return baja
@@ -103,5 +107,5 @@ func _mover(m: Animado, lista: Array[Vector2]) -> bool:
 	if directo > 150.0 and medio != Vector2.INF:
 		camino.push_front(medio)
 	_lugar[m] = hasta
-	_rutina(m).viajar(camino, 10.0 if lista == _bajos else MonoRutina.PASEO)
+	_rutina(m).viajar(camino, 10.0 if hasta in _bajos else MonoRutina.PASEO)
 	return true

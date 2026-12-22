@@ -12,6 +12,19 @@ const BAJA := 380.0               # px/s descolgándose
 const CORRE := 440.0              # px/s corriendo rápido por la cima hasta salir de cuadro
 
 
+## Los puntos por donde escapa, cada mono con su pequeña diferencia (no van en fila exacta).
+static func camino(desde: Vector2, huida: Array[Vector2], nino: Vector2, suelo: float) -> Array[Vector2]:
+	var r: Array[Vector2] = []
+	if huida.is_empty():                  # sin camino de huida: hacia arriba y afuera
+		var lado := signf(desde.x - nino.x + 0.1)
+		return [desde + Vector2(lado * 160.0, -110.0), desde + Vector2(lado * 900.0, -300.0)]
+	if suelo - desde.y < 60.0:            # estaba en el pasto: primero trepa por las ramas bajas
+		r.append(desde + Vector2(70.0, -262.0))
+	for p in huida:
+		r.append(p + Vector2(randf_range(-14, 14), 0.0))
+	return r
+
+
 static func huir(a: Animado, espera: float, grita: bool, camino: Array[Vector2], hacia_nino: float) -> void:
 	var tw := a.create_tween()
 	tw.tween_interval(espera)

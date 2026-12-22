@@ -238,14 +238,14 @@ func _monos() -> void:
 	comprobar(n.en_rama, "sin monos, el niño se queda en la rama")
 
 
-## 40 s mirándolos: nunca pasa mucho rato sin un mono quieto a tiro, y suben y bajan.
+## 30 s mirándolos: nunca pasa mucho rato sin un mono quieto a tiro, y suben y bajan.
 func _vaiven(k: Kai) -> void:
 	var sin := 0
 	var peor := 0
 	var veces := 0
-	for i in 2400:
+	for i in 1800:
 		await _cuadros(1)
-		var a_tiro := k._monos.any(func(m): return m.position.y > 440.0 and not Kai._rutina(m).viajando)
+		var a_tiro := k._monos.any(func(m): return m.position.y > 470.0 and not Kai._rutina(m).viajando)
 		if a_tiro and sin > 0:
 			veces += 1
 		sin = 0 if a_tiro else sin + 1
@@ -255,33 +255,36 @@ func _vaiven(k: Kai) -> void:
 	comprobar(peor < 360 and veces >= 2, "bajan a tiro cada tanto (%d veces, a lo sumo %.1f s arriba)" % [veces, peor / 60.0])
 
 
-## Tira piedras desde el suelo con la fuerza real del dedo, apuntando al mono más bajo.
+## Todo con el dedo: doble toque en la pedrera, mantener, deslizón corto hacia un mono y soltar.
 func _pedradas(k: Kai) -> int:
-	var tiros := 0
-	for i in 3600:
-		await _cuadros(1)
-		if k.estado == Kai.Estado.SE_FUERON or tiros >= 15:
-			break
-		var abajo := k._monos.filter(func(m): return m.position.y > 440.0 and not Kai._rutina(m).viajando)
-		if i % 90 != 0 or abajo.is_empty():
-			continue
-		var blanco: Vector2 = abajo[0].position + Vector2(0, -30)
-		var mano := n.global_position + Vector2(54, -101)
-		var mejor := Vector2.ZERO
-		var falta := INF
-		for g in range(20, 90, 2):              # como quien prueba el ángulo del dedo
-			var v := Lanzar.en_direccion(Vector2.from_angle(deg_to_rad(-g)) * 200.0)
-			var t := (blanco.x - mano.x) / v.x
-			var d := absf(mano.y + v.y * t + 900.0 * t * t - blanco.y)
-			if d < falta:
-				falta = d
-				mejor = v
-		var o := Objeto.new()
-		j.add_child(o)
-		o.position = mano
-		o.lanzar(mejor, j.escena.terreno)
-		tiros += 1
-	return tiros
+	for tiro in 15:
+		n.global_position = Vector2(x0 + 15470.0, 760.0)
+		await _cuadros(30)
+		for i in 2:
+			_toque(DEDO, true)
+			await _cuadros(3)
+			await _soltar_dedo()
+			await _cuadros(4)
+		await _cuadros(70)
+		if n.objeto_en_mano == null:
+			comprobar(false, "agarra una piedra con doble toque")
+			return 99
+		n.global_position.x = x0 + [15470.0, 15560.0, 15650.0][tiro % 3]
+		await _cuadros(5)
+		var dianas := k.dianas()
+		var hacia: Vector2 = dianas[tiro % dianas.size()] - n.objeto_en_mano.global_position
+		_toque(DEDO, true)
+		await _cuadros(20)
+		for i in 6:
+			var e := InputEventScreenDrag.new()
+			e.position = DEDO + hacia.normalized().rotated(0.15) * 90.0 * (i + 1) / 6.0
+			Input.parse_input_event(e)
+			await _cuadros(1)
+		await _soltar_dedo(DEDO + hacia.normalized() * 90.0)
+		await _cuadros(110)
+		if k.estado == Kai.Estado.SE_FUERON:
+			return tiro + 1
+	return 99
 
 
 func _liana() -> void:

@@ -193,7 +193,7 @@ func _process(_delta: float) -> void:
 			if Gestos.mira_dir.length() > Gestos.UMBRAL:
 				if absf(Gestos.mira_dir.x) > 15.0:
 					nino.mirando = signf(Gestos.mira_dir.x)
-				v = Lanzar.en_direccion(Gestos.mira_dir)
+				v = Lanzar.apuntado(o.global_position, Gestos.mira_dir, get_tree().get_nodes_in_group("blancos"))
 			else:
 				var destino := get_viewport().get_canvas_transform().affine_inverse() * Gestos.mira
 				nino.mirando = signf(destino.x - nino.global_position.x + 0.01)
