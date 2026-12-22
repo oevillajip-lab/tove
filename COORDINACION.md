@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Revisión de Oscar (Prueba 215).** Hecho: B51, el escalón tapado por el pasto en la unión de los mundos 2 y 3 ahora es una subida suave. **Diagnosticado, esperando su OK:**
+  - B42: la colonia de murciélagos (zona x 37400–40600) obliga a correr atrás hasta 36750; el tronco de 39560 lo frena en 39699 y `guion` no se suelta nunca (sin límite de tiempo en `murcielagos.gd`, estado ECHAN).
+  - B45 y C4: `FondoVivo._actualizar_frente`. El cruce recorre una distancia fija del mundo: si va para el mismo lado que el niño se borra en plena pantalla; y su altura queda fija al nacer, así que si la cámara baja queda en el aire.
 - 22/12/2026 · Don Claudio. **MUNDO 4 COMPLETO, del cerro a la laguna. Falta que Oscar lo pruebe.** (D1 a D29; reemplaza todo lo anterior, incluido lo acomodado a mano en D1–D11, con su permiso; lo viejo está en git, `43c7c4e`.)
   - **Recorrido:** gigante y samu'ũ con monos que sacuden · Yvy Póra hasta la zanja (tronco + liana, D7–D8) · pecaríes con árbol (D9) · cuatro barrancos con Yvy Póra que se vuelve arbusto (D10–D13) · río a nado con pirañas (D14–D16) · deslizada con troncos en punta (D17–D20) · liana de ladera · Kurupí y Jasy (D22) · persecución (D23–D26) · laguna: los yacarés lo matan (D27–D28).
   - **Piezas nuevas:** `scripts/mundo4/` (un archivo por escena), `NinoNadar`, `PolvoLuna`, `mitos/yvy_pora`, `mitos/kurupi/caminar`, `objetos/estacas`. Eventos: `yvy_pora`, `estacas`, `monos_gigantes`, `rio_hondo`, `kurupi_persigue`. En esas listas las x son relativas a `"x"`.

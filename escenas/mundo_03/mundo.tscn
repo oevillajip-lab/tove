@@ -38,7 +38,7 @@ script = ExtResource("1_1hn4q")
 
 [node name="Suelo_L1_A" type="Polygon2D" parent="Suelo" unique_id=1781999999]
 color = Color(0, 0, 0, 0.35)
-polygon = PackedVector2Array(-300, 820, -112.5, 819.99493, 75, 822.14923, 262.5, 818.37085, 450, 820, 616.6667, 817.39624, 783.3334, 823.4762, 950, 820, 950, 2000, -300, 2000)
+polygon = PackedVector2Array(-300, 862, -112.5, 851, 75, 834, 262.5, 818.37085, 450, 820, 616.6667, 817.39624, 783.3334, 823.4762, 950, 820, 950, 2000, -300, 2000)
 script = ExtResource("2_k04jc")
 
 [node name="Suelo_L1_B" type="Polygon2D" parent="Suelo" unique_id=222045388]
