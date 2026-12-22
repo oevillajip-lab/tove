@@ -25,5 +25,8 @@
 	"estirar": {"fbx": "Pull_Heavy_Object.fbx", "cuadros": [1, 60, 2], "fps": 24, "en_lugar": true},
 	"caer_frente": {"fbx": "Fall_Flat.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
 	"tropezar_atras": {"fbx": "Stumble_Backwards.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
-	"desplomar": {"fbx": "Falling_Down.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false}
+	"desplomar": {"fbx": "Falling_Down.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
+	"nadar": {"fbx": "Swimming.fbx", "cuadros": [1, 67, 2], "fps": 15, "ancla": "cadera", "limpiar": 150},
+	"flotar": {"fbx": "Treading_Water.fbx", "cuadros": [1, 90, 3], "fps": 10, "ancla": "cadera", "limpiar": 150},
+	"nadar_orilla": {"fbx": "Swimming_To_Edge.fbx", "cuadros": [1, 109, 3], "fps": 10, "bucle": false, "ancla": "cadera", "limpiar": 150}
 }

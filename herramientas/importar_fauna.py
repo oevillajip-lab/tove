@@ -3,7 +3,7 @@
 Cada animación es una carpeta animales/<animal>/<anim>/ con cuadros NN.png y anim.json.
 No pisa las animaciones hechas con Blender (jaguar/caminar, tapir/caminar...).
 
-Uso (desde la raíz):  python3 herramientas/importar_fauna.py
+Uso (desde la raíz):  python3 herramientas/importar_fauna.py [animal ...]   (sin nombres, todos)
 """
 import json
 import os
@@ -75,6 +75,13 @@ FAUNA = {
     "cascabel": ("fauna_4", 3, ("ancho", 150, 0), 50, {
         "enroscada": ([0, 1, 2], 2, True, "suelo"), "atacar": ([3], 1, False, "suelo"),
         "reptar": ([4, 5], 4, True, "suelo")}),
+    # peces: derecho, cola a un lado, derecho, cola al otro
+    "pirana": ("peces_1", 2, ("ancho", 36, 0), 22, {
+        "nadar": ([0, 5], 4, True, "aire"), "morder": ([0, 1, 2, 3, 4, 5], 12, False, "aire")}),
+    "dorado": ("peces_2", 0, ("ancho", 95, 0), 38, {"nadar": ([0, 1, 5, 2], 6, True, "aire")}),
+    "surubi": ("peces_2", 1, ("ancho", 135, 0), 52, {"nadar": ([0, 1, 5, 2], 4, True, "aire")}),
+    "pacu": ("peces_2", 2, ("ancho", 66, 0), 38, {"nadar": ([0, 1, 5, 2], 5, True, "aire")}),
+    "mojarra": ("peces_2", 3, ("ancho", 26, 0), 14, {"nadar": ([0, 1, 5, 2], 9, True, "aire")}),
 }
 DATOS = {   # animal.json de los que no existían
     "tucan": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "posado en ramas; vuela de fondo"},
@@ -96,6 +103,11 @@ DATOS = {   # animal.json de los que no existían
     "aguila": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "harpía: posada en una rama alta; se va volando"},
     "alacran": {"velocidad_caminar": 35, "velocidad_correr": 0, "nota": "pica si lo pisás"},
     "arana": {"velocidad_caminar": 45, "velocidad_correr": 0, "nota": "ñandu guasu: se levanta amenazando"},
+    "pirana": {"velocidad_caminar": 60, "velocidad_correr": 260, "nota": "en cardumen; muerde"},
+    "dorado": {"velocidad_caminar": 70, "velocidad_correr": 300, "nota": "solo o de a dos; rápido"},
+    "surubi": {"velocidad_caminar": 35, "velocidad_correr": 160, "nota": "solo, lento, cerca del fondo"},
+    "pacu": {"velocidad_caminar": 40, "velocidad_correr": 180, "nota": "de a pocos, a media agua"},
+    "mojarra": {"velocidad_caminar": 50, "velocidad_correr": 260, "nota": "cardumen; se abre cuando pasa el niño"},
     "cascabel": {"velocidad_caminar": 40, "velocidad_correr": 0, "nota": "mbói chini: enroscada; ataca si pasás cerca"},
 }
 
@@ -166,11 +178,14 @@ def buho_ulular(pose, escala):
 
 
 def main():
+    pedidos = sys.argv[1:] or list(FAUNA)
+    elegidos = {a: v for a, v in FAUNA.items() if a in pedidos}
     filas = {}   # cada lámina tiene tantas filas como la última fila que usa FAUNA
     for lam, fila, *_ in FAUNA.values():
         filas[lam] = max(filas.get(lam, 0), fila + 1)
-    laminas = {k: cortar(os.path.join(RAIZ, "fuentes", "animales", k + ".png"), n, 6) for k, n in filas.items()}
-    for animal, (lam, fila, escala, alto, anims) in FAUNA.items():
+    usadas = {v[0] for v in elegidos.values()}
+    laminas = {k: cortar(os.path.join(RAIZ, "fuentes", "animales", k + ".png"), n, 6) for k, n in filas.items() if k in usadas}
+    for animal, (lam, fila, escala, alto, anims) in elegidos.items():
         poses = laminas[lam][fila]
         if isinstance(escala, tuple):   # (medida, px en el juego, pose de referencia)
             medida, px, ref = escala

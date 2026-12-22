@@ -17,6 +17,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   `"momento"` del lanzazo = el cuadro en que clava; `"punta"` = dónde está la punta. El juego sigue con el atlas viejo (`kurupi.png`) hasta programar el encuentro.
   **Mundo 4, pedido de Oscar:** hoy es repetitivo (50.000 px casi llanos). Quiere un recorrido versátil como el del mundo 3: ir bajando de a poco entre árboles más grandes, con trampas,
   piedras que ruedan y persiguen, correr de pecaríes y saltar, y al final tirarse a un lago cristalino con peces y **nadar**. Él pasa los movimientos de nadar. Recorrido en discusión: sin programar.
+  **Arte del mundo 4 ya preparado (sin usar todavía):** niño `nadar`, `flotar`, `nadar_orilla` (ancla en la cadera); peces `animales/{mojarra,pacu,dorado,surubi,pirana}` (`importar_fauna.py`);
+  árboles `vegetacion/arboles/gigante_{guapoy,ramas,samuu,inclinado}` (`cortar_arboles_gigantes.py`), con las ramas sin marcar: se marcan al colocarlos. Tirarse al agua: se usa el salto que ya hay.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
   - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana

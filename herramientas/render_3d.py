@@ -9,10 +9,11 @@ Uso (necesita bpy: pip install bpy):
     python3 herramientas/render_3d.py fuentes/3d/nino/animaciones.json personajes/nino/animaciones [nombres...]
 
 animaciones.json: {"<nombre>": {"fbx", "cuadros": [desde, hasta, paso] o [lista],
-                   "fps", "bucle", "ancla": "suelo" | "pies" | "manos", "momento"}}
+                   "fps", "bucle", "ancla": "suelo" | "pies" | "manos" | "cadera", "momento"}}
   suelo: el piso de la escena queda fijo (correr, quieto, caer).
   pies:  cada cuadro se apoya por su punto más bajo (saltos: la altura la da el juego).
   manos: el ancla es donde están las manos en el primer cuadro (colgarse, trepar).
+  cadera: el ancla es la cadera del primer cuadro (nadar: el agua lo sostiene, no el piso).
 "en_lugar": true saca el avance hacia arriba (trepar una liana: la altura la da el juego).
 "sin_avance": true saca el avance hacia adelante (Mixamo sin "In Place"): la cámara sigue a la cadera.
 "echar_atras": [grados, a, b, c, d] recuesta el tronco: entra de a a b, sale de c a d (cuadros).
@@ -112,6 +113,7 @@ def renderizar(nombre, cfg, origen, destino, tmp):
     lista = c if len(c) != 3 or c[2] > c[1] else list(range(c[0], c[1] + 1, c[2]))
     sc.frame_set(lista[0])
     manos = (hueso(arm, "LeftHand") + hueso(arm, "RightHand")) / 2
+    cadera = hueso(arm, "Hips")
     imgs, mano, subida = [], [], []
     quieta = co.location.copy()
     for i, f in enumerate(lista):
@@ -129,6 +131,7 @@ def renderizar(nombre, cfg, origen, destino, tmp):
     pies_fin = hueso(arm, "Hips")
     pies_fin.z = min(hueso(arm, l + t).z for l in ("Left", "Right") for t in ("Foot", "ToeBase"))
     ancla = {"suelo": a_pantalla(Vector((0, 0, 0)), derecha),
+             "cadera": a_pantalla(cadera, derecha),
              "manos": a_pantalla(manos, derecha)}.get(cfg.get("ancla", "suelo"))
     if cfg.get("ancla") == "pies":          # cada cuadro apoyado en su punto más bajo
         base = ancla_y = a_pantalla(Vector((0, 0, 0)), derecha)[1]
@@ -179,7 +182,7 @@ def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
 def main():
     lista, destino, solo = sys.argv[1], sys.argv[2], sys.argv[3:]
     origen = os.path.dirname(lista)
-    tmp = "/tmp/render_3d"
+    tmp = "/tmp/render_3d_" + "_".join(solo[:3])   # varias a la vez no se pisan
     os.makedirs(tmp, exist_ok=True)
     todas = json.load(open(lista))
     if solo:   # solo algunas: el frente igual se mide en la primera de la lista (la cámara no cambia)
