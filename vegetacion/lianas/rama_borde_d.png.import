@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs8gqof5lx63j"
-path="res://.godot/imported/pared_liana_390.png-062069f7c4e5875b8df5b8069124a433.ctex"
+uid="uid://bri3h4qfa7lh1"
+path="res://.godot/imported/rama_borde_d.png-83e200c7617731aae21c3e809a394290.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://vegetacion/lianas/pared_liana_390.png"
-dest_files=["res://.godot/imported/pared_liana_390.png-062069f7c4e5875b8df5b8069124a433.ctex"]
+source_file="res://vegetacion/lianas/rama_borde_d.png"
+dest_files=["res://.godot/imported/rama_borde_d.png-83e200c7617731aae21c3e809a394290.ctex"]
 
 [params]
 

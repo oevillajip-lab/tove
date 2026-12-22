@@ -60,7 +60,7 @@ var _liso_antes := false          # pisaba algo liso el cuadro anterior
 var _empinado: NinoEmpinado       # cuestas: en sigilo se sube, corriendo resbala
 var manos: NinoManos
 var _liana: NinoLiana
-var _escalar: NinoEscalar         # paredes escalables
+var _escalar: NinoEscalar         # lianas de ladera
 var _empujar: NinoEmpujar         # empujar troncos y árboles a medio caer
 var lena: NinoLena                # la leña encendida (Mundo 2)
 
@@ -365,7 +365,7 @@ func estira_a_liana() -> bool:
 func agarrar_entorno() -> bool:
 	if congelado or objeto_en_mano or lena.tiene or guion != 0.0:
 		return false
-	return not trepando and is_on_floor() and (_empujar.tomar() or _escalar.desde_el_pie())
+	return not trepando and is_on_floor() and (_escalar.desde_el_pie() or _empujar.tomar())
 
 
 ## Bajando por un borde: si ahí cuelga una liana de la pared, queda agarrado a ella.

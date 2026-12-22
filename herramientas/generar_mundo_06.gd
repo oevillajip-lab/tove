@@ -95,7 +95,7 @@ func _generar() -> void:
 	_liana(raiz, g_lia, "Liana_Pindo_F24", Vector2(23470, -5260), 540.0, true)
 
 	# --- 4) Una sola pieza continua de lianas finas reales en la pared de F16 (y = -5140 .. -4740) ---
-	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "F16", Vector2(16120, -5140), Vector2(16085, -4740), 1.0)
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "F16", Vector2(16120, -5140), Vector2(16085, -4740), 1.0, "d")
 
 	# Troncos bajos para saltar durante la persecución de Ao Ao (F22-F23)
 	_planta(raiz, g_pl, "Tronco_Salto_F22", Vector2(22180.0, -4614.0), "res://objetos/tronco_chico.png", 38.0, true, false)

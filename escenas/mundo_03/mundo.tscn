@@ -10,10 +10,6 @@
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_1.png" id="8_i6by8"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_3.png" id="9_vn3ts"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_5.png" id="10_qtmwh"]
-[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_210.png" id="pared_210"]
-[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_410.png" id="pared_410"]
-[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_550.png" id="pared_550"]
-[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde.png" id="rama_borde"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_planta.gd" id="12_s2okh"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="13_61u3w"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="14_xyd67"]
@@ -28,6 +24,12 @@
 [ext_resource type="Texture2D" path="res://vegetacion/flora/b09/4.png" id="c7_9"]
 [ext_resource type="Texture2D" path="res://vegetacion/colgantes/raices_2.png" id="c7_10"]
 [ext_resource type="Texture2D" path="res://vegetacion/colgantes/raices_3.png" id="c7_11"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_a_210.png" id="pared_a_210"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_b_410.png" id="pared_b_410"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_c_550.png" id="pared_c_550"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde_a.png" id="rama_a"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde_b.png" id="rama_b"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde_c.png" id="rama_c"]
 
 [node name="Mundo03" type="Node2D" unique_id=1457769447]
 script = ExtResource("1_1hn4q")
@@ -212,7 +214,7 @@ alto = 838.0
 z_index = 4
 position = Vector2(1872, 814)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("pared_210")
+texture = ExtResource("pared_a_210")
 offset = Vector2(-92, -420)
 script = ExtResource("12_s2okh")
 alto = 210.0
@@ -223,7 +225,7 @@ escalable = true
 z_index = 4
 position = Vector2(1892, 680)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("rama_borde")
+texture = ExtResource("rama_a")
 offset = Vector2(-132, -196)
 script = ExtResource("12_s2okh")
 alto = 98.0
@@ -233,7 +235,7 @@ viento = 0.0
 z_index = 4
 position = Vector2(5372, 574)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("pared_410")
+texture = ExtResource("pared_b_410")
 offset = Vector2(-92, -820)
 script = ExtResource("12_s2okh")
 alto = 410.0
@@ -244,7 +246,7 @@ escalable = true
 z_index = 4
 position = Vector2(5396, 240)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("rama_borde")
+texture = ExtResource("rama_b")
 offset = Vector2(-132, -196)
 script = ExtResource("12_s2okh")
 alto = 98.0
@@ -254,7 +256,7 @@ viento = 0.0
 z_index = 4
 position = Vector2(17124, 754)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("pared_550")
+texture = ExtResource("pared_c_550")
 offset = Vector2(-92, -1100)
 flip_h = true
 script = ExtResource("12_s2okh")
@@ -266,7 +268,7 @@ escalable = true
 z_index = 4
 position = Vector2(17104, 280)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("rama_borde")
+texture = ExtResource("rama_c")
 offset = Vector2(-132, -196)
 flip_h = true
 script = ExtResource("12_s2okh")

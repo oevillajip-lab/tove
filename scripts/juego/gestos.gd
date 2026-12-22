@@ -11,7 +11,7 @@ extends Control
 ##   en liana: mantener = colgado; deslizar lados = balanceo; arriba/abajo = subir/bajar;
 ##             deslizar a un lado y soltar = saltar hacia ese lado
 ##   doble toque ........................... agarrar objeto / soltar piedra / golpear con leña /
-##                                           encender fogata / agarrarse a pared escalable
+##                                           encender fogata / agarrarse a liana de ladera
 
 const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"

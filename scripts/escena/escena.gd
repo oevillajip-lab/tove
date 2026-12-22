@@ -77,7 +77,7 @@ func decorar() -> void:
 		s.flip_h = bool(d.get("espejo", false))
 		add_child(s)
 		if d.get("solido", false):
-			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)), bool(d.get("escalable", false)))
+			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)))
 		elif d.get("escalable", false):
 			var agarre := LianaLadera.new()   # una liana sobre la pared: se sigue, no se pisa
 			add_child(agarre)
@@ -116,12 +116,8 @@ func decorar() -> void:
 
 
 ## Una roca o tronco sólido: la forma que se pisa sale del mismo dibujo (su silueta).
-func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool, escalable := false) -> void:
+func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool) -> void:
 	var cuerpo := terreno.cuerpo
-	if escalable and not resbala:   # un cuerpo aparte: el niño reconoce la pared que se escala
-		cuerpo = StaticBody2D.new()
-		cuerpo.add_to_group("escalable")
-		add_child(cuerpo)
 	if resbala:   # un cuerpo aparte: el niño lo reconoce como liso (y puede caerse a través)
 		cuerpo = StaticBody2D.new()
 		cuerpo.add_to_group("resbaloso")

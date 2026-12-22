@@ -19,7 +19,7 @@ const HUNDE := 34.0              # lo que se entierra al caer: queda a 194 px, s
 const DEL_ARBOL := 165.0         # del tronco al centro de la roca (bajo la rama de la derecha)
 const TRANCADA := 292.0          # alto sobre el suelo donde se tranca (su centro): se pasa por debajo
 const G := 1500.0
-const LIANA := "res://vegetacion/lianas/pared_liana_390.png"
+const LIANA := "res://vegetacion/lianas/pared_liana_e_390.png"
 const LARGO_LIANA := 200.0
 const DE_LIANA := Vector2(-165.0, -262.0)   # de dónde cuelga: la rama baja, respecto del pie del árbol
 

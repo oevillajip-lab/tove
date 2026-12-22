@@ -113,9 +113,9 @@ func _generar() -> void:
 	# --- 3) Lianas colgantes y lianas pegadas a paredes escalables (bien visibles!) ---
 	_liana(raiz, g_lia, "Liana_L1_Barranco", Vector2(1115, 110), 740.0, true)
 	# Lianas pegadas a la pared en escalón L1 (x=1896), pared alta L1 (x=5396) y bajada L6 (x=17104)
-	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L1_Escalon", Vector2(1900, 580), Vector2(1896, 820), 1.0)
-	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L1_Alta", Vector2(5400, 140), Vector2(5396, 580), 1.0)
-	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L6_Bajada", Vector2(17100, 180), Vector2(17100, 760), -1.0)
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L1_Escalon", Vector2(1900, 580), Vector2(1896, 820), 1.0, "a")
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L1_Alta", Vector2(5400, 140), Vector2(5396, 580), 1.0, "b")
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L6_Bajada", Vector2(17100, 180), Vector2(17100, 760), -1.0, "c")
 	# Lianas de escape visibles en la zona de monos (L5)
 	_liana(raiz, g_lia, "Liana_Monos_Escape", Vector2(16050, 160), 540.0, true)
 

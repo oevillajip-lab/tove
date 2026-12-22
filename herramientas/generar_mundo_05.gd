@@ -137,7 +137,7 @@ func _generar_escena() -> void:
 	_liana(raiz, g_lia, "Liana_E16", Vector2(15640, -5380), 850.0, true)
 
 	# --- 4) Una sola pieza continua de lianas finas reales en la pared de E12 (y = -5010 .. -4590) ---
-	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "E12", Vector2(11515, -5010), Vector2(11480, -4590), 1.0)
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "E12", Vector2(11515, -5010), Vector2(11480, -4590), 1.0, "f")
 
 	# --- 5) Puntos de control ---
 	var controles := [

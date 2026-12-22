@@ -68,7 +68,7 @@ func _draw() -> void:
 	var r := Rect2(offset, texture.get_size())
 	var c := Color(1.0, 0.5, 0.0) if resbala else (Color(0.2, 0.5, 1.0) if solido else Color(0.1, 0.6, 0.2))
 	draw_rect(r, c, false, 3.0 / scale.y)
-	var texto := ("SÓLIDO" if solido else "") + (" + RESBALA" if resbala else "") + (" + ESCALABLE" if escalable and solido else ("ESCALABLE" if escalable else "")) + (" (solo arriba)" if solo_arriba else "")
+	var texto := ("SÓLIDO" if solido else "") + (" + RESBALA" if resbala else "") + ("ESCALABLE" if escalable and not solido else "") + (" (solo arriba)" if solo_arriba else "")
 	draw_set_transform(r.position + Vector2(8, -10) / scale, 0.0, Vector2.ONE / scale)
 	draw_string(ThemeDB.fallback_font, Vector2.ZERO, texto, HORIZONTAL_ALIGNMENT_LEFT, -1, 36, c)
 

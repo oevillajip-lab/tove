@@ -40,7 +40,7 @@ func en_el_borde() -> bool:
 
 
 ## En el aire: si las manos llegan al borde de delante, se agarra y queda colgado
-## (o sube directo si viene de una pared escalable con directo = true).
+## (o sube directo si viene de una liana de ladera con directo = true).
 func agarrar(dir: float, anim := "subir", directo := false) -> bool:
 	if not directo and _ignorar > 0.0:
 		return false
@@ -75,10 +75,18 @@ func _probar_subir(dir: float, directo: bool) -> bool:
 	var borde := _rayo(Vector2(frente, manos - VENTANA), Vector2(frente, p.y - MIN_BORDE))
 	if borde.is_empty() or borde.normal.y > -0.6:
 		return false
-	var cara := _rayo(Vector2(p.x, borde.position.y + 10), Vector2(p.x + dir * (70.0 + lejos), borde.position.y + 10))
+	var cara := {}
+	for baja in ([10, 20, 30, 40] if directo else [10]):   # desde una liana, el borde puede ser redondeado
+		cara = _rayo(Vector2(p.x, borde.position.y + baja), Vector2(p.x + dir * (70.0 + lejos), borde.position.y + baja))
+		if not cara.is_empty() and absf(cara.normal.x) >= 0.5:
+			break
 	if cara.is_empty() or absf(cara.normal.x) < 0.5:
 		return false   # una loma suave no es un borde: se sube caminando
 	var esquina := Vector2(cara.position.x, borde.position.y)
+	if directo:
+		var lomo := _rayo(esquina + Vector2(dir * 8.0, -12.0), esquina + Vector2(dir * 8.0, 50.0))
+		if not lomo.is_empty():
+			esquina.y = lomo.position.y
 	var suelo := _rayo(p + Vector2(0, -4), p + Vector2(0, 600))
 	var abajo: float = suelo.position.y if not suelo.is_empty() else p.y
 	if abajo - esquina.y < MIN_BORDE:

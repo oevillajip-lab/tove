@@ -6,6 +6,13 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **No se escala más sin lianas** (pedido de Oscar). Se eliminó la opción «pared escalable» (suelo, rocas y piedritas).
+  - D5, D13 y D28 eran paredes peladas: ahora tienen rama y lianas, como el mundo 3. Se sacaron las siete piedritas de D5.
+  - Seis juegos distintos de rama y lianas (a..f, `crear_pared_liana.py`), del arte de Oscar. Ninguno se repite dentro de un mundo.
+    Las lianas que ya estaban cambiaron de dibujo, no de lugar.
+  - Desde una liana se pasa también un borde redondeado (`NinoTrepar`). Junto a una liana, el doble toque la toma antes que empujar (C18).
+  - Probado: `probar_lianas.gd` (nuevo: sube y baja las 9 lianas de ladera y avisa si un dibujo se repite en un mundo) y las demás pruebas
+    sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
 - 22/12/2026 · Don Claudio. **Versión a la vista, liana de ladera y tronco atado** (pedido de Oscar).
   - A Oscar le seguía apareciendo el juego de antes. El APK se firmaba distinto en cada compilación (Android no lo instala encima del anterior):
     ahora la firma se guarda y el número de versión sube solo. En la web, el juego se pide con el número de prueba. Arriba a la

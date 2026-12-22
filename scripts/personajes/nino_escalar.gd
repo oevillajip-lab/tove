@@ -1,7 +1,8 @@
 class_name NinoEscalar
 extends Node
-## Escalar por presas: piedritas, raíces o lianas sobre la pared con "escalable".
-## - Doble toque al lado de una pared escalable (o saltar contra ella manteniendo el dedo): se agarra y queda en posición.
+## Subir y bajar por las lianas de ladera (LianaLadera), que cuelgan de una rama al borde de la pared.
+## Sin lianas no se escala: no hay paredes, rocas ni piedritas escalables (regla de Oscar).
+## - Doble toque al lado de la liana (o saltar contra ella manteniendo el dedo): se agarra y queda en posición.
 ## - Soltar el dedo: queda quieto en la pared (no cae).
 ## - Deslizar arriba y mantener: sube (al llegar arriba pasa solo el borde con subir).
 ## - Deslizar abajo y mantener: baja (al tocar el piso se suelta solo).
@@ -35,12 +36,12 @@ func iniciar(n: Nino) -> void:
 	nino = n
 
 
-## Doble toque desde el suelo junto a una pared escalable: se agarra y queda en posición.
+## Doble toque desde el suelo junto a una liana de ladera: se agarra y queda en posición.
 func desde_el_pie() -> bool:
 	return agarrar(98.0)
 
 
-## En el aire manteniendo el dedo (o desde el pie): se agarra a una pared escalable.
+## En el aire manteniendo el dedo (o desde el pie): se agarra a una liana de ladera.
 func agarrar(alcance := 46.0, dir := nino.mirando) -> bool:
 	if activo or _ignorar > 0.0:
 		return false

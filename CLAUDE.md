@@ -198,18 +198,12 @@ C. Cómo se ve
 - Liana con `trepable` (PiezaLiana): colgado, mantener arriba sube y mantener abajo baja (75 px/s); un toque corto se
   suelta como en las otras. Las lianas viejas no son trepables (no cambia la dificultad). Falta la animación
   `trepar_liana` (Rope Climb de Mixamo, en el lugar, 40 px/s): se queda en esa pose hasta soltarse. Llegaron también Climbing, Free Hang Hop Left/Right y Freehang Drop (en `fuentes/3d/nino`).
-- **Paredes escalables** (Oscar eligió esta opción): `escalable` en PiezaSuelo, en PiezaPlanta sólida (roca) o en
-  PiezaPlanta sin sólido (liana sobre la pared: capa `Nino.CAPA_ESCALAR`, se sigue pero no se pisa). `NinoEscalar`:
-  saltando contra ella se agarra; mantener arriba/abajo sube/baja (trepar_liana, 40 px/s); arriba de todo pasa el borde
-  con `escalar_arriba` (Climbing, vía `NinoTrepar.agarrar(dir, anim)`); toque arriba = salta hacia atrás; toque abajo =
-  se suelta (cerca del suelo con `soltar_pared`, Freehang Drop). **Oscar: nada de Spider-Man** — se escala por
-  PRESAS (piedritas, raíces, lianas sobre la pared con Escalable, sin Sólido): pasa a la siguiente si queda al alcance de
-  la mano (`NinoEscalar.ALCANCE`, de 50 px arriba de las manos a 60 abajo); más separadas, no sigue. Los Free Hang Hop no se usan: son de costado al
-  personaje y con la cámara de lado no se ven. `render_3d.py lista destino [nombres]` renderiza solo esas.
+- **Escalar** (`NinoEscalar`): solo por lianas de ladera, nunca por la pared (regla en AGENTS.md; la opción de pared o roca escalable se eliminó el
+  22/12). Mantener arriba/abajo sube/baja (40 px/s); arriba de todo pasa solo el borde. `render_3d.py lista destino [nombres]` renderiza solo esas.
 
 - **Lianas de ladera** (22/12): nunca cuelgan de la nada. Van siempre de a dos piezas en `Plantas`: `RamaPared_*` (la rama
   que sale del borde, con la liana enroscada: tapa la unión) y `LianaPared_*` (con Escalable). La liana no se estira: hay un
-  dibujo por alto (`pared_liana_210/370/390/410/550.png`, `herramientas/crear_pared_liana.py`). Al llegar arriba el niño
+  dibujo por juego y alto (`pared_liana_<a..f>_<alto>.png`, `herramientas/crear_pared_liana.py`). Al llegar arriba el niño
   pasa solo al otro lado (`NinoTrepar.pasar_borde`). El agarre sale de `Silueta.franjas`, no del contorno fino del dibujo.
 
 ## Marcadores temporales (18/12/2026)

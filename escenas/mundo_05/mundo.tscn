@@ -19,11 +19,11 @@
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_5.png" id="11_awy6q"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/a01_5.png" id="12_nwp6w"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/a02_5.png" id="13_qsfvo"]
-[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_390.png" id="pared_390"]
-[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde.png" id="rama_borde"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_planta.gd" id="15_gin3v"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="16_lmjcn"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="17_fvf3m"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_f_390.png" id="pared_f_390"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde_f.png" id="rama_f"]
 
 [node name="Mundo05" type="Node2D" unique_id=249927764]
 script = ExtResource("1_vjqbp")
@@ -414,7 +414,7 @@ z_index = 4
 position = Vector2(11457, -4599)
 rotation = 0.08314
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("pared_390")
+texture = ExtResource("pared_f_390")
 offset = Vector2(-92, -780)
 script = ExtResource("15_gin3v")
 alto = 390.0
@@ -425,7 +425,7 @@ escalable = true
 z_index = 4
 position = Vector2(11511, -4910)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("rama_borde")
+texture = ExtResource("rama_f")
 offset = Vector2(-132, -196)
 script = ExtResource("15_gin3v")
 alto = 98.0
