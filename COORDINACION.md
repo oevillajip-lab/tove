@@ -6,6 +6,14 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Versión a la vista, liana de ladera y tronco atado** (pedido de Oscar).
+  - A Oscar le seguía apareciendo el juego de antes. El APK se firmaba distinto en cada compilación (Android no lo instala encima del anterior):
+    ahora la firma se guarda y el número de versión sube solo. En la web, el juego se pide con el número de prueba. Arriba a la
+    izquierda dice «Prueba N»: **ante un reclamo, preguntar primero ese número**.
+  - Bajando por una liana de ladera, el niño saltaba 55 px de golpe y quedaba con las manos sobre la rama, en el aire. Ahora se desliza por la rama
+    hasta tomar la liana (`NinoEscalar.desde_arriba`). Vale para todas.
+  - Tronco atado (C11): tres esfuerzos de 1,7, 2,2 y 2,7 s. Cada uno corta una sola liana, el árbol rebota y hay que soltar y volver a empujar.
+  - Probado: `probar_mundo3.gd`, `probar_c6.gd`, `probar_monte.gd`, `probar_union.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
 - 22/12/2026 · Don Claudio. **Ka'i de C17 siempre alcanzables** (pedido de Oscar; la primera versión, Prueba 207, no alcanzó: bajaban a ramas
   tapadas por las hojas y no se veía). Ahora saltan por el árbol y cada 1 a 2 s sin nadie abajo bajan dos o tres bien a la vista: al pasto, al pie del
   árbol, o a ramas peladas (`bajos`). Se quedan 5 a 8 s y suben; si el niño se acerca a menos de 190 px, suben enseguida (`kai_vaiven.gd`).

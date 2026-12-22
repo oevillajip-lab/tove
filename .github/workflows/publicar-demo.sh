@@ -14,6 +14,11 @@ for archivo in index.html index.js index.wasm index.pck; do
   test -s "build/web/$archivo"
 done
 
+# El juego se pide con el número de prueba: el navegador nunca abre el de una versión anterior.
+v=${GITHUB_RUN_NUMBER:-0}
+sed -i "s/\"executable\":\"index\"/&,\"mainPack\":\"index.pck?v=$v\"/" build/web/index.html
+grep -q "index.pck?v=$v" build/web/index.html
+
 # El HTML de Godot usa rutas relativas index.*. La portada ocupa el index.html raíz.
 mkdir -p "$sitio/$destino"
 for archivo in build/web/index.*; do
@@ -27,7 +32,7 @@ done
 
 # Rama experimental: la página para probar por mundos y su tarjeta en la portada (una sola vez).
 if [[ "$destino" == v2 ]]; then
-  cp web/mundos.html "$sitio/mundos.html"
+  sed "s#href=\"v2/?mundo=\([0-9]\)\"#href=\"v2/?mundo=\1\&v=$v\"#; s#href=\"v2/\"#href=\"v2/?v=$v\"#; s#Versión experimental (V2)#Prueba $v#" web/mundos.html > "$sitio/mundos.html"
   if ! grep -q 'href="mundos.html"' "$sitio/index.html"; then
     tarjeta='<a href="mundos.html" style="--foto:url(monte.png)"><strong><small>V2 · Por mundos</small>Elegir un mundo</strong><i aria-hidden="true"><svg width="18" height="20" viewBox="0 0 18 20"><path fill="currentColor" d="M2 1L17 10 2 19Z"/></svg></i></a>'
     sed -i "s#</nav>#${tarjeta}\n</nav>#" "$sitio/index.html"

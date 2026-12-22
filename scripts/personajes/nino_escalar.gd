@@ -15,6 +15,7 @@ const MANTENER := 0.2          # s apretado para que sea bajar escalando (menos:
 const PIES := 100.0            # de las manos a los pies, trepando (piernas encogidas)
 const PEGADO := 16.0           # el cuerpo, a esta distancia de la cara de la pared
 const SOBRE_PRESA := -6.0      # una presa que no se pisa (liana, raíz): las manos quedan sobre ella
+const BAJO_PUNTA := 14.0       # px bajo la punta de la liana donde se toma al bajar del borde
 const SUELTA_CERCA := 70.0     # pies a menos de esto del suelo: baja con soltar_pared
 
 var nino: Nino
@@ -26,6 +27,7 @@ var _moviendo := false
 var _cuadro := 0.0
 var _liana: LianaLadera        # la que tiene agarrada (null: roca u otra presa)
 var _ignorar := 0.0            # recién saltó o soltó: no vuelve a agarrarse al instante
+var _corrido := Vector2.ZERO   # viene del borde: el cuerpo se desliza hasta la liana, sin saltar
 var _soltando := -1.0          # > -1: pasa la animación soltar_pared (s transcurridos)
 
 
@@ -52,13 +54,18 @@ func agarrar(alcance := 46.0, dir := nino.mirando) -> bool:
 ## Bajó del borde y ahí empieza una liana: las manos pasan del borde a la liana.
 func desde_arriba(esquina: Vector2, dir: float) -> bool:
 	var antes := nino.global_position
+	var manos := antes + nino.animado.mano()
 	nino.global_position = esquina + Vector2(-dir * PEGADO, PIES + 8.0)
 	var cara := _pared(nino.global_position.y, dir)
 	if cara.is_empty():
 		nino.global_position = antes
 		return false
+	nino.global_position.y = maxf(nino.global_position.y, cara.position.y + PIES + BAJO_PUNTA)   # las manos en la liana, no encima
+	var firme := _pared(nino.global_position.y, dir)
 	nino.mirando = dir
-	_empezar(cara, dir)
+	_empezar(firme if not firme.is_empty() else cara, dir)
+	_corrido = manos - nino.global_position - Vector2(_dir * 9.0, -PIES)
+	_mostrar()
 	return true
 
 
@@ -68,6 +75,7 @@ func _empezar(cara: Dictionary, dir: float) -> void:
 	nino.mirando = dir
 	_baja = 0.0
 	_soltando = -1.0
+	_corrido = Vector2.ZERO
 	_cuadro = 0.0
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
@@ -100,6 +108,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if _soltando >= 0.0:
 		_bajar_soltando(delta)
+		return
+	if _corrido != Vector2.ZERO:       # pasando del borde a la liana, las manos por la rama
+		_corrido = _corrido.move_toward(Vector2.ZERO, delta * 190.0)
+		_mostrar()
 		return
 	var e := Input.get_axis("izquierda", "derecha")
 	if e * _dir < -0.5:
@@ -150,7 +162,7 @@ func _mostrar() -> void:
 	a.rotation = 0.0
 	a.poner("escalar_arriba", PASO[posmod(int(_cuadro), PASO.size())])
 	a.position = Vector2.ZERO
-	a.position = Vector2(_dir * 9.0, -PIES) - a.mano()
+	a.position = Vector2(_dir * 9.0, -PIES) - a.mano() + _corrido
 	if _liana:
 		_liana.usar(_dir, _moviendo)
 		a.position.x += _liana.corrida_en(nino.global_position.y - PIES)

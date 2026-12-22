@@ -56,9 +56,22 @@ jobs:
             'templates/version.txt' -d $T
           rm *.tpz
 
+      # La misma firma en todas las pruebas: si cambia, Android no deja instalar el APK nuevo encima del anterior.
+      - name: Firma de prueba
+        uses: actions/cache@v4
+        with:
+          path: ~/debug.keystore
+          key: firma-de-prueba-v1
+
+      - name: Número de prueba
+        run: |
+          sed -i 's/^const VERSION := "local"/const VERSION := "${{ github.run_number }}"/' scripts/juego/marcadores.gd
+          grep -q 'VERSION := "${{ github.run_number }}"' scripts/juego/marcadores.gd
+          sed -i 's/^version\/code=.*/version\/code=${{ github.run_number }}/;s/^version\/name=.*/version\/name="0.${{ github.run_number }}"/' export_presets.cfg
+
       - name: Configurar Android
         run: |
-          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android \
+          test -s $HOME/debug.keystore || keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android \
             -keystore $HOME/debug.keystore -storepass android \
             -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
           mkdir -p ~/.config/godot

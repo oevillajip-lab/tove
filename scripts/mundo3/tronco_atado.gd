@@ -2,7 +2,9 @@ class_name TroncoAtado
 extends RamaPartida
 ## Un árbol seco a medio caer al borde del barranco (Mundo 3, C11): ya no lo sostienen sus raíces,
 ## lo aguantan unas lianas que cuelgan del árbol vivo de al lado. Tapa el paso. Empujándolo
-## (NinoEmpujar) se inclina, las lianas se tensan y se cortan una por una; cae y queda de puente.
+## (NinoEmpujar) se inclina y las lianas se tensan. Es pesado para un niño: con cada esfuerzo sostenido
+## se corta una sola liana, el árbol rebota y lo echa atrás; hay que soltar y volver a empujar. Con la
+## última cae y queda de puente. Si afloja antes de que se corte, el árbol vuelve a donde estaba.
 ## Mientras cae el niño se queda mirando: nunca corre al vacío antes de que haya puente.
 ## cfg: {tipo: "tronco_atado", x, y (el pie), largo, recostado (grados, -90 = derecho),
 ##       arbol_x (de dónde cuelgan las lianas), amarres_y: [alturas en ese árbol]}
@@ -12,13 +14,18 @@ const TRONCO := Rect2(125.0, 112.0, 310.0, 1028.0)   # el árbol dentro de la im
 const EJE := 276.0               # x del medio del tronco en la imagen
 const MADERA := 21.0             # medio grosor del tronco ya en el juego
 const CEDE := 15.0               # grados que se inclina antes de soltarse
-const AGUANTA := 1.5             # s de empuje hasta que cae
+const ESFUERZO := [1.7, 2.2, 2.7]   # s seguidos empujando para cortar cada liana: cada vez cuesta más
+const DESCANSO := 1.0            # s sin poder empujar después del rebote
 const LIANAS := ["res://vegetacion/lianas/tramo_0_00.png", "res://vegetacion/lianas/tramo_6_00.png", "res://vegetacion/lianas/tramo_3_00.png"]
 
 var _lianas: Array[Dictionary] = []    # {linea, ancla, dist, rota}
 var _cuerpo: StaticBody2D
 var _reloj := 0.0
-var _fuerza := 0.0                     # cuánto lo empujó ya (0..AGUANTA)
+var _fuerza := 0.0                     # el esfuerzo de ahora (0..1): al llegar a 1 se corta una liana
+var _inclina := 0.0                    # cuánto está inclinado (0..1), con su rebote
+var _vaiven := 0.0
+var _descansa := 0.0
+var _soltar := false                   # tiene que dejar de empujar antes de otro intento
 var _empujado := false
 
 
@@ -72,7 +79,7 @@ func _vestir() -> void:
 
 
 func se_empuja() -> bool:
-	return estado == Estado.RECOSTADO
+	return estado == Estado.RECOSTADO and _descansa <= 0.0 and not _soltar
 
 
 func cara_empuje() -> Vector2:
@@ -82,7 +89,7 @@ func cara_empuje() -> Vector2:
 
 func empujar(delta: float) -> void:
 	_empujado = true
-	_fuerza += delta
+	_fuerza += delta / float(ESFUERZO[mini(_rotas(), ESFUERZO.size() - 1)])
 
 
 func _physics_process(delta: float) -> void:
@@ -90,19 +97,41 @@ func _physics_process(delta: float) -> void:
 	if estado != Estado.RECOSTADO:
 		return
 	_reloj += delta
-	var rotas := _lianas.filter(func(l): return l["rota"] >= 0.0).size()
-	if not _empujado:                          # lo soltó: vuelve hasta donde lo aguanta la próxima liana
-		_fuerza = maxf(_fuerza - delta * 0.8, AGUANTA * rotas / (_lianas.size() + 0.5))
-	var f := clampf(_fuerza / AGUANTA, 0.0, 1.0)
-	rotation_degrees = _recostado + CEDE * f + sin(_reloj * 1.7) * 0.5 + (sin(_reloj * 31.0) * 0.35 if _empujado else 0.0)
+	_descansa = maxf(0.0, _descansa - delta)
+	if _descansa <= 0.0 and not Input.is_action_pressed("derecha"):
+		_soltar = false
+	if not _empujado:                          # aflojó: el árbol lo vence y vuelve
+		_fuerza = maxf(0.0, _fuerza - delta * 0.7)
+	var tiembla := sin(_reloj * 31.0) * (0.2 + 0.5 * _fuerza) if _empujado else 0.0
 	_empujado = false
-	if rotas < _lianas.size() and f >= (rotas + 1.0) / (_lianas.size() + 0.5):
-		_cortar(_lianas[rotas])
-	if f >= 1.0:
-		_recostado = rotation_degrees
-		_cuerpo.queue_free()
-		nino.congelado = true
-		_caer()
+	var rotas := _rotas()
+	_vaiven += ((rotas * 0.24 + _fuerza * 0.32 - _inclina) * 90.0 - _vaiven * 5.0) * delta
+	_inclina += _vaiven * delta
+	rotation_degrees = _recostado + CEDE * _inclina + sin(_reloj * 1.7) * 0.5 + tiembla
+	if _fuerza < 1.0:
+		return
+	_cortar(_lianas[rotas])
+	if rotas + 1 < _lianas.size():
+		_rebotar()
+		return
+	_recostado = rotation_degrees
+	_cuerpo.queue_free()
+	nino.congelado = true
+	_caer()
+
+
+func _rotas() -> int:
+	return _lianas.filter(func(l): return l["rota"] >= 0.0).size()
+
+
+## Se cortó una liana pero las otras aguantan: el árbol rebota y el niño retrocede, sin aire.
+func _rebotar() -> void:
+	_fuerza = 0.0
+	_vaiven = -1.6
+	_descansa = DESCANSO
+	_soltar = true
+	nino.velocity.x = -190.0
+	nino.golpe = 0.7
 
 
 func _cortar(l: Dictionary) -> void:
@@ -127,7 +156,7 @@ func _colgar(delta: float) -> void:
 		var pts := PackedVector2Array()
 		if l["rota"] < 0.0:
 			var b := to_global(Vector2(float(l["dist"]), MADERA))
-			var panza := lerpf(46.0, 4.0, clampf(_fuerza / AGUANTA * 1.6, 0.0, 1.0)) + sin(_reloj * 1.3 + a.y) * 3.0
+			var panza := lerpf(46.0, 4.0, clampf(_inclina * 2.0, 0.0, 1.0)) + sin(_reloj * 1.3 + a.y) * 3.0
 			for i in 15:
 				var f := i / 14.0
 				pts.append(a.lerp(b, f) + Vector2(0.0, sin(f * PI) * panza))

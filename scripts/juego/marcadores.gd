@@ -6,6 +6,7 @@ extends Node2D
 ## mundo. Se sacan poniendo ACTIVOS en false (Juego no los crea).
 
 const ACTIVOS := true
+const VERSION := "local"        # la compilación pone acá el número de prueba: se ve qué versión está abierta
 const TRAMO := 1000.0
 
 var nino: Nino
@@ -91,4 +92,4 @@ func _process(_delta: float) -> void:
 	while m + 1 < _inicios.size() and x >= _inicios[m + 1]:
 		m += 1
 	var local := x - _inicios[m]
-	_hud.text = "%s   x %d   y %d" % [_nombre(m, int(local / TRAMO)), int(local), int(nino.global_position.y)]
+	_hud.text = "Prueba %s   %s   x %d   y %d" % [VERSION, _nombre(m, int(local / TRAMO)), int(local), int(nino.global_position.y)]
