@@ -140,7 +140,7 @@ func _escalable(s: Sprite2D) -> void:
 	cuerpo.collision_mask = 0
 	cuerpo.add_to_group("escalable")
 	add_child(cuerpo)
-	for pts in Silueta.formas(s):
+	for pts in Silueta.franjas(s):
 		var c := CollisionPolygon2D.new()
 		c.polygon = pts
 		cuerpo.add_child(c)

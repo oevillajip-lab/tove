@@ -112,9 +112,9 @@ func _generar() -> void:
 	# --- 3) Lianas colgantes y lianas pegadas a paredes escalables (bien visibles!) ---
 	_liana(raiz, g_lia, "Liana_L1_Barranco", Vector2(1115, 110), 740.0, true)
 	# Lianas pegadas a la pared en escalón L1 (x=1896), pared alta L1 (x=5396) y bajada L6 (x=17104)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Escalon", 1896.0, 580.0, 820.0, false)
-	_pared_lianas(raiz, g_pl, "LianaPared_L1_Alta", 5396.0, 140.0, 580.0, false)
-	_pared_lianas(raiz, g_pl, "LianaPared_L6_Bajada", 17104.0, 180.0, 760.0, true)
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L1_Escalon", Vector2(1900, 580), Vector2(1896, 820), 1.0)
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L1_Alta", Vector2(5400, 140), Vector2(5396, 580), 1.0)
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "L6_Bajada", Vector2(17100, 180), Vector2(17100, 760), -1.0)
 	# Lianas de escape visibles en la zona de monos (L5)
 	_liana(raiz, g_lia, "Liana_Monos_Escape", Vector2(16050, 160), 540.0, true)
 
@@ -132,26 +132,6 @@ func _generar() -> void:
 	raiz.free()
 	print("Mundo 3 (7 láminas de Oscar) guardado en ", DST_TSCN, " (err=", err, ")")
 	quit(0)
-
-
-## UNA sola pieza continua de lianas finas reales (pared_liana.png) naciendo desde el borde superior de la pared
-## y cayendo pegada hacia abajo por la roca (sin cortes horizontales, sin piezas apiladas y sin sobresalir arriba).
-func _pared_lianas(raiz: Node, padre: Node, prefijo: String, x: float, y_arriba: float, y_abajo: float, espejo: bool = false) -> void:
-	var h_total := maxf(80.0, y_abajo - y_arriba - 6.0)
-	var s := Sprite2D.new()
-	s.name = prefijo
-	s.set_script(load("res://scripts/editor/pieza_planta.gd"))
-	s.position = Vector2(x + (12.0 if espejo else -12.0), y_abajo + 6.0)
-	s.texture = load("res://vegetacion/lianas/pared_liana.png")
-	s.set("alto", h_total)
-	s.set("ancho", 64.0)
-	s.flip_h = espejo
-	s.set("solido", false)
-	s.set("escalable", true)
-	s.set("viento", 0.0)
-	s.z_index = 4
-	padre.add_child(s)
-	s.owner = raiz
 
 
 func _franja(arriba: Array, fondo_y: float) -> PackedVector2Array:

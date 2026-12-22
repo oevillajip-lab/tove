@@ -207,6 +207,11 @@ C. Cómo se ve
   la mano (`NinoEscalar.ALCANCE`, de 50 px arriba de las manos a 60 abajo); más separadas, no sigue. Los Free Hang Hop no se usan: son de costado al
   personaje y con la cámara de lado no se ven. `render_3d.py lista destino [nombres]` renderiza solo esas.
 
+- **Lianas de ladera** (22/12): nunca cuelgan de la nada. Van siempre de a dos piezas en `Plantas`: `RamaPared_*` (la rama
+  que sale del borde, con la liana enroscada: tapa la unión) y `LianaPared_*` (con Escalable). La liana no se estira: hay un
+  dibujo por alto (`pared_liana_210/370/390/410/550.png`, `herramientas/crear_pared_liana.py`). Al llegar arriba el niño
+  pasa solo al otro lado (`NinoTrepar.pasar_borde`). El agarre sale de `Silueta.franjas`, no del contorno fino del dibujo.
+
 ## Marcadores temporales (18/12/2026)
 
 - `scripts/juego/marcadores.gd` (`Marcadores.ACTIVOS`): carteles cada 1000 px (A = mundo 1, B = mundo 2, C = mundo 3; A1, A2…)

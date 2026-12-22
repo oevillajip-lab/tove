@@ -137,19 +137,7 @@ func _generar_escena() -> void:
 	_liana(raiz, g_lia, "Liana_E16", Vector2(15640, -5380), 850.0, true)
 
 	# --- 4) Una sola pieza continua de lianas finas reales en la pared de E12 (y = -5010 .. -4590) ---
-	var lp := Sprite2D.new()
-	lp.name = "LianaPared_E12"
-	lp.set_script(load("res://scripts/editor/pieza_planta.gd"))
-	lp.position = Vector2(11484.0, -4584.0)
-	lp.texture = load("res://vegetacion/lianas/pared_liana.png")
-	lp.set("alto", 412.0)
-	lp.set("ancho", 64.0)
-	lp.set("solido", false)
-	lp.set("escalable", true)
-	lp.set("viento", 0.0)
-	lp.z_index = 4
-	g_pl.add_child(lp)
-	lp.owner = raiz
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "E12", Vector2(11515, -5010), Vector2(11480, -4590), 1.0)
 
 	# --- 5) Puntos de control ---
 	var controles := [

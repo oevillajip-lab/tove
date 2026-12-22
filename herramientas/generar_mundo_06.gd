@@ -95,19 +95,7 @@ func _generar() -> void:
 	_liana(raiz, g_lia, "Liana_Pindo_F24", Vector2(23470, -5260), 540.0, true)
 
 	# --- 4) Una sola pieza continua de lianas finas reales en la pared de F16 (y = -5140 .. -4740) ---
-	var lp := Sprite2D.new()
-	lp.name = "LianaPared_F16"
-	lp.set_script(load("res://scripts/editor/pieza_planta.gd"))
-	lp.position = Vector2(16086.0, -4734.0)
-	lp.texture = load("res://vegetacion/lianas/pared_liana.png")
-	lp.set("alto", 392.0)
-	lp.set("ancho", 64.0)
-	lp.set("solido", false)
-	lp.set("escalable", true)
-	lp.set("viento", 0.0)
-	lp.z_index = 4
-	g_pl.add_child(lp)
-	lp.owner = raiz
+	preload("res://herramientas/pared_lianas.gd").poner(raiz, g_pl, "F16", Vector2(16120, -5140), Vector2(16085, -4740), 1.0)
 
 	# Troncos bajos para saltar durante la persecución de Ao Ao (F22-F23)
 	_planta(raiz, g_pl, "Tronco_Salto_F22", Vector2(22180.0, -4614.0), "res://objetos/tronco_chico.png", 38.0, true, false)
