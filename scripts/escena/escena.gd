@@ -77,7 +77,9 @@ func decorar() -> void:
 		if d.get("solido", false):
 			_solido(s, bool(d.get("resbala", false)), bool(d.get("solo_arriba", false)), bool(d.get("escalable", false)))
 		elif d.get("escalable", false):
-			_escalable(s)
+			var agarre := LianaLadera.new()   # una liana sobre la pared: se sigue, no se pisa
+			add_child(agarre)
+			agarre.armar(s)
 	var al_paso := MatasAlPaso.new()   # las plantas que roza el niño se mueven
 	add_child(al_paso)
 	al_paso.armar(self)
@@ -129,20 +131,6 @@ func _solido(s: Sprite2D, resbala: bool, solo_arriba: bool, escalable := false) 
 		var c := CollisionPolygon2D.new()
 		c.polygon = pts
 		c.one_way_collision = solo_arriba
-		cuerpo.add_child(c)
-
-
-## Una liana (o lo que sea) sobre la pared que se escala sin chocar con ella: su forma, en
-## una capa que el niño no pisa; NinoEscalar la busca para agarrarse y seguirla.
-func _escalable(s: Sprite2D) -> void:
-	var cuerpo := StaticBody2D.new()
-	cuerpo.collision_layer = Nino.CAPA_ESCALAR
-	cuerpo.collision_mask = 0
-	cuerpo.add_to_group("escalable")
-	add_child(cuerpo)
-	for pts in Silueta.franjas(s):
-		var c := CollisionPolygon2D.new()
-		c.polygon = pts
 		cuerpo.add_child(c)
 
 

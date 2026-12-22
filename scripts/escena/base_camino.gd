@@ -22,6 +22,8 @@ func armar(tramos: Array, escena: Escena) -> void:
 			claros.append([float(o["matorral_x"]) - 130.0, float(o["matorral_x"]) + 300.0])
 		elif o.get("tipo", "") == "tronco_rio":
 			claros.append([float(o["inicio_x"]) - 250.0, float(o["x"])])
+		elif o.get("tipo", "") == "roca_teju":   # la liana de la que se tira y el lugar donde cae la roca
+			claros.append([float(o["arbol_x"]) - 240.0, float(o["x"]) + 60.0])
 	for d in escena.datos.get("decorado", []):
 		if d.get("solido", false) and not d.get("resbala", false):
 			var dx := float(d.get("x", 0))
@@ -41,13 +43,10 @@ func armar(tramos: Array, escena: Escena) -> void:
 			var altura := func(x: float) -> float:
 				if escena.agua_en(x) != null:
 					return NAN
-				for cl in claros:
-					if x >= float(cl[0]) and x <= float(cl[1]):
-						return NAN
-				return _sobre(borde, x)
+				return NAN if _en_claro(claros, x) else _sobre(borde, x)
 			Matas.sembrar(self, c, borde[0].x, borde[borde.size() - 1].x, altura, _material(cfg),
 				float(cfg.get("hundir", 0.12)))
-	_al_pie_de_arboles(tramos, escena)
+	_al_pie_de_arboles(tramos, escena, claros)
 	var al_paso := MatasAlPaso.new()   # las que el niño roza al pasar se mueven
 	add_child(al_paso)
 	al_paso.armar(self)
@@ -58,6 +57,10 @@ func _cfg_en(tramos: Array, x: float) -> Dictionary:
 		if x >= float(t[0]) and x < float(t[1]):
 			return t[2]
 	return {}
+
+
+static func _en_claro(claros: Array, x: float) -> bool:
+	return claros.any(func(cl): return x >= float(cl[0]) and x <= float(cl[1]))
 
 
 ## La altura del borde en x (NAN fuera de él).
@@ -72,7 +75,7 @@ static func _sobre(borde: PackedVector2Array, x: float) -> float:
 
 ## Árboles que se trepan con raíces grandes: no se entierran más (bajarían sus ramas), así que
 ## matas más altas al pie tapan las raíces que asoman.
-func _al_pie_de_arboles(tramos: Array, escena: Escena) -> void:
+func _al_pie_de_arboles(tramos: Array, escena: Escena, claros: Array) -> void:
 	for a in escena.datos.get("arboles", []):
 		var frac := Arbol.raices(a["pieza"])
 		if not a.get("ramas", true) or frac <= 0.18:
@@ -87,8 +90,11 @@ func _al_pie_de_arboles(tramos: Array, escena: Escena) -> void:
 		c["separacion"] = [35, 70]
 		c["semilla"] = int(a["x"])
 		var desde := float(a.get("y", -200.0)) - 300.0
-		var altura := func(x: float) -> float: return escena.terreno.altura_en(x, desde)
 		var x := float(a["x"])
+		var altura := func(mx: float) -> float:   # en un claro, solo pegadas al tronco
+			if absf(mx - x) > alto * 0.12 and _en_claro(claros, mx):
+				return NAN
+			return escena.terreno.altura_en(mx, desde)
 		Matas.sembrar(self, c, x - alto * 0.22, x + alto * 0.22, altura, _material(cfg), 0.1)
 
 

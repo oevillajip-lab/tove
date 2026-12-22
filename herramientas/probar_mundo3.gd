@@ -89,7 +89,7 @@ func _probar() -> void:
 	x0 = j.escena.inicios[2]
 	await _cuadros(15)
 	j.eventos.pendientes.clear()
-	for p in ["tapires", "pecaries", "arbol", "cascada", "monos", "liana", "rio"]:
+	for p in ["tapires", "pecaries", "arbol", "cascada", "monos", "liana", "rio", "teju"]:
 		if solo == "" or p in solo.split(","):
 			print("-- ", p)
 			await call("_" + p)
@@ -312,12 +312,7 @@ func _rio() -> void:
 	await _cuadros(100)
 	comprobar(n.activo and mio(n.global_position.x) > 19760.0 and n.is_on_floor(), "baja en la otra orilla (x %d)" % mio(n.global_position.x))
 	await _foto("rio_fin")
-	await _cuadros(130)
 	await _soltar_dedo()
-	var roca: RocaTeju = _objeto(RocaTeju)
-	await _cuadros(170)
-	comprobar(roca._estado != RocaTeju.Estado.ESPERA, "aparece el Teju Jagua")
-	await _foto("teju")
 	n.atrapado(false)                      # muere: el tronco queda arrimado donde reaparece
 	await _cuadros(5)
 	await _poner(17180, 700)
@@ -337,3 +332,99 @@ func _remanso(t: TroncoRio) -> void:
 		if t._tronco.position.x - t._x0 < 14.0:
 			break
 	comprobar(t._tronco.position.x - t._x0 < 14.0, "y vuelve a arrimarse a la orilla")
+
+
+## Con el dedo mantenido, salta desde donde está hacia dir (0 = derecho arriba) y dice si se colgó o trepó.
+func _salta_y_agarra(dir: float, corre := 0) -> bool:
+	Gestos.tactil = false
+	var lado := "derecha" if dir > 0.0 else "izquierda"
+	if dir != 0.0:
+		Input.action_press(lado)
+		await _cuadros(corre)
+	Input.action_press("agarrar")
+	Input.action_press("saltar")
+	await _cuadros(4)
+	Input.action_release("saltar")
+	for i in 60:
+		await _cuadros(1)
+		if n.esta_colgado() or n.trepando or (i > 10 and n.is_on_floor()):
+			break
+	Input.action_release(lado)
+	var si := n.esta_colgado() or n.trepando
+	if si:
+		await _cuadros(24)
+		Input.action_press("saltar")
+		await _cuadros(4)
+		Input.action_release("saltar")
+		for i in 110:                      # ya arriba, suelta: si no, se agarra de la rama siguiente
+			await _cuadros(1)
+			if not n.trepando:
+				break
+	Input.action_release("agarrar")
+	await _cuadros(20)
+	return si
+
+
+func _teju() -> void:
+	var roca: RocaTeju = _objeto(RocaTeju)
+	roca._disparo_x = INF                  # sin el Teju Jagua: nada tiene que quedar al alcance
+	if fotos == "":
+		await _sin_roca()
+	await _poner(20290, 700)
+	await _cuadros(60)
+	roca._disparo_x = x0 + 20280.0
+	var hasta := 0
+	for k in [150, 300, 480, 600, 680]:
+		await _cuadros(k - hasta)
+		hasta = k
+		await _foto("teju_%d" % k)
+	for i in 400:
+		await _cuadros(1)
+		if roca._estado == RocaTeju.Estado.TRANCADA:
+			break
+	comprobar(roca._estado == RocaTeju.Estado.TRANCADA, "tira la roca y queda trancada en el árbol")
+	await _cuadros(30)
+	await _foto("teju_trancada")
+	await _cuadros(200)
+	comprobar(not n.congelado, "vuelve el control")
+	await _poner(20620, 700)
+	Gestos.tactil = false
+	Input.action_press("izquierda")
+	await _cuadros(45)
+	await _foto("teju_tira")
+	for i in 200:
+		await _cuadros(1)
+		if roca._estado == RocaTeju.Estado.ASENTADA:
+			break
+	Input.action_release("izquierda")
+	comprobar(roca._estado == RocaTeju.Estado.ASENTADA and n.activo, "tira de la liana, se aparta y la roca cae sin tocarlo (x %d)" % mio(n.global_position.x))
+	await _cuadros(60)
+	await _foto("teju_roca")
+	await _poner(20735, 700)
+	await _salta_y_agarra(1.0, 4)
+	comprobar(n.global_position.y < 610.0 and n.is_on_floor(), "se sube a la roca (y %d)" % n.global_position.y)
+	n.global_position = Vector2(x0 + 20925.0, 560.0)
+	await _cuadros(10)
+	await _salta_y_agarra(0.0)
+	comprobar(n.en_rama and n.global_position.y < 400.0, "de la roca a la rama alta (y %d)" % n.global_position.y)
+	await _foto("teju_rama")
+	n.global_position.x = x0 + 20900.0
+	await _cuadros(10)
+	await _salta_y_agarra(0.0)
+	comprobar(n.en_rama and n.global_position.y < 270.0, "a la rama de más arriba (y %d)" % n.global_position.y)
+	await _salta_y_agarra(1.0, 6)
+	await _cuadros(40)
+	comprobar(n.is_on_floor() and mio(n.global_position.x) > 21020.0 and n.global_position.y < 110.0, "llega a la cima (x %d, y %d)" % [mio(n.global_position.x), n.global_position.y])
+	await _foto("teju_cima")
+	Input.action_press("derecha")
+	await _cuadros(400)
+	Input.action_release("derecha")
+	comprobar(mio(n.global_position.x) > 22400.0, "camina por el campo abierto (x %d)" % mio(n.global_position.x))
+	await _foto("teju_campo")
+
+
+func _sin_roca() -> void:
+	for x in [20510, 20560, 20620, 20680, 20720, 20840, 20900, 20960, 21030]:
+		await _poner(x, 700)
+		var si: bool = await _salta_y_agarra(0.0 if x < 21000 else 1.0)
+		comprobar(not si and n.global_position.y > 720.0, "sin la roca no llega a nada (x %d, y %d)" % [x, n.global_position.y])

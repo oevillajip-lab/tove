@@ -6,6 +6,13 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Teju Jagua a campo abierto (C21 a C26)** y lianas de ladera (pedido de Oscar).
+  - La cima es un campo abierto de 4000 px (el mundo 3 mide ahora 25400). El Teju Jagua (800 px de alto) viene de lejos con la luna
+    detrás, se asoma sobre el niño y tira una roca gigante (`roca_teju.gd`). Árbol `trepar_2` y borde a 660 px: sin la roca no se alcanza nada.
+  - Roca trancada entre el árbol y la pared; se estira la liana de la rama baja, cae y es el escalón a la rama alta y a la cima.
+  - Lianas de ladera (`liana_ladera.gd`, mundos 3, 5 y 6): se balancean apenas mientras el niño las usa. Regla para toda liana nueva sobre pared.
+  - Probado: `probar_mundo3.gd`, `probar_c6.gd`, `probar_monte.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
+  - Pendiente: del mundo 3 no se pasa caminando al 4. El 4 empieza en y -4020 (altura de la cima vieja) y al final del campo hay un paredón (x 24980).
 - 22/12/2026 · Don Claudio. **Mundo 3, C4 a C20** (pedido de Oscar).
   - C4 a C6: los tres tapires separados y a la vista (se veía uno solo: el ancla no se ponía con cuadros compartidos, `animado.gd`).
     Matorral de ramas (`ramerio.gd`) que se rompe y deja los restos en el suelo.
@@ -16,7 +23,6 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   - C18: deslizar abajo en el borde deja al niño sujeto a la liana, y abajo hay tierra firme.
   - C18 a C20: tronco grande que se empuja, corre solo, se cruza parado encima en 11,5 s con luna y reflejo (`claro_luna.gd`), y aparece el Teju Jagua.
   - Empujar: `nino_empujar.gd` y animación `empujar` (Mixamo Pushing). Todo lo empujable va en el grupo `empujables`.
-  - La loma que une dos mundos muy hondos se cruzaba a sí misma y quedaba sin piso (x 98365 del recorrido): corregido en `recorrido.gd`.
   - Probado: `probar_mundo3.gd` (nuevo), `probar_c6.gd` y `probar_monte.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
   - Pendiente: animación de deslizarse y captura de C11 (las pasa Oscar), peces del río (más adelante), revisar cortes arriba en los otros mundos.
 - 22/12/2026 · Don Claudio. **Lianas de ladera** (mundos 3, 5 y 6, las 5 `LianaPared_*`): ahora cuelgan de una rama que sale del borde

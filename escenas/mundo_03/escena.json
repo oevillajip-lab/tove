@@ -10,7 +10,7 @@
 	],
 	"nota_flora": "especies de flora propias del Mundo 3 (Teju Jagua · 7 láminas de Oscar)",
 	"nombre": "Mundo 3: Teju Jagua",
-	"largo": 21800,
+	"largo": 25400,
 	"nota_mundo": "Reconstruido según las 7 láminas de Oscar: liana y escalón con lianas, tapires rompiendo matorral, águila, pecaríes con secreto superior y resbalón al charco, 3 árboles en ascenso, tronco flojo empujable, bajada a fogata, cueva de murciélagos con grieta, cascada fluida, zona de monos, bajada con lianas, balsa de tronco de 10 s y Teju Jagua con roca RigidBody2D trancada en lianas.",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
@@ -247,13 +247,14 @@
 			"tipo": "claro_luna",
 			"x": 17660,
 			"destino_x": 19740,
+			"luna_hasta_x": 21700,
 			"agua_y": 778
 		},
 		{
-			"nota": "Lámina 7 · Teju Jagua empuja roca RigidBody2D que queda trancada en lianas; estirar la liana colgante, apartarse al crujir y subir sobre la roca hasta la cima",
+			"nota": "Lámina 7 · Teju Jagua cruza el campo abierto de arriba y tira una roca gigante: queda trancada entre el árbol y la pared; estirar la liana, apartarse, y desde la roca se alcanzan las ramas altas y la cima",
 			"tipo": "roca_teju",
-			"x": 20960,
-			"cima_y": 200,
+			"x": 21030,
+			"cima_y": 100,
 			"suelo_y": 760,
 			"arbol_x": 20760,
 			"disparo_x": 20280

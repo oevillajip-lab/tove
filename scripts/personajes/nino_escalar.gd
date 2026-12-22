@@ -22,7 +22,9 @@ var trepar: NinoTrepar         # pasa por encima del borde al llegar arriba
 var activo := false
 var _dir := 1.0                # hacia la pared
 var _baja := 0.0
+var _moviendo := false
 var _cuadro := 0.0
+var _liana: LianaLadera        # la que tiene agarrada (null: roca u otra presa)
 var _ignorar := 0.0            # recién saltó o soltó: no vuelve a agarrarse al instante
 var _soltando := -1.0          # > -1: pasa la animación soltar_pared (s transcurridos)
 
@@ -70,6 +72,7 @@ func _empezar(cara: Dictionary, dir: float) -> void:
 	nino.trepando = true
 	nino.velocity = Vector2.ZERO
 	nino.global_position.x = _x_de(cara)
+	_liana = cara.collider as LianaLadera
 	Ambiente.tocar(nino, "liana", -14.0)
 	_mostrar()
 
@@ -108,6 +111,7 @@ func _physics_process(delta: float) -> void:
 		_soltar()
 		return
 	_baja = _baja + delta if abajo and not arriba else 0.0
+	_moviendo = false
 	if arriba:
 		_mover(-1.0, delta)
 	elif _baja >= MANTENER:
@@ -130,6 +134,8 @@ func _mover(paso: float, delta: float) -> void:
 	if paso < 0.0 and not _rayo(Vector2(nino.global_position.x, y - PIES - 20.0), Vector2(nino.global_position.x, y - PIES - 60.0)).is_empty():
 		return   # un techo encima de las manos
 	nino.global_position = Vector2(_x_de(cara), y)
+	_liana = cara.collider as LianaLadera
+	_moviendo = true
 	_cuadro -= paso * VEL * delta * PASO.size() / 48.0
 
 
@@ -145,6 +151,9 @@ func _mostrar() -> void:
 	a.poner("escalar_arriba", PASO[posmod(int(_cuadro), PASO.size())])
 	a.position = Vector2.ZERO
 	a.position = Vector2(_dir * 9.0, -PIES) - a.mano()
+	if _liana:
+		_liana.usar(_dir, _moviendo)
+		a.position.x += _liana.corrida_en(nino.global_position.y - PIES)
 
 
 ## Deslizar hacia el lado opuesto a la pared: se suelta y salta hacia ese lado.

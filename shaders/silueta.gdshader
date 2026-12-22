@@ -18,6 +18,7 @@ uniform float copa = 1.0;
 uniform float ondas_x = 0.0;
 uniform vec2 estela = vec2(0.0);
 uniform float sacudida = 0.0;     // un golpe (el niño se cuelga de la rama): la copa se sacude y se calma
+uniform float mece = 0.0;         // px de la imagen: cuelga firme de arriba y la punta de abajo se corre
 uniform float luz = 0.0;           // una linterna lo alumbra: se ilumina el borde del lado de la luz
 uniform vec2 luz_dir = vec2(1.0, 0.0);   // hacia dónde está la luz (en la imagen)
 uniform vec4 luz_color : source_color = vec4(1.0, 0.93, 0.75, 1.0);
@@ -29,6 +30,7 @@ varying float opacidad;
 
 void vertex() {
 	opacidad = COLOR.a;
+	VERTEX.x += mece * UV.y;
 }
 
 float cobertura(float a) {
