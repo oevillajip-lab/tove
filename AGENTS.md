@@ -93,6 +93,9 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - Integrá cada obstáculo al paisaje. Nada de piedras cuadradas, rectangulares
   o triangulares, plataformas de palos, ramas equidistantes ni laderas en escalera.
 
+- **Nada cortado arriba.** Todo cerro, techo o terreno superior sigue hasta salir de cuadro o termina en un borde natural
+  apoyado. Mirá cada tramo también desde abajo: si se ve un pedazo suelto o recto en el aire, está mal.
+
 ### Acertijos y encuentros
 
 - Hacé que el niño observe, pruebe, vuelva sobre sus pasos y vea qué cambió.
@@ -127,9 +130,10 @@ El dedo representa la mano / el agarre del niño. Implementado en `gestos.gd`, `
 - **Lianas.** Saltar y soltar no agarra; tocar y mantener al pasar al alcance = se sujeta y no se suelta mientras mantengas el dedo. Manteniendo: balancear (izq/der) y subir/bajar (arriba/abajo). Deslizar a un costado y soltar = salta hacia ese lado (se puede encadenar otra liana/rama/borde volviendo a mantener). Soltar sin costado = cae. Las 3 variantes trenzadas anchas en ochos de `fuentes/vegetacion/lianas_12_oscar.png` no se usan como lianas colgantes (se reservan para usar acostadas sobre el monte ocultando puntas).
 - **Ramas y bordes salientes.** Saltar y soltar = salta y cae sin agarrarse. Saltar y mantener (o mantener al pasar al alcance) = se agarra y queda colgado. Colgado: deslizar hacia arriba = sube y queda arriba; soltar = cae. Arriba de rama o borde: deslizar abajo y soltar = baja y cae; deslizar abajo y mantener = baja y queda colgado.
 - **Doble toque.** Agarra objeto disponible (piedra, leña) o enciende la fogata. Con leña/palo en mano: doble toque (y toques seguidos) golpea/defiende. Con piedra en mano: doble toque la suelta. Junto a una pared escalable (con presas): doble toque se agarra y queda en posición de escalar.
-- **Pared escalable.** Al soltar el dedo queda quieto (no cae). Deslizar arriba y mantener = sube; abajo y mantener = baja (al tocar el piso se suelta solo); abajo y soltar = se suelta y cae desde cualquier altura; hacia atrás (lado opuesto a la pared) = se suelta y salta hacia ese lado.
+- **Pared escalable.** Al soltar el dedo queda quieto (no cae). Deslizar arriba y mantener = sube; abajo y mantener = baja (al tocar el piso se suelta solo); abajo y soltar = se suelta y cae, salvo que la caída lo mate (ahí sigue sujeto y hay que mantener abajo para bajar); hacia atrás (lado opuesto a la pared) = se suelta y salta hacia ese lado.
 - **Lanzar objetos.** Todo lo agarrado con doble toque (piedra, leña, etc.) se lanza manteniendo presionado, deslizando en la dirección deseada (adelante, atrás, arriba, abajo, diagonal) y soltando, sin mira en pantalla.
-- **Empujar y estirar (pendiente de animaciones de Oscar).** Avanzar contra un objeto sin saltar y seguir manteniendo hacia adelante = empuja; estando pegado al objeto y deslizando hacia atrás = estira/jala. Si el objeto es movible (tronco chico, piedra liviana) se mueve; si es pesado/fijo hace el gesto de esfuerzo sin moverlo.
+- **Bajar por una liana de ladera.** Parado en el borde, deslizar abajo = baja y queda sujeto a la liana; mantener abajo = sigue bajando hasta el piso.
+- **Empujar (hecho, `nino_empujar.gd`) y estirar (pendiente).** Avanzar contra un objeto sin saltar y seguir manteniendo hacia adelante, o doble toque al lado = empuja; estando pegado al objeto y deslizando hacia atrás = estira/jala. Si el objeto es movible (tronco chico, piedra liviana) se mueve; si es pesado/fijo hace el gesto de esfuerzo sin moverlo.
 
 ## Al empezar
 

@@ -16,6 +16,12 @@ func armar(tramos: Array, escena: Escena) -> void:
 	for o in escena.datos.get("objetos", []):
 		if o.get("tipo", "") == "pedrera":
 			claros.append([float(o.get("x", 0)) - 260.0, float(o.get("x", 0)) + 260.0])   # pocas matas: se ven las piedritas
+		elif o.get("tipo", "") == "tronco_atado":   # lo que se empuja, a la vista
+			claros.append([float(o["x"]) - 110.0, float(o["x"]) + 60.0])
+		elif o.get("tipo", "") == "tapires_matorral":   # el ramerío y sus restos en el suelo
+			claros.append([float(o["matorral_x"]) - 130.0, float(o["matorral_x"]) + 300.0])
+		elif o.get("tipo", "") == "tronco_rio":
+			claros.append([float(o["inicio_x"]) - 250.0, float(o["x"])])
 	for d in escena.datos.get("decorado", []):
 		if d.get("solido", false) and not d.get("resbala", false):
 			var dx := float(d.get("x", 0))

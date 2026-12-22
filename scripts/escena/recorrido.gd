@@ -145,8 +145,9 @@ func _rampa(res: Dictionary, x: float, y_antes: float, y_despues: float) -> void
 	for k in pasos + 1:
 		var f := float(k) / pasos
 		pts.append(Vector2(x - 120.0 + largo * f, lerpf(y_antes, y_despues, smoothstep(0.0, 1.0, f))))
-	pts.append(Vector2(x - 120.0 + largo, 1500.0))
-	pts.append(Vector2(x - 120.0, 1500.0))
+	var fondo := maxf(1500.0, maxf(y_antes, y_despues) + 700.0)   # siempre por debajo de la loma
+	pts.append(Vector2(x - 120.0 + largo, fondo))
+	pts.append(Vector2(x - 120.0, fondo))
 	res["suelo"].append({"puntos": pts, "pasto": true, "dibujo": true, "resbala": false})
 
 

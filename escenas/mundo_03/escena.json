@@ -21,8 +21,12 @@
 				3160
 			],
 			[
+				4300,
+				4760
+			],
+			[
 				7300,
-				8170
+				7935
 			],
 			[
 				12440,
@@ -33,21 +37,21 @@
 				15660
 			],
 			[
-				17280,
+				17230,
 				19780
 			]
 		]
 	},
 	"aguas": [
 		{
-			"x0": 7320,
-			"x1": 8150,
-			"y": 745
+			"x0": 7400,
+			"x1": 7855,
+			"y": 752
 		},
 		{
-			"x0": 17320,
-			"x1": 19760,
-			"y": 752
+			"x0": 17660,
+			"x1": 19740,
+			"y": 778
 		}
 	],
 	"fogatas": [
@@ -71,9 +75,9 @@
 		{
 			"nota": "Lámina 1 · tras la lomada, pareja de tapires + cría comiendo frente al matorral cerrado; al tirarles piedra corren y lo rompen",
 			"tipo": "tapires_matorral",
-			"x": 3880,
+			"x": 3835,
 			"y": 580,
-			"matorral_x": 4340
+			"matorral_x": 4440
 		},
 		{
 			"nota": "Lámina 1 · águila (harpía) vigilando desde los árboles antes de la pared con lianas",
@@ -83,16 +87,17 @@
 			"y": 580
 		},
 		{
-			"nota": "Lámina 3 · tronco flojo atado con lianas balanceándose al borde del barranco: empujar para derribarlo y formar puente",
-			"tipo": "rama_partida",
-			"x": 10460,
-			"y": 220,
-			"largo": 540,
-			"empujar": true,
-			"recostado": -66,
-			"trepar": [
-				-240,
-				20
+			"nota": "Lámina 3 · árbol seco a medio caer al borde del barranco, sujeto por lianas al árbol vivo: empujándolo se cortan, cae y queda de puente (arbol_x: de dónde cuelgan las lianas)",
+			"tipo": "tronco_atado",
+			"x": 10440,
+			"y": 226,
+			"largo": 570,
+			"recostado": -83,
+			"arbol_x": 10290,
+			"amarres_y": [
+				-88,
+				-10,
+				62
 			]
 		},
 		{
@@ -144,7 +149,7 @@
 			"nota": "Lámina 5 · cascada fluida cayendo a la salida de la cueva (apaga la antorcha)",
 			"tipo": "cascada",
 			"x": 15120,
-			"y0": -120,
+			"y0": -116,
 			"y1": 765,
 			"ancho": 76
 		},
@@ -155,22 +160,94 @@
 			"y": 760
 		},
 		{
-			"nota": "Lámina 5 · zona de monos (ka'i) junto al árbol que sube a la meseta",
+			"nota": "Lámina 5 · tropa de ka'i en el árbol que sube a la meseta: lo sacuden y tiran al que trepa; con 3 pedradas se van saltando a la meseta, corren por arriba y bajan por la liana del otro lado",
 			"tipo": "kai",
-			"x": 15920,
-			"y": 760,
-			"zona": [
-				15580,
-				16120
+			"x": 15940,
+			"suelo_y": 760,
+			"monos": [
+				[
+					-75,
+					244
+				],
+				[
+					-185,
+					358
+				],
+				[
+					-155,
+					496
+				],
+				[
+					110,
+					606
+				],
+				[
+					165,
+					353
+				],
+				[
+					15,
+					240
+				]
+			],
+			"ancho": 300,
+			"alto": [
+				60,
+				560
+			],
+			"carayas": [
+				[
+					62,
+					262
+				],
+				[
+					-140,
+					276
+				]
+			],
+			"espanta": 3,
+			"huida": [
+				[
+					185,
+					353
+				],
+				[
+					262,
+					178
+				],
+				[
+					1135,
+					180
+				],
+				[
+					1172,
+					240
+				],
+				[
+					1180,
+					720
+				],
+				[
+					1290,
+					752
+				]
 			]
 		},
 		{
-			"nota": "Lámina 6 · tronco empujable en la orilla del río para cruzar flotando ~10 segundos",
+			"nota": "Lámina 6 · tronco grande en la orilla: se empuja al río, se va con la corriente y hay que correr y saltarle encima; cruza en ~12 s",
 			"tipo": "tronco_rio",
-			"x": 17320,
+			"x": 17640,
 			"destino_x": 19740,
-			"agua_y": 752,
-			"duracion": 10.0
+			"agua_y": 778,
+			"duracion": 12.0,
+			"inicio_x": 17455
+		},
+		{
+			"nota": "Lámina 6 · claro de luna sobre el río: luna grande, camino de luz en el agua y gorgoteo",
+			"tipo": "claro_luna",
+			"x": 17660,
+			"destino_x": 19740,
+			"agua_y": 778
 		},
 		{
 			"nota": "Lámina 7 · Teju Jagua empuja roca RigidBody2D que queda trancada en lianas; estirar la liana colgante, apartarse al crujir y subir sobre la roca hasta la cima",
@@ -184,7 +261,7 @@
 	],
 	"eventos": [
 		{
-			"nota": "Lámina 2 · manada de pecaríes que ya está comiendo arriba cuando el niño sube; al rato de verlo bajan corriendo por la pendiente",
+			"nota": "Lámina 2 · manada de pecaríes que ya está comiendo arriba cuando el niño sube; al rato de verlo saltan a la cornisa de arriba y se meten en el cerro (cueva_x). La pendiente queda para el niño",
 			"tipo": "manada",
 			"disparo_x": 3900,
 			"ya_estan": true,
@@ -200,7 +277,9 @@
 				5.0
 			],
 			"cantidad": 4,
-			"crias": 2
+			"crias": 2,
+			"cueva_x": 8400,
+			"por_arriba": true
 		}
 	]
 }

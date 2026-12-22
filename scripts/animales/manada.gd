@@ -13,6 +13,7 @@ extends Node2D
 ## Con "ya_estan" están comiendo desde antes de verse, no llegan caminando, y el rato para irse
 ## corre recién cuando el niño los ve. "oido" achica desde dónde oyen, "huyen_a" fija el lado y
 ## "vel_huida" el paso de la huida.
+## Con "por_arriba" saltan también las cuestas y con "cueva_x" se meten en el cerro al llegar ahí.
 ## cfg: {cantidad, crias, desde_x, bebedero: [x0, x1], comedero: [x0, x1], se_van_tras: [min, max]}
 
 signal atrapo(captores: Array)
@@ -64,6 +65,8 @@ func _nuevo(madre: Pecari, i: int) -> Pecari:
 	p.bebe_x = randf_range(float(beb[0]), float(beb[1]))
 	p.meta_x = p.bebe_x
 	p.vel_huida = float(cfg.get("vel_huida", 0.0))
+	p.por_arriba = bool(cfg.get("por_arriba", false))
+	p.cueva_x = float(cfg.get("cueva_x", INF))
 	if cfg.get("ya_estan", false):
 		p.empezar_comiendo()
 		p.reponer(p.bebe_x if madre == null else madre.bebe_x - 30.0)
@@ -155,7 +158,7 @@ func _borrar_lejanos() -> void:
 		var huye: bool = p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
 		var se_fue: bool = p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
 		if huye or se_fue:
-			if absf(p.global_position.x - nino.global_position.x) > ((FUERA if p.vel_huida > 0.0 else 2400.0) if huye else 1500.0):
+			if p.global_position.x > p.cueva_x + 260.0 or absf(p.global_position.x - nino.global_position.x) > ((FUERA if p.vel_huida > 0.0 else 2400.0) if huye else 1500.0):
 				if miembros.any(func(c): return c.madre == p):
 					continue   # la madre no se va sin sus crías
 				miembros.erase(p)

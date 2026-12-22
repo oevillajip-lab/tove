@@ -48,6 +48,14 @@ func armar(lista: Array, juego: Node2D, terreno: Terreno) -> void:
 				var r := RamaPartida.new()
 				juego.add_child(r)
 				r.iniciar(o, juego.nino)
+			"tronco_atado":
+				var ta := TroncoAtado.new()
+				juego.add_child(ta)
+				ta.iniciar(o, juego.nino)
+			"claro_luna":
+				var cl := ClaroDeLuna.new()
+				juego.add_child(cl)
+				cl.iniciar(o, juego)
 			"liana_fragil":
 				var lf := LianaFragil.new()
 				juego.add_child(lf)

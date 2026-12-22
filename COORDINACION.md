@@ -6,6 +6,19 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Mundo 3, C4 a C20** (pedido de Oscar).
+  - C4 a C6: los tres tapires separados y a la vista (se veía uno solo: el ancla no se ponía con cuadros compartidos, `animado.gd`).
+    Matorral de ramas (`ramerio.gd`) que se rompe y deja los restos en el suelo.
+  - C7 a C9: los pecaríes huyen saltando por arriba (`por_arriba`); charco más chico.
+  - C9 a C15: los cerros de arriba siguen hasta fuera de cuadro.
+  - C11 a C12: árbol a medio caer sujeto con lianas (`tronco_atado.gd`); se empuja y queda de puente, sin morir.
+  - C16: la cascada apaga la leña. C17: los monos sacuden y tiran al niño; con 3 piedras se van corriendo por el peñasco.
+  - C18: deslizar abajo en el borde deja al niño sujeto a la liana, y abajo hay tierra firme.
+  - C18 a C20: tronco grande que se empuja, corre solo, se cruza parado encima en 11,5 s con luna y reflejo (`claro_luna.gd`), y aparece el Teju Jagua.
+  - Empujar: `nino_empujar.gd` y animación `empujar` (Mixamo Pushing). Todo lo empujable va en el grupo `empujables`.
+  - La loma que une dos mundos muy hondos se cruzaba a sí misma y quedaba sin piso (x 98365 del recorrido): corregido en `recorrido.gd`.
+  - Probado: `probar_mundo3.gd` (nuevo), `probar_c6.gd` y `probar_monte.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
+  - Pendiente: animación de deslizarse y captura de C11 (las pasa Oscar), peces del río (más adelante), revisar cortes arriba en los otros mundos.
 - 22/12/2026 · Don Claudio. **Lianas de ladera** (mundos 3, 5 y 6, las 5 `LianaPared_*`): ahora cuelgan de una rama que sale del borde
   (`RamaPared_*`), tienen agarre (el contorno fino no generaba colisión) y arriba el niño pasa solo al otro lado. Probado subiendo las 5
   de abajo a arriba; `probar_posiciones.gd` 0 diferencias, `probar_monte.gd` 0 errores. Falta probarlo con el dedo en el teléfono.

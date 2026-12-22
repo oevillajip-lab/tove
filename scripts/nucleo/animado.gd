@@ -13,6 +13,7 @@ var tam := 1.0         # para que animales iguales tengan distinto tamaño
 var _pies := {}        # cuadro -> altura de los pies (medida una vez)
 var _cara := 1.0       # dirección actual mostrada (-1..1)
 var _cara_ini := false
+var _puesta := ""      # la animación con su ancla ya puesta (compartiendo cuadros, Godot elige una sola sin avisar)
 
 
 static var _cache := {}       # carpeta -> [SpriteFrames, datos]: varios animales iguales comparten cuadros
@@ -66,8 +67,9 @@ func tiene(nombre: String) -> bool:
 func poner(nombre: String, cuadro := -1, velocidad := 1.0) -> void:
 	if not datos.has(nombre):
 		return
-	if animation != nombre:
+	if animation != nombre or _puesta != nombre:
 		animation = nombre
+		_puesta = nombre
 		var cfg: Dictionary = datos[nombre]
 		var a: Array = cfg.get("ancla", [0, 0])
 		offset = -Vector2(a[0], a[1])

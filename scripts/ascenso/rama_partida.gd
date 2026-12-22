@@ -20,10 +20,7 @@ var _largo := 480.0
 var _trepar := Vector2.ZERO
 var _recostado := -110.0
 var _t := 0.0
-var _reloj := 0.0
 var _golpes := 0
-var _empujar := false
-var _ataduras: Array[Line2D] = []
 
 
 func iniciar(cfg: Dictionary, n: Nino) -> void:
@@ -32,48 +29,26 @@ func iniciar(cfg: Dictionary, n: Nino) -> void:
 	position = Vector2(float(cfg["x"]), float(cfg["y"]))
 	_largo = float(cfg.get("largo", 480))
 	_golpes = int(cfg.get("golpes", 0))
-	_empujar = bool(cfg.get("empujar", false))
 	if _golpes > 0:
 		add_to_group("blancos")
-	_recostado = float(cfg.get("recostado", -66.0 if _empujar else -110.0))
+	_recostado = float(cfg.get("recostado", -110.0))
 	var t: Array = cfg.get("trepar", [-250.0, 0.0])
 	_trepar = Vector2(position.x + float(t[0]), position.x + float(t[1]))
 	rotation_degrees = _recostado
+	_vestir()
+
+
+## El dibujo del tronco, acostado hacia +x desde el pie.
+func _vestir() -> void:
 	var s := Silueta.crear(DIBUJO, 10.0)
 	var k := _largo / s.texture.get_width()
 	s.scale = Vector2(k, _largo * GRUESO / s.texture.get_height())
 	s.position = Vector2(-12.0, -s.texture.get_height() * s.scale.y * 0.12)   # el lomo, a ras del suelo
 	add_child(s)
-	if _empujar:
-		# Lianas flojas sosteniendo el tronco a medio caer contra el árbol de la izquierda
-		for j in 2:
-			var l := Line2D.new()
-			l.default_color = Color.BLACK
-			l.width = 5.0
-			l.z_index = 2
-			add_child(l)
-			_ataduras.append(l)
 
 
 func _physics_process(delta: float) -> void:
 	if estado != Estado.RECOSTADO or not nino.activo or _golpes > 0:
-		return
-	_reloj += delta
-	if _empujar:
-		# Se balancea apenas dando la sensación de estar flojo y a punto de ceder
-		rotation_degrees = _recostado + sin(_reloj * 2.5) * 1.9
-		for j in _ataduras.size():
-			var d := _largo * (0.48 + j * 0.24)
-			var ancla_local := to_local(Vector2(_trepar.x + 120.0, position.y - d * 0.85))
-			_ataduras[j].points = PackedVector2Array([ancla_local, Vector2(d, 0.0)])
-		var dx := position.x - nino.global_position.x
-		var empujando := absf(dx) < 95.0 and absf(nino.global_position.y - position.y) < 110.0 and Input.is_action_pressed("derecha")
-		_t = _t + delta if empujando else 0.0
-		if _t > 0.32:
-			for l in _ataduras:
-				l.queue_free()
-			_ataduras.clear()
-			_caer()
 		return
 	var p := nino.global_position
 	var en_arbol := (nino.trepando or nino.en_rama) and p.x > _trepar.x and p.x < _trepar.y

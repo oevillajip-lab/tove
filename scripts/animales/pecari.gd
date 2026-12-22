@@ -17,6 +17,8 @@ var velocidad := 400.0         # más rápido que el niño (330)
 var sigue := true
 var meta_x := 0.0
 var vel_huida := 0.0            # 0 = la suya
+var por_arriba := false         # huyendo, una cuesta también se salta (no se van por la pendiente)
+var cueva_x := INF              # huyendo, desde acá se mete en el cerro: pasa por detrás de la roca
 var bebe_x := 0.0              # su lugar para tomar agua
 var mirando := -1.0
 var terreno: Terreno
@@ -133,6 +135,8 @@ func perseguir(x: float, delta: float) -> void:
 func _pozo_adelante() -> bool:
 	var x := global_position.x + mirando * (CUERPO * 0.55 * tam + 24.0)
 	var y := terreno.altura_en(x, global_position.y - 120.0)
+	if por_arriba and _huyendo() and not is_nan(y) and terreno.es_cuesta(x, global_position.y - 120.0):
+		return y - global_position.y > 22.0
 	if not is_nan(y) and y - global_position.y < 160.0:
 		for px in [x, global_position.x]:   # una cuesta se baja corriendo, hasta su pie
 			if terreno.es_cuesta(px, global_position.y - 120.0):
@@ -213,7 +217,19 @@ func rodear(x: float, mira: float) -> void:
 	_mordida = -1.0
 
 
+func _huyendo() -> bool:
+	return estado == Estado.HUYE or (madre != null and madre.estado == Estado.HUYE)
+
+
 func _ir(x: float, vel: float, anim: String) -> void:
+	if not _en_aire and _huyendo() and global_position.x > cueva_x - 90.0:
+		z_index = 2                   # detrás de la roca: entra al cerro
+		_vel = vel
+		mirando = 1.0
+		global_position.x += vel * get_physics_process_delta_time()
+		animado.mirando = mirando
+		animado.poner("correr", -1, ritmo)
+		return
 	if _en_aire:
 		global_position.x += mirando * _salto_vx * get_physics_process_delta_time()
 		animado.mirando = mirando
@@ -263,6 +279,8 @@ func reponer(x: float) -> void:
 
 
 func _al_suelo() -> void:
+	if z_index == 2:              # adentro del cerro: sigue derecho
+		return
 	var y := terreno.altura_en(global_position.x, global_position.y - 120.0)
 	var suelo := NAN if is_nan(y) else y + (2.0 if agua and agua.contiene(global_position.x) else 10.0) * tam
 	var dt := get_physics_process_delta_time()

@@ -5,7 +5,8 @@ extends Node
 ## - Soltar el dedo: queda quieto en la pared (no cae).
 ## - Deslizar arriba y mantener: sube (al llegar arriba pasa solo el borde con subir).
 ## - Deslizar abajo y mantener: baja (al tocar el piso se suelta solo).
-## - Deslizar abajo y soltar: se suelta rápido y cae sin importar la altura.
+## - Deslizar abajo y soltar: se suelta y cae, salvo que la caída lo mate: ahí se queda sujeto.
+## - Desde arriba, deslizar abajo en el borde: baja y queda sujeto a la liana (desde_arriba).
 ## - Deslizar hacia atrás (lado opuesto a la pared): se suelta y salta hacia ese lado.
 
 const VEL := 40.0
@@ -36,14 +37,33 @@ func desde_el_pie() -> bool:
 
 
 ## En el aire manteniendo el dedo (o desde el pie): se agarra a una pared escalable.
-func agarrar(alcance := 46.0) -> bool:
+func agarrar(alcance := 46.0, dir := nino.mirando) -> bool:
 	if activo or _ignorar > 0.0:
 		return false
-	var cara := _pared(nino.global_position.y, nino.mirando, 60.0, alcance)   # también si está parado delante de la liana
-	if cara.is_empty() or not _pared_detras(cara.position.y):
+	var cara := _pared(nino.global_position.y, dir, 60.0, alcance)   # también si está parado delante de la liana
+	if cara.is_empty() or not _pared_detras(cara.position.y, dir):
 		return false
+	_empezar(cara, dir)
+	return true
+
+
+## Bajó del borde y ahí empieza una liana: las manos pasan del borde a la liana.
+func desde_arriba(esquina: Vector2, dir: float) -> bool:
+	var antes := nino.global_position
+	nino.global_position = esquina + Vector2(-dir * PEGADO, PIES + 8.0)
+	var cara := _pared(nino.global_position.y, dir)
+	if cara.is_empty():
+		nino.global_position = antes
+		return false
+	nino.mirando = dir
+	_empezar(cara, dir)
+	return true
+
+
+func _empezar(cara: Dictionary, dir: float) -> void:
 	activo = true
-	_dir = nino.mirando
+	_dir = dir
+	nino.mirando = dir
 	_baja = 0.0
 	_soltando = -1.0
 	_cuadro = 0.0
@@ -52,13 +72,12 @@ func agarrar(alcance := 46.0) -> bool:
 	nino.global_position.x = _x_de(cara)
 	Ambiente.tocar(nino, "liana", -14.0)
 	_mostrar()
-	return true
 
 
 ## La liana se agarra mirando hacia su pared, nunca de espaldas a ella.
-func _pared_detras(y: float) -> bool:
+func _pared_detras(y: float, dir: float) -> bool:
 	var x := nino.global_position.x
-	return not _rayo(Vector2(x, y), Vector2(x + nino.mirando * 130.0, y)).is_empty()
+	return not _rayo(Vector2(x, y), Vector2(x + dir * 130.0, y)).is_empty()
 
 
 const ALCANCE := Vector2(-50.0, 60.0)   # px desde las manos (negativo: más arriba), probando cada 8 px
@@ -136,8 +155,12 @@ func _saltar_atras() -> void:
 	nino.velocity = Vector2(-_dir * 260.0, Nino.SALTO * 0.8)
 
 
-## Deslizar abajo y soltar: se suelta y cae sin importar la altura (cerca del suelo usa soltar_pared).
+## Deslizar abajo y soltar: se suelta y cae (cerca del suelo usa soltar_pared). Si la caída lo
+## mataría no se suelta: para bajar hay que mantener.
 func _soltar() -> void:
+	if _suelo_bajo() - nino.global_position.y > Nino.CAIDA_ALTA - 20.0:
+		_baja = 0.0
+		return
 	_ignorar = 0.3
 	if _suelo_bajo() - nino.global_position.y < SUELTA_CERCA and nino.animado.tiene("soltar_pared"):
 		_soltando = 0.0

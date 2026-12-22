@@ -61,6 +61,7 @@ var _empinado: NinoEmpinado       # cuestas: en sigilo se sube, corriendo resbal
 var manos: NinoManos
 var _liana: NinoLiana
 var _escalar: NinoEscalar         # paredes escalables
+var _empujar: NinoEmpujar         # empujar troncos y árboles a medio caer
 var lena: NinoLena                # la leña encendida (Mundo 2)
 
 
@@ -91,7 +92,8 @@ func _ready() -> void:
 	_escalar = NinoEscalar.new()
 	_escalar.trepar = _trepar
 	lena = NinoLena.new()
-	for m in [_trepar, _ramas, manos, _liana, _escalar, lena]:
+	_empujar = NinoEmpujar.new()
+	for m in [_trepar, _ramas, manos, _liana, _escalar, lena, _empujar]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -122,7 +124,7 @@ func _physics_process(delta: float) -> void:
 	golpe = maxf(0.0, golpe - delta)
 	lento = maxf(0.0, lento - delta)
 	ruido_extra = maxf(0.0, ruido_extra - delta * 2.0)
-	if trepando:
+	if trepando or _empujar.paso(delta):
 		return
 	var e := eje() if golpe <= 0.0 else 0.0
 	if absf(e) > 0.1:
@@ -140,7 +142,7 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor() and velocity.y >= 0.0:
 		_saltando = false
 	if not is_on_floor() and not lena.tiene:
-		if agarrando() and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar()):
+		if agarrando() and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar() or _escalar.agarrar(46.0, -mirando)):
 			_saltando = false
 			return
 		if _liana.agarrar(agarrando()):
@@ -236,7 +238,9 @@ func ruido() -> float:
 
 
 func _process(delta: float) -> void:
-	if not trepando and (activo or guion != 0.0):
+	if _empujar.activo:
+		_empujar.mostrar()
+	elif not trepando and (activo or guion != 0.0):
 		_anim.elegir(delta)
 	_anim.estela()
 	_alumbrado()
@@ -263,6 +267,7 @@ func atrapado(cae: bool) -> void:
 	_ramas.abortar()
 	_liana.abortar()
 	_escalar.abortar()
+	_empujar.abortar()
 	manos.abortar()
 	activo = false
 	velocity = Vector2.ZERO
@@ -276,6 +281,7 @@ func reaparecer(pos: Vector2) -> void:
 	_ramas.abortar()
 	_liana.abortar()
 	_escalar.abortar()
+	_empujar.abortar()
 	manos.abortar()
 	for c in get_collision_exceptions():
 		remove_collision_exception_with(c)
@@ -335,4 +341,9 @@ func estira_a_liana() -> bool:
 func agarrar_entorno() -> bool:
 	if congelado or objeto_en_mano or lena.tiene or guion != 0.0:
 		return false
-	return not trepando and is_on_floor() and _escalar.desde_el_pie()
+	return not trepando and is_on_floor() and (_empujar.tomar() or _escalar.desde_el_pie())
+
+
+## Bajando por un borde: si ahí cuelga una liana de la pared, queda agarrado a ella.
+func seguir_por_liana(esquina: Vector2, dir_pared: float) -> bool:
+	return _escalar.desde_arriba(esquina, dir_pared)

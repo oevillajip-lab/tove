@@ -5,6 +5,7 @@ extends Node
 ## - Subir: desde colgado, deslizar hacia arriba -> sube al borde y queda arriba.
 ## - Soltarse: desde colgado, soltar el dedo -> cae.
 ## - Bajar: en el borde, deslizar abajo y soltar -> baja y cae; mantener -> baja y queda colgado.
+##   Si en esa pared cuelga una liana que se escala, baja y queda sujeto a ella (no cae).
 
 const MIN_BORDE := 55.0        # más bajo que esto no se trepa: se pasa saltando
 const PEGADO := 10.0           # px que el dibujo se mete en la pared al colgarse: se ve agarrado
@@ -120,6 +121,8 @@ func _probar_bajar(dir: float) -> bool:
 	if rev.is_empty():
 		rev = [1]
 	_empezar(esquina, -dir, rev, func():
+		if nino.seguir_por_liana(esquina, -dir):   # hay una liana en la pared: baja por ella, sin soltarse
+			return
 		if nino.agarrando():
 			_quedar_colgado(esquina, -dir, 0)
 		else:
@@ -205,13 +208,15 @@ func _mostrar() -> void:
 
 
 func _terminar() -> void:
-	_al_terminar.call()
 	_corrido = Vector2.ZERO
 	nino.animado.position.x = 0.0
+	_al_terminar.call()
 	if _colgado:
 		return
-	nino.animado.position.y = Nino.HUNDIR
 	_colision(true)
+	if nino.escalando():
+		return
+	nino.animado.position.y = Nino.HUNDIR
 	nino.trepando = false
 
 

@@ -4,8 +4,11 @@ extends RefCounted
 ## Grita, salta de la copa a las salientes del cerro, se sujeta/apoya un instante en cada
 ## saliente (soltando polvo) y vuelve a saltar hasta subir la cima y salir corriendo bien
 ## fuera de pantalla antes de liberarse.
+## Cada tramo según hacia dónde va: largo y llano, corre por el suelo; derecho hacia abajo,
+## se descuelga (por una liana o una pared); lo demás, salta.
 
 const SALTO := 0.28               # salto rápido y ágil de mono huyendo
+const BAJA := 380.0               # px/s descolgándose
 const CORRE := 440.0              # px/s corriendo rápido por la cima hasta salir de cuadro
 
 
@@ -23,11 +26,15 @@ static func huir(a: Animado, espera: float, grita: bool, camino: Array[Vector2],
 		var hasta: Vector2 = camino[i] - a.get_parent().global_position
 		var ultimo := i == n - 1
 		var d0 := desde
+		var dif := hasta - d0
+		var corre := ultimo or (absf(dif.x) > 250.0 and absf(dif.y) < 25.0)
+		var baja := not corre and dif.y > 200.0 and absf(dif.x) < 60.0
 		tw.tween_callback(func():
-			a.mirando = signf(hasta.x - d0.x + 0.01)
-			a.poner(("correr" if a.datos.has("correr") else "caminar") if ultimo else "saltar"))
-		if ultimo:                # corre por la cima bien lejos, fuera de cámara
-			tw.tween_property(a, "position", hasta, maxf(0.4, d0.distance_to(hasta) / CORRE))
+			a.mirando = signf(dif.x + 0.01)
+			a.rotation = PI / 2.0 * a.mirando if baja else 0.0        # se descuelga cabeza abajo
+			a.poner(("correr" if a.datos.has("correr") else "caminar") if corre or baja else "saltar"))
+		if corre or baja:
+			tw.tween_property(a, "position", hasta, maxf(0.2, d0.distance_to(hasta) / (CORRE if corre else BAJA)))
 		else:                     # salto en arco hacia la saliente del cerro
 			var alto := clampf(d0.distance_to(hasta) * 0.35, 45.0, 145.0)
 			tw.tween_method(func(t: float):

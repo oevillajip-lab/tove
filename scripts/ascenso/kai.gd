@@ -268,9 +268,8 @@ func _al_azar(delta: float) -> void:
 
 ## Lo sueltan de la rama: cae hasta el suelo, atravesando las ramas de abajo.
 func _tirar() -> void:
-	var r = nino.get("_ramas")
-	if r:
-		r.abortar()
+	for modulo in ["_ramas", "_liana", "_escalar"]:   # de una rama o de la liana que pasa por la copa
+		nino.get(modulo).abortar()
 	nino.collision_mask = Nino.CAPA_SUELO
 	nino.velocity = Vector2(-nino.mirando * 60.0, -60.0)
 	_soltando = 2.0

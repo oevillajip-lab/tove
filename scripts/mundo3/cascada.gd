@@ -43,15 +43,16 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	bruma.gravity = Vector2(0, 60.0)
 	bruma.initial_velocity_min = 35.0
 	bruma.initial_velocity_max = 95.0
-	bruma.scale_amount_min = 12.0
-	bruma.scale_amount_max = 26.0
+	bruma.texture = _mota()
+	bruma.scale_amount_min = 0.5
+	bruma.scale_amount_max = 1.1
 	bruma.color = Color(0.75, 0.84, 0.94, 0.28)
 	add_child(bruma)
 
 	# Gotas físicas saltando desde la base
 	var gotas := CPUParticles2D.new()
 	gotas.amount = 22
-	gotas.lifetime = 0.65
+	gotas.lifetime = 0.32              # suben y se pierden antes de volver al suelo: no lo atraviesan
 	gotas.position = Vector2(0.0, alto - 6.0)
 	gotas.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	gotas.emission_rect_extents = Vector2(_ancho * 0.45, 4.0)
@@ -66,9 +67,27 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	add_child(gotas)
 
 
+## Una mota redonda y difusa: la bruma no se ve como cuadraditos.
+func _mota() -> GradientTexture2D:
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 0.8))
+	g.set_color(1, Color(1, 1, 1, 0.0))
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(0.5, 0.0)
+	t.width = 48
+	t.height = 48
+	return t
+
+
 func _physics_process(_delta: float) -> void:
 	if nino == null:
 		return
-	if absf(nino.global_position.x - _x) < _ancho * 0.55 and nino.global_position.y > _y0 and nino.global_position.y < _y1 + 40.0:
-		if nino.lena.tiene:
-			nino.lena._moja = minf(1.0, nino.lena._moja + 0.08)
+	if not nino.lena.encendida():
+		return
+	var p := nino.lena.llama()      # en la mano o tirada: lo que cruza el agua se apaga al instante
+	var cruza := absf(nino.global_position.x - _x) < _ancho * 0.5 and nino.lena.tiene
+	if (cruza or absf(p.x - _x) < _ancho * 0.5 + 10.0) and p.y > _y0 and p.y < _y1 + 40.0:
+		nino.lena.mojar(1.0)
