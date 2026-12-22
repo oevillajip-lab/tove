@@ -29,6 +29,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
      Material de Oscar (FBX, todavía no guardado en el repo): Standing_To_Crouched, Walking, Zombie_Run, Zombie_Attack, Standing_Melee_Attack_Backhand. Revisado: sirve. Hay que borrarle un hilo de la mano a la cadera
      y cuidar los pies al correr; agachado se le nota el cuerpo, así que va metido entre matas.
   4. **Kurupí sigue en este mundo**, después del Yvy Póra. Falta que Oscar cuente cómo se llega a él y el final.
+  5. **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
+     y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra de lejos en los mundos 1 y 3** (Oscar). Pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
   Tiene que dar intriga ("¿qué es eso?") hasta que aparece en el mundo 4. Es la única excepción a "ningún mito aparece antes de su mundo".
 - 22/12/2026 · **ANOTADO, sin hacer: animales desenfocados en primer plano, todos los mundos** (Oscar). Los terrestres a veces cruzan por el medio de la pantalla, como volando.
