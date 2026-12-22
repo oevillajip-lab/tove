@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
+  - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana
+    para que la roca termine de caer. La liana tiene que llamar la atención con algún movimiento, así el jugador va y la estira.
 - 22/12/2026 · Don Claudio. **Teju Jagua lento y pesado** (pedido de Oscar; detalle en CLAUDE.md).
   - Animaciones nuevas desde el modelo 3D: antes patinaba (casi no movía las patas), cruzaba a 270 px/s y se daba vuelta como una lámina.
     Ahora camina a 70 px/s con las patas clavadas al suelo. Escena de unos 28 s; el control vuelve cuando empieza a girar.
