@@ -28,8 +28,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
      el tiempo alcanza apenas para subir, si no, lo alcanza y muere. Fuera de su alcance vuelve a hacerse arbusto. Es malo (mata).
      Material de Oscar (FBX, todavía no guardado en el repo): Standing_To_Crouched, Walking, Zombie_Run, Zombie_Attack, Standing_Melee_Attack_Backhand. Revisado: sirve. Hay que borrarle un hilo de la mano a la cadera
      y cuidar los pies al correr; agachado se le nota el cuerpo, así que va metido entre matas.
-  4. **Kurupí sigue en este mundo**, después del Yvy Póra. Falta que Oscar cuente cómo se llega a él y el final.
-  5. **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
+  4. **Pecaríes:** apenas se sube el barranco escapando del Yvy Póra, vienen pecaríes. Hay un árbol cerca: se sube y se espera a que se vayan.
+  5. **Yvy Póra otra vez:** al bajar del árbol está de nuevo el arbusto raro. Persigue mientras se saltan varios barrancos cortos seguidos, y él también los pasa. Se termina tirándose al agua.
+     Falta: el Yvy Póra no tiene movimiento de salto para pasar los barrancos (preguntado a Oscar).
+  6. **Kurupí sigue en este mundo.** Falta que Oscar cuente qué pasa desde el agua, cuándo aparece y el final. Todavía no se llegó a esa parte: no adelantar.
+  - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra de lejos en los mundos 1 y 3** (Oscar). Pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
   Tiene que dar intriga ("¿qué es eso?") hasta que aparece en el mundo 4. Es la única excepción a "ningún mito aparece antes de su mundo".
