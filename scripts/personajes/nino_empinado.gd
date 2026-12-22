@@ -4,6 +4,8 @@ extends RefCounted
 ## sube despacio; corriendo, o cayendo de un salto sobre la cuesta, se le van los pies y
 ## resbala agachado hasta abajo, sin control. Lo plano del mismo suelo (arriba de la loma)
 ## no resbala: solo donde la cuesta pasa de PENDIENTE.
+## Con "desliza", el que pisa la cuesta resbala siempre hasta abajo, también en sus bultos;
+## solo en sigilo y hacia arriba se puede remontar.
 
 const PENDIENTE := 0.36         # seno del ángulo (~21°) desde el que la cuesta resbala
 const SUBIR := 0.55             # en sigilo, cuesta arriba va a esta parte de su paso
@@ -16,6 +18,7 @@ var _en := false                # pisaba la cuesta el cuadro anterior
 var _abajo := 0.0               # hacia dónde baja la cuesta (-1 / 1)
 var _aire := 0.0
 var _fuera := 0.0
+var _tobogan := false           # la cuesta que pisa es "desliza"
 
 
 func _init(nino: Nino) -> void:
@@ -37,14 +40,20 @@ func ajustar(delta: float) -> void:
 ## Después de moverse: ¿está parado sobre la parte empinada de un suelo "empinado"?
 func revisar(delta: float) -> void:
 	var nrm := n.get_floor_normal()
-	_en = n.is_on_floor() and absf(nrm.x) > PENDIENTE and _pisa_cuesta()
+	var pisa := n.is_on_floor() and (resbalando or absf(nrm.x) > PENDIENTE) and _pisa_cuesta()
+	_en = pisa and absf(nrm.x) > PENDIENTE
+	if resbalando and pisa and _tobogan and not _en:   # un bulto a mitad de la cuesta no lo frena
+		_fuera = 0.0
+		_aire = 0.0
+		return
 	if _en:
 		_abajo = signf(nrm.x)
 		_fuera = 0.0
 		var sube := signf(n.velocity.x) == -_abajo or signf(n.eje()) == -_abajo
 		var corre_subiendo := sube and absf(n.velocity.x) > Nino.SIGILO * 1.25 and not n.sigilo()
 		var cae_subiendo := _aire > AIRE and sube and not n.sigilo()
-		if not resbalando and (corre_subiendo or cae_subiendo):
+		var remonta := n.sigilo() and signf(n.eje()) == -_abajo
+		if not resbalando and (corre_subiendo or cae_subiendo or (_tobogan and not remonta)):
 			resbalando = true
 			Ambiente.tocar(n, "aterrizar", -14.0, 0.8)
 	elif resbalando and n.is_on_floor():
@@ -63,7 +72,10 @@ func _pisa_cuesta() -> bool:
 	q.collision_mask = Nino.CAPA_SUELO
 	q.exclude = [n.get_rid()]
 	var hit := n.get_world_2d().direct_space_state.intersect_ray(q)
-	return not hit.is_empty() and hit.collider is Node and (hit.collider as Node).is_in_group("empinado")
+	if hit.is_empty() or not hit.collider is Node:
+		return false
+	_tobogan = (hit.collider as Node).is_in_group("desliza")
+	return (hit.collider as Node).is_in_group("empinado")
 
 
 func reiniciar() -> void:

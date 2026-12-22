@@ -79,7 +79,7 @@
 			"nota": "Lámina 1 · águila (harpía) vigilando desde los árboles antes de la pared con lianas",
 			"tipo": "harpia",
 			"x": 4580,
-			"ancho": 680,
+			"ancho": 480,
 			"y": 580
 		},
 		{
@@ -184,13 +184,16 @@
 	],
 	"eventos": [
 		{
-			"nota": "Lámina 2 · manada de pecaríes comiendo arriba (esperar 3-5 s a que huyan por la saliente superior)",
+			"nota": "Lámina 2 · manada de pecaríes que ya está comiendo arriba cuando el niño sube; al rato de verlo bajan corriendo por la pendiente",
 			"tipo": "manada",
-			"disparo_x": 5250,
-			"desde_x": 5720,
+			"disparo_x": 3900,
+			"ya_estan": true,
+			"oido": 0.5,
+			"vel_huida": 620,
+			"huyen_a": 1,
 			"bebedero": [
-				5620,
-				6120
+				5880,
+				6300
 			],
 			"se_van_tras": [
 				3.0,
