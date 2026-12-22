@@ -43,6 +43,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   En el mundo 2 usa el mismo dibujo de arbusto que en el 4, para que ahí se lo reconozca.
   **Mundo 2 (definido por Oscar): nunca se levanta.** Se mueve raro recién después de que el niño ya pasó, no antes. Lleva un ruido propio, que se agrega más adelante.
   En el mundo 4 el arbusto se agita más, y ahí sí se levanta y ataca.
+  **Escondido no puede parecer un ser** (Oscar, mundos 2 y 4): el cuerpo va bien oculto y solo asoma la parte más alta de su cabeza de hojas, como una mata más.
+  Cómo: agachado (último cuadro de Standing_To_Crouched) y hundido en la tierra, con matas delante que tapen hombros, brazos y espalda. Mirarlo en capturas 780×360 antes de subir.
 - 22/12/2026 · **ANOTADO, sin hacer: animales desenfocados en primer plano, todos los mundos** (Oscar). Los terrestres a veces cruzan por el medio de la pantalla, como volando.
   Solo pueden pasar con una base: arbustos o árboles gigantes desenfocados en primer plano, y ellos entre esas matas. Nunca cuando el niño está en altura. Las aves están bien.
   Causa en `FondoVivo._actualizar_frente`: la altura se fija al aparecer y no sigue a la cámara cuando sube o baja; tampoco mira si el niño está trepando o en lo alto.
