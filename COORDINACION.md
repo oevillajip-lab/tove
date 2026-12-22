@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · **Giro de la historia, decidido por Oscar.** Buenos (ayudan, guían, protegen): Jasy Jateré, Pombero, Teju Jagua, Mbói Tu'ĩ y Moñái.
+  Malos (quieren matar al niño): Kurupí y Ao Ao. Jefe final: Luisón. Guion en [documentacion/guion.md](documentacion/guion.md).
+  Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
   - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana
     para que la roca termine de caer. La liana tiene que llamar la atención con algún movimiento, así el jugador va y la estira.

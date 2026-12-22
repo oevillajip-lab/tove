@@ -129,7 +129,8 @@ C. Cómo se ve
 
 ## Teju Jagua (rehecho el 22/12/2026: lento y pesado, pedido de Oscar)
 
-- Los mitos nunca hacen daño: asustan y con un gesto muestran el camino o qué hacer.
+- Los mitos buenos (Jasy, Pombero, Teju Jagua, Mbói Tu'ĩ, Moñái) nunca hacen daño: asustan y con un gesto muestran el camino o qué hacer.
+  Kurupí, Ao Ao y Luisón (jefe final) son malos y matan (Oscar, 22/12; ver `documentacion/guion.md`).
 - Mundo 3, C21–C23 (`roca_teju.gd`, y él en `teju_jagua.gd`): se corta el control y la cámara se abre; arriba solo se ve un lomo que
   respira. Despierta, se levanta, mira, camina hasta la roca, la empuja a tirones, se queda mirando, da la vuelta a pasos y se va.
 - Es enorme: nada rápido. Avanza lo que caminan sus patas (`"avance"` en anim.json), nunca patina; cada pisada (`"pisadas"`) golpea grave,

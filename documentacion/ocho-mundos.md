@@ -1,5 +1,7 @@
 # Tové · Recorrido de los ocho mundos
 
+> 22/12/2026: la historia cambió. Kurupí, Ao Ao y Luisón son malos, y los mundos 7 y 8 se replantean. Manda [guion.md](guion.md).
+
 Diseño de Oscar, Don Arandú y Don Germán. Los mundos 4 a 8 son propuestas pendientes de implementación. Los siete encuentros pertenecen a la historia del juego. Al aparecer un mito, se suspende el control hasta su retirada. El octavo mundo cierra el recorrido sin sumar otro mito.
 
 ## 1 · Jasy Jateré · El barranco
