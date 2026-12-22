@@ -1,9 +1,17 @@
 {
-	"fps": 12,
+	"fps": 13,
 	"bucle": true,
 	"ancla": [
-		250,
-		383
+		242,
+		298
 	],
-	"escala": 2.0
+	"escala": 1.389,
+	"avance": 65.45,
+	"tiron": 0.0,
+	"pisadas": [
+		0,
+		8,
+		17,
+		26
+	]
 }

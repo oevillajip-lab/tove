@@ -428,19 +428,30 @@ func _teju() -> void:
 	await _cuadros(60)
 	roca._disparo_x = x0 + 20280.0
 	var hasta := 0
-	for k in [150, 300, 480, 600, 680]:
+	var t := roca._teju
+	for k in [165, 300, 420, 540, 760, 980, 1100, 1200]:
 		await _cuadros(k - hasta)
 		hasta = k
-		await _foto("teju_%d" % k)
-	for i in 400:
+		await _foto("teju_%04d" % k)
+	for i in 900:
 		await _cuadros(1)
 		if roca._estado == RocaTeju.Estado.TRANCADA:
 			break
 	comprobar(roca._estado == RocaTeju.Estado.TRANCADA, "tira la roca y queda trancada en el árbol")
 	await _cuadros(30)
 	await _foto("teju_trancada")
-	await _cuadros(200)
+	for i in 700:
+		await _cuadros(1)
+		if not n.congelado:
+			break
 	comprobar(not n.congelado, "vuelve el control")
+	await _cuadros(120)
+	await _foto("teju_gira")
+	await _cuadros(260)
+	await _foto("teju_se_va")
+	var antes := t.position.x
+	await _cuadros(60)
+	comprobar(t.position.x > antes + 50.0 and t.position.x < antes + 110.0, "se va caminando lento (%d px/s)" % (t.position.x - antes))
 	await _poner(20620, 700)
 	Gestos.tactil = false
 	Input.action_press("izquierda")

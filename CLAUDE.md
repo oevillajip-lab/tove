@@ -127,15 +127,15 @@ C. Cómo se ve
 - Saltos con leña: `antorcha_salto` (corriendo) y `antorcha_salto_quieto` (Standing Torch Jump).
 - La oscuridad de los pozos (`Terreno._profundidad`, desde y 950) va delante de todo.
 
-## Teju Jagua (hecho el 18/12/2026)
+## Teju Jagua (rehecho el 22/12/2026: lento y pesado, pedido de Oscar)
 
 - Los mitos nunca hacen daño: asustan y con un gesto muestran el camino o qué hacer.
-- Está en C14–C15: el niño llega por la terraza, se corta el control, la cámara se abre, el Teju Jagua asoma en la cima,
-  mira, empuja una roca que queda trabada en el árbol alto y se va (`evento_teju_jagua.gd`). Con 2 piedras (pedrera en el
-  claro) la roca cae al pie del árbol y es el escalón a la primera rama; el paredón no se trepa. Si morís, no vuelve a aparecer.
-- Esqueleto y animaciones (asomar, mirar, empujar, irse) en `herramientas/rig_teju_jagua.py` y `animar_teju_jagua.py`,
-  cuadros en `mitos/teju_jagua/`. El modelo tiene 6 cabezas (falta la 7.ª si Oscar la pide). El GLB grande (113 MB) no está
-  en el repo; sí `fuentes/3d/teju_jagua/teju_jagua_rig_tripo.fbx` (esqueleto de Tripo, para movimientos más grandes).
+- Mundo 3, C21–C23 (`roca_teju.gd`, y él en `teju_jagua.gd`): se corta el control y la cámara se abre; arriba solo se ve un lomo que
+  respira. Despierta, se levanta, mira, camina hasta la roca, la empuja a tirones, se queda mirando, da la vuelta a pasos y se va.
+- Es enorme: nada rápido. Avanza lo que caminan sus patas (`"avance"` en anim.json), nunca patina; cada pisada (`"pisadas"`) golpea grave,
+  levanta polvo y hace vibrar apenas la cámara. La media vuelta está animada en 3D: no se da vuelta el dibujo.
+- Siete cabezas. Animaciones con `python3 herramientas/animar_teju_jagua.py` (malla y pesos en `teju_pesos.py`), desde
+  `fuentes/3d/teju_jagua/teju_jagua_rig_tripo.fbx`. Todas empiezan y terminan en la misma postura: se encadenan sin saltos.
 
 ## Reglas y criterios acordados el 18/12/2026 (usarlos en TODOS los mundos)
 

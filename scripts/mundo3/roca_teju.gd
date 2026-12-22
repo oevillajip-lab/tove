@@ -1,16 +1,14 @@
 class_name RocaTeju
 extends Node2D
-## Lámina 7 del Mundo 3: el Teju Jagua cruza el campo abierto de arriba, se para en el borde sobre
-## el niño y le tira una roca gigante. Queda trancada entre el árbol y la pared, vibrando y soltando
+## Lámina 7 del Mundo 3: arriba, en el campo abierto, se ve un lomo que respira: el Teju Jagua. Se levanta,
+## se acerca pesado al borde y empuja una roca gigante. Queda trancada entre el árbol y la pared, vibrando y soltando
 ## piedritas. El niño ESTIRA la liana que cuelga (agarrarla o tirar hacia atrás) hasta aflojarla;
 ## la roca avisa y cae al pie del árbol: apartarse. Subido a ella alcanza las ramas altas y la cima.
 ## Sin la roca, ni las ramas ni el borde quedan a su alcance.
 ## cfg: {tipo: "roca_teju", x (el borde de la cima), cima_y, suelo_y, arbol_x, disparo_x}
 
-const TAM := 2.0                 # 800 px de alto: más de cinco niños
-const PATA := 432.0              # del ancla a la pata de adelante, la que empuja la roca
-const LEJOS := 1900.0            # desde dónde viene (y hasta dónde se va), a campo abierto
-const PASO := 0.67               # s entre pisadas
+const PASOS := 2                 # pasos completos (cuatro patas) desde donde duerme hasta la roca
+const SE_ECHA := 2700.0          # si el niño lo sigue por el campo, acá se echa otra vez a dormir
 
 const ROCA := "res://objetos/roca_teju.png"
 const ALTO := 228.0
@@ -28,7 +26,7 @@ enum Estado { ESPERA, TEJU, VUELA, TRANCADA, AVISO, CAE, ASENTADA }
 var nino: Nino
 var _estado := Estado.ESPERA
 var _roca: Node2D
-var _teju: Animado
+var _teju: TejuJagua
 var _liana: Sprite2D
 var _polvo: CPUParticles2D
 var _terreno: Terreno
@@ -42,7 +40,6 @@ var _lugar := Vector2.ZERO       # el centro de la roca trancada
 var _vel := Vector2.ZERO
 var _t := 0.0
 var _estiro := 0.0
-var _pisada := 0.0               # > 0: camina; cuánto falta para la próxima pisada
 
 
 func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno = null) -> void:
@@ -55,16 +52,6 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno = null) -> void:
 	_disparo_x = float(cfg.get("disparo_x", _arbol_x - 480.0))
 	_lugar = Vector2(_arbol_x + DEL_ARBOL, _suelo_y - TRANCADA)
 	z_index = 6
-	# Viene de lejos por el campo abierto (el arte ya mira hacia la izquierda)
-	_teju = Animado.new()
-	_teju.cargar("res://mitos/teju_jagua")
-	_teju.tam = TAM
-	_teju.mirando = 1.0
-	_teju.giro_suave = 0.65
-	_teju.position = Vector2(_borde + PATA + LEJOS, _cima_y)
-	_teju.visible = false
-	_teju.poner("caminar")
-	add_child(_teju)
 	_roca = Node2D.new()
 	_roca.position = Vector2(_borde + 190.0, _cima_y - ALTO * 0.5 + 12.0)
 	var sp := Silueta.crear(ROCA, ALTO)
@@ -72,6 +59,12 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno = null) -> void:
 	sp.offset = -sp.texture.get_size() * 0.5
 	_roca.add_child(sp)
 	add_child(_roca)
+	# Echado en el pasto, detrás de la roca (el arte ya mira hacia la izquierda)
+	_teju = TejuJagua.new()
+	_teju.preparar(terreno, n)
+	_teju.position = Vector2(_roca.position.x + ANCHO * 0.5 + _teju.frente("empujar") + PASOS * _teju.largo("caminar"), _cima_y + TejuJagua.HUNDE + TejuJagua.ECHADO)
+	_teju.z_index = -3               # detrás de la tierra: el borde y el pasto le tapan las patas
+	add_child(_teju)
 	# La liana que quedó colgando de la rama baja: tirando de ella se afloja el árbol y suelta la roca
 	_liana = Silueta.crear(LIANA, LARGO_LIANA)
 	_liana.offset.x = -_liana.texture.get_width() * 0.5
@@ -101,7 +94,6 @@ func _physics_process(delta: float) -> void:
 	if nino == null:
 		return
 	_t += delta
-	_andar_teju(delta)
 	match _estado:
 		Estado.ESPERA:
 			if nino.global_position.x >= _disparo_x and absf(nino.global_position.y - _suelo_y) < 350.0 and nino.is_on_floor():
@@ -152,17 +144,6 @@ func _trancar() -> void:
 	PiedrasQueCaen.polvo(self, _lugar, 150.0, 18)
 	_sacudir_arbol(1.0)
 	_temblar(10.0, 0.5)
-	# El Teju Jagua lo mira un instante más, gira y se va por el campo
-	var tw := create_tween()
-	tw.tween_interval(1.4)
-	tw.tween_callback(func():
-		nino.congelado = false
-		if _cam:
-			_cam.soltar(self)
-		_teju.mirando = -1.0
-		_caminar())
-	tw.tween_property(_teju, "position:x", _teju.position.x + LEJOS + 300.0, 9.0)
-	tw.tween_callback(_teju.queue_free)
 
 
 ## Vibra de a ratos. El niño junto a la liana la agarra (o tira hacia atrás) y se afloja.
@@ -230,33 +211,9 @@ func _temblar(fuerza: float, segundos: float) -> void:
 		cam.temblar(fuerza, segundos)
 
 
-func _caminar() -> void:
-	_teju.poner("caminar")
-	_pisada = PASO
-
-
-## Las patas siguen el relieve del campo y cada pisada se siente en el suelo.
-func _andar_teju(delta: float) -> void:
-	if not is_instance_valid(_teju) or not _teju.visible:
-		return
-	var y := _terreno.altura_en(_teju.position.x, _cima_y - 200.0) if _terreno else _cima_y
-	if not is_nan(y):
-		_teju.position.y = y + 10.0
-	if _pisada <= 0.0:
-		return
-	_pisada -= delta
-	if _pisada <= 0.0:
-		_pisada = PASO
-		var lejos := absf(_teju.position.x - nino.global_position.x)
-		var fuerza := clampf(1.0 - (lejos - 900.0) / 2200.0, 0.0, 1.0)
-		if fuerza > 0.0:
-			Ambiente.tocar(self, "aterrizar", lerpf(-22.0, -7.0, fuerza), 0.42)
-			PiedrasQueCaen.polvo(self, _teju.position + Vector2(-PATA * _teju.mirando, -4.0), 70.0, 6)
-			_temblar(5.0 * fuerza, 0.22)
-
-
-## Se corta el control y la vista se abre: el Teju Jagua cruza el campo de arriba con la luna
-## detrás, se para en el borde con las cabezas asomadas sobre el niño y empuja la roca con la pata.
+## Se corta el control y la vista se abre: arriba solo hay un lomo que respira entre el pasto. Despierta de a una
+## las cabezas, se levanta, lo mira, camina hasta la roca y la empuja a tirones. Después se queda mirando, da la
+## vuelta a pasos y se va por el campo.
 func _secuencia_teju() -> void:
 	nino.congelado = true
 	nino.velocity.x = 0.0
@@ -264,31 +221,56 @@ func _secuencia_teju() -> void:
 	_cam = get_viewport().get_camera_2d() as Camara
 	if _cam:
 		_cam.encuadrar(self, 800.0, 0.55, 270.0)
-	Ambiente.tocar(self, "arbol_cae", -12.0, 0.45)
-	_teju.visible = true
-	_caminar()
-	var junto := _roca.position.x + ANCHO * 0.5 + PATA      # la pata contra la roca
+	Ambiente.tocar(self, "arbol_cae", -14.0, 0.4)
+	await get_tree().create_timer(2.8, false, true).timeout
+	Ambiente.tocar(self, "arbol_cae", -9.0, 0.36)
+	await _teju.hacer("levantarse")
+	await _teju.hacer("mirar", 1, 1.5)
+	await _teju.hacer("caminar", PASOS)
+	await _teju.hacer("afirmarse")
+	_empujar_roca()
+	await _teju.hacer("empujar", 2)
+	await _teju.hacer("soltar")
+	await _teju.hacer("mirar")
+	nino.congelado = false           # ya hizo lo suyo: vuelve el control mientras se va
+	await _teju.hacer("girar")
+	_teju.mirando = -1.0
+	await _teju.hacer("caminar", 1)
+	if _cam:
+		_cam.soltar(self)
+	while _teju.position.x < _borde + SE_ECHA:
+		await _teju.hacer("caminar", 1, 1.2)
+		if _teju_lejos():
+			_teju.queue_free()
+			return
+	await _teju.hacer("levantarse", 1, -1.0)
+	_teju.hacer("dormir", 0)
+
+
+func _teju_lejos() -> bool:
+	var medio := get_viewport_rect().size.x / _cam.zoom.x * 0.5 if _cam else 1000.0
+	var centro := _cam.get_screen_center_position().x if _cam else nino.global_position.x
+	return _teju.position.x - 700.0 > centro + medio
+
+
+## La roca va pegada a las cabezas que empujan: se arrastra a tirones hasta que pierde apoyo en el borde.
+func _empujar_roca() -> void:
+	var desde := _roca.position.x
+	var crujido := 0.0
+	while _roca.position.x > _borde - 60.0:
+		await get_tree().physics_frame
+		var x := minf(_roca.position.x, _teju.position.x - _teju.frente() - ANCHO * 0.5)
+		crujido += _roca.position.x - x
+		_roca.position.x = x
+		_roca.rotation = -0.05 * clampf((desde - x) / 265.0, 0.0, 1.0)
+		if crujido > 60.0:
+			crujido = 0.0
+			Ambiente.tocar(self, "aterrizar", -7.0, 0.5)
+			PiedrasQueCaen.polvo(self, _roca.position + Vector2(-60.0, ALTO * 0.45), 160.0, 8)
 	var tw := create_tween()
-	tw.tween_property(_teju, "position:x", junto, 7.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	# Se queda mirándolo desde arriba, enorme
-	tw.tween_callback(func():
-		_pisada = 0.0
-		_teju.poner("mirar"))
-	tw.tween_interval(2.2)
-	# Dos empujones: la roca se arrastra hasta el borde y se va
-	for tramo in [90.0, 175.0]:
-		tw.tween_callback(func():
-			_teju.poner("empujar", 0)
-			_teju.poner("empujar")
-			Ambiente.tocar(self, "aterrizar", -5.0, 0.5)
-			PiedrasQueCaen.polvo(self, _roca.position + Vector2(-60.0, ALTO * 0.45), 160.0, 10))
-		tw.tween_property(_roca, "position:x", _roca.position.x - tramo, 0.6).set_trans(Tween.TRANS_SINE)
-		tw.parallel().tween_property(_teju, "position:x", junto - tramo, 0.6).set_trans(Tween.TRANS_SINE)
-		tw.tween_interval(0.45)
-	tw.tween_property(_roca, "rotation", -0.3, 0.35).set_ease(Tween.EASE_IN)
-	tw.tween_callback(func():
-		var caida := _lugar.y - _roca.position.y
-		_vel = Vector2((_lugar.x - _roca.position.x) / sqrt(2.0 * caida / G), 0.0)
-		_teju.poner("mirar")
-		Ambiente.tocar(self, "arbol_cae", -4.0, 0.75)
-		_pasar(Estado.VUELA))
+	tw.tween_property(_roca, "rotation", -0.3, 0.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await tw.finished
+	var caida := _lugar.y - _roca.position.y
+	_vel = Vector2((_lugar.x - _roca.position.x) / sqrt(2.0 * caida / G), 0.0)
+	Ambiente.tocar(self, "arbol_cae", -4.0, 0.75)
+	_pasar(Estado.VUELA)

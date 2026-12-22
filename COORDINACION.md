@@ -6,6 +6,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Teju Jagua lento y pesado** (pedido de Oscar; detalle en CLAUDE.md).
+  - Animaciones nuevas desde el modelo 3D: antes patinaba (casi no movía las patas), cruzaba a 270 px/s y se daba vuelta como una lámina.
+    Ahora camina a 70 px/s con las patas clavadas al suelo. Escena de unos 28 s; el control vuelve cuando empieza a girar.
+  - Se retiró `evento_teju_jagua.gd` (versión vieja, ningún mundo la usaba) y `rig_teju_jagua.py` (reemplazado por `teju_pesos.py`).
+  - Probado: `probar_mundo3.gd` (teju) y `probar_union.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
 - 22/12/2026 · Don Claudio. **No se escala más sin lianas** (pedido de Oscar). Se eliminó la opción «pared escalable» (suelo, rocas y piedritas).
   - D5, D13 y D28 eran paredes peladas: ahora tienen rama y lianas, como el mundo 3. Se sacaron las siete piedritas de D5.
   - Seis juegos distintos de rama y lianas (a..f, `crear_pared_liana.py`), del arte de Oscar. Ninguno se repite dentro de un mundo.
