@@ -13,6 +13,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   **Kurupí (Oscar):** no engaña, persigue y mata. Se queda mirando, Jasy silba desde atrás, Kurupí corre y hay que seguir a Jasy. Diseño en pausa ahí. Sin programar.
   **Kurupí, arte listo, sin usar todavía en el juego:** modelo nuevo de Oscar con lanza (palo, punta de piedra, plumas) en `mitos/kurupi/{levantarse,correr,salto_corriendo,salto_quieto,lanzazo}`,
   hecho con `herramientas/render_kurupi.py` desde `fuentes/3d/kurupi/*.fbx`. Mira a la derecha, ~230 px de alto, apoyado siempre en el piso (la altura del salto la da el juego).
+  Lanza corta (Oscar). Nunca la tira: solo clava. Al niño lo mata con la animación que ya existe (`caer`, hacia atrás).
   `"momento"` del lanzazo = el cuadro en que clava; `"punta"` = dónde está la punta. El juego sigue con el atlas viejo (`kurupi.png`) hasta programar el encuentro.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).

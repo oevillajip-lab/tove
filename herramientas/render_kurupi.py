@@ -26,7 +26,7 @@ R.PX_M, R.LADO = 300.0, 900
 FRENTE = Vector((0, -1, 0))     # hacia dónde corre
 ALTO = 0.80                     # parado, encorvado (m)
 ALTO_JUEGO = 230.0              # un adulto al lado del niño (139)
-LARGO, AGARRE = 1.18, 0.42      # la lanza (m), y a qué parte del palo, desde atrás, va la mano
+LARGO, AGARRE = 0.78, 0.36      # la lanza (m), y a qué parte del palo, desde atrás, va la mano
 FINO = 3
 
 ANIMS = {
@@ -34,8 +34,9 @@ ANIMS = {
     "correr": {"fbx": "Standard_Run.fbx", "cuadros": range(1, 23), "fps": 30, "bucle": True, "lanza": [(1, 10), (12, 18), (23, 10)]},
     "salto_corriendo": {"fbx": "Running_Jump.fbx", "cuadros": range(1, 28, 2), "fps": 15, "bucle": False, "lanza": [(1, 10), (9, 34), (18, 12), (28, 10)]},
     "salto_quieto": {"fbx": "Jumping.fbx", "cuadros": range(1, 59, 3), "fps": 10, "bucle": False, "lanza": [(1, 82), (9, 40), (20, 60), (42, 35), (58, 82)]},
-    "lanzazo": {"fbx": "Standing_Torch_Melee_Attack_03.fbx", "cuadros": range(1, 107, 2), "fps": 15, "bucle": False, "momento": 12,
-                "lanza": [(1, 82), (13, 12), (21, -4), (25, -34), (29, -6), (45, 4), (49, 14), (55, 62), (64, 82), (106, 82)]},
+    "lanzazo": {"fbx": "Standing_Torch_Melee_Attack_03.fbx", # clava, sostiene y se endereza: se saltea la parte agachada (28 a 47), donde la lanza se perdía entre las piernas
+                "cuadros": [*range(1, 25, 2), 25, 26, 26, 26, 26, 26, 27, *range(49, 107, 2)], "fps": 15, "bucle": False, "momento": 12,
+                "lanza": [(1, 82), (13, 12), (21, -4), (25, -30), (27, -22), (49, -12), (55, 55), (64, 82), (106, 82)]},
 }
 
 
