@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Lianas de ladera** (mundos 3, 5 y 6, las 5 `LianaPared_*`): ahora cuelgan de una rama que sale del borde
+  (`RamaPared_*`), tienen agarre (el contorno fino no generaba colisión) y arriba el niño pasa solo al otro lado. Probado subiendo las 5
+  de abajo a arriba; `probar_posiciones.gd` 0 diferencias, `probar_monte.gd` 0 errores. Falta probarlo con el dedo en el teléfono.
 - 21/12/2026 · Don Claudio (Claude). **Mundo 3, paso C6 a C8** (pedido de Oscar).
   - Pendiente (`Suelo_L2_Pendiente`): estaba marcada como tronco liso (`resbala`) y el niño la atravesaba corriendo. Ahora es
     `empinado` + `desliza` (nuevo en PiezaSuelo): el que llega de arriba resbala hasta el charco. Relieve irregular, matas y raíces.
