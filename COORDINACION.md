@@ -29,11 +29,19 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
      Material de Oscar (FBX, todavía no guardado en el repo): Standing_To_Crouched, Walking, Zombie_Run, Zombie_Attack, Standing_Melee_Attack_Backhand. Revisado: sirve. Hay que borrarle un hilo de la mano a la cadera
      y cuidar los pies al correr; agachado se le nota el cuerpo, así que va metido entre matas.
   4. **Pecaríes:** apenas se sube el barranco escapando del Yvy Póra, vienen pecaríes. Hay un árbol cerca: se sube y se espera a que se vayan.
-  5. **Yvy Póra otra vez:** al bajar del árbol está de nuevo el arbusto raro. Persigue mientras se saltan varios barrancos cortos seguidos. Se termina tirándose al agua.
+  5. **Yvy Póra otra vez:** al bajar del árbol está de nuevo el arbusto raro. Son **cuatro barrancos** cortos: correr, saltar y seguir corriendo, sin quedarse.
+     Después viene **una recta** donde sigue persiguiendo. Cuanto más cerca del agua, más acelera él; el niño se tira al agua justo a tiempo.
      **No salta (Oscar):** cuando el niño salta, él se oculta y vuelve a ser arbusto, y del otro lado, justo donde cae el niño, ya hay un arbusto que es él otra vez. Se ramifica de arbusto en arbusto.
      Es un toque mágico pedido por Oscar: excepción a "cero magia" solo para el Yvy Póra. No hace falta ningún movimiento de salto; alcanza con los cinco que pasó.
      Aprobado por Oscar: tarda un instante en levantarse (si seguís corriendo te salvás) y en cada barranco hay varios arbustos iguales; no se sabe cuál es él hasta que tiembla.
-  6. **Kurupí sigue en este mundo.** Falta que Oscar cuente qué pasa desde el agua, cuándo aparece y el final. Todavía no se llegó a esa parte: no adelantar.
+  6. **El agua: nadar y pirañas** (Oscar).
+     - **Control: solo dirección.** Deslizar adelante = nada hacia adelante; abajo = se hunde; arriba = sube y sale a la superficie.
+     - **Fondo mortal:** si baja demasiado, pasa un nivel desde el que ya no puede volver y se ahoga. Se puede nadar un rato, pero hay que pasar relativamente rápido.
+     - Hay **peces** tranquilos y **pirañas siempre en cardumen**, rondando en grupo, nunca sueltas.
+     - Cuando el niño se tira, al principio no le hacen caso. Después se acercan despacito. Cuando ya está por pasar, vienen muy rápido: nadando rápido llega justito a salir. Si tarda apenas, lo agarran y muere.
+     - Ya hay arte: niño `nadar`, `flotar`, `nadar_orilla`; peces `mojarra`, `pacu`, `dorado`, `surubi`; `pirana` con nadar y morder.
+  7. **Después de salir del agua:** Oscar lo cuenta en el próximo audio.
+  - **Kurupí sigue en este mundo.** Falta que Oscar cuente cuándo aparece y el final. Todavía no se llegó a esa parte: no adelantar.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra antes del mundo 4** (Oscar). En los mundos 1 y 3 pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
