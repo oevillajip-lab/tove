@@ -30,13 +30,11 @@ como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (
 
 **Que ya está muerto** (*propuesta*)
 
-1. **El barranco del comienzo ya cuenta su muerte.** Salta, y los hombres no lo siguen: se quedan en el borde, **miran hacia abajo** un rato largo y se van.
-   El jugador cree que se rindieron. En realidad vieron el cuerpo. Esto ya está casi igual en el juego.
-2. **Si lo agarran antes del barranco, todo vuelve a empezar.** Ya funciona así: está repitiendo su muerte.
-3. **Después del barranco, cada vez que muere se levanta.** Es la regla de cualquier juego, y acá tiene motivo: no puede morir otra vez.
-4. **Mundo 5:** el lago refleja los árboles, la luna y a Mbói Tu'ĩ. A él no.
-5. **Mundo 7:** los hombres le pasan al lado y no lo ven.
-6. **Mundo 8:** su tumba.
+1. **La intro cuenta su muerte** (decisión de Oscar, abajo): cae de muy alto, queda tendido y se levanta.
+2. **Después, cada vez que muere se levanta.** Es la regla de cualquier juego, y acá tiene motivo: no puede morir otra vez.
+3. **Mundo 5:** el lago refleja los árboles, la luna y a Mbói Tu'ĩ. A él no.
+4. **Mundo 7:** los hombres le pasan al lado y no lo ven.
+5. **Mundo 8:** su tumba.
 
 **Que tenía que ser Luisón** (*propuesta*)
 
@@ -48,7 +46,19 @@ como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (
 
 ## Primera parte · El que escapa (mundos 1 a 3, hechos)
 
-**Comienzo.** Siesta. Las siete hamacas. Voces de hombres que lo buscan. Corre, salta el barranco. Ellos miran abajo y se van.
+### Intro automática (decisión de Oscar; los detalles en cursiva son propuesta)
+
+El jugador no maneja nada, solo mira.
+
+1. *Siesta. Las siete hamacas, la última vacía.* Se oyen los hombres.
+2. El niño corre, ellos detrás. No hay adónde ir: el borde de un barranco muy alto.
+3. Salta y cae desde muy arriba. Queda tendido en el suelo.
+4. *Se callan las cigarras. Arriba, en el borde, los hombres se asoman. Uno se saca el sombrero. Se van.*
+5. Un rato largo sin que pase nada.
+6. El niño se levanta. *Vuelve el sonido, un poco más lejano que antes.* **Ahí empieza el juego.**
+
+*No se muestra un cuerpo que queda en el suelo: con la caída, la quietud y el sombrero alcanza, y la tumba del mundo 8 lo confirma.*
+*Se ve una sola vez por partida. Si ya se vio, se puede saltear tocando la pantalla.*
 
 **Mundo 1 · Jasy Jateré.** Cruza sobre los pecaríes, cae el árbol gigante y se hace de noche. Un jaguar lo caza. Jasy silba y el jaguar huye.
 *El jugador piensa: alguien me cuida.*
@@ -65,6 +75,8 @@ como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (
 
 **Quién es.** El dueño de las lianas. Bajo, ancho, silencioso. Caza con trampas y con su yaguareté. **Es el mismo jaguar del mundo 1:** Kurupí ya lo buscaba desde el principio.
 Su lazo es una liana enroscada a la cintura. Lo sexual de la leyenda queda afuera del todo: acá es un cazador.
+
+**Qué quiere (decisión de Oscar).** Es el primero de los malos. Quiere quedarse con el alma del niño para que nunca llegue.
 
 **La idea del mundo.** Hasta ahora las lianas ayudaban. Acá, algunas son de él.
 
@@ -139,7 +151,7 @@ mostrarle el final a alguien de una comunidad antes de cerrarlo.
 
 | Mundo | Hoy en el juego | Con este guion |
 | --- | --- | --- |
-| 1 | Terminado | Las siete hamacas al empezar, y que los hombres miren claramente hacia abajo en el barranco |
+| 1 | La persecución de los hombres se juega; el primer barranco es chico (75 px) | Pasa a ser la intro automática, con un barranco muy alto **antes** del comienzo actual, así lo ya armado no se mueve |
 | 2 y 3 | Terminados | Nada |
 | 4 | Kurupí aparece solo al final (D48) y ayuda | Se rehace el encuentro y se suman las trampas y la cacería. El recorrido se conserva |
 | 5 | Mbói Tu'ĩ lo cruza | Se suma el reflejo |
@@ -148,7 +160,7 @@ mostrarle el final a alguien de una comunidad antes de cerrarlo.
 
 **Arte que falta:** Kurupí y Ao Ao con modelo 3D y esqueleto, Moñái, Luisón, la madre y los hermanos. Antes de pedir nada se revisa `fuentes/`.
 
-## Por decidir
+## Hasta dónde está acordado
 
-1. Si muere en el barranco del comienzo, como está propuesto acá.
-2. El color en la escena final.
+- **Acordado con Oscar:** la premisa, la intro automática, los mundos 1 a 3 como están, y Kurupí como el primer malo, que engaña y quiere su alma.
+- **Falta conversar:** del mundo 5 en adelante, el final con Luisón y el color en la última escena.
