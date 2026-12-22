@@ -6,6 +6,14 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 21/12/2026 · Don Claudio (Claude). **Mundo 3, paso C6 a C8** (pedido de Oscar).
+  - Pendiente (`Suelo_L2_Pendiente`): estaba marcada como tronco liso (`resbala`) y el niño la atravesaba corriendo. Ahora es
+    `empinado` + `desliza` (nuevo en PiezaSuelo): el que llega de arriba resbala hasta el charco. Relieve irregular, matas y raíces.
+  - Pecaríes: con `ya_estan` comen arriba desde antes de verse; al rato de ver al niño bajan por la pendiente y salen de cuadro.
+    No oyen ni persiguen a quien está al pie del paredón o colgado de él, y no se tiran de los barrancos sin otra orilla.
+  - Harpía: su zona termina en x 5060 y no ataca al niño trepando; cuando pasó, vuelve al árbol lejano.
+  - Probado: `herramientas/probar_c6.gd` y `probar_monte.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
+  - Pendiente: las cuestas E15 (mundo 5) y F20 (mundo 6) siguen con `resbala`, el mismo problema de atravesar el suelo.
 - 20/12/2026 · Don Germán (Antigravity) + equipo.
   - **Física y controles base:** liana devuelta a balanceo normal con salto real e inercia horizontal conservada en el aire (`nino.gd`, `nino_liana.gd`); antorcha espanta pecaríes al instante (`GOLPE_RADIO=460`) y cae al suelo encendida si te atrapan (`nino_lena.gd`, `juego.gd`); pecaríes beben 3–5 s y se retiran solos (`manada.gd`); piedras sueltas sin montículo ni pasto encima (`pedrera.gd`, eliminada A12 flotante en Mundo 1); partículas físicas `CPUParticles2D` en salpicaduras de agua (`efectos.gd`); tronco flojo empujable atado con lianas (`rama_partida.gd`); huida ágil de monos sin quedar sentados (`kai_huida.gd`).
   - **Mundo 3 · Teju Jagua (21 800 px, 7 láminas de Oscar):** reconstruido completo (`escenas/mundo_03/mundo.tscn`, `escena.json`, `herramientas/generar_mundo_03.gd`), con `TapiresMatorral` (pareja + cría rompiendo matorral), secreto superior XP, resbalón a charco seguro, 3 árboles de menor a mayor, tronco flojo empujable, cueva de murciélagos con `CascadaFluida` (shader ahumado + bruma + gotas), paredes escalables con lianas visibles, `TroncoRio` (~10 s flotando) y cierre con `RocaTeju` (`RigidBody2D` real trancada en lianas + estirar liana para soltarla y subir).

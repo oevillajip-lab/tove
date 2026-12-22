@@ -319,6 +319,10 @@ func esta_colgado() -> bool:
 	return _ramas.colgado() or _trepar.colgado()
 
 
+func colgado_de_borde() -> bool:
+	return _trepar.colgado()
+
+
 func escalando() -> bool:
 	return _escalar.activo
 

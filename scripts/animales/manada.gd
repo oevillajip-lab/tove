@@ -10,6 +10,9 @@ extends Node2D
 ## próximo pozo) y se quedan ahí: te tapan el regreso. Si te quedás cerca de ellos un
 ## rato (CANSANCIO), se cansan: saltan los pozos y se van del juego para siempre.
 ## Nunca se caen a un pozo: siempre lo saltan.
+## Con "ya_estan" están comiendo desde antes de verse, no llegan caminando, y el rato para irse
+## corre recién cuando el niño los ve. "oido" achica desde dónde oyen, "huyen_a" fija el lado y
+## "vel_huida" el paso de la huida.
 ## cfg: {cantidad, crias, desde_x, bebedero: [x0, x1], comedero: [x0, x1], se_van_tras: [min, max]}
 
 signal atrapo(captores: Array)
@@ -17,6 +20,9 @@ signal atrapo(captores: Array)
 const ARRIBA := 95.0            # los pies más alto que esto sobre ellos (una rama): no lo alcanzan; más bajo, con la cabeza levantada sí
 const CANSANCIO := 30.0         # segundos con el niño cerca hasta que se van del todo
 const CERCA := 650.0
+const OTRO_PISO := 260.0        # más abajo que esto es otro piso (al pie de un paredón): ni lo oyen ni bajan
+const A_LA_VISTA := 900.0
+const FUERA := 1550.0           # ya salió de cuadro aun en la pantalla más ancha
 
 var ida := false                # ya se fueron del juego (los hombres pueden volver)
 var _cerca := 0.0
@@ -57,6 +63,10 @@ func _nuevo(madre: Pecari, i: int) -> Pecari:
 	p.global_position = Vector2(float(cfg.get("desde_x", 0)) + i * 70.0 + randf_range(0, 40), float(beb[0]) * 0)
 	p.bebe_x = randf_range(float(beb[0]), float(beb[1]))
 	p.meta_x = p.bebe_x
+	p.vel_huida = float(cfg.get("vel_huida", 0.0))
+	if cfg.get("ya_estan", false):
+		p.empezar_comiendo()
+		p.reponer(p.bebe_x if madre == null else madre.bebe_x - 30.0)
 	miembros.append(p)
 	return p
 
@@ -98,7 +108,7 @@ func _physics_process(delta: float) -> void:
 ## Cuando tomaron agua un rato se van a comer al comedero. Si el niño se queda cerca,
 ## se cansan y huyen lejos (saltando pozos); se borran al quedar lejos de todo.
 func _irse() -> void:
-	if _se_van == INF and miembros.any(func(p): return p.estado == Pecari.Estado.BEBE):
+	if _se_van == INF and (not cfg.get("ya_estan", false) or _a_la_vista()) and miembros.any(func(p): return p.estado == Pecari.Estado.BEBE):
 		var r: Array = cfg.get("se_van_tras", [3.0, 5.0])
 		_se_van = _t + minf(randf_range(float(r[0]), float(r[1])), 5.0)
 	if _alarma >= 0.0:
@@ -129,12 +139,25 @@ func _irse() -> void:
 	_borrar_lejanos()
 
 
+func _a_la_vista() -> bool:
+	return not miembros.is_empty() and _lejos() < A_LA_VISTA and not _en_otro_piso()
+
+
+## Al pie del paredón, o colgado de su borde o de su liana: no llegan hasta él.
+func _en_otro_piso() -> bool:
+	if nino.escalando() or nino.colgado_de_borde():
+		return true
+	return not miembros.is_empty() and nino.pies_y() > miembros[0].global_position.y + OTRO_PISO and nino.is_on_floor()
+
+
 func _borrar_lejanos() -> void:
 	for p in miembros.duplicate():
 		var huye: bool = p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
 		var se_fue: bool = p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
 		if huye or se_fue:
-			if absf(p.global_position.x - nino.global_position.x) > (2400.0 if huye else 1500.0):
+			if absf(p.global_position.x - nino.global_position.x) > ((FUERA if p.vel_huida > 0.0 else 2400.0) if huye else 1500.0):
+				if miembros.any(func(c): return c.madre == p):
+					continue   # la madre no se va sin sus crías
 				miembros.erase(p)
 				p.queue_free()
 	if miembros.is_empty() and not ida:
@@ -163,7 +186,9 @@ func _centro() -> float:
 
 
 func _lo_notan() -> bool:
-	var r := nino.ruido()
+	if _en_otro_piso():
+		return false
+	var r := nino.ruido() * float(cfg.get("oido", 1.0))
 	var x := nino.global_position.x
 	for p in miembros:
 		if p.es_cria():
@@ -171,7 +196,7 @@ func _lo_notan() -> bool:
 		var d := absf(p.global_position.x - x)
 		if _niño_arriba() and r < 2.5:
 			continue
-		var radio := minf(900.0 * r, 1050.0) if r >= 0.9 else (3.0 * Pecari.CUERPO * p.tam if r > 0.0 else 1.1 * Pecari.CUERPO * p.tam)
+		var radio := minf(900.0 * r, 1050.0) if nino.ruido() >= 0.9 else (3.0 * Pecari.CUERPO * p.tam if r > 0.0 else 1.1 * Pecari.CUERPO * p.tam)
 		# si ya se fueron al comedero o están lejos del bebedero, no vuelven por un chapuzón fuera de vista
 		if p.estado == Pecari.Estado.SE_VA or p.estado == Pecari.Estado.HUYE:
 			radio = minf(radio, 520.0)
@@ -182,6 +207,8 @@ func _lo_notan() -> bool:
 
 ## Se mide contra el que está más cerca del niño (no contra uno que toma agua en el fondo del charco).
 func _niño_arriba() -> bool:
+	if _en_otro_piso():
+		return true
 	var cerca: Node2D = null
 	for p in miembros:
 		if cerca == null or absf(p.global_position.x - nino.global_position.x) < absf(cerca.global_position.x - nino.global_position.x):
@@ -223,6 +250,8 @@ func oir(pos: Vector2, _fuerza: float) -> void:
 
 ## Elige hacia qué lado huir sin chocar ni atravesar muros; si hay comedero a la izquierda (Mundo 1), sale a la izquierda.
 func _direccion_huida() -> float:
+	if cfg.has("huyen_a"):
+		return float(cfg["huyen_a"])
 	var cx := _centro()
 	var cy := nino.global_position.y
 	if not miembros.is_empty():
@@ -269,6 +298,12 @@ func _lejos_de(p: Vector2) -> float:
 
 ## Después de atraparlo: cada uno vuelve a su lugar para tomar agua.
 func reiniciar() -> void:
+	if _huyen:   # ya se habían ido: no vuelven
+		for p in miembros:
+			p.queue_free()
+		miembros.clear()
+		ida = true
+		return
 	calmar()
 	_se_van = INF
 	_cerca = 0.0

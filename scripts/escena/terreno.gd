@@ -26,6 +26,8 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := []) -> v
 		if grupo != "":
 			var aparte := StaticBody2D.new()
 			aparte.add_to_group(grupo)
+			if grupo == "empinado" and p.get("desliza", false):
+				aparte.add_to_group("desliza")
 			add_child(aparte)
 			aparte.add_child(col)
 		else:
@@ -164,9 +166,20 @@ static func _sin_pasto(tramos: Array[PackedVector2Array], rangos: Array) -> Arra
 
 ## Altura del suelo en x (busca hacia abajo con un rayo). NAN si no hay suelo.
 func altura_en(x: float, desde := -500.0) -> float:
+	var hit := _suelo_en(x, desde)
+	return hit.position.y if hit else NAN
+
+
+## ¿El suelo en x es una cuesta "empinado"? (se baja corriendo: no es un pozo)
+func es_cuesta(x: float, desde: float) -> bool:
+	var hit := _suelo_en(x, desde)
+	return not hit.is_empty() and (hit.collider as Node).is_in_group("empinado")
+
+
+func _suelo_en(x: float, desde: float) -> Dictionary:
 	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, 3000))
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
 	while hit and hit.collider != cuerpo and not (hit.collider as Node).is_in_group("empinado"):   # solo el suelo (las cuestas también), no el niño ni animales
 		q.exclude = q.exclude + [hit.rid]
 		hit = get_world_2d().direct_space_state.intersect_ray(q)
-	return hit.position.y if hit else NAN
+	return hit

@@ -16,6 +16,7 @@ var reaccion := 0.4
 var velocidad := 400.0         # más rápido que el niño (330)
 var sigue := true
 var meta_x := 0.0
+var vel_huida := 0.0            # 0 = la suya
 var bebe_x := 0.0              # su lugar para tomar agua
 var mirando := -1.0
 var terreno: Terreno
@@ -66,7 +67,7 @@ func _physics_process(delta: float) -> void:
 				bebe_x = meta_x
 				estado = Estado.BEBE
 		Estado.HUYE:
-			_ir(meta_x, velocidad * ritmo * 0.9, "correr")
+			_ir(meta_x, vel_huida if vel_huida > 0.0 else velocidad * ritmo * 0.9, "correr")
 		Estado.BEBE:
 			_vel = 0.0
 			_prox -= delta
@@ -93,7 +94,7 @@ func _physics_process(delta: float) -> void:
 			var lugar := madre.global_position.x - madre.mirando * 34.0 * madre.tam
 			var rapido := madre._vel > 200.0 or madre._en_aire
 			if absf(global_position.x - lugar) > (6.0 if rapido else 30.0):
-				_ir(lugar, 520.0 if rapido else 130.0, "correr" if rapido else "caminar")
+				_ir(lugar, maxf(520.0, vel_huida * 1.1) if rapido else 130.0, "correr" if rapido else "caminar")
 			else:
 				_vel = 0.0
 				animado.poner("beber" if madre.estado == Estado.BEBE else "olfatear")
@@ -114,7 +115,7 @@ func perseguir(x: float, delta: float) -> void:
 		animado.poner("grunir" if int(_t * 1.5 + tam * 7.0) % 3 == 0 else "alerta", -1, 1.0)
 		return
 	mirando = signf(x - global_position.x)
-	if not _en_aire and _pozo_adelante():
+	if not _en_aire and _pozo_adelante() and not _precipicio(global_position.x):
 		_iniciar_salto_pozo(_vel)
 	var vx := _salto_vx if _en_aire else _vel
 	var paso_x := mirando * minf(vx * delta, absf(x - global_position.x))
@@ -132,12 +133,29 @@ func perseguir(x: float, delta: float) -> void:
 func _pozo_adelante() -> bool:
 	var x := global_position.x + mirando * (CUERPO * 0.55 * tam + 24.0)
 	var y := terreno.altura_en(x, global_position.y - 120.0)
+	if not is_nan(y) and y - global_position.y < 160.0:
+		for px in [x, global_position.x]:   # una cuesta se baja corriendo, hasta su pie
+			if terreno.es_cuesta(px, global_position.y - 120.0):
+				return false
 	return is_nan(y) or y - global_position.y > 70.0
 
 
 func _muro_adelante(sig_x: float) -> bool:
 	var y := terreno.altura_en(sig_x, global_position.y - 120.0)
-	return not is_nan(y) and global_position.y - y > 110.0
+	return (not is_nan(y) and global_position.y - y > 110.0) or _precipicio(sig_x)
+
+
+## El borde de un paredón alto sin otra orilla a la vista: frena, no se tira.
+func _precipicio(sig_x: float) -> bool:
+	var y0 := global_position.y - 200.0
+	var y := terreno.altura_en(sig_x + mirando * 30.0, y0)
+	if is_nan(y) or y - global_position.y < 300.0:
+		return false
+	for k in range(2, 40):
+		var otra := terreno.altura_en(sig_x + mirando * k * 24.0, y0)
+		if not is_nan(otra) and otra - global_position.y < 200.0:
+			return false
+	return true
 
 
 ## Calcula un salto largo que cruza entero el barranco (para adultos y crías por igual).
@@ -206,7 +224,7 @@ func _ir(x: float, vel: float, anim: String) -> void:
 		_vel = 0.0
 		return
 	mirando = signf(d)
-	if _pozo_adelante():   # nunca se cae: salta entero el barranco
+	if _pozo_adelante() and not _precipicio(global_position.x):   # nunca se cae: salta entero el barranco
 		_iniciar_salto_pozo(maxf(vel, 440.0))
 		global_position.x += mirando * _salto_vx * get_physics_process_delta_time()
 		animado.mirando = mirando
@@ -221,6 +239,15 @@ func _ir(x: float, vel: float, anim: String) -> void:
 	global_position.x += paso_x
 	animado.mirando = mirando
 	animado.poner(anim, -1, ritmo)
+
+
+## Ya estaba comiendo cuando se lo ve: con su pose puesta desde el primer cuadro.
+func empezar_comiendo() -> void:
+	estado = Estado.BEBE
+	_prox = randf_range(0.2, 2.5)
+	mirando = [-1.0, 1.0].pick_random()
+	animado.mirando = mirando
+	animado.poner(["beber", "olfatear", "alerta"].pick_random())
 
 
 ## Vuelve a su lugar, parado en el suelo (después de que atrapan al niño).

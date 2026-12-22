@@ -67,7 +67,7 @@ func _physics_process(delta: float) -> void:
 	if _ramas.is_empty():
 		return
 	var p := nino.global_position
-	var dentro := nino.activo and not nino.congelado and p.x >= _zona.x and p.x <= _zona.y and absf(p.y - _piso) < 390
+	var dentro := nino.activo and not nino.congelado and not nino.trepando and p.x >= _zona.x and p.x <= _zona.y and absf(p.y - _piso) < 390
 	if _huida > 0:
 		_huida -= delta
 		if _huida <= 0 or not dentro or p.x <= _zona.x + 5:
@@ -79,6 +79,8 @@ func _physics_process(delta: float) -> void:
 			_ave.mirando = signf(p.x - _ave.global_position.x)
 			if not dentro:
 				_avisada = false
+				if p.x > _zona.y and _indice == _ramas.size() - 1 and _ramas.size() > 1:
+					_volver()   # ya pasó: vuelve al primer árbol y deja libre la subida
 				return
 			if not _avisada:
 				Ambiente.tocar(self, "ave_1", -3, 1.5)

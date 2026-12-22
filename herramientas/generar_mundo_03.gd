@@ -37,6 +37,7 @@ func _generar() -> void:
 	], 2000))
 
 	# Lámina 2: saliente superior secreta con borde inferior rocoso orgánico irregular + pared al final
+	# (la forma irregular de la saliente y de la pendiente se afinó en mundo.tscn: no regenerar encima)
 	_techo(raiz, g_suelo, "Suelo_L2_Secreto", PackedVector2Array([
 		Vector2(6740, 128), Vector2(7320, 122), Vector2(7900, 118), Vector2(8420, 118),
 		Vector2(8420, 235), Vector2(7980, 212), Vector2(7520, 265), Vector2(7110, 230), Vector2(6790, 175)

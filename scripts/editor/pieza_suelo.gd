@@ -18,6 +18,7 @@ extends Polygon2D
 	set(v):
 		empinado = v
 		_pintar()
+@export var desliza := false    ## con "empinado": el que llega de arriba resbala siempre hasta abajo
 @export var escalable := false: ## pared que se escala: saltando contra ella se agarra, sube y baja
 	set(v):
 		escalable = v
@@ -45,4 +46,4 @@ func datos() -> Dictionary:
 	var pts := PackedVector2Array()
 	for p in polygon:
 		pts.append(transform * p)
-	return {"puntos": pts, "pasto": pasto, "dibujo": dibujo, "resbala": resbala, "empinado": empinado, "escalable": escalable}
+	return {"puntos": pts, "pasto": pasto, "dibujo": dibujo, "resbala": resbala, "empinado": empinado, "desliza": desliza, "escalable": escalable}
