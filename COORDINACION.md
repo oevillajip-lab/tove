@@ -40,8 +40,15 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
      - Hay **peces** tranquilos y **pirañas siempre en cardumen**, rondando en grupo, nunca sueltas.
      - Cuando el niño se tira, al principio no le hacen caso. Después se acercan despacito. Cuando ya está por pasar, vienen muy rápido: nadando rápido llega justito a salir. Si tarda apenas, lo agarran y muere.
      - Ya hay arte: niño `nadar`, `flotar`, `nadar_orilla`; peces `mojarra`, `pacu`, `dorado`, `surubi`; `pirana` con nadar y morder.
-  7. **Después de salir del agua:** Oscar lo cuenta en el próximo audio.
-  - **Kurupí sigue en este mundo.** Falta que Oscar cuente cuándo aparece y el final. Todavía no se llegó a esa parte: no adelantar.
+  7. **La gran deslizada** (Oscar). Apenas se sale del agua hay una empinada muy larga: entre 7 y 10 segundos deslizándose sin parar.
+     - Cada rato aparecen **troncos en punta amontonados, como estacas pero naturales** (unas 6 puntas por montón, 3 o 4 montones). Si se los toca, se clava y muere.
+     - Hay que saltarlos mientras se desliza: saltar, caer y volver a deslizarse, varias veces. Ya existe en las cuestas "desliza" (E15, F20); falta probarlo con obstáculos.
+     - Al final se sube otra vez con una liana o algo parecido.
+  8. **Aparece Kurupí** (Oscar). Se camina un poquito, la cámara se detiene y se abre; el niño sigue y queda más hacia la derecha.
+     - Desde la **izquierda** entra Kurupí, con porte imponente. Después de un rato aparece el **Jasy Jateré desde la derecha**. (Esto aclara de qué lado viene cada uno.)
+     - Kurupí se pone en posición de correr, con la lanza, y arranca hacia el niño. Ahí hay que correr.
+  9. **Persecución desenfrenada** (Oscar): persiguen a la vez **Kurupí, los arbustos** (los Yvy Póra se van levantando y se suman) **y el jaguar de Kurupí**.
+  10. **Sigue:** Oscar quiere enfatizar algo de esta parte. Esperar su próximo audio; falta el final.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra antes del mundo 4** (Oscar). En los mundos 1 y 3 pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
