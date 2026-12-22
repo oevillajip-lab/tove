@@ -16,10 +16,19 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   Lanza corta (Oscar). Nunca la tira: solo clava. Al niño lo mata con la animación que ya existe (`caer`, hacia atrás).
   `"momento"` del lanzazo = el cuadro en que clava; `"punta"` = dónde está la punta. El juego sigue con el atlas viejo (`kurupi.png`) hasta programar el encuentro.
   **Mundo 4, pedido de Oscar:** hoy es repetitivo (50.000 px casi llanos). Quiere un recorrido versátil como el del mundo 3: ir bajando de a poco entre árboles más grandes, con trampas,
-  piedras que ruedan y persiguen, correr de pecaríes y saltar, y al final tirarse a un lago cristalino con peces y **nadar**. Él pasa los movimientos de nadar. Recorrido en discusión: sin programar.
+  piedras que ruedan y persiguen, correr de pecaríes y saltar, y al final tirarse a un lago cristalino con peces y **nadar**. Se arma por tramos y Oscar prueba cada uno antes del siguiente (ver abajo).
   **Arte del mundo 4 ya preparado (sin usar todavía):** niño `nadar`, `flotar`, `nadar_orilla` (ancla en la cadera); peces `animales/{mojarra,pacu,dorado,surubi,pirana}` (`importar_fauna.py`);
-  árboles `vegetacion/arboles/gigante_{guapoy,ramas,samuu,inclinado}` (`cortar_arboles_gigantes.py`), con las ramas sin marcar: se marcan al colocarlos. Tirarse al agua: se usa el salto que ya hay.
+  árboles `vegetacion/arboles/gigante_{guapoy,ramas,samuu,inclinado}` (`cortar_arboles_gigantes.py`), con sus ramas ya marcadas (samu'u: solo paisaje). Tirarse al agua: se usa el salto que ya hay.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
+- 22/12/2026 · Don Claudio. **Mundo 4, tramo 1 de 5: la bajada entre los árboles gigantes** (Oscar autorizó reemplazar desde D6; D1 a D5 quedan igual).
+  - Se quitó todo lo viejo desde x 6000 (sigue en git). El mundo 4 termina por ahora en x 10900 y sigue el 5, que baja con él (`corrida_y` 1250 en su escena.json).
+    **Al sumar cada tramo hay que actualizar ese `corrida_y`.** El suelo no puede pasar de y global ~750 (ahí empieza la oscuridad de los pozos). Kurupí vuelve en el tramo 4.
+  - Recorrido: salto del cerro a la rama del gigante, horqueta, rama larga, rama seca que se cae al pisarla, árbol inclinado, loma y liana de ladera (juego f). Se puede volver entero.
+  - Faltan: 2 piedra que persigue · 3 hondonada con trampas y pecaríes · 4 Kurupí y Jasy · 5 lago y nado.
+  - Arreglos generales: cada rama tiene su cuerpo (al soltarse de una se cae sobre la de abajo); subiendo ramas inclinadas ya no se cuela por ellas;
+    al trepar una rama corta no se pasa de la punta; en sigilo, un piquito de la cuesta ya no hace resbalar.
+  - Probado: `probar_mundo4.gd` (nuevo, ida y vuelta), `probar_mundo3`, `probar_monte`, `probar_lianas`, `probar_union`, `probar_posiciones` sin errores y capturas miradas.
+    `probar_cuestas`: sin errores, salvo un salto de vuelta a la liana de E15 que falla 1 de cada 10 a 20 veces; ya fallaba así antes.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
   - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana
     para que la roca termine de caer. La liana tiene que llamar la atención con algún movimiento, así el jugador va y la estira.

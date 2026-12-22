@@ -48,38 +48,6 @@ func _probar():
 	comprobar(n.position.x > x + 5200 and n.activo and h._fase == Harpia.Fase.POSADA, "Paso en sigilo")
 	Input.action_release("sigilo")
 	Input.action_release("derecha")
-	n.reaparecer(Vector2(j.escena.inicios[3] + 47240, j.escena.alturas[3] - 4378))
-	var liana: Liana
-	for k in 620:
-		await physics_frame
-		if k == 100:
-			for a in j.get_children():
-				if a is EventoKurupi:
-					liana = a._soga
-					comprobar(n.congelado and liana.scale.y < 1, "Presentación")
-	comprobar(liana != null and liana.scale.y < 1 and not n.congelado, "Salida de Kurupi")
-	if liana:
-		var piedra := Objeto.new()
-		j.add_child(piedra)
-		piedra.configurar("piedra")
-		piedra.position = Vector2(j.escena.inicios[3]+47620, j.escena.alturas[3] - 4500)
-		piedra.lanzar(Lanzar.hacia(piedra.position,liana.global_position + Vector2(0,90)),j.escena.terreno)
-		for k in 115:
-			await physics_frame
-		comprobar(liana.scale.y == 1 and liana.is_in_group("lianas"), "Segundo golpe")
-		n.reaparecer(liana.global_position + Vector2(-8,480))
-		for k in 30:
-			await physics_frame
-		Input.action_press("saltar")
-		for k in 570:
-			await physics_frame
-			match k:
-				455: Input.action_release("saltar")
-				460: Input.action_press("derecha")
-				470: Input.action_press("saltar")
-				475: Input.action_release("saltar")
-		Input.action_release("derecha")
-		comprobar(n.position.x > liana.position.x+200 and n.is_on_floor(), "Salida a la cornisa")
 	for a in j.get_children():
 		if a is RamaPartida and a.estado == RamaPartida.Estado.PUENTE:
 			puentes -= 1

@@ -37,6 +37,7 @@ var guion := 0.0                 # dirección forzada (escenas sin control, como
 var congelado := false           # se queda quieto mirando (el Jasy Jateré): no responde al control
 var trepando := false            # NinoTrepar o NinoRamas tienen el control
 var en_agua := false
+var _rama_pisada: Node = null
 var en_rama := false             # parado sobre una rama (se mueve agachado)
 var objeto_en_mano: Node2D = null
 var animado: Animado
@@ -106,12 +107,12 @@ func eje() -> float:
 	return Input.get_axis("izquierda", "derecha") if activo else 0.0
 
 
-## ¿Chocó de costado contra la punta de una rama (no la pisa desde arriba)?
+## ¿Chocó de costado contra la punta de una rama (no la pisa desde arriba)? Las uniones de la que pisa no cuentan.
 func _rama_de_costado() -> bool:
 	for i in get_slide_collision_count():
 		var k := get_slide_collision(i)
 		var c := k.get_collider()
-		if c is Node and c.is_in_group("ramas") and k.get_normal().y > -0.6:
+		if c is Node and c.is_in_group("ramas") and c != _rama_pisada and k.get_normal().y > -0.6:
 			return true
 	return false
 
@@ -193,6 +194,8 @@ func _physics_process(delta: float) -> void:
 		var c := get_slide_collision(i).get_collider()
 		if c is Node and c.is_in_group("ramas"):
 			en_rama = true
+			if get_slide_collision(i).get_normal().y <= -0.6:
+				_rama_pisada = c
 		elif c is Node:
 			en_tierra = true
 		if c is Node and c.is_in_group("resbaloso"):
@@ -202,6 +205,8 @@ func _physics_process(delta: float) -> void:
 	# por eso, así no salta de agachado a parado ni cambia lo que se hunden los pies (el temblor)
 	if estaba and not en_rama and not en_tierra and is_on_floor():
 		en_rama = true
+	if not en_rama:
+		_rama_pisada = null
 	_resbalar(liso, delta)
 	_pasos(delta)
 	_suelo.caidas()

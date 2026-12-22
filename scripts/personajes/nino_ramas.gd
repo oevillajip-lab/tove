@@ -181,6 +181,8 @@ func _terminar(arriba: bool) -> void:
 		var hit := _rayo(nino.global_position + Vector2(0, -40), nino.global_position + Vector2(0, 40))
 		if hit:
 			nino.global_position.y = hit.position.y - 2.0
+		else:                                  # rama corta: queda donde puso las manos, no pasa de la punta
+			nino.global_position = _punto + Vector2(0, -2.0)
 	_colision(true)
 	nino.trepando = false
 	if not arriba:

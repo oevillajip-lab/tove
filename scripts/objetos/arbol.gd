@@ -43,12 +43,12 @@ func armar(cfg: Dictionary, base_y: float, copa: Dictionary = {}) -> void:
 
 
 func _ramas(ramas: Array, tam: Vector2, k: float, espejo: bool) -> void:
-	var cuerpo := StaticBody2D.new()
-	cuerpo.collision_layer = Nino.CAPA_RAMAS
-	cuerpo.collision_mask = 0
-	cuerpo.add_to_group("ramas")
-	add_child(cuerpo)
 	for r in ramas:
+		var cuerpo := StaticBody2D.new()       # uno por rama: al soltarse de una, cae sobre la de abajo
+		cuerpo.collision_layer = Nino.CAPA_RAMAS
+		cuerpo.collision_mask = 0
+		cuerpo.add_to_group("ramas")
+		add_child(cuerpo)
 		for i in r.size() - 1:
 			var seg := SegmentShape2D.new()
 			seg.a = _punto(r[i], tam, k, espejo)
@@ -60,6 +60,7 @@ func _ramas(ramas: Array, tam: Vector2, k: float, espejo: bool) -> void:
 			var c := CollisionShape2D.new()
 			c.shape = seg
 			c.one_way_collision = true             # se atraviesa desde abajo, se pisa desde arriba
+			c.one_way_collision_margin = 8.0       # con menos, subiendo una rama inclinada se colaba por ella
 			cuerpo.add_child(c)
 
 

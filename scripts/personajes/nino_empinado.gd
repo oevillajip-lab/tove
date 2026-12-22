@@ -17,6 +17,7 @@ const TIRARSE := 8              # cuadros de "deslizar": hasta acá se tira...
 const SENTADO := 14             # ... hasta acá va sentado, con la cabeza alta (ida y vuelta)
 const LEVANTARSE := 21          # ... y desde acá se levanta
 const RECOSTADO := 0.9          # se inclina un poco menos que la cuesta: las piernas se ven
+const PIQUITO := 0.15           # s pisando al revés que todavía no cambian hacia dónde baja la cuesta
 const AIRE := 0.12              # s en el aire que cuentan como salto (no un bache)
 
 var n: Nino
@@ -24,6 +25,7 @@ var resbalando := false
 var envion := 0.0               # saltó resbalando: en el aire conserva esta velocidad
 var _en := false                # pisaba la cuesta el cuadro anterior
 var _abajo := 0.0               # hacia dónde baja la cuesta (-1 / 1)
+var _al_reves := 0.0            # s pisando algo inclinado para el otro lado
 var _aire := 0.0
 var _fuera := 0.0
 var _t := 0.0                   # s que lleva resbalando
@@ -70,7 +72,11 @@ func revisar(delta: float) -> void:
 		_fuera = 0.0
 		_aire = 0.0
 		return
-	if _en:
+	if _en and n.sigilo() and _abajo != 0.0 and signf(nrm.x) != _abajo and _al_reves < PIQUITO:
+		_al_reves += delta   # un piquito del borde rugoso mira al revés: la cuesta sigue siendo la misma
+		_aire = 0.0
+	elif _en:
+		_al_reves = 0.0
 		_abajo = signf(nrm.x)
 		_fuera = 0.0
 		var sube := signf(n.velocity.x) == -_abajo or signf(n.eje()) == -_abajo

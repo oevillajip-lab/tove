@@ -1,4 +1,49 @@
 {
-	"nota": "ramas sin marcar: [[x, y], ...] por rama, en px del dibujo",
-	"ramas": []
+	"nota": "ramas marcadas a mano sobre el borde de arriba: [[x, y], ...] por rama, en px del dibujo",
+	"ramas": [
+		[
+			[
+				215,
+				582
+			],
+			[
+				300,
+				600
+			],
+			[
+				400,
+				644
+			],
+			[
+				470,
+				690
+			],
+			[
+				533,
+				755
+			]
+		],
+		[
+			[
+				800,
+				745
+			],
+			[
+				870,
+				690
+			],
+			[
+				960,
+				650
+			],
+			[
+				1040,
+				640
+			],
+			[
+				1120,
+				625
+			]
+		]
+	]
 }
