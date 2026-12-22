@@ -24,6 +24,7 @@ var _z := -40
 
 
 var inicios: Array[float] = []   # dónde empieza cada mundo dentro del recorrido
+var alturas: Array[float] = []   # cuánto se corrió cada mundo en y
 var prueba_inicio = null          # Vector2 si en el editor hay un punto de Prueba activo
 
 
@@ -33,6 +34,7 @@ func cargar(rutas: Array) -> void:
 	var r := Recorrido.new()
 	datos = r.unir(rutas)
 	inicios = r.inicios
+	alturas = r.alturas
 	prueba_inicio = r.prueba_inicio
 	largo = float(datos.get("largo", 8000))
 	for capa in datos.get("capas", []):

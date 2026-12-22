@@ -24,6 +24,8 @@
 
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_3.png" id="trepar_extra"]
 
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/pared_liana_370.png" id="pared_370"]
+[ext_resource type="Texture2D" path="res://vegetacion/lianas/rama_borde.png" id="rama_borde"]
 [ext_resource type="Texture2D" path="res://objetos/piedras/piedra_1.png" id="presa_1"]
 [ext_resource type="Texture2D" path="res://objetos/piedras/piedra_3.png" id="presa_3"]
 [ext_resource type="Texture2D" path="res://objetos/piedras/piedra_5.png" id="presa_5"]
@@ -866,3 +868,24 @@ script = ExtResource("5_j6fnm")
 alto = 12.0
 viento = 0.0
 z_index = 2
+
+[node name="LianaPared_Entrada" type="Sprite2D" parent="Plantas"]
+z_index = 4
+position = Vector2(-448, -3625)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("pared_370")
+offset = Vector2(-92, -740)
+script = ExtResource("5_j6fnm")
+alto = 370.0
+viento = 0.0
+escalable = true
+
+[node name="RamaPared_Entrada" type="Sprite2D" parent="Plantas"]
+z_index = 4
+position = Vector2(-424, -3919)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("rama_borde")
+offset = Vector2(-132, -196)
+script = ExtResource("5_j6fnm")
+alto = 98.0
+viento = 0.0

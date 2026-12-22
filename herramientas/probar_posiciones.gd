@@ -76,7 +76,7 @@ func _comparar(escena: Escena, grupo: String, filtro: Callable) -> void:
 	for i in mini(reales.size(), piezas.size()):
 		var base: Array = piezas[i]
 		var nodo: Node2D = reales[i]
-		var destino: Vector2 = base[2] + Vector2(escena.inicios[base[0]], 0)
+		var destino: Vector2 = base[2] + Vector2(escena.inicios[base[0]], escena.alturas[base[0]])
 		var dibujo := nodo.get_child(0) as Sprite2D if nodo is Arbol else nodo as Sprite2D
 		var tam := dibujo.texture.get_size() * dibujo.scale.abs() if dibujo else Vector2.ZERO
 		if nodo.position.distance_to(destino) > 0.01 or tam.distance_to(base[3]) > 0.01:

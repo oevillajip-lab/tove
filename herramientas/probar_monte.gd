@@ -48,7 +48,7 @@ func _probar():
 	comprobar(n.position.x > x + 5200 and n.activo and h._fase == Harpia.Fase.POSADA, "Paso en sigilo")
 	Input.action_release("sigilo")
 	Input.action_release("derecha")
-	n.reaparecer(Vector2(j.escena.inicios[3] + 47240, -4378))
+	n.reaparecer(Vector2(j.escena.inicios[3] + 47240, j.escena.alturas[3] - 4378))
 	var liana: Liana
 	for k in 620:
 		await physics_frame
@@ -62,7 +62,7 @@ func _probar():
 		var piedra := Objeto.new()
 		j.add_child(piedra)
 		piedra.configurar("piedra")
-		piedra.position = Vector2(j.escena.inicios[3]+47620,-4500)
+		piedra.position = Vector2(j.escena.inicios[3]+47620, j.escena.alturas[3] - 4500)
 		piedra.lanzar(Lanzar.hacia(piedra.position,liana.global_position + Vector2(0,90)),j.escena.terreno)
 		for k in 115:
 			await physics_frame

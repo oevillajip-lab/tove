@@ -10,6 +10,7 @@ extends RefCounted
 const LISTAS_X := ["zona", "bebedero", "comedero", "zona_lena"]
 
 var inicios: Array[float] = []      # dónde empieza cada mundo
+var alturas: Array[float] = []      # cuánto se corrió cada mundo en y ("corrida_y")
 var prueba_inicio = null            # Vector2 del punto de Prueba activo (el primero que haya)
 
 
@@ -17,9 +18,13 @@ func unir(rutas: Array) -> Dictionary:
 	var base := Carga.json("res://escenas/base.json")
 	var res := {}
 	var corrida := 0.0
+	var corrida_y := 0.0             # un mundo con "corrida_y" se mueve en alto con todos los que siguen
 	for i in rutas.size():
 		var d := _leer(rutas[i], base)
 		_sin_pared_final(d, i < rutas.size() - 1)
+		corrida_y += float(d.get("corrida_y", 0.0))
+		CorridaY.aplicar(d, corrida_y)
+		alturas.append(corrida_y)
 		d["largo"] = maxf(float(d.get("largo", 8000)), _fin_del_suelo(d["suelo"]))   # el suelo manda
 		inicios.append(corrida)
 		if res.is_empty():
@@ -33,7 +38,7 @@ func unir(rutas: Array) -> Dictionary:
 			res["frente"] = {"paralaje": d.get("frente", {}).get("paralaje", 1.4), "piezas": []}
 		var fin_antes := _alto_en(res["suelo"], corrida - 100.0)
 		_sumar(res, d, corrida)
-		if i > 0:
+		if i > 0 and corrida_y == 0.0:   # los corridos ya vienen a la altura justa (o con su subida)
 			_rampa(res, corrida, fin_antes, _alto_en(d["suelo"], 600.0))
 		# las matas del camino son de cada mundo (uno puede no tenerlas: "matas_camino": {})
 		# y suman las especies de flora de ese mundo ("flora": ["b02", ...], vegetacion/flora/<id>)
