@@ -1,56 +1,65 @@
 # Tové · Guion
 
-22/12/2026. La división entre mitos buenos y malos es **decisión de Oscar**. Lo marcado como *propuesta* espera su aprobación.
-De los mundos 4 a 8, acá se cuenta la historia nueva; lo que está hoy en el juego figura en «Qué hay que cambiar».
+22/12/2026. **Decisión de Oscar** = premisa cerrada. *Propuesta* = espera su aprobación. No programar ni pedir arte todavía.
 
-## La división
+## La premisa (decisión de Oscar)
 
-| Lado | Mitos | Qué hacen con el niño |
+**El niño ya está muerto.** Es el séptimo hijo varón y lo mataron porque creían que iba a ser Luisón. Lo que corre por el monte es su alma,
+que busca el Yvy Marane'ỹ, la Tierra Sin Mal. Unos mitos se compadecen y lo ayudan. Otros no quieren que llegue.
+
+El jugador no lo sabe. Cree que escapó. Se entera al final, y ahí todo lo que vio cambia de sentido.
+
+| Lado | Mitos | Por qué |
 | --- | --- | --- |
-| **Los que cuidan** | Jasy Jateré, Pombero, Teju Jagua, Mbói Tu'ĩ, Moñái | Ayudan, guían y protegen, siempre con un gesto y sin palabras |
-| **Los que cazan** | Kurupí, Ao Ao | Quieren matarlo |
-| **Jefe final** | Luisón | Manda a los que cazan y lo espera al final |
+| **Se compadecen** | Jasy Jateré, Pombero, Teju Jagua, Mbói Tu'ĩ, Moñái | Murió por algo que nunca hizo. Merece llegar |
+| **Lo cazan** | Kurupí, Ao Ao | El séptimo le pertenece a Luisón. No importa si es justo |
+| **Lo espera** | Luisón, dueño de los cementerios | Se queda con los muertos que nadie reclama |
 
-## El corazón de la historia
+**En la leyenda, Luisón también es el séptimo de siete hermanos** (los hijos de Tau y Kerana). El niño y él son lo mismo de cada lado.
 
-**El niño es un séptimo hijo varón.** En la creencia popular, el séptimo se vuelve Luisón. **Camina hacia el Yvy Marane'ỹ**, la Tierra Sin Mal,
-que está hacia donde sale el sol: por eso siempre avanza hacia la derecha y la noche termina cuando llega.
+### No hay infierno, y es mejor así
 
-- **Los hombres del comienzo** lo persiguen por miedo a lo que puede llegar a ser. Ellos creen en el tabú.
-- **Luisón** quiere que ocupe su lugar. Kurupí y Ao Ao son sus cazadores.
-- **Los que cuidan** quieren que llegue siendo un niño.
-- **El monte que se tala** es el mal del que se escapa: cada árbol que cae al fondo le quita refugio a los buenos.
+La tradición guaraní no tiene un infierno de castigo como el cristiano. El peligro es otro: **quedarse**. El alma que no llega se vuelve *angue*,
+una sombra que ronda la noche para siempre. Eso quieren los que lo cazan. No lo castigan por un pecado: lo reclaman.
 
-**El tabú se rompe así (propuesta).** La misma creencia trae la salida: el séptimo se salva si **alguien lo apadrina**.
-Los cinco mitos buenos son sus padrinos. La maldición no estaba en la sangre: **Luisón se hace cuando a un niño lo dejan solo.**
-Al nuestro lo cuidaron. Al otro, nadie.
+Entre los guaraníes apapokúva se contó que la persona tiene dos almas: una que viaja a la Tierra Sin Mal y otra **animal**, que puede quedar rondando
+como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (Lo recogió Curt Nimuendajú a principios del siglo XX.
+**Escrito de memoria: verificar en la fuente antes de citarlo en público.**)
 
-### Cómo se cuenta sin una palabra (propuesta)
+## Cómo se entiende sin decirlo
 
-| Dónde | Señal |
-| --- | --- |
-| Mundo 1, antes de los hombres | Siete hamacas colgadas en fila. Seis se mecen con alguien adentro. La última, chica, está vacía: es la suya |
-| Mundos 1 y 2 | Los perros le ladran a él y a nadie más |
-| Cada mito bueno, al despedirse | El mismo gesto: la mano (o la cabeza) apoyada un momento sobre la del niño. Son los padrinos |
-| Mundo 4, Kurupí | Hace ese mismo gesto, pero **no llega a tocarlo**: es la pista de que miente |
-| Mundo 5, el lago | El reflejo del niño tiene orejas de perro |
-| Mundo 6, Ao Ao | La manada baja la cabeza hacia el aullido, como ante un dueño |
-| Mundo 7, la salida | La luna le marca una sombra de perro. Ya no hace falta el agua para verla |
-| Mundo 8, el cementerio | Siete cruces chicas. Seis viejas y una sin terminar |
+**Que ya está muerto** (*propuesta*)
 
-## Primera parte · Los que cuidan (hecha)
+1. **El barranco del comienzo ya cuenta su muerte.** Salta, y los hombres no lo siguen: se quedan en el borde, **miran hacia abajo** un rato largo y se van.
+   El jugador cree que se rindieron. En realidad vieron el cuerpo. Esto ya está casi igual en el juego.
+2. **Si lo agarran antes del barranco, todo vuelve a empezar.** Ya funciona así: está repitiendo su muerte.
+3. **Después del barranco, cada vez que muere se levanta.** Es la regla de cualquier juego, y acá tiene motivo: no puede morir otra vez.
+4. **Mundo 5:** el lago refleja los árboles, la luna y a Mbói Tu'ĩ. A él no.
+5. **Mundo 7:** los hombres le pasan al lado y no lo ven.
+6. **Mundo 8:** su tumba.
 
-**Mundo 1 · Jasy Jateré.** Siesta. Los hombres salen a buscar al niño y él escapa al monte. Cruza sobre los pecaríes, cae el árbol gigante y se hace de noche.
-Un jaguar lo caza. Cuando está perdido, Jasy silba, el jaguar huye, y él se va corriendo.
-*Lo que el jugador entiende: hay alguien en el monte que me cuida.*
+**Que tenía que ser Luisón** (*propuesta*)
 
-**Mundo 2 · Pombero.** Noche cerrada. El Pombero le muestra la fogata y se va. Con la leña espanta murciélagos y pecaríes, hasta que la lluvia se la apaga.
-*Entiende: el fuego protege, pero no dura.*
+1. **Al empezar:** siete hamacas en fila, seis con alguien adentro y la última vacía. Dura unos segundos y nadie la señala.
+2. **En el cementerio:** su madre y seis hermanos alrededor de una tumba chica. Se cuenta solo: era el séptimo.
+3. **Con Luisón cerca,** la sombra del niño es la de un perro.
 
-**Mundo 3 · Teju Jagua.** Subida, cueva, monos y río a la luz de la luna. Un lomo que parecía cerro se levanta, lo mira y empuja la roca que le abre el paso.
-*Entiende: lo que da miedo puede ser bueno.* Ahí el jugador ya confía en los mitos, justo antes de que Kurupí rompa esa confianza.
+**Ningún mito aparece antes de su mundo.** Nada de siluetas de adelanto, así cada encuentro sorprende. Lo único que se adelanta es un aullido lejano, desde el mundo 4.
 
-## Segunda parte · Los que cazan
+## Primera parte · El que escapa (mundos 1 a 3, hechos)
+
+**Comienzo.** Siesta. Las siete hamacas. Voces de hombres que lo buscan. Corre, salta el barranco. Ellos miran abajo y se van.
+
+**Mundo 1 · Jasy Jateré.** Cruza sobre los pecaríes, cae el árbol gigante y se hace de noche. Un jaguar lo caza. Jasy silba y el jaguar huye.
+*El jugador piensa: alguien me cuida.*
+
+**Mundo 2 · Pombero.** Le muestra la fogata y se va. Con la leña espanta murciélagos y pecaríes, hasta que la lluvia se la apaga.
+*Piensa: el fuego protege, pero no dura.*
+
+**Mundo 3 · Teju Jagua.** Un lomo que parecía cerro se levanta, lo mira y empuja la roca que le abre el paso.
+*Piensa: lo que da miedo puede ser bueno.* Ya confía en los mitos, justo antes de Kurupí.
+
+## Segunda parte · El que es buscado (mundos 4 a 6)
 
 ### Mundo 4 · Kurupí · El monte enredado (propuesta)
 
@@ -60,7 +69,7 @@ Su lazo es una liana enroscada a la cintura. Lo sexual de la leyenda queda afuer
 **La idea del mundo.** Hasta ahora las lianas ayudaban. Acá, algunas son de él.
 
 1. **El engaño (D1 a D10), decidido por Oscar.** Parece otro amigo. Se lo ve quieto y lejos, con el yaguareté echado al lado. Una liana baja sola
-   justo donde hace falta. Saluda como los otros, con la mano sobre la cabeza del niño, pero no llega a tocarlo.
+   justo donde hace falta.
 2. **La traición (D11 a D17).** La segunda liana que «ofrece» es un lazo: se cierra y lo deja colgado cabeza abajo. Se oyen los pasos. El niño se balancea, corta el lazo y cae al matorral justo cuando Kurupí llega.
 3. **La cacería (D18 a D40).** El juego enseña a leer el monte: **la liana buena se mece con el viento; la de Kurupí está quieta y tensa.** Con una piedra se dispara la trampa desde lejos.
    - Cuando los monos y las aves se callan, él está cerca: hay que agacharse entre las matas y esperar que pase.
@@ -72,79 +81,74 @@ Su lazo es una liana enroscada a la cintura. Lo sexual de la leyenda queda afuer
 
 *Entiende: no todos los mitos son buenos, y hay alguien más.*
 
-### Mundo 5 · Mbói Tu'ĩ · El estero vivo (hecho; se le suma historia)
+### Mundo 5 · Mbói Tu'ĩ · El estero vivo (hecho; se le suma el reflejo)
 
-El descanso después del miedo. Avispas, pirañas y yacaré. Cuando sale Mbói Tu'ĩ, el jugador no sabe de qué lado está: **agacha la cabeza y espera**. Subirse es volver a confiar.
-Lo cruza por el lago. *Propuesta:* en el reflejo del agua, por un segundo, la sombra del niño tiene orejas de perro.
+El descanso después del miedo. Cuando sale Mbói Tu'ĩ, el jugador no sabe de qué lado está. Agacha la cabeza y espera. Subirse es volver a confiar.
+Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poco y nada lo remarca.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
 
-La manada lo persigue para comérselo. El único refugio es el pindó sagrado, como en la leyenda.
-**Ya no se inclinan con respeto.** Cavan las raíces y el pindó empieza a ceder. *Propuesta:* desde arriba el niño suelta los racimos, la manada se amontona de un solo lado y el borde del barranco, que ellos mismos cavaron, se desmorona con todos.
-El aullido suena más cerca. El Ao Ao mayor no cae: baja la cabeza hacia ese lado, como ante un dueño.
+La manada lo persigue. El único refugio es el pindó, como en la leyenda. **Ya no se inclinan con respeto.** Cavan las raíces hasta que el borde del barranco,
+que ellos mismos aflojaron, se desmorona con todos. El mayor no cae: baja la cabeza hacia el aullido, como ante un dueño.
 
-## Tercera parte · El final
+## Tercera parte · El que entiende (mundos 7 y 8, *propuesta*)
 
-### Mundo 7 · Moñái · El campo de los ladrones (propuesta)
+### Mundo 7 · Moñái · El campo pelado
 
-**Quién es.** La serpiente enorme con dos cuernos, dueña de los campos abiertos. En la leyenda roba y esconde todo en su cueva. Acá **le roba a los hombres**: hachas, sogas, machetes, para que dejen de cortar el monte.
+- Todo talado, tocones y humo. No hay dónde esconderse. Moñái, la serpiente con cuernos, se mueve bajo el pasto alto y el niño avanza por el surco que deja.
+- **Vuelven los hombres del comienzo, con faroles.** El jugador se esconde. Pasan al lado y no lo ven. Llevan algo chico, cargado entre todos.
+- Uno tiene el machete en la mano. Moñái, el ladrón de la leyenda, se lo arranca y se lo lleva bajo la tierra. No los mata: les saca el arma.
+- El camino sigue por donde fueron ellos.
 
-- Primer mundo casi sin árboles: todo talado, tocones y humo. No hay dónde treparse ni esconderse. Los hombres del comienzo vuelven, con perros.
-- Moñái se mueve bajo el pasto alto. Solo se ven los cuernos y el surco. El niño aprende a seguir ese surco: por donde él pasa, los hombres pierden el rastro.
-- En su cueva están las cosas robadas. Los hombres llegan a la entrada. Moñái los asusta y sostiene la piedra para que el niño salga por atrás.
-- La salida da a un cementerio viejo. **Moñái no lo acompaña más allá.** Ningún mito entra ahí.
+### Mundo 8 · Luisón · Hasta que amanezca
 
-### Mundo 8 · Luisón · Hasta que amanezca (propuesta)
+1. **La tumba.** Un cementerio de campo. Velas, la madre, seis hermanos. Una cruz chica. El niño se acerca y nadie lo mira. Estira la mano y no puede tocarla.
+   Se van y las velas se apagan. Silencio.
+2. **Luisón viene a buscarlo.** Es un perro enorme y flaco. No corre, porque los muertos nunca se le escaparon. **Persigue al niño toda la noche que queda.**
+   El jugador usa lo que aprendió: esconderse, fuego, rocas, agua. Nada lo detiene, solo lo demora. Cada vez que se acerca, la sombra del niño es la de un perro.
+3. **Lo alcanza (idea de Oscar).** Se acaba el camino. Luisón lo tira al suelo, abre la boca, y lo huele. **Se detiene.** Las dos sombras son iguales.
+   El jugador puede hacer una sola cosa: mantener el dedo y estirar la mano, el gesto con el que se agarró de todo en el juego.
+4. **Amanece.** En la leyenda, Luisón vuelve a ser persona con el día. El perro se deshace y queda **otro niño** (decisión de Oscar): otro séptimo,
+   al que también mataron por miedo y nadie fue a buscar.
+5. **Los dos caminan hacia el sol.** Desde lejos se oye una música suave. En la claridad, gente los espera con las manos abiertas. (La comunidad que propuso Oscar es
+   quien lo recibe: el Yvy Marane'ỹ no está vacío.)
+6. **Última imagen.** De vuelta en la casa, las siete hamacas. La séptima, vacía, se mece sola. Silbido de Jasy. Fin.
 
-**Quién es.** Un perro enorme, flaco y de pasos lentos. No corre: sabe que el niño viene hacia él. No se lo puede matar.
+*Opcional:* que en el paso 5 aparezca color por única vez y se le vea la cara.
 
-1. **El cementerio.** Cruces torcidas, niebla, silencio total. La sombra del niño ya es la de un perro. Cuanto más cerca está Luisón, más pesado camina.
-2. **La cacería.** Luisón tapa la luna y todo queda negro. Cada ayuda que recibió vuelve, y ahora el jugador ya sabe usarla:
-   - el **silbido** de Jasy marca hacia dónde ir en lo oscuro;
-   - una **brasa** del Pombero lo hace retroceder;
-   - la **roca** de Teju Jagua le cierra el paso;
-   - el **agua** de Mbói Tu'ĩ borra el rastro;
-   - el **surco** de Moñái esconde al niño.
-3. **Frente a frente.** En la cumbre, sin nada en las manos. Las dos sombras son iguales. Luisón se echa y espera: le ofrece su lugar.
-4. **La mano.** El jugador puede escapar, pero el camino siempre lo devuelve ahí. La salida es la única que falta probar: **acercarse,
-   mantener el dedo y estirar la mano**, el mismo gesto con el que se agarró de todo durante el juego. Es el gesto de los padrinos.
-   Nadie lo había tocado nunca.
-5. **El otro niño (decidido por Oscar).** Empieza a aclarar. El perro se deshace y queda **otro niño**, el séptimo de otra familia.
-   La sombra del nuestro vuelve a ser la suya. El tabú se rompió para los dos.
+**Por qué no se transforma ni pelea.** Si se vuelve Luisón, les da la razón a los que lo mataron. Que nunca haga daño a nadie es lo que demuestra que era inocente.
 
-### Cierre · Yvy Marane'ỹ, la Tierra Sin Mal (propuesta)
+## La defensa, en pocas líneas
 
-- Bajan juntos hacia el sol, de la mano. No hay peligros ni saltos: solo caminar a la derecha.
-- El monte está entero. En el fondo están de pie **los árboles que vimos caer** en cada mundo. No se oye la motosierra.
-- Los cinco padrinos se dejan ver uno por uno, quietos, a medida que pasan.
-- **La primera y única vez que hay color.** La luz les da de frente y dejan de ser siluetas: por fin se le ve la cara al niño.
-- Llegan vivos. En la creencia guaraní, a la Tierra Sin Mal se puede llegar sin morir.
-- Última imagen: dos hamacas nuevas entre los árboles. Se mecen las dos. Silbido de Jasy. Fin.
+- **¿De qué trata?** «De un niño al que mataron por miedo a lo que iba a ser. El juego es el viaje de su alma.»
+- **¿Iba a ser Luisón?** «Nunca se sabe. Lo mataron antes. De eso se trata.»
+- **¿Quién es el malo?** «El miedo. Luisón también fue un niño.»
+- **¿Es rebuscado?** Son cuatro piezas que cualquiera en Paraguay conoce: el séptimo hijo, el Luisón del cementerio, que vuelve a ser persona al amanecer, y la Tierra Sin Mal.
+- **¿Puede ofender?** El juego está del lado del niño y en contra de la creencia que lo condena. Los que lo matan son hombres con miedo, no un pueblo ni una religión.
 
-El Yvy Marane'ỹ es una creencia viva de los pueblos guaraníes. Conviene mostrarle esta parte a alguien de una comunidad antes de darla por cerrada.
+**Cuidados:** nunca se muestra el golpe, ni sangre, ni el cuerpo. La muerte se entiende, no se ve. El Yvy Marane'ỹ es una creencia viva de los pueblos guaraníes:
+mostrarle el final a alguien de una comunidad antes de cerrarlo.
 
 ## Reglas que cambian
 
-- «Los mitos nunca hacen daño» vale solo para los cinco que cuidan.
-- Cuando actúa un mito **bueno** se corta el control. Con uno **malo** el jugador **conserva el control**: tiene que poder salvarse. Solo se corta un momento al presentarlo.
-- Los que cuidan se mueven con calma y miran al niño. Los que cazan aparecen a medias, entre hojas, y nunca se los oye llegar: se calla el monte.
-- A ningún malo se lo mata a golpes. Kurupí pierde por su propia trampa, Ao Ao por su hambre, y a Luisón se lo salva.
-- Las siluetas son negras siempre, salvo en la escena final.
+- «Los mitos nunca hacen daño» vale solo para los cinco que se compadecen.
+- Con un mito **bueno** se corta el control. Con uno **malo** el jugador lo **conserva**, porque tiene que poder salvarse. Solo se corta un momento al presentarlo.
+- A ningún malo se lo mata a golpes. Kurupí pierde por su trampa y Ao Ao por su hambre. A Luisón se lo salva.
 
 ## Qué hay que cambiar
 
 | Mundo | Hoy en el juego | Con este guion |
 | --- | --- | --- |
-| 1, 2 y 3 | Terminados | Se suman las siete hamacas al empezar y el gesto de cada padrino al despedirse. El recorrido no cambia |
-| 4 | Kurupí aparece solo al final (D48), tira una piedra para mostrar cómo soltar una liana y se va | Se rehace ese encuentro y se suman las trampas y la cacería. Los tramos y el recorrido se conservan |
-| 5 | Mbói Tu'ĩ lo cruza | Solo se suma el reflejo |
-| 6 | La persecución ya mata; al final Ao Ao saluda con respeto y se va | Cambia el final |
-| 7 | No existe; estaba pensado para Luisón | Mundo nuevo de Moñái |
-| 8 | No existe; estaba pensado como cumbre sin mito | Mundo nuevo de Luisón |
+| 1 | Terminado | Las siete hamacas al empezar, y que los hombres miren claramente hacia abajo en el barranco |
+| 2 y 3 | Terminados | Nada |
+| 4 | Kurupí aparece solo al final (D48) y ayuda | Se rehace el encuentro y se suman las trampas y la cacería. El recorrido se conserva |
+| 5 | Mbói Tu'ĩ lo cruza | Se suma el reflejo |
+| 6 | La persecución ya mata; al final Ao Ao saluda y se va | Cambia el final |
+| 7 y 8 | No existen | Mundos nuevos |
 
-**Arte que falta:** Kurupí y Ao Ao con modelo 3D y esqueleto (hoy Ao Ao es una sola imagen, y Kurupí solo camina y tira), Moñái, Luisón y los perros. Antes de pedir nada se revisa `fuentes/`.
+**Arte que falta:** Kurupí y Ao Ao con modelo 3D y esqueleto, Moñái, Luisón, la madre y los hermanos. Antes de pedir nada se revisa `fuentes/`.
 
-## Decidido y por decidir
+## Por decidir
 
-- **Decidido:** la división de los mitos; Kurupí engaña y después quiere matarlo; Luisón era otro niño; el destino es el Yvy Marane'ỹ.
-- **Por decidir:** los padrinos como forma de romper el tabú; si llegan los dos niños o solo el nuestro; el color en la escena final.
+1. Si muere en el barranco del comienzo, como está propuesto acá.
+2. El color en la escena final.
