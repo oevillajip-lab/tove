@@ -15,6 +15,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   - Pecaríes: con `ya_estan` comen arriba desde antes de verse; al rato de ver al niño bajan por la pendiente y salen de cuadro.
     No oyen ni persiguen a quien está al pie del paredón o colgado de él, y no se tiran de los barrancos sin otra orilla.
   - Harpía: su zona termina en x 5060 y no ataca al niño trepando; cuando pasó, vuelve al árbol lejano.
+  - Con la liana nueva (676d1e5), el tramo entero C5 a C9 pasa de corrido.
   - Probado: `herramientas/probar_c6.gd` y `probar_monte.gd` sin errores, `probar_posiciones.gd` 0 diferencias, capturas miradas.
   - Pendiente: las cuestas E15 (mundo 5) y F20 (mundo 6) siguen con `resbala`, el mismo problema de atravesar el suelo.
 - 20/12/2026 · Don Germán (Antigravity) + equipo.

@@ -147,7 +147,7 @@ func _a_la_vista() -> bool:
 func _en_otro_piso() -> bool:
 	if nino.escalando() or nino.colgado_de_borde():
 		return true
-	return not miembros.is_empty() and nino.pies_y() > miembros[0].global_position.y + OTRO_PISO and nino.is_on_floor()
+	return not miembros.is_empty() and nino.pies_y() > miembros[0].global_position.y + OTRO_PISO
 
 
 func _borrar_lejanos() -> void:

@@ -320,7 +320,7 @@ func esta_colgado() -> bool:
 
 
 func colgado_de_borde() -> bool:
-	return _trepar.colgado()
+	return _trepar.en_el_borde()
 
 
 func escalando() -> bool:

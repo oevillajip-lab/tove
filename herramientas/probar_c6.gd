@@ -62,6 +62,7 @@ func _probar() -> void:
 	await _pecaries_persiguen()
 	await _harpia()
 	await _pendiente()
+	await _tramo_entero()
 	print("errores: ", errores)
 	quit(errores)
 
@@ -171,3 +172,38 @@ func _pendiente() -> void:
 	Input.action_press("derecha")
 	await _cuadros(240)
 	comprobar(n.activo and n.global_position.x > x0 + 7900, "Sale del charco (x %d)" % (n.global_position.x - x0))
+
+
+## De corrido, como lo juega Oscar: sigilo bajo la harpía, liana, esperar a los pecaríes, resbalar y salir del charco.
+func _tramo_entero() -> void:
+	_poner(4560, 540)
+	var m := _manada()
+	Input.action_press("sigilo")
+	Input.action_press("derecha")
+	await _cuadros(330)
+	Input.action_release("sigilo")
+	await _cuadros(90)
+	_soltar()
+	await _cuadros(10)
+	Input.action_press("saltar")   # un salto al pie de la pared no los espanta
+	await _cuadros(2)
+	Input.action_release("saltar")
+	await _cuadros(60)
+	comprobar(m._se_van == INF, "Saltando al pie de la pared siguen comiendo")
+	comprobar(n.agarrar_entorno(), "Doble toque: se agarra de la liana (x %d)" % (n.global_position.x - x0))
+	Input.action_press("saltar")
+	var k := 0
+	while n.trepando and k < 1200:
+		await physics_frame
+		k += 1
+	_soltar()
+	comprobar(n.global_position.x > x0 + 5400 and n.global_position.y < 160.0, "Sube y pasa el borde en %.1f s (x %d, y %d)" % [k / 60.0, n.global_position.x - x0, n.global_position.y])
+	k = 0
+	while not m._huyen and k < 600:
+		await physics_frame
+		k += 1
+	comprobar(m._huyen and n.activo, "Esperando quieto, los pecaríes se van (%.1f s)" % (k / 60.0))
+	Input.action_press("derecha")
+	await _cuadros(660)
+	comprobar(n.activo and n.global_position.x > x0 + 8000, "Llega al otro lado del charco (x %d, y %d)" % [n.global_position.x - x0, n.global_position.y])
+	_soltar()

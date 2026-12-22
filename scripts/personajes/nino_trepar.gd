@@ -33,6 +33,11 @@ func colgado() -> bool:
 	return _colgado
 
 
+## Colgado del borde o pasando por encima de él.
+func en_el_borde() -> bool:
+	return _colgado or not _secuencia.is_empty()
+
+
 ## En el aire: si las manos llegan al borde de delante, se agarra y queda colgado
 ## (o sube directo si viene de una pared escalable con directo = true).
 func agarrar(dir: float, anim := "subir", directo := false) -> bool:
