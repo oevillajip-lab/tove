@@ -32,11 +32,14 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   5. **Yvy Póra otra vez:** al bajar del árbol está de nuevo el arbusto raro. Persigue mientras se saltan varios barrancos cortos seguidos. Se termina tirándose al agua.
      **No salta (Oscar):** cuando el niño salta, él se oculta y vuelve a ser arbusto, y del otro lado, justo donde cae el niño, ya hay un arbusto que es él otra vez. Se ramifica de arbusto en arbusto.
      Es un toque mágico pedido por Oscar: excepción a "cero magia" solo para el Yvy Póra. No hace falta ningún movimiento de salto; alcanza con los cinco que pasó.
+     Aprobado por Oscar: tarda un instante en levantarse (si seguís corriendo te salvás) y en cada barranco hay varios arbustos iguales; no se sabe cuál es él hasta que tiembla.
   6. **Kurupí sigue en este mundo.** Falta que Oscar cuente qué pasa desde el agua, cuándo aparece y el final. Todavía no se llegó a esa parte: no adelantar.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra de lejos en los mundos 1 y 3** (Oscar). Pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
   Tiene que dar intriga ("¿qué es eso?") hasta que aparece en el mundo 4. Es la única excepción a "ningún mito aparece antes de su mundo".
+  **Y también como arbusto, en los mundos anteriores al 4** (Oscar): el mismo arbusto raro ya está en el camino, se mueve, pero nunca sale ni ataca. Es la previa de que ya te estaba acechando.
+  Tiene que ser el mismo dibujo de arbusto que en el mundo 4, para que ahí se lo reconozca.
 - 22/12/2026 · **ANOTADO, sin hacer: animales desenfocados en primer plano, todos los mundos** (Oscar). Los terrestres a veces cruzan por el medio de la pantalla, como volando.
   Solo pueden pasar con una base: arbustos o árboles gigantes desenfocados en primer plano, y ellos entre esas matas. Nunca cuando el niño está en altura. Las aves están bien.
   Causa en `FondoVivo._actualizar_frente`: la altura se fija al aparecer y no sigue a la cámara cuando sube o baja; tampoco mira si el niño está trepando o en lo alto.
