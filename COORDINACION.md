@@ -11,6 +11,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   **Premisa de Oscar:** el niño ya está muerto. Lo mataron por ser el séptimo hijo varón, y su alma busca el Yvy Marane'ỹ. Ningún mito aparece antes de su mundo.
   **Intro automática (Oscar):** corre, salta de un barranco muy alto, queda tendido, se levanta y ahí empieza el juego. Reemplaza la persecución jugable del mundo 1. Sin programar.
   **Kurupí (Oscar):** no engaña, persigue y mata. Se queda mirando, Jasy silba desde atrás, Kurupí corre y hay que seguir a Jasy. Diseño en pausa ahí. Sin programar.
+  **Kurupí, arte listo, sin usar todavía en el juego:** modelo nuevo de Oscar con lanza (palo, punta de piedra, plumas) en `mitos/kurupi/{levantarse,correr,salto_corriendo,salto_quieto,lanzazo}`,
+  hecho con `herramientas/render_kurupi.py` desde `fuentes/3d/kurupi/*.fbx`. Mira a la derecha, ~230 px de alto, apoyado siempre en el piso (la altura del salto la da el juego).
+  `"momento"` del lanzazo = el cuadro en que clava; `"punta"` = dónde está la punta. El juego sigue con el atlas viejo (`kurupi.png`) hasta programar el encuentro.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
   - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana
