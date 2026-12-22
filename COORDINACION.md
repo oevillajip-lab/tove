@@ -20,6 +20,20 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   **Arte del mundo 4 ya preparado (sin usar todavía):** niño `nadar`, `flotar`, `nadar_orilla` (ancla en la cadera); peces `animales/{mojarra,pacu,dorado,surubi,pirana}` (`importar_fauna.py`);
   árboles `vegetacion/arboles/gigante_{guapoy,ramas,samuu,inclinado}` (`cortar_arboles_gigantes.py`), con sus ramas ya marcadas (samu'u: solo paisaje). Tirarse al agua: se usa el salto que ya hay.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
+- 22/12/2026 · **ANOTADO, sin hacer: relato de Oscar para el mundo 4, "pura intensidad"** (sigue contándolo; no programar hasta que lo confirme). Reemplaza el plan de 5 tramos de abajo.
+  1. **Entrada corta:** al salir del mundo 3 se corre unos 4 segundos (~1.300 px a 330 px/s) y ya está el barranco. Se acorta lo que hoy es D1 a D6.
+  2. **Bajada entre 5 o 6 árboles gigantes**, por niveles, de rama en rama. Muchos monos al azar por todos los árboles: van a uno, lo agitan, paran y pasan a otro. Cuando paran, paran todos:
+     esa pausa es el momento de moverse. Siempre queda un paso libre. Si agitan la rama donde está el niño, cae; puede sujetarse de la rama de abajo.
+  3. **Yvy Póra:** apenas termina la bajada hay un arbusto que se mueve raro. Al pasarlo se levanta y persigue a la misma velocidad que el niño. Hay que llegar a la zanja con tronco y liana:
+     el tiempo alcanza apenas para subir, si no, lo alcanza y muere. Fuera de su alcance vuelve a hacerse arbusto. Es malo (mata).
+     Material de Oscar (FBX, todavía no guardado en el repo): Standing_To_Crouched, Walking, Zombie_Run, Zombie_Attack, Standing_Melee_Attack_Backhand. Revisado: sirve. Hay que borrarle un hilo de la mano a la cadera
+     y cuidar los pies al correr; agachado se le nota el cuerpo, así que va metido entre matas.
+  4. **Kurupí sigue en este mundo**, después del Yvy Póra. Falta que Oscar cuente cómo se llega a él y el final.
+- 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra de lejos en los mundos 1 y 3** (Oscar). Pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
+  Tiene que dar intriga ("¿qué es eso?") hasta que aparece en el mundo 4. Es la única excepción a "ningún mito aparece antes de su mundo".
+- 22/12/2026 · **ANOTADO, sin hacer: animales desenfocados en primer plano, todos los mundos** (Oscar). Los terrestres a veces cruzan por el medio de la pantalla, como volando.
+  Solo pueden pasar con una base: arbustos o árboles gigantes desenfocados en primer plano, y ellos entre esas matas. Nunca cuando el niño está en altura. Las aves están bien.
+  Causa en `FondoVivo._actualizar_frente`: la altura se fija al aparecer y no sigue a la cámara cuando sube o baja; tampoco mira si el niño está trepando o en lo alto.
 - 22/12/2026 · Don Claudio. **Correcciones de Oscar en el mundo 5.**
   - E1: se disparaba la escena del Teju Jagua del mundo 3 (sin límite hacia adelante; apareció al bajar el mundo 5). Ahora solo corre cerca de su árbol.
   - E5: el tronco que caía solo es ahora el `tronco_atado` de C11 (tres empujones, una liana por vez). `CorridaY` corre también las listas `*_y`.
