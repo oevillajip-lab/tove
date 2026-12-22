@@ -27,7 +27,7 @@ func _apoyar() -> void:
 	var a := nino.animado
 	if not a.tiene(a.animation):
 		return
-	var hundir := (7.0 if nino.en_rama else Nino.HUNDIR) if nino.is_on_floor() else 0.0   # los pies se apoyan dentro de la rama
+	var hundir := (7.0 if nino.en_rama else (5.0 if nino.resbalando() else Nino.HUNDIR)) if nino.is_on_floor() else 0.0   # los pies se apoyan dentro de la rama
 	# sin saltos: cuánto se hunden los pies cambia de a poco (si no, un cuadro raro hace temblar)
 	if nino.is_on_floor() and _piso_antes:   # de rama a tierra (o al revés) con los pies apoyados: de a poco
 		_hundir = move_toward(_hundir, hundir, 40.0 * nino.get_physics_process_delta_time())
@@ -41,6 +41,9 @@ func _elegir(delta: float) -> void:
 	var a := nino.animado
 	a.mirando = nino.mirando
 	var vx := absf(nino.velocity.x)
+	if nino.resbala(delta):                  # tirado por la pendiente (o levantándose)
+		_aire = false
+		return
 	if not nino.is_on_floor():
 		if not _aire:
 			_aire = true

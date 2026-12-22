@@ -89,10 +89,10 @@ func _probar() -> void:
 	x0 = j.escena.inicios[2]
 	await _cuadros(15)
 	j.eventos.pendientes.clear()
-	for p in ["tapires", "pecaries", "arbol", "cascada", "monos", "liana", "rio", "teju"]:
+	for p in ["tapires", "pecaries", "arbol", "cascada", "monos", "liana", "rio", "teju", "deslizar"]:
 		if solo == "" or p in solo.split(","):
 			print("-- ", p)
-			await call("_" + p)
+			await call("_deslizar_pendiente" if p == "deslizar" else "_" + p)
 	print("errores: ", errores)
 	quit(1 if errores > 0 else 0)
 
@@ -428,3 +428,33 @@ func _sin_roca() -> void:
 		await _poner(x, 700)
 		var si: bool = await _salta_y_agarra(0.0 if x < 21000 else 1.0)
 		comprobar(not si and n.global_position.y > 720.0, "sin la roca no llega a nada (x %d, y %d)" % [x, n.global_position.y])
+
+
+## La pendiente del C7 al C8: se tira, baja sentado inclinado como la cuesta y se levanta abajo.
+func _deslizar_pendiente() -> void:
+	Gestos.tactil = false
+	await _poner(6380, 60)
+	Input.action_press("derecha")
+	var vistos := {}
+	var giro := 0.0
+	var salto := 0.0
+	var antes := 0.0
+	for i in 400:
+		await _cuadros(1)
+		if n._empinado.resbalando:
+			vistos[n.animado.animation] = true
+			giro = maxf(giro, n.animado.rotation)
+			salto = maxf(salto, absf(n.animado.rotation - antes))
+			antes = n.animado.rotation
+			if fotos != "" and int(n._empinado._t * 60.0) in [10, 40, 80, 120]:
+				await _foto("baja_%03d" % i)
+		elif not vistos.is_empty():
+			break
+	Input.action_release("derecha")
+	comprobar(vistos.keys() == [&"deslizar"], "baja toda la cuesta deslizándose %s" % [vistos.keys()])
+	comprobar(giro > 0.5 and salto < 0.15, "inclinado como la cuesta, sin sacudones (%.2f, %.2f)" % [giro, salto])
+	await _cuadros(12)
+	await _foto("levanta")
+	comprobar(n.animado.animation == &"deslizar", "abajo se levanta")
+	await _cuadros(70)
+	comprobar(n.activo and n.is_on_floor() and n.animado.animation != &"deslizar" and is_zero_approx(n.animado.rotation), "queda parado (x %d, y %d)" % [mio(n.global_position.x), n.global_position.y])

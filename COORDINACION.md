@@ -6,10 +6,12 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **Deslizarse por la pendiente:** animación `deslizar` (Mixamo Running Slide, espalda recostada en Blender con `echar_atras`).
+  En toda cuesta `empinado` el niño se tira, baja sentado inclinado como la cuesta y se levanta abajo (`nino_empinado.gd`).
+  Probado con `probar_mundo3.gd --solo=deslizar`, `probar_c6.gd` y `probar_monte.gd` sin errores. Las cuestas E15 y F20 siguen con `resbala`: falta pasarlas a `empinado` + `desliza`.
 - 22/12/2026 · Don Claudio. **Del mundo 3 al 4 sin pausa.** Los mundos 4, 5 y 6 bajan 3719 px al cargar (`corrida_y` en la escena.json del 4,
   `corrida_y.gd`); en Godot sus posiciones guardadas no cambian. Al final del campo del Teju Jagua se trepa por una liana (400 px) y se entra a D1.
   Probado con `probar_union.gd` (3 a 4, 4 a 5 y 5 a 6), `probar_monte.gd` sin errores y `probar_posiciones.gd` 0 diferencias.
-  Pendiente: animación de deslizarse por la pendiente (Oscar la baja de Mixamo).
 - 22/12/2026 · Don Claudio. **Teju Jagua a campo abierto (C21 a C26)** y lianas de ladera (pedido de Oscar).
   - La cima es un campo abierto de 4000 px (el mundo 3 mide ahora 25400). El Teju Jagua (800 px de alto) viene de lejos con la luna
     detrás, se asoma sobre el niño y tira una roca gigante (`roca_teju.gd`). Árbol `trepar_2` y borde a 660 px: sin la roca no se alcanza nada.

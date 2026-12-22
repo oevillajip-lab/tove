@@ -317,6 +317,15 @@ func agarrando() -> bool:
 	return Input.is_action_pressed("agarrar") or Input.is_action_pressed("saltar")
 
 
+## Va resbalando por una cuesta empinada: lo dibuja NinoEmpinado.
+func resbala(delta: float) -> bool:
+	return _empinado.animar(delta)
+
+
+func resbalando() -> bool:
+	return _empinado.resbalando
+
+
 func en_liana() -> bool:
 	return _liana.colgado()
 

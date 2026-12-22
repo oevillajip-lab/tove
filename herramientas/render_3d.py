@@ -14,6 +14,8 @@ animaciones.json: {"<nombre>": {"fbx", "cuadros": [desde, hasta, paso] o [lista]
   pies:  cada cuadro se apoya por su punto más bajo (saltos: la altura la da el juego).
   manos: el ancla es donde están las manos en el primer cuadro (colgarse, trepar).
 "en_lugar": true saca el avance hacia arriba (trepar una liana: la altura la da el juego).
+"sin_avance": true saca el avance hacia adelante (Mixamo sin "In Place"): la cámara sigue a la cadera.
+"echar_atras": [grados, a, b, c, d] recuesta el tronco: entra de a a b, sale de c a d (cuadros).
 """
 import json
 import os
@@ -22,7 +24,7 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Matrix, Vector
 from PIL import Image
 
 PX_M = 240.0          # píxeles por metro en el dibujo
@@ -78,6 +80,25 @@ def a_pantalla(p, derecha):
     return (LADO / 2 + p.dot(derecha) * PX_M, LADO / 2 - (p.z - 0.6) * PX_M)
 
 
+def echar_atras(arm, frente, f, cfg):
+    """Recuesta la espalda hacia atrás en el cuadro f; la cabeza compensa y sigue mirando adelante."""
+    grados, a, b, c, d = cfg
+    k = min(1.0, max(0.0, (f - a) / (b - a)), max(0.0, (d - f) / (d - c)))
+    if k <= 0:
+        return
+    k = k * k * (3 - 2 * k)
+    eje = arm.matrix_world.to_3x3().inverted() @ Vector((0, 0, 1)).cross(frente)
+    partes = [("Spine", -1 / 3), ("Spine1", -1 / 3), ("Spine2", -1 / 3), ("Neck", 0.2), ("Head", 0.2)]
+    for nombre, parte in partes:
+        pb = arm.pose.bones["mixamorig:" + nombre]
+        p = pb.head.copy()
+        giro = Matrix.Rotation(np.radians(grados) * k * parte, 4, eje)
+        pb.matrix = Matrix.Translation(p) @ giro @ Matrix.Translation(-p) @ pb.matrix
+        bpy.context.view_layer.update()
+        campo = "rotation_quaternion" if pb.rotation_mode == "QUATERNION" else "rotation_euler"
+        pb.keyframe_insert(campo, frame=f)      # el render vuelve a leer la animación
+
+
 FRENTE = []   # el personaje mira igual en todas: se mide una vez, en la primera (parado)
 
 
@@ -92,10 +113,16 @@ def renderizar(nombre, cfg, origen, destino, tmp):
     sc.frame_set(lista[0])
     manos = (hueso(arm, "LeftHand") + hueso(arm, "RightHand")) / 2
     imgs, mano, subida = [], [], []
+    quieta = co.location.copy()
     for i, f in enumerate(lista):
         sc.frame_set(f)
+        if "echar_atras" in cfg:
+            echar_atras(arm, derecha, f, cfg["echar_atras"])
         subida.append(hueso(arm, "Hips").z)
-        mano.append(a_pantalla(hueso(arm, "RightHand"), derecha))   # la mano del lado de la cámara
+        avance = hueso(arm, "Hips").dot(derecha) if cfg.get("sin_avance") else 0.0
+        co.location = quieta + derecha * avance
+        m = a_pantalla(hueso(arm, "RightHand"), derecha)   # la mano del lado de la cámara
+        mano.append((m[0] - avance * PX_M, m[1]))
         sc.render.filepath = os.path.join(tmp, f"{i:03d}.png")
         bpy.ops.render.render(write_still=True)
         imgs.append(np.array(Image.open(sc.render.filepath).convert("RGBA")))

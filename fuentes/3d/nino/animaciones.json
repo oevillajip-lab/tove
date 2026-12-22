@@ -21,6 +21,7 @@
 	"escalar_arriba": {"fbx": "Climbing.fbx", "cuadros": [1, 115, 3], "fps": 30, "bucle": false, "ancla": "manos", "limpiar": 100},
 	"soltar_pared": {"fbx": "Freehang_Drop.fbx", "cuadros": [1, 41, 2], "fps": 30, "bucle": false, "ancla": "manos", "limpiar": 100},
 	"empujar": {"fbx": "Pushing.fbx", "cuadros": [1, 79, 2], "fps": 26, "limpiar": 100},
+	"deslizar": {"fbx": "Running_Slide.fbx", "cuadros": [3, 47, 1], "fps": 30, "bucle": false, "ancla": "pies", "sin_avance": true, "echar_atras": [92, 4, 12, 20, 34], "limpiar": 150},
 	"estirar": {"fbx": "Pull_Heavy_Object.fbx", "cuadros": [1, 60, 2], "fps": 24, "en_lugar": true},
 	"caer_frente": {"fbx": "Fall_Flat.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
 	"tropezar_atras": {"fbx": "Stumble_Backwards.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
