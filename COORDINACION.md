@@ -15,6 +15,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   hecho con `herramientas/render_kurupi.py` desde `fuentes/3d/kurupi/*.fbx`. Mira a la derecha, ~230 px de alto, apoyado siempre en el piso (la altura del salto la da el juego).
   Lanza corta (Oscar). Nunca la tira: solo clava. Al niño lo mata con la animación que ya existe (`caer`, hacia atrás).
   `"momento"` del lanzazo = el cuadro en que clava; `"punta"` = dónde está la punta. El juego sigue con el atlas viejo (`kurupi.png`) hasta programar el encuentro.
+  **Mundo 4, pedido de Oscar:** hoy es repetitivo (50.000 px casi llanos). Quiere un recorrido versátil como el del mundo 3: ir bajando de a poco entre árboles más grandes, con trampas,
+  piedras que ruedan y persiguen, correr de pecaríes y saltar, y al final tirarse a un lago cristalino con peces y **nadar**. Él pasa los movimientos de nadar. Recorrido en discusión: sin programar.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
   - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana
