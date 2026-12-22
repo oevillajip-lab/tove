@@ -10,6 +10,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   Malos (quieren matar al niño): Kurupí y Ao Ao. Jefe final: Luisón. Guion en [documentacion/guion.md](documentacion/guion.md).
   **Premisa de Oscar:** el niño ya está muerto. Lo mataron por ser el séptimo hijo varón, y su alma busca el Yvy Marane'ỹ. Ningún mito aparece antes de su mundo.
   **Intro automática (Oscar):** corre, salta de un barranco muy alto, queda tendido, se levanta y ahí empieza el juego. Reemplaza la persecución jugable del mundo 1. Sin programar.
+  **Kurupí (Oscar):** no engaña, persigue y mata. Se queda mirando, Jasy silba desde atrás, Kurupí corre y hay que seguir a Jasy. Diseño en pausa ahí. Sin programar.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
 - 22/12/2026 · **ANOTADO, sin hacer** (Oscar pidió solo anotarlo; esperar su aviso antes de tocar nada).
   - Mundo 3, C21, después de que el Teju Jagua echa la roca (esa parte está bien): no se entiende que hay que estirar la liana

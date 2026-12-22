@@ -42,7 +42,7 @@ como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (
 2. **En el cementerio:** su madre y seis hermanos alrededor de una tumba chica. Se cuenta solo: era el séptimo.
 3. **Con Luisón cerca,** la sombra del niño es la de un perro.
 
-**Ningún mito aparece antes de su mundo.** Nada de siluetas de adelanto, así cada encuentro sorprende. Lo único que se adelanta es un aullido lejano, desde el mundo 4.
+**Ningún mito aparece antes de su mundo.** Nada de siluetas de adelanto, así cada encuentro sorprende. Lo único que se adelanta es un aullido lejano, al terminar el mundo 4. Jasy Jateré vuelve en el mundo 4, cuando el jugador ya lo conoce.
 
 ## Primera parte · El que escapa (mundos 1 a 3, hechos)
 
@@ -71,27 +71,22 @@ El jugador no maneja nada, solo mira.
 
 ## Segunda parte · El que es buscado (mundos 4 a 6)
 
-### Mundo 4 · Kurupí · El monte enredado (propuesta)
+### Mundo 4 · Kurupí · El monte enredado
 
-**Quién es.** El dueño de las lianas. Bajo, ancho, silencioso. Caza con trampas y con su yaguareté. **Es el mismo jaguar del mundo 1:** Kurupí ya lo buscaba desde el principio.
-Su lazo es una liana enroscada a la cintura. Lo sexual de la leyenda queda afuera del todo: acá es un cazador.
+**Quién es.** El primero de los malos. No engaña ni se hace el amigo: **persigue y mata** (Oscar, reemplaza la idea del engaño). Quiere el alma del niño.
+Bajo, ancho, dueño de las lianas. Anda con su yaguareté (*propuesta: es el mismo jaguar del mundo 1*). Lo sexual de la leyenda queda afuera del todo.
 
-**Qué quiere (decisión de Oscar).** Es el primero de los malos. Quiere quedarse con el alma del niño para que nunca llegue.
+**El encuentro (decisión de Oscar)**
 
-**La idea del mundo.** Hasta ahora las lianas ayudaban. Acá, algunas son de él.
+1. El niño llega hasta Kurupí. Él **se queda mirándolo**, quieto.
+2. **Jasy Jateré aparece silbando desde atrás.**
+3. **Kurupí empieza a correr.** El jugador tiene el control: si no corre, Kurupí lo mata.
+4. Si corre, Jasy corre adelante y **hay que seguirlo**. Él marca por dónde escapar.
+5. **EN PAUSA.** Oscar dejó la escena acá: falta definir hasta dónde se lo sigue y qué aparece ahí.
 
-1. **El engaño (D1 a D10), decidido por Oscar.** Parece otro amigo. Se lo ve quieto y lejos, con el yaguareté echado al lado. Una liana baja sola
-   justo donde hace falta.
-2. **La traición (D11 a D17).** La segunda liana que «ofrece» es un lazo: se cierra y lo deja colgado cabeza abajo. Se oyen los pasos. El niño se balancea, corta el lazo y cae al matorral justo cuando Kurupí llega.
-3. **La cacería (D18 a D40).** El juego enseña a leer el monte: **la liana buena se mece con el viento; la de Kurupí está quieta y tensa.** Con una piedra se dispara la trampa desde lejos.
-   - Cuando los monos y las aves se callan, él está cerca: hay que agacharse entre las matas y esperar que pase.
-   - El yaguareté huele. Kurupí mira hacia arriba. Uno obliga a trepar y el otro a esconderse.
-4. **La persecución (D41 a D47).** Los descubren. El niño corre, Kurupí va por las copas tirando lianas que cierran el paso y el yaguareté va por el suelo.
-5. **Cae en su propia trampa (D48).** El niño queda sin salida, frente al lazo más grande. Lo usa de carnada: espera a que salte y le pega con la piedra al amarre. El lazo se cierra sobre Kurupí y lo levanta entre las copas.
-   El yaguareté, libre, mira al niño y se va. No vuelve a atacarlo.
-6. **La señal (D49 a D50).** Kurupí, colgado, da un grito largo. De lejos le contesta **un aullido de perro**. Primera vez que se oye a Luisón.
+*Por confirmar:* se entendió que Jasy silba desde atrás del niño, así que se escapa hacia la izquierda, por donde se vino.
 
-*Entiende: no todos los mitos son buenos, y hay alguien más.*
+**Ideas anteriores, sin aprobar:** lianas trampa (la buena se mece, la de Kurupí está quieta y tensa), esconderse cuando el monte se calla, y que caiga en su propio lazo.
 
 ### Mundo 5 · Mbói Tu'ĩ · El estero vivo (hecho; se le suma el reflejo)
 
@@ -145,7 +140,7 @@ mostrarle el final a alguien de una comunidad antes de cerrarlo.
 
 - «Los mitos nunca hacen daño» vale solo para los cinco que se compadecen.
 - Con un mito **bueno** se corta el control. Con uno **malo** el jugador lo **conserva**, porque tiene que poder salvarse. Solo se corta un momento al presentarlo.
-- A ningún malo se lo mata a golpes. Kurupí pierde por su trampa y Ao Ao por su hambre. A Luisón se lo salva.
+- A ningún malo se lo mata a golpes. Ao Ao pierde por su hambre; cómo se termina con Kurupí está en pausa. A Luisón se lo salva.
 
 ## Qué hay que cambiar
 
@@ -153,7 +148,7 @@ mostrarle el final a alguien de una comunidad antes de cerrarlo.
 | --- | --- | --- |
 | 1 | La persecución de los hombres se juega; el primer barranco es chico (75 px) | Pasa a ser la intro automática, con un barranco muy alto **antes** del comienzo actual, así lo ya armado no se mueve |
 | 2 y 3 | Terminados | Nada |
-| 4 | Kurupí aparece solo al final (D48) y ayuda | Se rehace el encuentro y se suman las trampas y la cacería. El recorrido se conserva |
+| 4 | Kurupí aparece solo al final (D48) y ayuda | Se rehace el encuentro: mira, corre y se escapa siguiendo a Jasy. El recorrido se conserva |
 | 5 | Mbói Tu'ĩ lo cruza | Se suma el reflejo |
 | 6 | La persecución ya mata; al final Ao Ao saluda y se va | Cambia el final |
 | 7 y 8 | No existen | Mundos nuevos |
@@ -162,5 +157,5 @@ mostrarle el final a alguien de una comunidad antes de cerrarlo.
 
 ## Hasta dónde está acordado
 
-- **Acordado con Oscar:** la premisa, la intro automática, los mundos 1 a 3 como están, y Kurupí como el primer malo, que engaña y quiere su alma.
+- **Acordado con Oscar:** la premisa, la intro automática, los mundos 1 a 3 como están, y el encuentro con Kurupí hasta que Jasy Jateré guía la huida (ahí quedó en pausa).
 - **Falta conversar:** del mundo 5 en adelante, el final con Luisón y el color en la última escena.
