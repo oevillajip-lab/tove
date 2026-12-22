@@ -42,7 +42,7 @@ como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (
 2. **En el cementerio:** su madre y seis hermanos alrededor de una tumba chica. Se cuenta solo: era el séptimo.
 3. **Con Luisón cerca,** la sombra del niño es la de un perro.
 
-**Ningún mito aparece antes de su mundo.** Nada de siluetas de adelanto, así cada encuentro sorprende. La excepción es el Yvy Póra (Oscar, 22/12): se lo ve una vez de lejos en los mundos 1 y 3, sin saber qué es, y en los mundos anteriores ya está escondido como un arbusto que se mueve raro y no sale, y aparece de verdad en el 4. Lo único que se adelanta es un aullido lejano, al terminar el mundo 4. Jasy Jateré vuelve en el mundo 4, cuando el jugador ya lo conoce.
+**Ningún mito aparece antes de su mundo.** Nada de siluetas de adelanto, así cada encuentro sorprende. La excepción es el Yvy Póra (Oscar, 22/12): se lo ve una vez de lejos en los mundos 1 y 3, sin saber qué es, en el 2 está en el camino pero no ataca, y aparece de verdad en el 4. Lo único que se adelanta es un aullido lejano, al terminar el mundo 4. Jasy Jateré vuelve en el mundo 4, cuando el jugador ya lo conoce.
 
 ## Primera parte · El que escapa (mundos 1 a 3, hechos)
 
