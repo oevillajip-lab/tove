@@ -281,7 +281,7 @@ func _volar(delta: float) -> void:
 			if _moja >= 1.0:          # se mojó en el aire (un chorro): al caer se apaga
 				apagar()
 				return
-		elif _suelta.global_position.y > Nino.LIMITE_CAIDA:   # cayó a un pozo: se perdió
+		elif _suelta.global_position.y > nino.limite_caida:   # cayó a un pozo: se perdió
 			_suelta.queue_free()
 			_suelta = null
 			fuego.encender(false)

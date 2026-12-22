@@ -11,6 +11,8 @@ signal piso_agua(pos: Vector2, fuerte: bool)    # cada paso dentro del agua
 
 const CORRER := 330.0
 const SIGILO := 110.0
+const FUEGO := Color(1.0, 0.93, 0.75)
+const LUNA := Color(0.95, 0.97, 1.0)
 const EN_AGUA := 0.6             # el agua frena
 const ACELERACION := 1100.0      # suave, sin arranques bruscos
 const FRENADO := 1400.0
@@ -23,7 +25,7 @@ const CAIDA_MAX := 1400.0
 const CAIDA_MEDIA := 180.0       # desde acá aterriza fuerte y trastabilla
 const CAIDA_ALTA := 420.0        # desde acá el monte lo devuelve
 const TRASTABILLA := 1.3         # s con el arranque lento después de caer fuerte
-const LIMITE_CAIDA := 1700.0
+var limite_caida := INF       # más abajo, se perdió en el pozo (lo pone Juego según el mundo)
 const COYOTE := 0.12             # todavía puede saltar un instante después de dejar el borde
 const BUFFER := 0.15             # un salto pedido justo antes de tocar el suelo igual sale
 const HUNDIR := 12.0             # los pies quedan dentro del pasto
@@ -46,6 +48,9 @@ var lento := 0.0                 # > 0: trastabilla, arranca despacio
 var ruido_extra := 0.0           # un chapuzón se oye de lejos
 var luz := 0.0                   # una linterna lo alumbra (lo pone Persona cada cuadro)
 var luz_desde := Vector2.ZERO    # de dónde viene esa luz
+var luz_color := FUEGO           # la del fuego y las linternas, cálida; la de la luna, blanca
+var brillo := 0.0                # el polvo del Jasy: brilla todo su borde, blanco
+var apuro := 1.0                 # ... y corre más rápido
 
 var _coyote := 0.0
 var _buffer := 0.0
@@ -63,6 +68,7 @@ var manos: NinoManos
 var _liana: NinoLiana
 var _escalar: NinoEscalar         # lianas de ladera
 var _empujar: NinoEmpujar         # empujar troncos y árboles a medio caer
+var nado: NinoNadar               # agua honda donde se nada
 var lena: NinoLena                # la leña encendida (Mundo 2)
 
 
@@ -94,7 +100,8 @@ func _ready() -> void:
 	_escalar.trepar = _trepar
 	lena = NinoLena.new()
 	_empujar = NinoEmpujar.new()
-	for m in [_trepar, _ramas, manos, _liana, _escalar, lena, _empujar]:
+	nado = NinoNadar.new()
+	for m in [_trepar, _ramas, manos, _liana, _escalar, lena, _empujar, nado]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -165,7 +172,7 @@ func _physics_process(delta: float) -> void:
 			return
 	if activo and not congelado and Input.is_action_pressed("bajar") and not _trepar.bajar(mirando):
 		_ramas.soltarse()
-	var tope := SIGILO if sigilo() or en_rama else CORRER
+	var tope := SIGILO if sigilo() or en_rama else CORRER * apuro
 	if en_agua:
 		tope *= EN_AGUA
 	if lento > 0.0:
@@ -211,7 +218,7 @@ func _physics_process(delta: float) -> void:
 	_pasos(delta)
 	_suelo.caidas()
 	_suelo.pasos_en_agua(delta)
-	if global_position.y > LIMITE_CAIDA and (activo or guion != 0.0):
+	if global_position.y > limite_caida and (activo or guion != 0.0):
 		morir()
 
 
@@ -288,6 +295,7 @@ func atrapado(cae: bool) -> void:
 	_liana.abortar()
 	_escalar.abortar()
 	_empujar.abortar()
+	nado.abortar()
 	manos.abortar()
 	activo = false
 	velocity = Vector2.ZERO
@@ -302,6 +310,7 @@ func reaparecer(pos: Vector2) -> void:
 	_liana.abortar()
 	_escalar.abortar()
 	_empujar.abortar()
+	nado.abortar()
 	manos.abortar()
 	for c in get_collision_exceptions():
 		remove_collision_exception_with(c)
@@ -310,6 +319,8 @@ func reaparecer(pos: Vector2) -> void:
 	velocity = Vector2.ZERO
 	trepando = false
 	congelado = false
+	brillo = 0.0
+	apuro = 1.0
 	golpe = 0.0
 	lento = 0.0
 	_empinado.reiniciar()
@@ -321,6 +332,12 @@ func reaparecer(pos: Vector2) -> void:
 ## El borde del lado de la linterna se ilumina un poco (la luz lo toca, no lo atraviesa).
 func _alumbrado() -> void:
 	var m := animado.material as ShaderMaterial
+	if brillo > luz:
+		luz = brillo
+		luz_desde = global_position + Vector2(0, -400)
+		luz_color = LUNA
+	m.set_shader_parameter("luz_color", luz_color)
+	luz_color = FUEGO
 	m.set_shader_parameter("luz", luz)
 	if luz > 0.0:
 		var d := (luz_desde - (global_position + Vector2(0, -70))).normalized()

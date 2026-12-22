@@ -18,7 +18,7 @@ static func aplicar(d: Dictionary, dy: float) -> void:
 		for v in p["puntos"]:
 			pts.append(v + Vector2(0, dy))
 		p["puntos"] = pts
-	for k in ["puntos_control", "guardados"]:
+	for k in ["puntos_control", "guardados", "hondo"]:
 		for p in d.get(k, []):
 			p[1] = float(p[1]) + dy
 	if d.has("inicio"):

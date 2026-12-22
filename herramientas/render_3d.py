@@ -151,6 +151,39 @@ def renderizar(nombre, cfg, origen, destino, tmp):
     guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]), manos)
 
 
+def prestada(arm, ruta):
+    """El movimiento de otro FBX de Mixamo (mismos huesos). Cada modelo descansa en otra postura: se copia cuánto
+    giró cada hueso desde la suya, en el espacio del mundo. Devuelve los cuadros que tiene."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.fbx(filepath=ruta)
+    otros = [o for o in bpy.data.objects if o not in antes]
+    otro = [o for o in otros if o.type == "ARMATURE"][0]
+    corto = lambda b: b.name.split(":")[-1]
+    giro = lambda o, m: (o.matrix_world @ m).to_quaternion()
+    a, b = (int(v) for v in otro.animation_data.action.frame_range)
+    giros = {}
+    for f in range(a, b + 1):
+        bpy.context.scene.frame_set(f)
+        giros[f] = {corto(h): giro(otro, h.matrix) @ giro(otro, h.bone.matrix_local).inverted() for h in otro.pose.bones}
+    for o in otros:
+        bpy.data.objects.remove(o, do_unlink=True)
+    arm.animation_data_clear()
+    mundo = arm.matrix_world.to_quaternion().inverted()
+    for f, g in giros.items():
+        pose = {}                                            # del padre a los hijos (así vienen ordenados)
+        for h in arm.pose.bones:
+            h.rotation_mode = "QUATERNION"
+            h.location = (0, 0, 0)
+            quieto = h.bone.matrix_local.to_quaternion()
+            base = quieto
+            if h.parent:
+                base = pose[h.parent.name] @ h.parent.bone.matrix_local.to_quaternion().inverted() @ quieto
+            pose[h.name] = mundo @ g[corto(h)] @ giro(arm, h.bone.matrix_local) if corto(h) in g else base
+            h.rotation_quaternion = base.inverted() @ pose[h.name]
+            h.keyframe_insert("rotation_quaternion", frame=f)
+    return a, b
+
+
 def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
     if "limpiar" in cfg:   # borra hilos sueltos del modelo (casi transparentes): "limpiar": 64
         for im in imgs:

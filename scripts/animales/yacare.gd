@@ -4,7 +4,7 @@ extends Node2D
 ## niño desde el agua y gira lento; si el niño salta cerca, levanta la cabeza con la boca
 ## abierta (nunca salta). Si el niño mete los pies en el charco cerca, sale de golpe y lo
 ## muerde: el niño se hunde y vuelve al último punto. El charco se cruza por la liana.
-## cfg: {agua_x (un punto del charco)}
+## cfg: {agua_x (un punto del charco), lugar_x (dónde espera; si no, en el medio)}
 
 enum Estado { ACECHA, MUERDE }
 
@@ -36,7 +36,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado = Animado.new()
 	animado.cargar("res://animales/yacare")
 	add_child(animado)
-	global_position = Vector2((agua.x0 + agua.x1) / 2.0, agua.superficie + SUMERGE)   # hundido: asoman cabeza y lomo
+	global_position = Vector2(float(cfg.get("lugar_x", (agua.x0 + agua.x1) / 2.0)), agua.superficie + SUMERGE)   # hundido: asoman cabeza y lomo
 	animado.poner("acecho")
 
 

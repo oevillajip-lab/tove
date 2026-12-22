@@ -8,7 +8,8 @@ func _x5() -> float:
 
 
 func _entrada() -> void:
-	await _poner(10700, dy - 3500)
+	var borde := _x5() - 600.0              # la orilla de allá de la laguna, ya sin perseguidores
+	await _poner(borde, j.escena.terreno.altura_en(x0 + borde, j.escena.alturas[4] - 5000.0) - 20.0)
 	Input.action_press("derecha")
 	var cortes := 0
 	for k in 900:                      # hasta el borde del pozo de E3

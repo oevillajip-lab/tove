@@ -10,6 +10,7 @@ extends Control
 ##   arriba de rama/borde: deslizar abajo y soltar = bajar y caer; mantener = bajar y quedar colgado
 ##   en liana: mantener = colgado; deslizar lados = balanceo; arriba/abajo = subir/bajar;
 ##             deslizar a un lado y soltar = saltar hacia ese lado
+##   nadando: el dedo apoyado marca hacia dónde nada (adelante, abajo se hunde, arriba sale)
 ##   doble toque ........................... agarrar objeto / soltar piedra / golpear con leña /
 ##                                           encender fogata / agarrarse a liana de ladera
 
@@ -22,6 +23,7 @@ var en_liana := false
 var en_colgado := false
 var en_escalar := false
 var en_aire := false
+var en_nado := false
 var doble_toque := false
 var _intervalo := 0.0
 var _anterior := Vector2.ZERO
@@ -69,6 +71,9 @@ func _deslizar(i: int, d: Dictionary) -> void:
 		mira_dir = v
 		mira_valida = v.length() > UMBRAL
 		return
+	if en_nado:
+		_nadar(d, v)
+		return
 	if en_colgado:
 		if v.y < -UMBRAL and absf(v.y) > absf(v.x):
 			subir_colgado = true
@@ -106,6 +111,23 @@ func _deslizar(i: int, d: Dictionary) -> void:
 		d.ini = d.pos
 	elif d.rol == "" and v.y > UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_poner(i, "bajar")
+
+
+## Nadando: cada eje por su cuenta, así también se nada en diagonal.
+func _nadar(d: Dictionary, v: Vector2) -> void:
+	var dir := int(signf(v.x)) if absf(v.x) > 24.0 and absf(v.x) > absf(v.y) * 0.4 else 0
+	if d.dir != dir:
+		_soltar_eje(d.dir)
+		if dir != 0:
+			Input.action_press("derecha" if dir > 0 else "izquierda")
+		d.dir = dir
+	var acc := ("saltar" if v.y < 0.0 else "bajar") if absf(v.y) > 24.0 and absf(v.y) > absf(v.x) * 0.4 else ""
+	if d.v_acc != acc:
+		_soltar_vertical(d)
+		if acc != "":
+			Input.action_press(acc)
+		d.v_acc = acc
+	d.ini = d.pos - v.limit_length(90.0)      # el dedo puede cambiar de rumbo sin volver al principio
 
 
 func _deslizar_liana(d: Dictionary, v: Vector2) -> void:
@@ -247,7 +269,7 @@ func _process(delta: float) -> void:
 		if not en_aire and d.salto_mov and d.t_agarre > 0.25:
 			d.salto_mov = false
 		if d.rol == "" and d.t > QUIETO and d.pos.distance_to(d.ini) < 20.0:
-			if en_liana or en_colgado or en_escalar or en_aire:
+			if en_liana or en_colgado or en_escalar or en_aire or en_nado:
 				continue
 			if con_objeto and not _alguno("mover"):
 				d.ini = d.pos

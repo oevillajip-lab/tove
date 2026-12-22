@@ -104,6 +104,7 @@ func _process(delta: float) -> void:
 	if _cuanto > 0.2:
 		nino.luz = maxf(nino.luz, 0.75 * _cuanto)
 		nino.luz_desde = _luna.global_position
+		nino.luz_color = Nino.LUNA
 
 
 ## 1 adentro del claro (hasta x1), 0 lejos.

@@ -155,11 +155,10 @@ func _avanzar(dx: float) -> void:
 	if not is_nan(terreno.altura_en(x + dx + dir * 45.0)):
 		jaguar.position.x += dx
 		return
-	for s in range(60, 460, 20):
-		var lx := x + dir * s
-		if not is_nan(terreno.altura_en(lx)) and not is_nan(terreno.altura_en(lx + dir * 30.0)):
-			_br = {"a": x, "b": lx + dir * 40.0, "t": 0.0, "dur": clampf((s + 40.0) / maxf(absf(dx) * 60.0, 300.0), 0.3, 0.7)}
-			return
+	var b := Corredor.otro_lado(terreno, x, dir, -500.0)
+	if not is_nan(b):
+		_br = {"a": x, "b": b, "t": 0.0, "dur": clampf(absf(b - x) / maxf(absf(dx) * 60.0, 300.0), 0.3, 0.7)}
+		return
 	jaguar.position.x += dx   # no hay dónde caer (no debería pasar en el camino)
 
 

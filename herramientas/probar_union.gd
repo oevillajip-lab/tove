@@ -68,6 +68,7 @@ func _probar() -> void:
 	for m in [4, 5]:
 		var x := j.escena.inicios[m]
 		var y := j.escena.terreno.altura_en(x - 700.0, -2500.0)
+		n.limite_caida = INF                  # Juego lo ajusta en su próximo cuadro
 		n.reaparecer(Vector2(x - 700.0, y - 20.0))
 		j.camara.global_position = j.camara._destino()
 		await _cuadros(30)

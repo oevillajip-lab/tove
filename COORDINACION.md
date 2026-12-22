@@ -6,6 +6,13 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio. **MUNDO 4 COMPLETO, del cerro a la laguna. Falta que Oscar lo pruebe.** (D1 a D29; reemplaza todo lo anterior, incluido lo acomodado a mano en D1–D11, con su permiso; lo viejo está en git, `43c7c4e`.)
+  - **Recorrido:** gigante y samu'ũ con monos que sacuden · Yvy Póra hasta la zanja (tronco + liana, D7–D8) · pecaríes con árbol (D9) · cuatro barrancos con Yvy Póra que se vuelve arbusto (D10–D13) · río a nado con pirañas (D14–D16) · deslizada con troncos en punta (D17–D20) · liana de ladera · Kurupí y Jasy (D22) · persecución (D23–D26) · laguna: los yacarés lo matan (D27–D28).
+  - **Piezas nuevas:** `scripts/mundo4/` (un archivo por escena), `NinoNadar`, `PolvoLuna`, `mitos/yvy_pora`, `mitos/kurupi/caminar`, `objetos/estacas`. Eventos: `yvy_pora`, `estacas`, `monos_gigantes`, `rio_hondo`, `kurupi_persigue`. En esas listas las x son relativas a `"x"`.
+  - **`hondo`** en escena.json: `[[desde_x, y]]`, desde qué altura empieza lo negro en cada tramo (un mundo puede bajar todo lo que quiera). La luz de luna ahora es blanca.
+  - **Probado con el código:** ida y vuelta, y cada escena (`herramientas/probar_mundo4.gd --solo=ida,vuelta,monos,yvy,pecaries,barrancos,rio,fondo,deslizada,kurupi`), más los mundos 2, 3 y 5, uniones, lianas y posiciones: 0 errores. Mirado en capturas de 780×360. **Sin probar:** en el teléfono, con el dedo, ni cómo suena. La vuelta se probó solo del samu'ũ hacia el comienzo (de la deslizada no se vuelve).
+  - **Mbói Tu'ĩ:** llegó el modelo de Oscar (`fuentes/3d/mboi_tui/`). Sirve; el esqueleto es de humano, hay que armarle columna de serpiente. Se anima y se agrega cuando Oscar apruebe este mundo.
+  - **Pendiente:** `probar_mundo4.gd` pasó las 300 líneas; partirlo cuando se vuelva a tocar.
 - 22/12/2026 · **Giro de la historia, decidido por Oscar.** Buenos (ayudan, guían, protegen): Jasy Jateré, Pombero, Teju Jagua, Mbói Tu'ĩ y Moñái.
   Malos (quieren matar al niño): Kurupí y Ao Ao. Jefe final: Luisón. Guion en [documentacion/guion.md](documentacion/guion.md).
   **Premisa de Oscar:** el niño ya está muerto. Lo mataron por ser el séptimo hijo varón, y su alma busca el Yvy Marane'ỹ. Ningún mito aparece antes de su mundo.

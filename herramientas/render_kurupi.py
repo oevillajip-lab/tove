@@ -32,6 +32,7 @@ FINO = 3
 ANIMS = {
     "levantarse": {"fbx": "Stand.fbx", "pies": -0.02, "cuadros": range(14, 95, 3), "fps": 10, "bucle": False, "lanza": [(14, 10), (28, 14), (46, 82), (94, 84)]},
     "correr": {"fbx": "Standard_Run.fbx", "cuadros": range(1, 23), "fps": 30, "bucle": True, "lanza": [(1, 10), (12, 18), (23, 10)]},
+    "caminar": {"fbx": "Stand.fbx", "de": "fuentes/3d/pombero/walking.fbx", "n": 22, "fps": 15, "bucle": True, "lanza": [(0, 80), (999, 80)]},
     "salto_corriendo": {"fbx": "Running_Jump.fbx", "cuadros": range(1, 28, 2), "fps": 15, "bucle": False, "lanza": [(1, 10), (9, 34), (18, 12), (28, 10)]},
     "salto_quieto": {"fbx": "Jumping.fbx", "cuadros": range(1, 59, 3), "fps": 10, "bucle": False, "lanza": [(1, 82), (9, 40), (20, 60), (42, 35), (58, 82)]},
     "lanzazo": {"fbx": "Standing_Torch_Melee_Attack_03.fbx", # clava, sostiene y se endereza: se saltea la parte agachada (28 a 47), donde la lanza se perdía entre las piernas
@@ -118,6 +119,9 @@ def lanza(im, mano, grados, vuelo):
 
 def render(nombre, cfg, tmp):
     arm, sc, co = R.escena(os.path.join(ORIGEN, cfg["fbx"]))
+    if "de" in cfg:
+        a, b = R.prestada(arm, cfg["de"])
+        cfg["cuadros"] = [round(a + (b - a) * i / cfg["n"]) for i in range(cfg["n"])]
     malla = sin_liana()
     R.camara(co, FRENTE)
     quieta = co.location.copy()

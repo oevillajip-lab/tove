@@ -65,6 +65,10 @@ func ajustar(delta: float) -> void:
 
 ## Después de moverse: ¿está parado sobre la parte empinada de un suelo "empinado"?
 func revisar(delta: float) -> void:
+	if envion > 0.0 and not resbalando and n.is_on_floor() and _pisa_cuesta() and _tobogan:   # cayó de un salto: sigue de largo
+		resbalando = true
+		_t = SE_TIRA * 0.6
+		_fuera = 0.0
 	var nrm := n.get_floor_normal()
 	var pisa := n.is_on_floor() and (resbalando or absf(nrm.x) > PENDIENTE) and _pisa_cuesta()
 	_en = pisa and absf(nrm.x) > PENDIENTE

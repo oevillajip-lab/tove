@@ -2,6 +2,8 @@ class_name Monte
 extends Node2D
 ## Isla de bosque sin física. Toda la vegetación comparte el relieve de esta capa.
 
+const BAJO := 760.0           # la cámara de los mundos 1 a 3 nunca baja más que esto
+
 var _suelo := Polygon2D.new()
 var _materiales: Array[ShaderMaterial] = []
 var _luz := ShaderMaterial.new()
@@ -41,6 +43,12 @@ func armar(c: Dictionary) -> void:
 	_luz.set_shader_parameter("escala_x", velo.size.x / 3060.0)
 	velo.material = _luz
 	add_child(velo)
+
+
+## En los mundos que bajan mucho, el monte baja con la cámara: si no, su suelo taparía la pantalla.
+func seguir(cam: Camera2D) -> void:
+	if cam:
+		position.y = maxf(0.0, cam.get_screen_center_position().y - BAJO) * (get_parent() as Parallax2D).scroll_scale.y
 
 
 func _altura(x: float) -> float:

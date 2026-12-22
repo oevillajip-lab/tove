@@ -34,6 +34,7 @@ func _cuadros(k: int) -> void:
 func _poner(x: float, y: float) -> void:
 	for a in ["derecha", "izquierda", "sigilo", "saltar", "bajar", "agarrar"]:
 		Input.action_release(a)
+	n.limite_caida = INF                      # viene de otro mundo: Juego lo ajusta en su próximo cuadro
 	n.reaparecer(Vector2(x0 + x, y))
 	j._volviendo = false
 	j.camara.global_position = j.camara._destino()
@@ -134,6 +135,7 @@ func _pecaries() -> void:
 	for e in j.escena.datos["eventos"]:
 		if e.get("tipo") == "manada" and e.get("ya_estan", false):
 			cfg = e
+			break                         # la de este mundo: la primera (el mundo 4 tiene la suya)
 	var m := Manada.new()
 	j.add_child(m)
 	m.iniciar(cfg, n, j.escena.terreno, null)

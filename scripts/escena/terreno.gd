@@ -11,8 +11,10 @@ var cuerpo: StaticBody2D
 
 
 ## piezas: el suelo de la escena editable; si no hay, se lee el SVG.
-func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := []) -> void:
-	_profundidad(largo)
+func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := [], hondos := []) -> void:
+	for i in hondos.size():
+		var hasta: float = hondos[i + 1][0] if i + 1 < hondos.size() else largo + 200.0
+		_profundidad(float(hondos[i][0]) - (200.0 if i == 0 else 0.0), hasta, float(hondos[i][1]))
 	cuerpo = StaticBody2D.new()
 	add_child(cuerpo)
 	for p in (piezas if not piezas.is_empty() else Svg.poligonos(ruta_svg)):
@@ -52,8 +54,8 @@ static func dibujar(en: Node, p: Dictionary, pasto: Dictionary) -> void:
 
 ## Oscuridad que sube desde abajo: los pozos se ven profundos, no huecos. Va delante de todo
 ## (niño, leña, animales): lo que cae en un pozo se pierde en lo negro, no cae al infinito.
-## Empieza en 950: el suelo más bajo del mundo 1 está en ~948 (nada parado queda tapado).
-func _profundidad(largo: float) -> void:
+## y: por debajo de todo el suelo que se pisa en ese tramo (Escena.HONDO o el "hondo" del mundo).
+func _profundidad(x0: float, x1: float, y: float) -> void:
 	var g := Gradient.new()
 	g.set_color(0, Color(0, 0, 0, 0))
 	g.set_color(1, Color(0, 0, 0, 1))
@@ -63,15 +65,15 @@ func _profundidad(largo: float) -> void:
 	tex.fill_to = Vector2(0, 1)
 	var r := TextureRect.new()
 	r.texture = tex
-	r.position = Vector2(-200, 950)
-	r.size = Vector2(largo + 400, 90)
+	r.position = Vector2(x0, y)
+	r.size = Vector2(x1 - x0, 90)
 	r.z_as_relative = false
 	r.z_index = 40
 	add_child(r)
 	var fondo := ColorRect.new()
 	fondo.color = Color.BLACK
-	fondo.position = Vector2(-200, 1038)
-	fondo.size = Vector2(largo + 400, 800)
+	fondo.position = Vector2(x0, y + 88)
+	fondo.size = Vector2(x1 - x0, 1200)
 	fondo.z_as_relative = false
 	fondo.z_index = 40
 	add_child(fondo)
@@ -175,7 +177,7 @@ func es_cuesta(x: float, desde: float) -> bool:
 
 
 func _suelo_en(x: float, desde: float) -> Dictionary:
-	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, 3000))
+	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, 6000))
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
 	while hit and hit.collider != cuerpo and not (hit.collider as Node).is_in_group("empinado"):   # solo el suelo (las cuestas también), no el niño ni animales
 		q.exclude = q.exclude + [hit.rid]

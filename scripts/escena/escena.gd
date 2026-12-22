@@ -7,6 +7,8 @@ extends Node2D
 const SHADER_FONDO := preload("res://shaders/fondo_hora.gdshader")
 const SHADER_NIEBLA := preload("res://shaders/niebla.gdshader")
 
+const HONDO := 950.0             # a qué altura empieza la oscuridad de los pozos, si el mundo no dice otra ("hondo")
+
 var datos := {}
 var largo := 8000.0
 var terreno: Terreno
@@ -41,7 +43,7 @@ func cargar(rutas: Array) -> void:
 		_capa(capa)
 	terreno = Terreno.new()
 	add_child(terreno)
-	terreno.armar("", datos.get("pasto", {}), largo, datos.get("suelo", []))
+	terreno.armar("", datos.get("pasto", {}), largo, datos.get("suelo", []), datos.get("hondos", []))
 	for a in datos.get("aguas", []):
 		var agua := Agua.new()
 		add_child(agua)
@@ -152,6 +154,16 @@ func agua_en(x: float) -> Agua:
 	return null
 
 
+## A qué altura empieza la oscuridad de los pozos en x (un mundo que baja la tiene más abajo).
+func hondo_en(x: float) -> float:
+	var y := HONDO
+	for h in datos.get("hondos", []):
+		if x < float(h[0]):
+			break
+		y = float(h[1])
+	return y
+
+
 ## El color de las gotas en x: el del agua de ahí (o de la más cercana), más claro.
 func color_agua(x: float) -> Color:
 	var cerca: Agua = null
@@ -247,6 +259,7 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 	RenderingServer.set_default_clear_color(col["cielo_arriba"])   # arriba de todo, subiendo: cielo, nunca un vacío
 	if _monte:
 		_monte.pintar(col, hora)
+		_monte.seguir(get_viewport().get_camera_2d())
 	for m in _fondos:
 		m.set_shader_parameter("cielo_arriba", col["cielo_arriba"])
 		m.set_shader_parameter("cielo_abajo", col["cielo_abajo"])

@@ -30,7 +30,7 @@ func unir(rutas: Array) -> Dictionary:
 		if res.is_empty():
 			res = d.duplicate(true)
 			for k in ["decorado", "arboles", "lianas", "eventos", "suelo", "aguas", "fogatas",
-					"objetos", "puntos_control", "hora", "matas_tramos", "guardados", "arboles_altos"]:
+					"objetos", "puntos_control", "hora", "matas_tramos", "guardados", "arboles_altos", "hondos"]:
 				res[k] = []
 			res["pasto"] = d.get("pasto", {}).duplicate(true)
 			res["pasto"]["sin"] = []
@@ -38,6 +38,8 @@ func unir(rutas: Array) -> Dictionary:
 			res["frente"] = {"paralaje": d.get("frente", {}).get("paralaje", 1.4), "piezas": []}
 		var fin_antes := _alto_en(res["suelo"], corrida - 100.0)
 		_sumar(res, d, corrida)
+		for h in d.get("hondo", [[0.0, Escena.HONDO]]):   # desde qué x y a qué altura empieza lo oscuro
+			res["hondos"].append([corrida + float(h[0]), float(h[1])])
 		if i > 0 and corrida_y == 0.0:   # los corridos ya vienen a la altura justa (o con su subida)
 			_rampa(res, corrida, fin_antes, _alto_en(d["suelo"], 600.0))
 		# las matas del camino son de cada mundo (uno puede no tenerlas: "matas_camino": {})
@@ -212,7 +214,10 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		c["puntos"] = pts
 		res["suelo"].append(c)
 	for a in d.get("aguas", []):
-		res["aguas"].append({"x0": float(a["x0"]) + dx, "x1": float(a["x1"]) + dx, "y": a["y"]})
+		var c: Dictionary = a.duplicate()
+		c["x0"] = float(a["x0"]) + dx
+		c["x1"] = float(a["x1"]) + dx
+		res["aguas"].append(c)
 	for e in d.get("eventos", []):
 		res["eventos"].append(_evento(e, dx))
 	for p in d.get("puntos_control", []):

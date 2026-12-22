@@ -9,28 +9,70 @@
 	],
 	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
 	"nombre": "Mundo 4: Kurupí · El monte enredado",
-	"largo": 10900,
+	"largo": 29210,
 	"corrida_y": 3719,
 	"nota_corrida_y": "baja este mundo y los que siguen para que empiecen a 400 px sobre el campo del Teju Jagua (mundo 3): se sube por la liana de la entrada",
-	"nota_mundo": "El monte enredado: se baja de a poco entre árboles gigantes hasta un lago (recorrido nuevo de Oscar, 22/12; se arma por tramos).",
+	"nota_mundo": "El monte enredado (relato de Oscar, 22/12): gigantes con monos, Yvy Póra, río hondo, gran deslizada y la corrida de Kurupí hasta la laguna.",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
 		"alto": 150
 	},
 	"objetos": [
 		{
-			"nota": "D7 · rama seca entre los dos gigantes: cruje y cae al pisarla",
+			"nota": "rama seca entre los dos gigantes: cruje y cae al pisarla",
 			"tipo": "cae",
 			"pieza": "res://objetos/rama/entera.png",
 			"alto": 38,
-			"x": 7690,
-			"y": -4424,
+			"x": 2700,
+			"y": -3844,
 			"giro": 37,
-			"destino_x": 7560,
-			"destino_y": -3910,
+			"destino_x": 2570,
+			"destino_y": -3330,
 			"destino_giro": -24,
 			"disparo": "pisar"
 		}
 	],
-	"eventos": []
+	"eventos": [],
+	"hondo": [
+		[
+			0,
+			-2769
+		],
+		[
+			3600,
+			-2370
+		],
+		[
+			13300,
+			-2146
+		],
+		[
+			16100,
+			-1147
+		],
+		[
+			20180,
+			-1522
+		],
+		[
+			26310,
+			-1362
+		]
+	],
+	"nota_hondo": "[x, y]: desde esa x, a qué altura empieza lo negro de los pozos (por defecto, 950 en el mundo 1)",
+	"aguas": [
+		{
+			"x0": 13330,
+			"x1": 15910,
+			"y": -2566,
+			"hondo": 700,
+			"luz": 0.42
+		},
+		{
+			"x0": 26430,
+			"x1": 28280,
+			"y": -1752,
+			"hondo": 600
+		}
+	]
 }

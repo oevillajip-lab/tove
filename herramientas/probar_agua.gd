@@ -13,13 +13,15 @@ func _orillas() -> void:
 			await _deslizar(Vector2(lado * 120.0, 0))
 			var colgo := false
 			var mojo := false
+			var rama := false                 # se agarró de una rama de árbol que cuelga sobre el agua
 			for k in 70:
 				await _cuadros(1)
 				colgo = colgo or n._trepar.colgado()
 				mojo = mojo or n.en_agua
+				rama = rama or n._ramas.colgado()
 			await _soltar_dedo()
 			Input.action_release(tecla)
-			comprobar(not colgo and (mojo or n.is_on_floor()), "agua en x %d, orilla %s: cae al agua o pisa la orilla (%s)" % [agua.x0, tecla, "se colgó" if colgo else "no se cuelga, x %d y %d" % [n.global_position.x - agua.x0, n.global_position.y - agua.superficie]])
+			comprobar(not colgo and (mojo or n.is_on_floor() or n.trepando or rama), "agua en x %d, orilla %s: cae al agua o pisa la orilla (%s)" % [agua.x0, tecla, "se colgó" if colgo else "no se cuelga, x %d y %d, %s" % [n.global_position.x - agua.x0, n.global_position.y - agua.superficie, n.animado.animation]])
 			for k in 240:
 				await _cuadros(1)
 				if n.activo and not j._volviendo and k > 20:

@@ -167,10 +167,14 @@ func _acciones() -> void:
 
 func _process(_delta: float) -> void:
 	var x := nino.global_position.x
+	var hondo := escena.hondo_en(x)
+	nino.limite_caida = hondo + 750.0
+	camara.limit_bottom = int(hondo + 650.0)
 	gestos.con_objeto = nino.objeto_en_mano != null or nino.lena.tiene
 	gestos.en_liana = nino.en_liana()
 	gestos.en_colgado = nino.esta_colgado()
 	gestos.en_escalar = nino.escalando()
+	gestos.en_nado = nino.nado.activo
 	gestos.en_aire = not nino.is_on_floor() and not nino.trepando
 	escena.actualizar(x, camara.get_screen_center_position().x)
 	if not _prueba.has("sin_eventos") or _prueba.has("solo"):
