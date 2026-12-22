@@ -56,9 +56,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
       - Los Yvy Póra vuelven a ser arbustos. Los jaguares caminan un poquito, se quedan, retroceden y se van corriendo. Los yacarés giran, se hunden y se van. Queda todo quieto.
   13. **Mbói Tu'ĩ:** saca del agua su cabeza enorme, mira y hace un gesto de rabia o sacudida. **Kurupí se da vuelta y se va corriendo.** El Jasy se desvanece de a poco.
       - Mbói Tu'ĩ baja la cabeza, el niño se sube, gira despacito y lo lleva por el agua muchos segundos, con la luz de la luna de fondo.
-      - Del otro lado baja la cabeza, el niño se baja y gira hacia él. Se levanta imponente, lo mira, se gira y se hunde despacito. Vuelve el control. **Fin del mundo 4.**
-  - **A decidir:** este encuentro con Mbói Tu'ĩ es hoy el final del mundo 5 (E21 a E24). Hay que ver qué queda allá.
-  - **Falta arte:** el gesto del Jasy tirando el polvo.
+      - Del otro lado baja la cabeza, el niño se baja y gira hacia él. Se levanta imponente, lo mira, se gira y se hunde despacito. Vuelve el control, ya en el **mundo 5**.
+  - **Decidido por Oscar, un mito por mundo:** 1 Jasy Jateré · 2 Pombero · 3 Teju Jagua · 4 Kurupí · 5 Mbói Tu'ĩ.
+    El mundo 4 termina cuando Kurupí huye y Mbói Tu'ĩ lo hace cruzar. **Con ese cruce empieza el mundo 5.** El encuentro se muda de E21-E24 al comienzo del mundo 5; ese tramo queda libre y el mundo 5 necesita otro final (sin definir).
+  - **Falta arte (pedido a Oscar):** el gesto del Jasy tirando el polvo, y un modelo 3D con esqueleto de Mbói Tu'ĩ (hoy es una silueta plana).
+  - **Relato completo.** Falta su visto bueno para empezar a programar, de a un tramo.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra antes del mundo 4** (Oscar). En los mundos 1 y 3 pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.

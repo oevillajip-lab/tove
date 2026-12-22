@@ -90,6 +90,8 @@ Bajo, ancho, dueño de las lianas. Anda con su yaguareté (*propuesta: es el mis
 
 ### Mundo 5 · Mbói Tu'ĩ · El estero vivo (hecho; se le suma el reflejo)
 
+**Cambio de Oscar (22/12):** el mundo 5 empieza con este cruce. Mbói Tu'ĩ sale del agua al final de la persecución del mundo 4, espanta a Kurupí y lleva al niño. El mundo 5 necesita otro final.
+
 El descanso después del miedo. Cuando sale Mbói Tu'ĩ, el jugador no sabe de qué lado está. Agacha la cabeza y espera. Subirse es volver a confiar.
 Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poco y nada lo remarca.
 
