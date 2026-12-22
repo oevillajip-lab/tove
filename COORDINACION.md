@@ -29,8 +29,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
      Material de Oscar (FBX, todavía no guardado en el repo): Standing_To_Crouched, Walking, Zombie_Run, Zombie_Attack, Standing_Melee_Attack_Backhand. Revisado: sirve. Hay que borrarle un hilo de la mano a la cadera
      y cuidar los pies al correr; agachado se le nota el cuerpo, así que va metido entre matas.
   4. **Pecaríes:** apenas se sube el barranco escapando del Yvy Póra, vienen pecaríes. Hay un árbol cerca: se sube y se espera a que se vayan.
-  5. **Yvy Póra otra vez:** al bajar del árbol está de nuevo el arbusto raro. Persigue mientras se saltan varios barrancos cortos seguidos, y él también los pasa. Se termina tirándose al agua.
-     Falta: el Yvy Póra no tiene movimiento de salto para pasar los barrancos (preguntado a Oscar).
+  5. **Yvy Póra otra vez:** al bajar del árbol está de nuevo el arbusto raro. Persigue mientras se saltan varios barrancos cortos seguidos. Se termina tirándose al agua.
+     **No salta (Oscar):** cuando el niño salta, él se oculta y vuelve a ser arbusto, y del otro lado, justo donde cae el niño, ya hay un arbusto que es él otra vez. Se ramifica de arbusto en arbusto.
+     Es un toque mágico pedido por Oscar: excepción a "cero magia" solo para el Yvy Póra. No hace falta ningún movimiento de salto; alcanza con los cinco que pasó.
   6. **Kurupí sigue en este mundo.** Falta que Oscar cuente qué pasa desde el agua, cuándo aparece y el final. Todavía no se llegó a esa parte: no adelantar.
   - **Jasy Jateré, movimientos nuevos de Oscar** guardados en `fuentes/3d/jasy/` (sin convertir a cuadros): `Jumping_1` (salto en el lugar, 58 cuadros), `Jumping_Down` (se tira desde lo alto y aterriza agachado, 93)
      y `Walking_1` (caminar derecho, 32). Es el mismo modelo del juego; la vara la agrega `render_jasy.py`. Ya existían `aparecer`, `caminar` y `correr`.
