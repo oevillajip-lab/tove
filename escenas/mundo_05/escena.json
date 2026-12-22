@@ -36,16 +36,18 @@
 	],
 	"objetos": [
 		{
-			"nota": "E4-E5 · tronco inclinado hacia la derecha recostado contra el árbol trepable de x=3980: cae a favor de su inclinación formando puente",
-			"tipo": "rama_partida",
+			"nota": "E5 · árbol seco atado con lianas al árbol vivo de x=3980: empujándolo tres veces se corta una liana por vez y cae de puente (como C11 del mundo 3)",
+			"tipo": "tronco_atado",
 			"x": 4140,
 			"y": -4350,
-			"largo": 470,
-			"trepar": [
-				-280,
-				20
-			],
-			"recostado": -112
+			"largo": 500,
+			"recostado": -83,
+			"arbol_x": 3990,
+			"amarres_y": [
+				-4664,
+				-4586,
+				-4514
+			]
 		},
 		{
 			"nota": "E5 · pedrera en claro limpio antes del panal de avispas",

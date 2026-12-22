@@ -20,6 +20,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   **Arte del mundo 4 ya preparado (sin usar todavía):** niño `nadar`, `flotar`, `nadar_orilla` (ancla en la cadera); peces `animales/{mojarra,pacu,dorado,surubi,pirana}` (`importar_fauna.py`);
   árboles `vegetacion/arboles/gigante_{guapoy,ramas,samuu,inclinado}` (`cortar_arboles_gigantes.py`), con sus ramas ya marcadas (samu'u: solo paisaje). Tirarse al agua: se usa el salto que ya hay.
   Las propuestas del guion esperan su aprobación: **no programar ni pedir arte todavía**.
+- 22/12/2026 · Don Claudio. **Correcciones de Oscar en el mundo 5.**
+  - E1: se disparaba la escena del Teju Jagua del mundo 3 (sin límite hacia adelante; apareció al bajar el mundo 5). Ahora solo corre cerca de su árbol.
+  - E5: el tronco que caía solo es ahora el `tronco_atado` de C11 (tres empujones, una liana por vez). `CorridaY` corre también las listas `*_y`.
+  - Probado: `probar_mundo5.gd` (nuevo), `probar_mundo3` (teju, arbol), `probar_union`, `probar_posiciones` sin errores y capturas de E5 miradas.
+  - **Pedido abierto:** E19 no puede ser otro cruce de agua con tronco, y al mundo 5 le falta acción (que algo persiga, ataque, se rompa, caiga, se incendie). Propuesta en discusión: no programar todavía.
 - 22/12/2026 · Don Claudio. **Mundo 4, tramo 1 de 5: la bajada entre los árboles gigantes** (Oscar autorizó reemplazar desde D6; D1 a D5 quedan igual).
   - Se quitó todo lo viejo desde x 6000 (sigue en git). El mundo 4 termina por ahora en x 10900 y sigue el 5, que baja con él (`corrida_y` 1250 en su escena.json).
     **Al sumar cada tramo hay que actualizar ese `corrida_y`.** El suelo no puede pasar de y global ~750 (ahí empieza la oscuridad de los pozos). Kurupí vuelve en el tramo 4.

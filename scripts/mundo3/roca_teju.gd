@@ -96,7 +96,7 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	match _estado:
 		Estado.ESPERA:
-			if nino.global_position.x >= _disparo_x and absf(nino.global_position.y - _suelo_y) < 350.0 and nino.is_on_floor():
+			if absf(nino.global_position.x - _arbol_x) <= _arbol_x - _disparo_x and absf(nino.global_position.y - _suelo_y) < 350.0 and nino.is_on_floor():
 				_pasar(Estado.TEJU)
 				_secuencia_teju()
 		Estado.VUELA:

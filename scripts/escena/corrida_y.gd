@@ -31,7 +31,7 @@ static func _pieza(o: Dictionary, dy: float) -> Dictionary:
 	var c: Dictionary = o.duplicate(true)
 	for k in c:
 		if k == "y" or String(k).ends_with("_y"):
-			c[k] = float(c[k]) + dy
+			c[k] = c[k].map(func(v): return float(v) + dy) if c[k] is Array else float(c[k]) + dy
 		elif c[k] is Dictionary:
 			c[k] = _pieza(c[k], dy)
 		elif k in LISTAS_XY and c[k] is Array:
