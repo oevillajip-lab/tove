@@ -39,7 +39,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - 22/12/2026 · **ANOTADO, sin hacer: Yvy Póra antes del mundo 4** (Oscar). En los mundos 1 y 3 pasa una sola vez en cada uno, en el fondo donde cruzan los animales, a lo lejos entre los árboles, y se oculta.
   Tiene que dar intriga ("¿qué es eso?") hasta que aparece en el mundo 4. Es la única excepción a "ningún mito aparece antes de su mundo".
   **Reparto aclarado por Oscar:** mundos 1 y 3, solo en el fondo, a lo lejos. Mundo 2, en el camino del niño, pero no ataca. Recién ataca en el mundo 4.
-  En el mundo 2 usa el mismo dibujo de arbusto que en el 4, para que ahí se lo reconozca.
+  **Una sola vez por mundo** en el 1, el 2 y el 3. En el 4 sale muchas veces.
+  En el mundo 2 usa el mismo dibujo de arbusto que en el 4, para que ahí se lo reconozca. Si ahí además se levanta, Oscar no lo definió: por ahora, solo arbusto.
 - 22/12/2026 · **ANOTADO, sin hacer: animales desenfocados en primer plano, todos los mundos** (Oscar). Los terrestres a veces cruzan por el medio de la pantalla, como volando.
   Solo pueden pasar con una base: arbustos o árboles gigantes desenfocados en primer plano, y ellos entre esas matas. Nunca cuando el niño está en altura. Las aves están bien.
   Causa en `FondoVivo._actualizar_frente`: la altura se fija al aparecer y no sigue a la cámara cuando sube o baja; tampoco mira si el niño está trepando o en lo alto.
