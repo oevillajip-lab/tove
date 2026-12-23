@@ -9,9 +9,7 @@ extends Node2D
 const LARGO := Vector2(-1500.0, 1300.0)      # desde y hasta dónde llega, en la capa
 const TAM := 2.8
 const DEBAJO := 42.0                         # px que su suelo va por debajo del camino del niño, arriba de su loma...
-const HONDO := 380.0                         # ... y en las puntas (más que cualquier animal)
 const LOMA := Vector2(1150.0, 2050.0)        # a cuánto del medio empieza a bajar y dónde termina
-const TRAMO := 125.0
 const MATAS := ["arbusto", "matorral", "helecho", "hojas_grandes", "arbusto"]
 const ARBOLES := ["a01_1", "a02_2", "a05_3", "a06_4", "a09_5", "a10_6"]
 const FONDO := 460.0                         # las matas nacen esto por debajo del camino: fuera de la pantalla
@@ -22,7 +20,7 @@ var _paralaje := 1.4
 var _terreno: Terreno
 var _nino: Nino
 var _animal: Animado
-var _alturas := PackedFloat32Array()   # su suelo, cada TRAMO
+var _base: BaseFrente
 var _vel := 180.0
 var _y_camino := 0.0
 var _armado := false
@@ -48,28 +46,6 @@ func _camino_nino(x: float) -> float:
 	return _y_camino if is_nan(y) or absf(y - _y_camino) > 170.0 else y
 
 
-## Su suelo: sube y baja apenas, con la forma general del lugar.
-func _allanar() -> void:
-	var borde := PackedVector2Array()
-	for i in int(2.0 * LOMA.y / TRAMO) + 3:
-		var x := _x - LOMA.y + i * TRAMO
-		var y := 0.0
-		for k in range(-6, 7):
-			y += _camino_nino(x + k * 90.0) / 13.0
-		_alturas.append(y + lerpf(DEBAJO, HONDO, smoothstep(LOMA.x, LOMA.y, absf(x - _x))) + 9.0 * sin(x * 0.004))
-		borde.append(Vector2(x, _alturas[i]))
-	var tierra := Polygon2D.new()
-	tierra.color = Color.BLACK
-	borde.append_array([Vector2(borde[-1].x, _y_camino + 1500.0), Vector2(borde[0].x, _y_camino + 1500.0)])
-	tierra.polygon = borde
-	add_child(tierra)
-
-
-func _suelo(x: float) -> float:
-	var f := clampf((x - _x + LOMA.y) / TRAMO, 0.0, _alturas.size() - 1.001)
-	return lerpf(_alturas[int(f)], _alturas[int(f) + 1], f - int(f))
-
-
 func _armar() -> void:
 	_armado = true
 	var camino := float(_cfg["x"])
@@ -91,7 +67,9 @@ func _armar() -> void:
 	_animal.mirando = -1.0
 	_animal.visible = false
 	add_child(_animal)
-	_allanar()
+	_base = BaseFrente.new()
+	add_child(_base)
+	_base.armar(_x - LOMA.y, _x + LOMA.y, LOMA.y - LOMA.x, DEBAJO, _camino_nino, _y_camino + 1500.0)
 	var x := _x + LARGO.x
 	var i := 0
 	while x < _x + LARGO.y:               # una mata pegada a la otra: es su suelo
@@ -136,6 +114,6 @@ func _physics_process(delta: float) -> void:
 	if _animal.visible:
 		_animal.position.x -= _vel * delta
 		_animal.poner("caminar")
-		_animal.position.y = _animal.apoyo(_suelo, _animal.position.x) - _animal.pies_en("caminar", _animal.frame)
+		_animal.position.y = _animal.apoyo(_base.suelo, _animal.position.x) - _animal.pies_en("caminar", _animal.frame)
 		if _animal.position.x < _x - LOMA.y:
 			_animal.visible = false

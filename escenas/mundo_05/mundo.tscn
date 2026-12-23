@@ -9,7 +9,11 @@
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/pindo_1.png" id="7_twbwm"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/pindo_3.png" id="8_vjqbp"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/pindo_2.png" id="9_nnacr"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/trepar_3.png" id="10_nbnc1"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_punto.gd" id="10_t2qar"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/gigante_samuu.png" id="11_q6e24"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/gigante_ramas.png" id="12_twbwm"]
+[ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="13_vjqbp"]
 
 [node name="Mundo" type="Node2D" unique_id=223044220]
 script = ExtResource("1_kwtww")
@@ -23,6 +27,10 @@ script = ExtResource("2_eimcc")
 
 [node name="P1_llano_2" type="Polygon2D" parent="Suelo" unique_id=759608174]
 polygon = PackedVector2Array(4638, 914, 4643, 891, 4652, 880, 4701.7144, 884.9997, 4751.4287, 883.4346, 4801.143, 894.01, 4850.857, 890.00775, 4900.5713, 873.5039, 4950.2856, 890.90967, 5000, 896, 5050, 893.072, 5100, 901.8536, 5150, 905.0273, 5200, 884.68005, 5250, 879.99365, 5300, 883.4791, 5350, 875.8269, 5400, 880.5825, 5450, 887.7823, 5500, 880, 5550, 883.50024, 5600, 884.9065, 5650, 881.9927, 5700, 878.1993, 5750, 886.2213, 5800, 900.8682, 5850, 903.90015, 5900, 903.50385, 5950, 906.0317, 6000, 904, 6050, 894.29376, 6100, 897.11664, 6150, 901.27014, 6200, 894.9995, 6250, 908.29565, 6300, 909.5132, 6350, 887.3752, 6400, 887.85815, 6450, 891.0005, 6500, 890, 6550, 890.02057, 6600, 907.82965, 6650, 896.7891, 6700, 897.30676, 6750, 904.4741, 6800, 888.6192, 6850, 895.48175, 6900, 900, 6909, 911, 6914, 934, 6906, 2600, 4646, 2600)
+script = ExtResource("2_eimcc")
+
+[node name="P2_estampida_1" type="Polygon2D" parent="Suelo" unique_id=1634756167]
+polygon = PackedVector2Array(6860, 899, 6900, 900, 6950, 896.684, 7000, 894.93396, 7050, 903.50867, 7100, 891.35284, 7150, 874.74774, 7200, 873.4004, 7250, 872.23065, 7300, 872, 7350, 878.09753, 7400, 892.15533, 7450, 891.73883, 7500, 888.4916, 7550, 891.3266, 7600, 890.58, 7650, 894.99316, 7700, 906, 7750, 905.97626, 7800, 897.9573, 7850, 894.8539, 7900, 890.553, 7950, 865.7735, 8000, 864.93024, 8050, 866, 8100, 866.111, 8150, 874.66846, 8200, 898.5793, 8250, 892.00586, 8300, 888.27594, 8350, 905.6351, 8400, 905.23145, 8450, 912, 8500, 914.9322, 8550, 917.45795, 8600, 904.8818, 8650, 910.06134, 8700, 899.7156, 8750, 881.88605, 8800, 888.9075, 8850, 893.64215, 8900, 890, 8950, 896.12024, 9000, 904.45435, 9050, 893.8228, 9100, 888.01855, 9150, 891.2614, 9200, 893.35425, 9250, 898.55035, 9300, 902, 9350, 906.0669, 9400, 898.68286, 9450, 889.9471, 9500, 888.62213, 9550, 875.94977, 9600, 873.9792, 9650, 885.8357, 9700, 878, 9750, 883.1962, 9800, 897.78723, 9850, 890.37897, 9900, 878.67017, 9950, 897.5667, 10000, 905.7496, 10050, 903.5993, 10100, 920.4374, 10150, 918, 10200, 911.8417, 10250, 909.7767, 10300, 908.9579, 10350, 893.6953, 10400, 903.9295, 10450, 916.1751, 10500, 904.9821, 10550, 900.71954, 10600, 896, 10650, 892.07825, 10700, 885.3133, 10750, 896.77924, 10800, 901.0366, 10850, 904.19653, 10900, 911.4131, 10950, 909.8095, 11000, 900.6597, 11050, 904, 11100, 898.9283, 11150, 890.8018, 11200, 885.2103, 11250, 889.70624, 11300, 879.07245, 11350, 860.43646, 11400, 860, 11450, 858.97626, 11500, 846.62244, 11550, 863.06805, 11600, 876.5887, 11650, 866.60706, 11700, 870.60077, 11750, 868, 11800, 866.3039, 11850, 867.161, 11900, 887.0414, 11950, 884.5891, 12000, 897.12616, 12050, 910.4207, 12100, 906, 12150, 899.4258, 12200, 900.40674, 12250, 888.4456, 12300, 884.19836, 12350, 899.20074, 12400, 898.9104, 12450, 888.73706, 12500, 884, 12550, 886.3619, 12600, 881.6903, 12650, 893.03827, 12700, 912.083, 12750, 924.52045, 12800, 930.47906, 12850, 930, 12900, 929.0771, 12950, 913.5055, 13000, 911.86346, 13050, 914.72644, 13100, 907.1698, 13150, 914.38354, 13200, 923.0519, 13250, 904.26917, 13300, 900, 13350, 902.6215, 13400, 890.74194, 13450, 892.562, 13500, 916.13654, 13550, 913.6105, 13600, 909.89185, 13650, 917.5908, 13700, 912, 13750, 897.82764, 13800, 899.62836, 13850, 896.1854, 13900, 887.1247, 13950, 899.13763, 14000, 894.5206, 14050, 874.87396, 14100, 872, 14150, 872.61346, 14200, 865.6372, 14250, 877.537, 14300, 892.46643, 14350, 893.4689, 14400, 893.20636, 14450, 894.79456, 14500, 889.8809, 14550, 890.3774, 14600, 900, 14650, 902.1183, 14700, 903.30225, 14750, 905.3267, 14800, 910.18115, 14850, 895.68134, 14900, 885.36707, 14950, 895.7375, 15000, 893.5835, 15050, 892.103, 15100, 911.3041, 15150, 908.2634, 15200, 892.0929, 15250, 896.6273, 15300, 896, 15306, 2600, 6854, 2600)
 script = ExtResource("2_eimcc")
 
 [node name="ArbolesAltos" type="Node2D" parent="." unique_id=890093726]
@@ -144,7 +152,96 @@ script = ExtResource("4_ff5pf")
 alto = 740.0
 espejo = true
 
+[node name="P2_trepar_3_2" type="Sprite2D" parent="Arboles" unique_id=2141271768]
+position = Vector2(9330, 963.5943)
+scale = Vector2(0.53406996, 0.53406996)
+texture = ExtResource("10_nbnc1")
+offset = Vector2(-426.5, -1086)
+script = ExtResource("4_ff5pf")
+alto = 580.0
+
+[node name="P2_pindo_3_3" type="Sprite2D" parent="Arboles" unique_id=1993948188]
+position = Vector2(9709.819, 955.0512)
+scale = Vector2(0.78313255, 0.78313255)
+texture = ExtResource("8_vjqbp")
+offset = Vector2(-273, -996)
+flip_h = true
+script = ExtResource("4_ff5pf")
+alto = 780.0
+espejo = true
+
+[node name="P2_trepar_4_4" type="Sprite2D" parent="Arboles" unique_id=839009537]
+position = Vector2(10640, 978.2654)
+scale = Vector2(0.7518797, 0.7518797)
+texture = ExtResource("5_nbnc1")
+offset = Vector2(-341, -1064)
+script = ExtResource("4_ff5pf")
+alto = 800.0
+
+[node name="P2_gigante_samuu_5" type="Sprite2D" parent="Arboles" unique_id=364674842]
+position = Vector2(11200, 1012.62805)
+texture = ExtResource("11_q6e24")
+offset = Vector2(-501, -1150)
+script = ExtResource("4_ff5pf")
+alto = 1150.0
+
+[node name="P2_pindo_1_6" type="Sprite2D" parent="Arboles" unique_id=308806623]
+position = Vector2(11988.804, 974.0671)
+scale = Vector2(0.7976072, 0.7976072)
+texture = ExtResource("7_twbwm")
+offset = Vector2(-275.5, -1003)
+script = ExtResource("4_ff5pf")
+alto = 800.0
+
+[node name="P2_pindo_2_7" type="Sprite2D" parent="Arboles" unique_id=15546132]
+position = Vector2(12186.413, 956.0806)
+scale = Vector2(0.7294833, 0.7294833)
+texture = ExtResource("9_nnacr")
+offset = Vector2(-272, -987)
+flip_h = true
+script = ExtResource("4_ff5pf")
+alto = 720.0
+espejo = true
+
+[node name="P2_gigante_ramas_8" type="Sprite2D" parent="Arboles" unique_id=958942035]
+position = Vector2(13260, 1044.2953)
+scale = Vector2(0.5890669, 0.5890669)
+texture = ExtResource("12_twbwm")
+offset = Vector2(-1053, -2122)
+script = ExtResource("4_ff5pf")
+alto = 1250.0
+
+[node name="P2_pindo_3_11" type="Sprite2D" parent="Arboles" unique_id=665569972]
+position = Vector2(14029.92, 959.08813)
+scale = Vector2(0.7630522, 0.7630522)
+texture = ExtResource("8_vjqbp")
+offset = Vector2(-273, -996)
+script = ExtResource("4_ff5pf")
+alto = 760.0
+
+[node name="P2_pindo_1_12" type="Sprite2D" parent="Arboles" unique_id=2066573063]
+position = Vector2(14901.227, 965.8053)
+scale = Vector2(0.8175474, 0.8175474)
+texture = ExtResource("7_twbwm")
+offset = Vector2(-275.5, -1003)
+flip_h = true
+script = ExtResource("4_ff5pf")
+alto = 820.0
+espejo = true
+
 [node name="Lianas" type="Node2D" parent="." unique_id=433451523]
+
+[node name="P2_liana_9" type="Node2D" parent="Lianas" unique_id=988349020]
+position = Vector2(13522, 380.02505)
+script = ExtResource("13_vjqbp")
+largo = 430.0
+trepable = true
+
+[node name="P2_liana_10" type="Node2D" parent="Lianas" unique_id=1060700821]
+position = Vector2(13090, 348.68112)
+script = ExtResource("13_vjqbp")
+largo = 470.0
+trepable = true
 
 [node name="Eventos" type="Node2D" parent="." unique_id=1785363679]
 
@@ -164,4 +261,28 @@ script = ExtResource("10_t2qar")
 
 [node name="P1_control_19" type="Node2D" parent="Puntos" unique_id=1231116453]
 position = Vector2(5000, 896)
+script = ExtResource("10_t2qar")
+
+[node name="P2_control_13" type="Node2D" parent="Puntos" unique_id=1214104417]
+position = Vector2(6980, 895.634)
+script = ExtResource("10_t2qar")
+
+[node name="P2_control_14" type="Node2D" parent="Puntos" unique_id=1350895099]
+position = Vector2(8560, 914.9427)
+script = ExtResource("10_t2qar")
+
+[node name="P2_control_15" type="Node2D" parent="Puntos" unique_id=1620594647]
+position = Vector2(9960, 899.2033)
+script = ExtResource("10_t2qar")
+
+[node name="P2_control_16" type="Node2D" parent="Puntos" unique_id=489676787]
+position = Vector2(11330, 867.89087)
+script = ExtResource("10_t2qar")
+
+[node name="P2_control_17" type="Node2D" parent="Puntos" unique_id=1842364624]
+position = Vector2(12600, 881.6903)
+script = ExtResource("10_t2qar")
+
+[node name="P2_control_18" type="Node2D" parent="Puntos" unique_id=791341463]
+position = Vector2(13800, 899.62836)
 script = ExtResource("10_t2qar")

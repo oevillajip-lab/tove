@@ -7,6 +7,7 @@ extends Node
 
 const CALMA := 0.05
 
+static var callado := false    # el silencio antes del Ao Ao: ni una hoja
 static var ahora := CALMA      # para quien quiera saberlo (hojas que caen en la ráfaga)
 
 var _espera := 0.0
@@ -15,11 +16,13 @@ var _dura := 4.0
 var _fuerza := 1.0
 var _sonido: AudioStreamPlayer
 var _gen: AudioStreamGeneratorPlayback
+var _vol := 0.04
 var _filtro := 0.0
 var _filtro2 := 0.0
 
 
 func _ready() -> void:
+	callado = false
 	_espera = randf_range(8.0, 14.0)
 	var g := AudioStreamGenerator.new()
 	g.mix_rate = 11025.0           # grave: alcanza con poco, liviano para el teléfono
@@ -49,6 +52,8 @@ func _process(delta: float) -> void:
 	if _t >= 0.0:   # sube rápido, baja despacio
 		var x := _t / _dura
 		r = maxf(CALMA, _fuerza * smoothstep(0.0, 0.25, x) * (1.0 - smoothstep(0.45, 1.0, x)))
+	if callado:
+		r = move_toward(ahora, 0.0, delta * 0.2)
 	ahora = r
 	RenderingServer.global_shader_parameter_set("rafaga", r)
 	_soplar(r)
@@ -59,7 +64,8 @@ func _soplar(r: float) -> void:
 	if _gen == null:
 		return
 	var corte := 0.02 + r * 0.06
-	var vol := 0.04 + r * 0.25
+	_vol = move_toward(_vol, 0.0 if callado else 0.04 + r * 0.25, 0.004)
+	var vol := _vol
 	for i in _gen.get_frames_available():
 		_filtro += (randf_range(-1.0, 1.0) - _filtro) * corte
 		_filtro2 += (_filtro - _filtro2) * corte

@@ -18,15 +18,15 @@ var _puesta := ""      # la animación con su ancla ya puesta (compartiendo cuad
 
 const HUNDE := 6.0            # px que toda pata o pie entra en el suelo...
 const HUNDE_ALTO := 0.05      # ... más esta parte de su alto: los grandes se hunden más
-var _medida := Vector2.ZERO   # (ancho, alto) de pie, a tamaño entero
 
-static var _cache := {}       # carpeta -> [SpriteFrames, datos]: varios animales iguales comparten cuadros
+static var _cache := {}       # carpeta -> [SpriteFrames, datos, pies]: varios animales iguales comparten cuadros
 
 
 func cargar(carpeta: String, color := Color.BLACK, desenfoque := 0.0) -> void:
 	if _cache.has(carpeta):
 		sprite_frames = _cache[carpeta][0]
 		datos = _cache[carpeta][1]
+		_pies = _cache[carpeta][2]
 		centered = false
 		_material(color, desenfoque)
 		return
@@ -46,7 +46,7 @@ func cargar(carpeta: String, color := Color.BLACK, desenfoque := 0.0) -> void:
 		for i in cuadros.size():
 			sprite_frames.add_frame(nombre, load(cuadros[i]), float(duraciones[i]) if i < duraciones.size() else 1.0)
 		datos[nombre] = cfg
-	_cache[carpeta] = [sprite_frames, datos]
+	_cache[carpeta] = [sprite_frames, datos, _pies]
 	_material(color, desenfoque)
 
 
@@ -141,16 +141,22 @@ func apoyo(suelo: Callable, x: float) -> float:
 	var y: float = suelo.call(x)
 	if is_nan(y):
 		return y
-	if _medida == Vector2.ZERO:
-		var ref: String = "caminar" if tiene("caminar") else ("correr" if tiene("correr") else String(datos.keys()[0]))
-		_medida = Vector2(sprite_frames.get_frame_texture(ref, 0).get_image().get_used_rect().size) * float(datos[ref].get("escala", 1.0))
-	var alto := _medida.y * tam
+	var m := medida()
+	var alto := m.y
 	var bajo := y
 	for k in [-0.25, -0.12, 0.12, 0.25]:
-		var otro: float = suelo.call(x + _medida.x * tam * k)
+		var otro: float = suelo.call(x + m.x * k)
 		if not is_nan(otro) and otro - y < alto * 0.25:        # más abajo ya es otro piso
 			bajo = maxf(bajo, otro)
 	return minf(bajo, y + alto * 0.15) + HUNDE + alto * HUNDE_ALTO
+
+
+## (ancho, alto) de pie. Se mide una vez por carpeta.
+func medida() -> Vector2:
+	if not _pies.has("medida"):
+		var ref: String = "caminar" if tiene("caminar") else ("correr" if tiene("correr") else String(datos.keys()[0]))
+		_pies["medida"] = Vector2(sprite_frames.get_frame_texture(ref, 0).get_image().get_used_rect().size) * float(datos[ref].get("escala", 1.0))
+	return _pies["medida"] * tam
 
 
 func fps(nombre: String) -> float:

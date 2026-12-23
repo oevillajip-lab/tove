@@ -83,6 +83,19 @@ FAUNA = {
     "pacu": ("peces_2", 2, ("ancho", 66, 0), 38, {"nadar": ([0, 1, 5, 2], 5, True, "aire")}),
     "mojarra": ("peces_2", 3, ("ancho", 26, 0), 14, {"nadar": ([0, 1, 5, 2], 9, True, "aire")}),
 }
+def huye(lamina, fila, alto, fps, pose=0):
+    return (lamina, fila, ("alto", alto, pose), alto, {"huir": ([0, 1, 2, 3, 4, 5], fps, True, "suelo")})
+
+
+# La estampida del mundo 5: corridas de 6 cuadros, en proporción real (el niño mide 139 px).
+HUIDA = {
+    "tapir": huye("huida_grandes", 0, 116, 11), "oso_hormiguero": huye("huida_grandes", 1, 90, 11),
+    "aguara_guasu": huye("huida_grandes", 2, 128, 12), "carpincho": huye("huida_grandes", 3, 76, 12),
+    "coati": huye("huida_chicos", 0, 62, 13), "tatu": huye("huida_chicos", 1, 38, 15),
+    "zorro": huye("huida_chicos", 2, 64, 13), "aguti": huye("huida_chicos", 3, 46, 14),
+    "nandu": huye("huida_mas", 0, 152, 12), "tapiti": huye("huida_mas", 1, 38, 13),
+    "lagarto": huye("huida_mas", 2, 40, 14),
+}
 DATOS = {   # animal.json de los que no existían
     "tucan": {"velocidad_caminar": 0, "velocidad_correr": 0, "nota": "posado en ramas; vuela de fondo"},
     "carpincho": {"velocidad_caminar": 60, "velocidad_correr": 300, "nota": "tranquilo; huye si hacés ruido"},
@@ -179,12 +192,17 @@ def buho_ulular(pose, escala):
 
 def main():
     pedidos = sys.argv[1:] or list(FAUNA)
-    elegidos = {a: v for a, v in FAUNA.items() if a in pedidos}
+    tabla = FAUNA
+    if pedidos[0] == "huida":            # python3 herramientas/importar_fauna.py huida [animal ...]
+        tabla = HUIDA
+        pedidos = pedidos[1:] or list(HUIDA)
+    elegidos = {a: v for a, v in tabla.items() if a in pedidos}
     filas = {}   # cada lámina tiene tantas filas como la última fila que usa FAUNA
-    for lam, fila, *_ in FAUNA.values():
+    for lam, fila, *_ in tabla.values():
         filas[lam] = max(filas.get(lam, 0), fila + 1)
     usadas = {v[0] for v in elegidos.values()}
-    laminas = {k: cortar(os.path.join(RAIZ, "fuentes", "animales", k + ".png"), n, 6) for k, n in filas.items() if k in usadas}
+    ruta = lambda k: next(r for r in (os.path.join(RAIZ, "fuentes", "animales", k + e) for e in (".png", ".jpg")) if os.path.exists(r))
+    laminas = {k: cortar(ruta(k), n, 6) for k, n in filas.items() if k in usadas}
     for animal, (lam, fila, escala, alto, anims) in elegidos.items():
         poses = laminas[lam][fila]
         if isinstance(escala, tuple):   # (medida, px en el juego, pose de referencia)
@@ -197,7 +215,7 @@ def main():
             yacare_agua(poses, escala)
         if animal == "buho":
             buho_ulular(poses[0], escala)
-        if animal in DATOS:
+        if animal in DATOS and tabla is FAUNA:
             d = {"alto": alto, "hundir": 0.05 if animal == "buho" else 0.2}   # el búho, parado sobre una roca
             d.update(DATOS[animal])
             with open(os.path.join(RAIZ, "animales", animal, "animal.json"), "w") as f:

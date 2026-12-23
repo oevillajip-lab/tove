@@ -8,6 +8,8 @@ extends Node
 const SELVA := preload("res://sonidos/selva_siesta.ogg")
 const CIGARRA := preload("res://sonidos/cigarra.ogg")
 
+static var callado := false    # silencio total: solo se oyen los pasos del niño
+
 var escena: Escena
 var _selva: AudioStreamPlayer
 var _cigarra: AudioStreamPlayer
@@ -25,6 +27,7 @@ var _canto := 12.0           # un pájaro suelto que canta cada tanto
 
 
 func iniciar(e: Escena) -> void:
+	callado = false
 	escena = e
 	add_to_group("ambiente")
 	_selva = _reproductor(SELVA, -30.0)
@@ -47,6 +50,10 @@ func _reproductor(stream: AudioStream, db: float) -> AudioStreamPlayer:
 
 
 func _process(delta: float) -> void:
+	if callado:
+		for p in [_selva, _noche, _aves, _cigarra]:
+			p.volume_db = move_toward(p.volume_db, -60.0, delta * 14.0)
+		return
 	var dia := 1.0 - clampf((escena.hora - 0.15) / 0.25, 0.0, 1.0)   # se apaga al oscurecer
 	_cambia -= delta
 	if _cambia <= 0.0:   # la selva sube y baja cada tanto

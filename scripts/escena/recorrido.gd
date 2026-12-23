@@ -258,4 +258,6 @@ func _evento(e: Dictionary, dx: float) -> Dictionary:
 			c[k] = float(c[k]) + dx
 		elif k in LISTAS_X and c[k] is Array:
 			c[k] = c[k].map(func(v): return float(v) + dx)
+		elif k == "tandas":                   # las de la estampida llevan su propia x
+			c[k] = c[k].map(func(t): return _evento(t, dx))
 	return c

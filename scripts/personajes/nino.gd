@@ -69,6 +69,7 @@ var _liana: NinoLiana
 var _escalar: NinoEscalar         # lianas de ladera
 var _tronco: NinoTronco           # palmeras: se trepa abrazado al tronco
 var _empujar: NinoEmpujar         # empujar troncos y árboles a medio caer
+var derribo: NinoDerribo          # un animal lo atropella: cae y se levanta
 var nado: NinoNadar               # agua honda donde se nada
 var lena: NinoLena                # la leña encendida (Mundo 2)
 
@@ -102,8 +103,9 @@ func _ready() -> void:
 	lena = NinoLena.new()
 	_empujar = NinoEmpujar.new()
 	nado = NinoNadar.new()
+	derribo = NinoDerribo.new()
 	_tronco = NinoTronco.new()
-	for m in [_trepar, _ramas, manos, _liana, _escalar, _tronco, lena, _empujar, nado]:
+	for m in [_trepar, _ramas, manos, _liana, _escalar, _tronco, lena, _empujar, nado, derribo]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -301,7 +303,7 @@ func atrapado(cae: bool) -> void:
 
 
 func _soltar_todo() -> void:
-	for m in [_trepar, _ramas, _liana, _escalar, _tronco, _empujar, nado, manos]:
+	for m in [_trepar, _ramas, _liana, _escalar, _tronco, _empujar, nado, derribo, manos]:
 		m.abortar()
 
 

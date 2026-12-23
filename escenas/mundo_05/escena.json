@@ -3,7 +3,7 @@
 	"nombre": "Mundo 5: La tierra del Ao Ao",
 	"corrida_y": -2514,
 	"nota_corrida_y": "el suelo de este mundo va en y 900; así empalma con la orilla donde deja Mbói Tu'ĩ (final del mundo 4)",
-	"largo": 6900,
+	"largo": 15300,
 	"talado": [
 		300,
 		6200
@@ -92,6 +92,116 @@
 		{
 			"tipo": "tala",
 			"disparo_x": 4900
+		},
+		{
+			"tipo": "estampida",
+			"disparo_x": 7000,
+			"x": 15000,
+			"silencio_x": 14550,
+			"nota": "un animal solo tira al niño; una tanda con 'mata' lo mata: hay un árbol a mano después de cada x",
+			"tandas": [
+				{
+					"x": 7060,
+					"aviso": 1.2,
+					"animales": {
+						"tapiti": 1,
+						"carpincho": 1
+					},
+					"largo": 500
+				},
+				{
+					"x": 7560,
+					"aviso": 0.8,
+					"animales": {
+						"venado": 2
+					},
+					"largo": 420
+				},
+				{
+					"x": 7960,
+					"aviso": 0.6,
+					"animales": {
+						"tatu": 1,
+						"aguti": 1,
+						"lagarto": 1
+					},
+					"largo": 1100
+				},
+				{
+					"x": 8330,
+					"aviso": 0.5,
+					"animales": {
+						"nandu": 1
+					},
+					"largo": 100
+				},
+				{
+					"x": 8780,
+					"aviso": 5.5,
+					"mata": true,
+					"animales": {
+						"pecari": 26
+					},
+					"largo": 1900
+				},
+				{
+					"x": 10060,
+					"aviso": 4.5,
+					"mata": true,
+					"animales": {
+						"pecari": 7,
+						"venado": 4,
+						"tapir": 3,
+						"oso_hormiguero": 2,
+						"coati": 3
+					},
+					"largo": 2100
+				},
+				{
+					"x": 11420,
+					"aviso": 4.5,
+					"mata": true,
+					"animales": {
+						"nandu": 4,
+						"aguara_guasu": 3,
+						"tapir": 4,
+						"venado": 4,
+						"carpincho": 3,
+						"zorro": 2
+					},
+					"largo": 2300
+				},
+				{
+					"x": 12720,
+					"aviso": 4.0,
+					"mata": true,
+					"animales": {
+						"pecari": 8,
+						"tapir": 2,
+						"venado": 3,
+						"coati": 3,
+						"aguti": 3,
+						"nandu": 2
+					},
+					"largo": 1900
+				},
+				{
+					"x": 13900,
+					"aviso": 0.8,
+					"animales": {
+						"zorro": 1
+					},
+					"largo": 100
+				},
+				{
+					"x": 14250,
+					"aviso": 0.8,
+					"animales": {
+						"tapiti": 1
+					},
+					"largo": 100
+				}
+			]
 		}
 	],
 	"hondo": [
