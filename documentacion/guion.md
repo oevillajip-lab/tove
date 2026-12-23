@@ -193,10 +193,20 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - Se acercan despacito, unos parados y otros como matorral que se mueve, hasta encerrarte en un punto.
 - **Sacudir la leña los aleja un poquito** y se quedan quietos; después se acercan otra vez. Son demasiados. Lo único que impide que te maten es la leña.
 
-*Propuesta de salida (Don Claudio, SIN APROBAR): soltar el fuego.* Al sacudir caen chispas; una prende un pastito seco y los de ese lado retroceden
-mucho más. La leña se va apagando. La salida es tirarla al matorral seco: lo único que te protege es lo que hay que soltar. El fuego crece y se
-expande con el viento, el círculo se rompe y los Yvy Póra huyen. Corrés con ellos al lado, que ya no te persiguen: escapan de lo mismo, como los
-animales de la estampida. Termina saltando a un barranco con agua, donde el fuego se detiene. Atrás queda todo negro y con humo.
+**Dictado de Oscar, parte 8 (24/12) · El viento, el incendio, los Ao Ao de frente y la grieta** (manda sobre la propuesta anterior)
+
+- La leña se va apagando de a poco y te rodean completamente, ya encima. Las chispas que caen dan la pista de que ellos arden.
+- **No se tira la leña:** cuando está por apagarse llega un viento fuerte que mueve todo, también el fondo, con su sonido. La llama se aviva de golpe.
+- **Los Yvy Póra se prenden fuego** y corren ardiendo. Se incendia todo, de atrás hacia adelante, muchísimo fuego: son leña seca. El niño corre.
+- Llega a **charcos que se pasan caminando** (no se tira al agua). Los Yvy Póra no pueden pasar el agua: caen y se consumen.
+  Son mortales: árboles con vida, no mitos con poderes. Se ve si el jugador mira hacia atrás; si no, sigue.
+- El Pombero ayudó otra vez. **El mundo no termina acá.**
+- Avanzás y **los Ao Ao vienen de frente**. Hay que correr hacia atrás, por donde viniste: humo, Yvy Póra muertos, todo quemado.
+  No hay pindó ni ningún árbol donde subirse. Ellos te siguen como locos, saltando todo.
+- **Terremoto** (cinemática, controles apagados): el piso se mueve, se parte la tierra con partículas y se abre una grieta para bajar.
+  Los Ao Ao se confunden y giran sin saber qué pasa.
+- Vuelve el control y vienen otra vez. La única salida es bajar por la abertura: saltar de piedra en piedra, en zigzag. Sin árboles abajo.
+- Oscar va a mandar un **dibujo** de cómo es la grieta.
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
