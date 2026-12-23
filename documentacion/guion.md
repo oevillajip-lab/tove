@@ -254,6 +254,13 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
   para agarrarse más abajo. También se puede soltar uno mismo para esquivarlos y volver a agarrarse.
 - No se van: te siguen todo el tramo, con un tiempito entre ataque y ataque para subir y saltar a la siguiente.
 
+**Dictado de Oscar, parte 14 (24/12) · Fin de las lianas**
+
+- Todo el tramo es tenso y rápido. En el medio hay un árbol donde se puede saltar y descansar: ahí los murciélagos no atacan.
+- Al avanzar un poquito, siguiente liana, la otra se rompe y vuelven los murciélagos, hasta la última: salto y **tierra firme**.
+- Oscar preguntó qué hijo de Tau y Kerana falta. Aparecieron cinco (Jasy Jateré, Teju Jagua, Kurupí, Mbói Tu'ĩ, Ao Ao). Faltan **Moñái** y **Luisón**
+  (jefe final). Propuesta: acá va Moñái. Sin decidir.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
