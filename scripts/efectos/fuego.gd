@@ -112,6 +112,12 @@ func encender(si := true) -> void:
 	encendido = si
 
 
+## Prende de cero en otro lugar (la llama que avanza de Incendio).
+func reprender() -> void:
+	_fuerza = 0.0
+	encendido = true
+
+
 ## Un golpe de llama: al prender la leña, al echarle leña, al soplar.
 func avivar(cuanto := 0.6) -> void:
 	_avivar = maxf(_avivar, cuanto)
@@ -128,7 +134,7 @@ func _process(delta: float) -> void:
 	var titila := 0.9 + 0.06 * sin(_t * 9.3) * sin(_t * 3.7 + 1.0) + _deriva * 0.5
 	var fuerza := _fuerza * titila * (1.0 + _avivar) * (1.0 + _viento * 0.35)
 	_mat.set_shader_parameter("intensidad", fuerza)
-	_mat.set_shader_parameter("inclinacion", _viento * 1.7 + sin(_t * 0.6) * 0.06)
+	_mat.set_shader_parameter("inclinacion", minf(_viento, 0.6) * 1.7 + sin(_t * 0.6) * 0.06)
 	_llama.visible = _fuerza > 0.01
 	if _halo:
 		_halo.modulate.a = clampf(fuerza * (0.9 + _deriva), 0.0, 1.2)

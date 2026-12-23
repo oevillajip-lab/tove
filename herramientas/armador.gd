@@ -52,6 +52,8 @@ func guardar(ruta: String) -> void:
 
 func _poner(grupo: String, n: Node, nombre: String) -> void:
 	_n += 1
+	if n is Node2D and not n.position.is_finite():     # una pieza en el infinito rompe los choques de todo el juego
+		push_error("%s no tiene suelo debajo: ponelo antes que la pieza" % nombre)
 	n.name = "%s_%s_%d" % [prefijo, nombre, _n]
 	raiz.get_node(grupo).add_child(n)
 	n.owner = raiz

@@ -1,0 +1,198 @@
+extends "res://herramientas/probar_mundo5.gd"
+## Mundo 5, de la parte 4 en adelante (Yvy Póra, cueva, leña, incendio...). Igual que probar_mundo5.gd, con --solo=<parte>.
+
+
+func _evento5(tipos: Array, x: float) -> void:
+	_con5(tipos)
+	await _poner(x, j.escena.terreno.altura_en(x0 + x, dy + 500) - 10.0)
+	await _cuadros(20)
+
+
+## Corre y se cuelga de la liana que está pasando el borde "borde"; llega al otro lado.
+func _por_la_liana(borde: float, hasta: float) -> void:
+	Input.action_press("derecha")
+	for k in 400:
+		await _cuadros(1)
+		if mio(n.global_position.x) > borde - 18.0 or not n.activo:
+			break
+	await _deslizar(Vector2(0, -120))
+	for k in 60:
+		await _cuadros(1)
+		if n.en_liana():
+			break
+	comprobar(n.en_liana(), "se agarra de la liana " + _donde())
+	await _soltar_al_otro_lado()
+	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > hasta, "llega al otro lado " + _donde())
+
+
+func _corrida() -> void:
+	await _evento5(["yvy_pora", "estacas"], 29700)
+	comprobar(await _corre(31500, [31162]), "salta el primer barranco con el Yvy atrás " + _donde())
+	await _por_la_liana(31960, 32325)
+	Input.action_press("derecha")
+	var montones := [33330.0, 33640.0]
+	for k in 900:
+		await _cuadros(1)
+		if not montones.is_empty() and mio(n.global_position.x) > montones[0] - 105.0:
+			montones.pop_front()
+			await _saltar()
+		if mio(n.global_position.x) > 34050 or not n.activo:
+			break
+	comprobar(n.activo, "se desliza y salta las estacas " + _donde())
+	comprobar(await _corre(35300, [34500]), "salta el pozo de estacas " + _donde())
+
+
+func _estacas_matan() -> void:
+	await _evento5(["estacas"], 34300)
+	await _corre(34700)
+	comprobar(not n.activo, "el que no salta se clava " + _donde())
+
+
+func _cueva() -> void:
+	await _evento5(["cueva_pombero"], 35300)
+	var c: CuevaPombero = _nodo(CuevaPombero)
+	await _corre(35700)
+	comprobar(n.congelado, "en la cueva se corta el control " + _donde())
+	var camina := 0
+	for k in 2400:
+		await _cuadros(1)
+		if c.fase == "camina":
+			camina += 1
+		if c.fase == "fin":
+			break
+	comprobar(c.fase == "fin" and not n.congelado and n.is_on_floor(), "lo sigue y vuelve el control (caminó %.1f s) " % (camina / 60.0) + _donde())
+	comprobar(c._fogata().encendida, "la fogata quedó prendida")
+	comprobar(await _prender_lena(), "agarra la leña " + _donde())
+
+
+func _prender_lena() -> bool:
+	await _doble()
+	for k in 300:
+		await _cuadros(1)
+		if n.lena.tiene and not n.manos.ocupado():
+			break
+	return n.lena.tiene
+
+
+func _monte(x: float) -> YvyMonte:
+	await _evento5(["yvy_monte"], x)
+	n.lena.dar()
+	await _cuadros(5)
+	return _nodo(YvyMonte)
+
+
+func _tirar_lena() -> void:
+	Input.action_press("apuntar")
+	await _cuadros(4)
+	Input.action_release("apuntar")
+	for k in 200:
+		await _cuadros(1)
+		if not n.lena.tiene and not n.manos.ocupado():
+			break
+
+
+func _recoger() -> bool:
+	for k in 120:
+		if n.lena._suelta == null or absf(n.lena._suelta.global_position.x - n.global_position.x) < 60.0:
+			break
+		var a := "derecha" if n.lena._suelta.global_position.x > n.global_position.x else "izquierda"
+		Input.action_press(a)
+		await _cuadros(1)
+		Input.action_release(a)
+	await _cuadros(6)
+	await _doble()
+	for k in 80:
+		await _cuadros(1)
+		if n.lena.tiene and not n.manos.ocupado():
+			break
+	return n.lena.tiene and n.activo
+
+
+func _cruces() -> void:
+	var m := await _monte(37000)
+	comprobar(await _corre(38150), "con la leña pasa entre todos sin que lo toquen " + _donde())
+	comprobar(m.tierras[0]["bichos"].all(func(b): return b.es_arbusto()), "siguen siendo matas")
+	await _tirar_lena()
+	print("leña en ", mio(n.lena._suelta.global_position.x) if n.lena._suelta else NAN)
+	await _por_la_liana(38200, 38525)
+	comprobar(await _recoger(), "cruza y agarra la leña antes de que lleguen " + _donde())
+	await _cuadros(90)
+	comprobar(m.tierras[1]["bichos"].all(func(b): return b.es_arbusto()) and n.activo, "se acuestan todos")
+	comprobar(await _corre(39735), "llega al escalón " + _donde())
+	await _tirar_lena()
+	print("leña en ", mio(n.lena._suelta.global_position.x) if n.lena._suelta else NAN)
+	comprobar(await _trepar_ya(), "trepa el escalón " + _donde())
+	comprobar(await _recoger(), "la agarra arriba " + _donde())
+	comprobar(await _corre(40920), "sigue " + _donde())
+	await _tirar_lena()
+	await _por_la_liana(41000, 41325)
+	comprobar(await _recoger(), "segunda liana y otra vez la leña " + _donde())
+
+
+func _sin_lena() -> void:
+	var m := await _monte(37000)
+	n.lena.tiene = false
+	await _corre(37500)
+	for k in 200:
+		await _cuadros(1)
+		if not n.activo:
+			break
+	comprobar(not n.activo, "sin la leña lo agarran " + _donde())
+
+
+func _cerco() -> void:
+	var m := await _monte(42300)
+	await _corre(42570)
+	comprobar(m.cerco.fase == "cerco", "se paran todos " + _donde())
+	var seg := 0
+	for k in 1500:
+		await _cuadros(1)
+		seg += 1
+		if m.cerco._calma > 2.6 and m.cerco.fase == "cerco":
+			await _doble()
+		if m.cerco.fase == "fuego" or not n.activo:
+			break
+	comprobar(n.activo and m.cerco.fase == "fuego", "sacudiendo la leña aguanta hasta el viento (%.1f s)" % (seg / 60.0))
+	comprobar(await _corre(45600, [43215, 43745]), "corre del incendio y pasa los charcos caminando " + _donde())
+	await _cuadros(300)
+	comprobar(m.cerco.bichos.all(func(b): return b.estado == YvyPora.Estado.CAE), "los Yvy Póra caen y se consumen")
+	comprobar(not n.lena.tiene and n.activo, "la leña se consumió " + _donde())
+
+
+func _quieto() -> void:                      # el que no sacude la leña, o no corre del fuego, muere
+	var m := await _monte(42300)
+	await _corre(42570)
+	for k in 700:
+		await _cuadros(1)
+		if not n.activo:
+			break
+	comprobar(not n.activo and m.cerco.fase == "cerco", "si no sacude la leña lo agarran")
+	await _cuadros(200)
+	comprobar(n.activo and n.lena.tiene, "reaparece con la leña " + _donde())
+
+
+## Salta contra el escalón, se cuelga y sube sin perder tiempo.
+func _trepar_ya() -> bool:
+	Input.action_press("derecha")
+	await _deslizar(Vector2(0, -120))
+	for k in 200:
+		await _cuadros(1)
+		if k == 14:
+			Gestos.subir_colgado = true
+		if k > 14 and not n.trepando and n.is_on_floor():
+			break
+	await _soltar_dedo()
+	Input.action_release("derecha")
+	return n.activo and n.global_position.y - dy < 1100.0
+
+
+func _incendio() -> void:                    # solo el viento y la corrida del fuego
+	var m := await _monte(42300)
+	await _corre(42570)
+	m.cerco._falta = 2.5
+	for k in 600:
+		await _cuadros(1)
+		if m.cerco.fase == "fuego":
+			break
+	comprobar(await _corre(45600, [43215, 43745]), "corre del incendio " + _donde())
+	await _cuadros(120)

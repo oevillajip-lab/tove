@@ -73,7 +73,8 @@ func llama() -> Vector2:
 
 func _process(delta: float) -> void:
 	# cayendo a un pozo, la llama se pierde en la oscuridad del fondo (Terreno._profundidad)
-	fuego.modulate.a = 1.0 - smoothstep(935.0, 1000.0, fuego.global_position.y)
+	var hondo := nino.limite_caida - 750.0
+	fuego.modulate.a = 1.0 - smoothstep(hondo - 15.0, hondo + 50.0, fuego.global_position.y)
 	if _moja > 0.4:   # mojada: titila, a punto de apagarse
 		fuego.modulate.a *= 1.0 - randf() * (_moja - 0.4)
 	if _suelta:
@@ -152,6 +153,16 @@ func _acomodarse(delta: float) -> void:
 		fuego.visible = true
 		fuego.encender(true)
 		nino.manos.hacer_tramo("antorcha_encender", 32, -1))
+
+
+## Reaparece con ella en la mano, encendida (en los tramos que sin leña no se pueden pasar).
+func dar() -> void:
+	_olvidar_suelta()
+	tiene = true
+	_moja = 0.0
+	fuego.scale = Vector2.ONE
+	fuego.visible = true
+	fuego.encender(true)
 
 
 ## Cuánto adelante de los pies queda la punta de la leña cuando toca el fuego (el cuadro más bajo).

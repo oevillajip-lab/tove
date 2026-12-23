@@ -3,7 +3,7 @@
 	"nombre": "Mundo 5: La tierra del Ao Ao",
 	"corrida_y": -2514,
 	"nota_corrida_y": "el suelo de este mundo va en y 900; así empalma con la orilla donde deja Mbói Tu'ĩ (final del mundo 4)",
-	"largo": 29400,
+	"largo": 46400,
 	"talado": [
 		300,
 		6200
@@ -19,10 +19,7 @@
 			0.45
 		]
 	],
-	"flora": [
-		"b03",
-		"m11"
-	],
+	"flora": [],
 	"matas_camino": {
 		"carpetas": [
 			"res://vegetacion/plantas"
@@ -78,12 +75,50 @@
 			],
 			[
 				6420,
-				60000
+				28400
+			],
+			[
+				44180,
+				46400
 			]
 		]
 	},
-	"aguas": [],
-	"objetos": [],
+	"aguas": [
+		{
+			"x0": 44270,
+			"x1": 44785,
+			"y": 1118
+		},
+		{
+			"x0": 44985,
+			"x1": 45435,
+			"y": 1117
+		}
+	],
+	"objetos": [
+		{
+			"tipo": "gruta",
+			"x": 35300,
+			"camino": [
+				[
+					0,
+					1110
+				],
+				[
+					600,
+					1110
+				],
+				[
+					1190,
+					1110
+				]
+			],
+			"color": "#000000",
+			"oscura": true,
+			"nota": "la cueva del Pombero",
+			"arriba": 106
+		}
+	],
 	"eventos": [
 		{
 			"tipo": "tala",
@@ -243,6 +278,218 @@
 					"limite_x": 27850
 				}
 			]
+		},
+		{
+			"tipo": "yvy_pora",
+			"disparo_x": 28400,
+			"x": 29400,
+			"tierras": [
+				[
+					10,
+					1780,
+					800
+				],
+				[
+					1910,
+					2560,
+					2010
+				],
+				[
+					2930,
+					3590,
+					3060
+				],
+				[
+					4560,
+					5110,
+					4680
+				],
+				[
+					5270,
+					5960,
+					5400
+				]
+			],
+			"falsos": [
+				500,
+				1200,
+				3400,
+				5650
+			],
+			"apura": 0
+		},
+		{
+			"tipo": "estacas",
+			"disparo_x": 30500,
+			"x": 33000,
+			"montones": [
+				330,
+				640
+			]
+		},
+		{
+			"tipo": "estacas",
+			"disparo_x": 30500,
+			"x": 34590,
+			"montones": [
+				-34,
+				34
+			]
+		},
+		{
+			"tipo": "cueva_pombero",
+			"disparo_x": 33500,
+			"x": 35690,
+			"pombero_x": 36010,
+			"fogata_x": 36760,
+			"siguiente_x": 36600,
+			"boca_x": 35400,
+			"sale_x": 36420
+		},
+		{
+			"tipo": "yvy_monte",
+			"disparo_x": 35500,
+			"lena_x": 37500,
+			"tierras": [
+				{
+					"x": 37080,
+					"hasta_x": 38200,
+					"matas": [
+						[
+							273,
+							1.25
+						],
+						[
+							390,
+							1.25
+						],
+						[
+							555,
+							1.25
+						],
+						[
+							671,
+							1.12
+						],
+						[
+							768,
+							1.0
+						]
+					]
+				},
+				{
+					"x": 38530,
+					"hasta_x": 39790,
+					"matas": [
+						[
+							430,
+							1.0
+						],
+						[
+							505,
+							0.8
+						],
+						[
+							590,
+							1.25
+						],
+						[
+							668,
+							0.9
+						]
+					]
+				},
+				{
+					"x": 39800,
+					"hasta_x": 41000,
+					"matas": [
+						[
+							574,
+							1.12
+						],
+						[
+							660,
+							1.25
+						],
+						[
+							760,
+							1.0
+						],
+						[
+							861,
+							1.4
+						]
+					]
+				},
+				{
+					"x": 41330,
+					"hasta_x": 44200,
+					"matas": [
+						[
+							619,
+							0.85
+						],
+						[
+							707,
+							0.72
+						],
+						[
+							760,
+							1.12
+						],
+						[
+							865,
+							0.85
+						],
+						[
+							928,
+							1.4
+						],
+						[
+							1501,
+							1.4
+						],
+						[
+							1609,
+							0.85
+						],
+						[
+							1743,
+							1.0
+						],
+						[
+							1808,
+							0.85
+						],
+						[
+							1917,
+							1.25
+						],
+						[
+							2019,
+							0.85
+						],
+						[
+							2133,
+							1.25
+						],
+						[
+							2188,
+							1.0
+						],
+						[
+							2290,
+							1.0
+						]
+					]
+				}
+			],
+			"cerco": {
+				"x": 42560,
+				"agua_x": 44270,
+				"fin_x": 45440
+			},
+			"nota": "con la leña en la mano no atacan; la última tierra es el cerco y el incendio"
 		}
 	],
 	"hondo": [
@@ -258,5 +505,38 @@
 			27700,
 			1330
 		]
+	],
+	"matas_zonas": [
+		[
+			28500,
+			44180,
+			{
+				"carpetas": [
+					"res://vegetacion/plantas"
+				],
+				"sin": [
+					"palmito",
+					"costilla_adan",
+					"orquideas",
+					"bromelia"
+				],
+				"separacion": [
+					190,
+					430
+				],
+				"alto": [
+					55,
+					125
+				],
+				"semilla": 41
+			}
+		]
+	],
+	"fogatas": [
+		{
+			"x": 36760,
+			"encendida": false,
+			"nota": "la prende el Pombero al salir de la cueva"
+		}
 	]
 }

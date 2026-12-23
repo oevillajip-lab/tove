@@ -4,7 +4,7 @@ extends Node2D
 ## tierra, detrás de la mata); se mueve raro cuando el niño ya pasó, se levanta y lo corre.
 ## Al volver a esconderse se achica y es un arbusto otra vez. Lo maneja YvyPersecucion.
 
-enum Estado { ARBUSTO, LEVANTA, CORRE, ESCONDE, AGARRA }
+enum Estado { ARBUSTO, LEVANTA, CORRE, ESCONDE, AGARRA, CAE }
 
 const MATA := "res://vegetacion/frente/arbusto.png"
 const MATA_ALTO := 128.0
@@ -20,6 +20,7 @@ var _escala := Vector2.ONE
 var _terreno: Terreno
 var _t := 0.0
 var _pies := 0.0              # lo que entran sus pies en el suelo
+var _fuego: Fuego            # solo cuando se prende
 var _raro := 0.0              # cuánto se está moviendo la mata, sin viento
 
 
@@ -34,8 +35,9 @@ static func mata(x: float, y: float) -> Sprite2D:
 	return s
 
 
-func iniciar(x: float, terreno: Terreno) -> void:
+func iniciar(x: float, terreno: Terreno, tam := 1.0) -> void:
 	_terreno = terreno
+	scale = Vector2.ONE * tam
 	x_inicial = x
 	animado = Animado.new()
 	animado.cargar("res://mitos/yvy_pora")
@@ -51,6 +53,11 @@ func iniciar(x: float, terreno: Terreno) -> void:
 func reiniciar() -> void:
 	estado = Estado.ARBUSTO
 	position.x = x_inicial
+	animado.rotation = 0.0
+	animado.speed_scale = 1.0
+	if _fuego:
+		_fuego.queue_free()
+		_fuego = null
 	_apoyar()
 	_poner(0.0)
 	_raro = 0.0
@@ -102,7 +109,44 @@ func correr(dir: float, vel: float, desde: float, hasta: float, delta: float) ->
 	position.x = clampf(position.x + dir * vel * delta, desde, hasta)
 	_apoyar()
 	var v := absf(position.x - antes) / maxf(delta, 0.001)
-	animado.poner("correr", -1, clampf(v / 300.0, 0.4, 1.35))
+	if vel < 160.0:
+		animado.poner("caminar", -1, clampf(v / 70.0, 0.25, 1.6) / scale.x)
+	else:
+		animado.poner("correr", -1, clampf(v / 300.0, 0.4, 1.35) / scale.x)
+
+
+## Se corre de lugar sin dejar de parecer una mata.
+func arrastrar(dx: float) -> void:
+	position.x += dx
+	_apoyar()
+	inquietar(0.5)
+
+
+## Es madera seca: arde, y en el agua o al consumirse cae.
+func arder(alto := 105.0) -> void:
+	if _fuego:
+		return
+	_fuego = Fuego.new()
+	_fuego.alto = alto
+	_fuego.solo_llama = true
+	_fuego.con_humo = false
+	_fuego.position = Vector2(0, -28.0)
+	_fuego.encendido = false
+	_fuego.encender()
+	_fuego.z_index = 6
+	add_child(_fuego)
+
+
+func caer() -> void:
+	if estado == Estado.CAE:
+		return
+	estado = Estado.CAE
+	_t = 0.0
+	animado.speed_scale = 0.0
+	if _fuego:
+		_fuego.z_as_relative = false
+		_fuego.z_index = 3               # el pie de la llama, detrás del suelo
+	Ambiente.tocar(self, "aterrizar", -9.0, 0.8)
 
 
 func agarrar() -> void:
@@ -143,6 +187,16 @@ func _process(delta: float) -> void:
 				estado = Estado.ARBUSTO
 				_raro = 0.0
 				_poner(0.0)
+		Estado.CAE:                          # se dobla, queda tirado y el fuego se le va
+			var k := smoothstep(0.0, 0.55, _t)
+			animado.rotation = 1.42 * animado.mirando * k
+			animado.position.y = _pies + 12.0 * k
+			if _fuego:
+				_fuego.position = Vector2(60.0 * animado.mirando * k, lerpf(-28.0, 24.0, k))
+				_fuego.scale = Vector2.ONE * lerpf(1.0, 0.3, smoothstep(0.4, 4.0, _t))
+				if _t > 4.0 and _fuego.encendido:
+					_fuego.encender(false)
+					Humo.en(self, global_position + Vector2(60.0 * animado.mirando, -10), 9.0, 0.9)
 		Estado.ARBUSTO:
 			if _raro > 0.0:                  # tiembla a tirones, y la punta de su copa sube y mira
 				_raro = maxf(0.0, _raro - delta * 0.7)

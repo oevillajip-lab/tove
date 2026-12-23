@@ -33,10 +33,11 @@ func _process(delta: float) -> void:
 		if n == null:
 			return
 		_lena = n.get("lena")
-	visible = _lena.encendida() and _lena.fuego.visible
+	var f := _lena.fuego if _lena.encendida() else get_tree().get_first_node_in_group("luz_de_cueva") as Fuego   # otro que lleva fuego
+	visible = f != null and f.visible
 	if not visible:
 		return
 	_t += delta
-	global_position = _lena.llama()
+	global_position = f.global_position
 	var titila := 1.0 + sin(_t * 11.0) * 0.04 + sin(_t * 23.0 + 1.7) * 0.03
-	scale = Vector2.ONE * RADIO * 2.0 / 256.0 * titila * _lena.fuego.scale.x
+	scale = Vector2.ONE * RADIO * 2.0 / 256.0 * titila * f.scale.x

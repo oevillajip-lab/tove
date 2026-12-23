@@ -4,7 +4,7 @@ extends RefCounted
 ## tocar las posiciones guardadas en Godot. Lo usa Recorrido ("corrida_y" en escena.json).
 
 ## Listas con puntos [x, y] (las demás listas guardan medidas o posiciones en x).
-const LISTAS_XY := ["piso", "suelo"]
+const LISTAS_XY := ["piso", "suelo", "camino"]
 
 
 static func aplicar(d: Dictionary, dy: float) -> void:

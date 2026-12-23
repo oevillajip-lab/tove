@@ -16,11 +16,13 @@ const MAX_ABAJO := 220.0        # sobre una grieta no baja al vacío: queda en e
 
 var _terreno: Terreno
 var _abajo := MAX_ABAJO
+var _arriba := MAX_ARRIBA
 
 
 func armar(cfg: Dictionary, escena: Escena) -> void:
 	_terreno = escena.terreno
 	_abajo = float(cfg.get("hondo", MAX_ABAJO))
+	_arriba = float(cfg.get("arriba", MAX_ARRIBA))   # hasta dónde busca el techo (afuera de la boca no hay)
 	z_index = 1                  # detrás del suelo y del niño, delante del fondo lejano
 	var x0 := float(cfg["x"])
 	var linea := PackedVector2Array()
@@ -34,7 +36,7 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		var n := maxi(1, int(linea[i].distance_to(linea[i + 1]) / PASO))
 		for k in n:
 			var p := linea[i].lerp(linea[i + 1], float(k) / n)
-			techo.append(Vector2(p.x, _hasta(p, -MAX_ARRIBA) - 6.0))
+			techo.append(Vector2(p.x, _hasta(p, -_arriba) - 6.0))
 			piso.append(Vector2(p.x, _hasta(p, _abajo) + 10.0))
 	_hondo(piso)
 	_boca(techo, piso)

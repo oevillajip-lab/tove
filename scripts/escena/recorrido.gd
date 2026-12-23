@@ -49,6 +49,10 @@ func unir(rutas: Array) -> Dictionary:
 		if not matas.is_empty():
 			matas["carpetas"] = matas.get("carpetas", ["res://vegetacion/plantas"]) + d.get("flora", []).map(
 				func(e): return "res://vegetacion/flora/" + e)
+		for z in d.get("matas_zonas", []):   # un pedazo del mundo con otras matas: [x0, x1, cambios]
+			var otras: Dictionary = d.get("matas_camino", {}).duplicate(true)
+			otras.merge(z[2], true)
+			res["matas_tramos"].append([corrida + float(z[0]), corrida + float(z[1]), otras])
 		res["matas_tramos"].append([corrida, corrida + float(d["largo"]), matas])
 		corrida += float(d.get("largo", 8000))
 	res["largo"] = corrida
@@ -258,6 +262,8 @@ func _evento(e: Dictionary, dx: float) -> Dictionary:
 			c[k] = c[k].map(func(v): return float(v) + dx)
 		elif k == "x" or String(k).ends_with("_x"):
 			c[k] = float(c[k]) + dx
-		elif k in ["tandas", "arboles"] and c[k] is Array and not c[k].is_empty() and c[k][0] is Dictionary:   # cada uno con su propia x
+		elif k in ["tandas", "arboles", "tierras"] and c[k] is Array and not c[k].is_empty() and c[k][0] is Dictionary:   # cada uno con su propia x
 			c[k] = c[k].map(func(t): return _evento(t, dx))
+		elif k == "cerco":
+			c[k] = _evento(c[k], dx)
 	return c

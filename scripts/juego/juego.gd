@@ -139,6 +139,7 @@ func _despues_de_la_fisica() -> void:
 	for f in escena.datos.get("fogatas", []):
 		var fogata := Fogata.new()
 		var fx := float(f.get("x", 0))
+		fogata.encendida = f.get("encendida", true)
 		# apoyada en lo más bajo bajo todo su ancho y metida en la tierra: las piedras no quedan al aire
 		var piso := escena._apoyo(fx, fogata.ancho * 1.2, float(f.get("y", -200.0)) - 300.0)
 		if is_nan(piso):

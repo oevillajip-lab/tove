@@ -8,6 +8,7 @@ extends Node
 const CALMA := 0.05
 
 static var callado := false    # el silencio antes del Ao Ao: ni una hoja
+static var tormenta := 0.0     # un vendaval que manda sobre las ráfagas (0 nada, 1 dobla los árboles)
 static var ahora := CALMA      # para quien quiera saberlo (hojas que caen en la ráfaga)
 
 var _espera := 0.0
@@ -23,6 +24,7 @@ var _filtro2 := 0.0
 
 func _ready() -> void:
 	callado = false
+	tormenta = 0.0
 	_espera = randf_range(8.0, 14.0)
 	var g := AudioStreamGenerator.new()
 	g.mix_rate = 11025.0           # grave: alcanza con poco, liviano para el teléfono
@@ -54,6 +56,8 @@ func _process(delta: float) -> void:
 		r = maxf(CALMA, _fuerza * smoothstep(0.0, 0.25, x) * (1.0 - smoothstep(0.45, 1.0, x)))
 	if callado:
 		r = move_toward(ahora, 0.0, delta * 0.2)
+	if tormenta > 0.0:
+		r = maxf(r, move_toward(ahora, tormenta, delta * 0.9))
 	ahora = r
 	RenderingServer.global_shader_parameter_set("rafaga", r)
 	_soplar(r)
