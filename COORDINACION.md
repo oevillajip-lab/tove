@@ -4,6 +4,11 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · La cámara del comienzo es continua
+
+- El tope izquierdo de la cámara se ponía de golpe al terminar la apertura (677 px en pantalla ancha). Ahora entra de a poco
+  mientras el niño se levanta (`Apertura._acomodar`). Lo controla `probar_apertura.gd` (`--ancho=1920|2340|3060`).
+
 ### 23/12 · Don Claudio · Lo de adelante no tapa ni flota
 
 - El tapir de A15 pasaba entero sobre el pozo: `MonteFrente` se reemplazó por `CruceFrente` (animales) y `Frente` (árboles).

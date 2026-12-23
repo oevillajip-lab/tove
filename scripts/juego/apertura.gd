@@ -7,6 +7,7 @@ extends Node
 ## cfg: {entrada_x, borde_x (la punta del peñasco), personas: [nombres]}
 
 const IZQUIERDA := -420       # hasta dónde se ve a la izquierda jugando: el pie del peñasco
+const ACOMODA := 4.5          # s que tarda la cámara en llegar a ese tope, mientras él se levanta
 const DETRAS := [230.0, 330.0, 455.0]   # a cuánto lo siguen
 const CAE := 1300.0           # la caída, algo más lenta que un salto: es larga y tiene que verse
 const CAE_MAX := 980.0
@@ -24,6 +25,7 @@ var _cam: Camara
 var _fase := "corre"
 var _t := 0.0
 var _vel := Vector2.ZERO
+var _tope := 0.0              # borde izquierdo de lo que se ve cuando empieza a levantarse
 
 
 func iniciar(datos: Dictionary, n: Nino, m: Node2D, t: Terreno) -> void:
@@ -109,11 +111,20 @@ func _physics_process(delta: float) -> void:
 			if _t > TIRADO:
 				_pasar("levanta")
 				_cam.soltar(self)
+				_cam.a_ras = true
+				_tope = _cam.get_screen_center_position().x - _cam.get_viewport_rect().size.x * 0.5 / _cam.zoom.x
 				nino.animado.poner("levantarse")
 		"levanta":
+			_acomodar()
 			_pegar()
 			if not nino.animado.is_playing():
 				_terminar()
+
+
+## El tope de la izquierda entra de a poco: puesto de golpe al final, la cámara pegaba un tirón
+## (más grande cuanto más ancha la pantalla). Cuando vuelve el control ya está en su lugar.
+func _acomodar() -> void:
+	_cam.limit_left = roundi(lerpf(minf(_tope, IZQUIERDA), IZQUIERDA, smoothstep(0.0, ACOMODA, _t)))
 
 
 func _pasar(fase: String) -> void:
@@ -179,4 +190,5 @@ func _terminar() -> void:
 	nino.velocity = Vector2.ZERO
 	nino.activo = true
 	_cam.soltar(self)
+	_cam.a_ras = false
 	_cam.limit_left = IZQUIERDA

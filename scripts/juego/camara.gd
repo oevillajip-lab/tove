@@ -14,6 +14,7 @@ const SUBIDA := (0.75 - ALTURA_SUELO) * 1080.0   # px que subió todo desde el e
 const RAPIDEZ_ENCUADRE := 1.2     # 1/s: ~2,5 s para llegar al encuadre pedido (o volver)
 
 var objetivo: Node2D
+var a_ras := false                # una escena lo mueve ("trepando") pero está en el suelo: encuadre normal
 var _alto := ALTURA_SUELO
 var _adelante := ADELANTE
 var _zoom := 1.0
@@ -55,7 +56,7 @@ func soltar(quien: Object) -> void:
 func _destino() -> Vector2:
 	var mirar: float = objetivo.get("mirando") if objetivo.get("mirando") != null else 1.0
 	var sube: bool = objetivo.get("trepando") == true or objetivo.get("en_rama") == true
-	var alto := ALTURA_TREPANDO if sube else ALTURA_SUELO
+	var alto := ALTURA_TREPANDO if sube and not a_ras else ALTURA_SUELO
 	_alto = lerpf(_alto, alto, 0.05)          # el cambio de encuadre, de a poco
 	return objetivo.global_position + Vector2(mirar * _adelante, -(_alto - 0.5) * 1080.0 / _zoom - _subir)
 
