@@ -2,16 +2,17 @@ class_name Apertura
 extends Node
 ## El comienzo del juego (Oscar, 22/12): se mira, no se juega, y no tiene cortes. El niño corre por
 ## lo alto de un peñasco con los hombres pisándole los talones, salta al vacío y cae de alto,
-## pero no tanto como para matarse (Oscar, 23/12: la mitad). Ellos llegan al borde y se quedan mirando. Él queda tirado un rato, se levanta, y recién
-## ahí empieza el juego. Se ve una sola vez: muriendo después se vuelve al punto de control.
+## pero no tanto como para matarse (Oscar, 23/12: la mitad). Ellos llegan al borde y se quedan mirando. Él cae parado, como en cualquier salto, pero viene tan
+## fuerte que se le doblan las piernas y se va de boca (Oscar, 23/12: nunca caer de panza). Se levanta y recién ahí empieza el juego. Se ve una sola vez: muriendo después se vuelve al punto de control.
 ## cfg: {entrada_x, borde_x (la punta del peñasco), personas: [nombres]}
 
 const IZQUIERDA := -420       # hasta dónde se ve a la izquierda jugando: el pie del peñasco
 const DETRAS := [230.0, 330.0, 455.0]   # a cuánto lo siguen
 const CAE := 1300.0           # la caída, algo más lenta que un salto: es larga y tiene que verse
 const CAE_MAX := 980.0
-const TIRADO := 2.4           # s en el suelo, contando el golpe
-const CADERA := 62.0          # px de los pies a la cadera: cayendo, el dibujo cuelga de ella
+const PISA := 0.24            # s que aguanta de pie, agachándose
+const DOBLA := 6              # cuadro de "caer_frente" en que ya va de rodillas
+const TIRADO := 0.7           # s en el suelo antes de moverse
 const HUNDIDO := 15.0         # px que el cuerpo tendido se mete en la base: nunca parece flotar (parado, lo de siempre)
 
 var cfg := {}
@@ -84,7 +85,26 @@ func _physics_process(delta: float) -> void:
 		"cae":
 			_caer(delta)
 			_hombres()
+		"pisa":                                      # los pies primero: se agacha por el envión
+			_hombres()
+			_resbalar(delta, 260.0)
+			nino.animado.poner("aterrizar_fuerte", 1 if _t < PISA * 0.4 else 2)
+			_pegar()
+			if _t > PISA:
+				nino.animado.poner("caer_frente", DOBLA)
+				nino.animado.play("caer_frente", 1.25)
+				_pasar("rueda")
+		"rueda":                                     # y se va hacia adelante
+			_hombres()
+			_resbalar(delta, 230.0)
+			_pegar()
+			if _t > 0.2 and _t - delta <= 0.2:
+				Ambiente.tocar(mundo, "aterrizar", -9.0)
+				_cam.temblar(4.0, 0.25)
+			if not nino.animado.is_playing():
+				_pasar("tirado")
 		"tirado":
+			_hombres()
 			_pegar()
 			if _t > TIRADO:
 				_pasar("levanta")
@@ -101,34 +121,37 @@ func _pasar(fase: String) -> void:
 	_t = 0.0
 
 
+## Lo que todavía avanza por el suelo.
+func _resbalar(delta: float, freno: float) -> void:
+	_vel.x = move_toward(_vel.x, 0.0, freno * delta)
+	nino.global_position.x += _vel.x * delta
+
+
 func _caer(delta: float) -> void:
 	_vel.y = minf(_vel.y + CAE * delta, CAE_MAX)
-	_vel.x = move_toward(_vel.x, 200.0, 150.0 * delta)   # cae en el claro del pie, antes del helecho
+	_vel.x = move_toward(_vel.x, 165.0, 190.0 * delta)   # cae en el claro del pie, antes del helecho
 	nino.global_position += _vel * delta
 	var a := nino.animado
-	var abajo := 0.0                                  # hasta dónde llega el cuerpo
-	if _vel.y < 60.0:
-		a.poner("salto_corriendo")
-	else:                                            # manotea en el aire
-		a.poner("caer_alto")
-		a.position.y = -CADERA
-		abajo = a.pies_en("caer_alto", a.frame) - CADERA
+	a.poner("salto_corriendo", NinoAnim.cuadro_salto(_vel.y))
+	a.position.y = -a.pies_en(a.animation, a.frame)
 	var y := terreno.altura_en(nino.global_position.x, nino.global_position.y - 60.0)
-	if _vel.y > 0.0 and nino.global_position.y + abajo >= y:
+	if _vel.y > 0.0 and nino.global_position.y >= y:
 		a.position.y = Nino.HUNDIR
-		a.poner("impacto")
+		a.poner("aterrizar_fuerte", 1)
 		_pegar()
 		nino.aterrizo.emit(nino.global_position, 1.0)
 		_cam.temblar(9.0, 0.45)
 		_cam.encuadrar(self, 60.0, 1.12, 0.0)
-		_pasar("tirado")
+		_pasar("pisa")
 
 
 ## Tendido o levantándose: lo más bajo de su dibujo, siempre metido en el suelo.
 func _pegar() -> void:
 	var a := nino.animado
 	var y := terreno.altura_en(nino.global_position.x, nino.global_position.y - 90.0)
-	var parado := smoothstep(0.45, 0.85, float(a.frame) / a.cantidad("levantarse")) if a.animation == "levantarse" else 0.0
+	var parado := 1.0 if a.animation == "aterrizar_fuerte" else 0.0
+	if a.animation == "levantarse":
+		parado = smoothstep(0.45, 0.85, float(a.frame) / a.cantidad("levantarse"))
 	nino.global_position.y = y - a.pies_en(a.animation, a.frame) + lerpf(HUNDIDO, Nino.HUNDIR, parado) - a.position.y
 
 

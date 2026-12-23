@@ -53,7 +53,7 @@ func _elegir(delta: float) -> void:
 		if nino.estira_a_liana():                # los brazos arriba hacia la liana: se ve que llega
 			_poner("agarrarse", 0)
 			return
-		_poner(_salto, 1 if vy < -250.0 else (2 if vy < -80.0 else (3 if vy < 200.0 else 4)))   # con leña, su versión
+		_poner(_salto, cuadro_salto(vy))   # con leña, su versión
 		return
 	a.rotation = 0.0
 	if _aire:
@@ -80,6 +80,11 @@ func _elegir(delta: float) -> void:
 		_poner("sigilo", -1, clampf(vx / Nino.SIGILO, 0.5, 1.3))
 	else:
 		_poner("correr", -1, clampf(vx / Nino.CORRER, 0.55, 1.1))
+
+
+## Qué cuadro del salto va según si sube o cae (también lo usa la Apertura).
+static func cuadro_salto(vy: float) -> int:
+	return 1 if vy < -250.0 else (2 if vy < -80.0 else (3 if vy < 200.0 else 4))
 
 
 ## Pone la animación; con la leña en la mano, su versión con la leña (los cuadros

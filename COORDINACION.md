@@ -6,6 +6,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Comienzo, caída nueva (Oscar):** ya no cae de panza. Usa el salto normal, toca con los pies, se le doblan las
+  rodillas (`aterrizar_fuerte` → `caer_frente`), queda tendido un momento y se levanta. `caer_alto` e `impacto` quedan sin uso en la apertura.
 - 23/12/2026 · Don Claudio · **Ao Ao, correcciones de Oscar:** matan siempre que tocan; ataca uno y los demás esperan su turno zapateando
   (`manada_ao_ao.gd`); tumban todo árbol, también los gigantes; solo la palmera los hace irse, y al avanzar vuelven. En el fondo de la
   estampida se los ve cazar (`caza_fondo.gd`) y todos los animales llevan el color de su plano. Reglas en AGENTS.md y CLAUDE.md.
