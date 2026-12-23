@@ -6,6 +6,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Jasy del mundo 1:** ya no gira como una hoja (`giro_suave` aplastaba el dibujo). Tiene su media vuelta en 3D
+  (`personajes/jasy_jatere/girar`, `render_jasy.py girar`): mira al niño, gira con dos pasitos y sale corriendo.
 - 23/12/2026 · Don Claudio · **D10, pecaríes:** se borraban a 1550 px del niño, que desde el árbol caía justo en el borde del barranco. Ahora lo saltan y siguen;
   una manada que huye se borra recién a 2400 px y fuera de la pantalla (`Manada.FUERA` y `_se_ve`, todos los mundos). Prueba: `probar_mundo4 --solo=pecaries`.
 - 23/12/2026 · Don Claudio · **B42, murciélagos:** corren al niño 700 px como mucho y, si choca con algo, ahí termina: el control siempre vuelve

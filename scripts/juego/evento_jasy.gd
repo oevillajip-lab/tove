@@ -15,7 +15,7 @@ const DURA_PASO := 0.7    # cada paso (un ciclo de caminar son dos)
 var nino: Nino
 var animado: Animado
 var esperar := false             # el jaguar frenó: se levanta
-var _fase := "agachado"          # agachado, aparece, viene, mira, corre
+var _fase := "agachado"          # agachado, aparece, viene, mira, gira, corre
 var _t := 0.0
 var _terreno: Terreno
 var _quiere_venir := false
@@ -30,7 +30,6 @@ func iniciar(x: float, n: Nino, t: Terreno) -> void:
 	animado.cargar("res://personajes/jasy_jatere")
 	add_child(animado)
 	animado.mirando = -1.0          # mira hacia donde viene el niño
-	animado.giro_suave = 0.45       # giro sutil y natural
 	animado.poner("aparecer", 0)    # agachado, quieto entre el pasto
 	global_position = Vector2(x, 0)
 	_apoyar()
@@ -68,17 +67,19 @@ func _process(delta: float) -> void:
 				_vel = 0.0
 				animado.poner("aparecer", animado.cantidad("aparecer") - 1)   # parado, mirándolo
 		"mira":
-			if _t > 0.9:   # se da vuelta suavemente y sale corriendo, riéndose
-				_fase = "corre"
-				_vel = 0.0
-				animado.mirando = 1.0
+			if _t > 0.9:   # se da vuelta (girado en 3D, nunca aplastando el dibujo) y sale corriendo, riéndose
+				_fase = "gira"
+				animado.poner("girar")
 				if ResourceLoader.exists("res://sonidos/jasy_risa.ogg"):
 					Ambiente.tocar(self, "jasy_risa", -8.0)
+		"gira":
+			if not animado.is_playing():
+				_fase = "corre"
+				animado.mirando = 1.0
 		"corre":
-			if not animado.girando():
-				_vel = move_toward(_vel, CORRE, 420.0 * delta)
-				global_position.x += _vel * delta
-				animado.poner("correr")
+			_vel = move_toward(_vel, CORRE, 420.0 * delta)
+			global_position.x += _vel * delta
+			animado.poner("correr")
 			var vp := get_viewport()
 			var r: Rect2 = vp.get_canvas_transform().affine_inverse() * vp.get_visible_rect()
 			if global_position.x > r.end.x + 150.0:   # recién fuera de la pantalla
