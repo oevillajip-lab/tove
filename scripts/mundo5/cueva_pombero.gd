@@ -42,7 +42,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	_fuego = Fuego.new()
 	_fuego.alto = 34.0
 	_fuego.con_humo = false
-	_fuego.radio_luz = 330.0
+	_fuego.radio_luz = 620.0
 	_fuego.encendido = false
 	add_child(_fuego)
 	_fuego.visible = false

@@ -123,6 +123,8 @@
 			],
 			"color": "#000000",
 			"hondo": 560,
+			"radio": 560,
+			"grabados": [{"panel": 3, "dx": 590, "dy": -200}, {"panel": 1, "dx": 1300, "dy": -200, "espejo": true}, {"panel": 2, "dx": 1960, "dy": -200, "espejo": true}],
 			"oscura": true
 		},
 		{

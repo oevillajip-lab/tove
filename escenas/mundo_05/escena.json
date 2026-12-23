@@ -97,25 +97,27 @@
 	"objetos": [
 		{
 			"tipo": "gruta",
-			"x": 35300,
+			"x": 34930,
 			"camino": [
 				[
 					0,
 					1110
 				],
 				[
-					600,
+					780,
 					1110
 				],
 				[
-					1190,
+					1540,
 					1110
 				]
 			],
 			"color": "#000000",
 			"oscura": true,
 			"nota": "la cueva del Pombero",
-			"arriba": 106
+			"arriba": 480,
+			"radio": 780,
+			"grabados": [{"panel": 2, "dx": 375, "dy": -108, "escala": 0.85}, {"panel": 1, "dx": 935, "dy": -145, "escala": 0.95}, {"panel": 3, "dx": 1385, "dy": -62, "escala": 0.62}]
 		}
 	],
 	"eventos": [
@@ -353,12 +355,12 @@
 		{
 			"tipo": "cueva_pombero",
 			"disparo_x": 33500,
-			"x": 35690,
-			"pombero_x": 36010,
+			"x": 35400,
+			"pombero_x": 35720,
 			"fogata_x": 36760,
 			"siguiente_x": 36600,
-			"boca_x": 35400,
-			"sale_x": 36420
+			"boca_x": 34940,
+			"sale_x": 36520
 		},
 		{
 			"tipo": "yvy_monte",

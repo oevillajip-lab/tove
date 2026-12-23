@@ -4,12 +4,18 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · Cuevas con grabados rupestres del Paraguay
+
+- Cueva del Pombero (E35–E37): el cerro es más ancho y alto que la pantalla y la bóveda más alta; al salir, atrás queda roca.
+- El fuego alumbra más (`radio` de la gruta: 560 en el mundo 3 y 780 en el 5). En las grietas del mundo 3 ya no se ve el cielo.
+- Grabados en la pared (`grabados` de la gruta, `herramientas/crear_grabados.py`, `shaders/grabado.gdshader`): réplicas de los signos
+  de Cerro Guasu / Jasuka Venda (Amambay), el estilo de pisadas de Itá Letra. Fuentes: Lasheras y Fatás 2013 y 2015 (Altamira).
+
 ### 23/12 · Don Claudio · El Pombero sostiene la leña y los Ao Ao caminan
 
 - Pombero: animaciones `*_lena` (`render_antorcha.py pombero`), con la leña en el puño; la llama sigue `Animado.punta()`.
 - Ao Ao: al caminar se ponían dos animaciones por cuadro y el paso se reiniciaba siempre. Ahora hay una sola (`Corredor._andar`) y
   avanza lo que pisan las patas (`Animado.vel_natural`, `"avance"`). Lo controla `probar_pasos.gd`.
-- Pendiente, esperando el arte de Oscar: que la cueva del Pombero (E35–E37) parezca una cueva, con más luz y pinturas rupestres.
 
 ### 23/12 · Don Claudio · La cámara del comienzo es continua
 

@@ -49,9 +49,9 @@ func _estacas_matan() -> void:
 
 
 func _cueva() -> void:
-	await _evento5(["cueva_pombero"], 35300)
+	await _evento5(["cueva_pombero"], 34760)
 	var c: CuevaPombero = _nodo(CuevaPombero)
-	await _corre(35700)
+	await _corre(35410)
 	comprobar(n.congelado, "en la cueva se corta el control " + _donde())
 	var camina := 0
 	for k in 2400:

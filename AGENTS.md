@@ -103,6 +103,10 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - **Nada cortado arriba.** Todo cerro, techo o terreno superior sigue hasta salir de cuadro o termina en un borde natural
   apoyado. Mirá cada tramo también desde abajo: si se ve un pedazo suelto o recto en el aire, está mal.
 
+- **Cuevas (Oscar, 23/12).** Una cueva va dentro de un cerro que sale de cuadro: nunca se ve el cielo por detrás ni la entrada y la
+  salida a la vez. Toda cueva que se alumbre con fuego lleva en la pared del fondo grabados reales del Paraguay, como raspados
+  (`grabados`). No inventar signos: salen de `crear_grabados.py`, que cita los estudios.
+
 ### Acertijos y encuentros
 
 - Hacé que el niño observe, pruebe, vuelva sobre sus pasos y vea qué cambió.

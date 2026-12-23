@@ -7,8 +7,10 @@ extends Node2D
 ## "oscura": negro total; solo la leña encendida alumbra un poco la pared a su alrededor
 ## (las siluetas del piso, las grietas y el niño se ven contra esa luz). "hondo": sobre una
 ## grieta la pared baja hasta ese tanto (la grieta no deja ver el cielo de atrás).
-## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color, oscura, hondo}
+## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color, oscura, hondo,
+## radio (hasta dónde alumbra el fuego), grabados (paneles rupestres, solo en las oscuras)}
 
+const GRABADO := preload("res://shaders/grabado.gdshader")
 const PASO := 30.0
 const MAX_ARRIBA := 900.0
 const BOCA := 5                  # tramos (de PASO) en que la boca se curva
@@ -36,9 +38,10 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		var n := maxi(1, int(linea[i].distance_to(linea[i + 1]) / PASO))
 		for k in n:
 			var p := linea[i].lerp(linea[i + 1], float(k) / n)
-			techo.append(Vector2(p.x, _hasta(p, -_arriba) - 6.0))
+			techo.append(Vector2(p.x, _hasta(p, -_arriba) - 20.0))
 			piso.append(Vector2(p.x, _hasta(p, _abajo) + 10.0))
-	_hondo(piso)
+	_pasarse(piso, 1.0)
+	_pasarse(techo, -1.0)
 	_boca(techo, piso)
 	var fondo := PackedVector2Array(piso)
 	techo.reverse()
@@ -52,8 +55,24 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		_claro(Vector2(x0 + float(l[0]), float(l[1])), pared.color)
 	if cfg.get("oscura", false):
 		var luz := LuzDeLena.new()
+		luz.radio = float(cfg.get("radio", luz.radio))
 		pared.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW   # la luz solo pinta la pared de la gruta
 		pared.add_child(luz)
+		for g in cfg.get("grabados", []):
+			luz.alumbrar(_grabado(pared, g, Vector2(x0, linea[0].y)))
+
+
+## Un panel de grabados en la pared ({panel, dx, dy: su centro desde el comienzo del camino, escala, espejo}): dibujos en objetos/grabados.
+func _grabado(pared: Polygon2D, g: Dictionary, desde: Vector2) -> ShaderMaterial:
+	var s := Sprite2D.new()
+	s.texture = load("res://objetos/grabados/%d.png" % int(g["panel"]))
+	s.position = desde + Vector2(float(g["dx"]), float(g["dy"]))
+	s.scale = Vector2.ONE * float(g.get("escala", 1.0))
+	s.flip_h = g.get("espejo", false)
+	s.material = ShaderMaterial.new()
+	s.material.shader = GRABADO
+	pared.add_child(s)
+	return s.material
 
 
 ## Las bocas de la gruta no son un corte recto: en los primeros y últimos tramos la pared del
@@ -67,14 +86,14 @@ func _boca(techo: PackedVector2Array, piso: PackedVector2Array) -> void:
 			techo[j].y = lerpf(techo[j].y, piso[j].y - 20.0, f)
 
 
-## Sobre el borde de una grieta, la pared baja lo que baje la muestra vecina más honda: así
-## entre muestra y muestra no queda una cuña de cielo a la vista junto a la pared de la grieta.
-func _hondo(piso: PackedVector2Array) -> void:
-	var orig := piso.duplicate()
-	for i in piso.size():
+## Entre muestra y muestra puede haber un borde de grieta o una punta del techo: cada una toma lo más hondo (o lo más
+## alto, sentido -1) de sus vecinas. La roca de adelante tapa lo que sobra y no se cuela ninguna cuña de cielo.
+func _pasarse(linea: PackedVector2Array, sentido: float) -> void:
+	var orig := linea.duplicate()
+	for i in linea.size():
 		for j in [i - 1, i + 1]:
-			if j >= 0 and j < orig.size():
-				piso[i].y = maxf(piso[i].y, orig[j].y)
+			if j >= 0 and j < orig.size() and (orig[j].y - linea[i].y) * sentido > 0.0:
+				linea[i].y = orig[j].y
 
 
 ## Hasta dónde llega el terreno desde p en vertical (hacia arriba si d < 0).
@@ -85,7 +104,7 @@ func _hasta(p: Vector2, d: float) -> float:
 		q.exclude = q.exclude + [hit.rid]
 		hit = get_world_2d().direct_space_state.intersect_ray(q)
 	if not hit:
-		return p.y + (d if d < 0.0 else 80.0)
+		return p.y + (d if d < 0.0 or _abajo > MAX_ABAJO else 80.0)
 	return hit.position.y
 
 
