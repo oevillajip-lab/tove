@@ -71,7 +71,7 @@ func _cruce() -> void:                    # E21 a E24: Mbói Tu'ĩ lo cruza sobr
 	Input.action_release("derecha")
 	comprobar(n.congelado, "empieza el encuentro (x %d, y %d)" % [mio(n.global_position.x) - _x5(), n.global_position.y - j.escena.alturas[4]])
 	t = 0
-	while t < 2600 and n.congelado:
+	while t < 3600 and n.congelado:
 		await _cuadros(1)
 		t += 1
 	await _cuadros(30)

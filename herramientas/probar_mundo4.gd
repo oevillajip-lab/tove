@@ -469,7 +469,7 @@ func _laguna() -> void:                   # lo último de la corrida, Mbói Tu'�
 	var t := 0
 	var huyeron := false
 	var cruzo := false
-	while t < 3600 and not (cruzo and not n.congelado):
+	while t < 4400 and not (cruzo and not n.congelado):
 		await _cuadros(1)
 		t += 1
 		huyeron = huyeron or (k._fase == "laguna" and k._jaguares.all(func(g): return not g.visible) and not k.kurupi().visible)

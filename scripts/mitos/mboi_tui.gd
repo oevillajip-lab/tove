@@ -8,6 +8,8 @@ extends Node2D
 const N := 40
 const BASE := 0.66              # qué parte de la columna es la base del cuello
 const LOMO := 0.585             # dónde se sienta el niño: justo detrás del cuello
+const VUELTAS := 2.0            # enrollada, cuántas vueltas da el cuerpo...
+const SUBE_VUELTA := 11.0       # ... y cuánto sube cada una sobre la de abajo (grados)
 const GRUESO := 0.050           # de la columna al lomo (en medidas del modelo)
 # inclinación del cuello en cuatro tramos y de la cabeza (grados: 0 adelante, 90 arriba), cuánto se estira,
 # cuánto asoma la base del cuello (px) y dónde van los brazos
@@ -17,6 +19,8 @@ const POSTURAS := {
 	"amenaza": [[48.0, 108.0, 136.0, 84.0], -30.0, 1.3, -60.0, 25.0],
 	"ataque": [[52.0, 78.0, 62.0, 26.0], -22.0, 1.45, -50.0, 8.0],
 	"saluda": [[48.0, 62.0, 8.0, -42.0], -38.0, 1.3, -70.0, -60.0],
+	"mira": [[50.0, 48.0, -4.0, -30.0], -8.0, 1.25, -40.0, -55.0],
+	"repta": [[26.0, 50.0, 60.0, 40.0], -10.0, 1.1, 10.0, -75.0],
 	"ofrece": [[16.0, 40.0, 58.0, 52.0], -4.0, 1.1, 8.0, -95.0],
 	"nada": [[24.0, 62.0, 84.0, 74.0], -4.0, 1.12, 0.0, -100.0],
 }
@@ -25,6 +29,11 @@ var agua_y := 0.0
 var escala := 1275.0            # un cuarto más chica que antes (Oscar, 23/12)
 var velocidad := 0.0            # px/s: la escena la mueve con ir()
 var ondula := 1.0               # cuánto se mece el cuerpo
+var retuerce := 0.0             # el cuello serpentea de lado a lado (0 a 1)
+var habla := 0.0                # la cabeza se mueve apenas, como si dijera algo (0 a 1)
+var brazada := 0.0              # los brazos tiran uno por vez: así sube a tierra (0 a 1)
+var enrosca := 0.0              # el cuerpo enrollado debajo de ella, en espiral (0 a 1)
+var alza := 0.0                 # px por encima del agua: apoyada en tierra
 var _mat: ShaderMaterial
 var _hombro := 0.93
 var _largo := 1.2
@@ -111,7 +120,7 @@ func _physics_process(delta: float) -> void:
 	for i in range(1, 5):
 		_pose[i] = lerpf(_de[i], _a[i], k)
 	position.x += velocidad * delta
-	position.y = agua_y - _pose[3] * 0.75 + sin(_t * 1.1) * 9.0 * ondula
+	position.y = agua_y - _pose[3] * 0.75 + sin(_t * 1.1) * 9.0 * ondula * (1.0 - enrosca) - alza
 	_curvar()
 	_mojar(delta)
 
@@ -128,13 +137,15 @@ func _curvar() -> void:
 			var u := (s - BASE) / (1.0 - BASE) * 4.0 - 0.5
 			var j := clampi(int(floor(u)), 0, 2)
 			a = lerpf(_pose[0][j], _pose[0][j + 1], clampf(u - j, 0.0, 1.0)) if u > 0.0 else lerpf(10.0, _pose[0][0], clampf(u * 2.0 + 1.0, 0.0, 1.0))
-			a += sin(_t * 0.9 - u * 0.8) * 3.5 * ondula
+			a += sin(_t * 0.9 - u * 0.8) * 3.5 * ondula + sin(_t * 2.6 - u * 1.7) * 26.0 * retuerce
 		else:                                # el cuerpo: una onda que viaja hacia la cola
 			var b := (BASE - s) / BASE
 			a = 10.0 + 14.0 * b * sin(1.2) + sin(_t * 1.9 + b * 13.0) * lerpf(4.0, 30.0, smoothstep(0.1, 0.55, b)) * ondula
 			a = lerpf(a, sin(_t * 1.9 + b * 13.0) * 34.0 * ondula - 7.0, smoothstep(0.25, 0.5, b))   # asoma y se hunde
+			a = lerpf(a, SUBE_VUELTA, enrosca)
 		var g := smoothstep(0.0, 1.0, clampf(_giro[2] * 1.5 - (1.0 - s) * 0.5, 0.0, 1.0))
-		angulos.append(Vector2(deg_to_rad(a), lerpf(_giro[0], _giro[1], g)))
+		var vuelta := enrosca * VUELTAS * TAU * maxf(0.0, BASE - s) / BASE
+		angulos.append(Vector2(deg_to_rad(a), lerpf(_giro[0], _giro[1], g) + vuelta))
 	var lugares := PackedVector2Array()
 	lugares.resize(N)
 	for i in range(base + 1, N):
@@ -147,9 +158,10 @@ func _curvar() -> void:
 		_puntos[i] = Vector4(lugares[i].x, lugares[i].y, angulos[i].x, angulos[i].y)
 	_mat.set_shader_parameter("columna", _puntos)
 	_mat.set_shader_parameter("escala", escala)
-	_mat.set_shader_parameter("cabeza", Vector2(deg_to_rad(_pose[1] + sin(_t * 0.7) * 2.5), angulos[N - 1].y))
+	_mat.set_shader_parameter("cabeza", Vector2(deg_to_rad(_pose[1] + sin(_t * 0.7) * 2.5 + sin(_t * 3.4) * 7.0 * habla), angulos[N - 1].y))
 	var b := deg_to_rad(_pose[4])
-	_mat.set_shader_parameter("brazos", Vector2(b + sin(_t * 1.3) * 0.10, b + sin(_t * 1.1 + 1.0) * 0.12))
+	var tira := sin(_t * 3.2) * 0.75 * brazada
+	_mat.set_shader_parameter("brazos", Vector2(b + sin(_t * 1.3) * 0.10 + tira, b + sin(_t * 1.1 + 1.0) * 0.12 - tira))
 
 
 ## El agua se abre donde el cuerpo la corta.

@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Mbói Tu'ĩ, escena nueva** (`paseo_mboi.gd`, mundos 4 y 5): retrocede retorciéndose, baja la cabeza a los ojos del niño y
+  lo mira de frente, gira, él sube, cruzan, sale a tierra con los brazos, se enrolla, él baja, vuelve al agua, lo mira, se yergue y se hunde.
+  Oscar va a contar el mundo 5: **no programar su final ni el Ao Ao hasta tener su relato.**
 - 23/12/2026 · Don Claudio · **Ao Ao y pindó de Oscar:** modelo `fuentes/3d/ao_ao/ao_ao_tripo.fbx` (cuatro patas, 32 huesos, sin movimientos) y tres
   palmeras cortadas en `vegetacion/arboles/pindo_1..3.png`. Oscar: el Ao Ao es el **final del mundo 5**; el niño se salva trepando el pindó
   (`Climbing_1.fbx`). Hoy el Ao Ao del mundo 6 es una silueta fija. Falta acordar la escena antes de programar.
