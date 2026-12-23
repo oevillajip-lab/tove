@@ -110,6 +110,14 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
    Se sube con el movimiento 3D `fuentes/3d/nino/Climbing_1.fbx`. Las palmeras caídas del fondo son por la tala, nunca por él.
 8. Oscar va a dictar el mundo entero; recién con eso se arma todo junto (terreno, fondo, árboles y piezas cortadas).
 
+**Dictado de Oscar, parte 1 (24/12) · Cómo empieza**
+
+- Mbói Tu'ĩ nos deja y vamos caminando. No pasa nada: aparentemente todo está tranquilo.
+- Ahí empieza la transición: árboles caídos y, de a poco, troncos y más troncos, y menos árboles.
+- **Las palmeras salen en nuestro camino, no en el fondo**, y son muchas.
+- El fondo se vuelve desolador: troncos, niebla y nada. Ya casi no quedan árboles.
+- Lo que cae en el fondo cae por la tala. En el camino, el Ao Ao tumba los árboles, nunca las palmeras.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
