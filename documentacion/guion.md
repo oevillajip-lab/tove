@@ -163,6 +163,20 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - El mundo 5 **empieza con Mbói Tu'ĩ**: te salva del Kurupí, te pasa al otro lado del lago y ahí arranca. Es su única aparición: no vuelve a salir.
 - El mundo 5 viejo (tapir, pirañas y segundo cruce) había quedado a medio terminar y no va más. Lo reemplaza entero este relato.
 
+**Dictado de Oscar, parte 5 (24/12) · Segunda persecución, árbol grande, Yvy Póra y Pombero**
+
+- Bajás del primer pindó y avanzás un poquito. **Esta vez no hay tiempo ni corte de cámara:** los Ao Ao aparecen detrás, ya corriendo.
+- **Barrancos seguidos:** 5 o 6 saltos, y después otro con liana. Como la persecución del Kurupí pero sin Yvy Póra. Ellos también los saltan.
+- Son rápidos, pero menos que el Kurupí y el jaguar; el niño no lleva el aumento de velocidad. Si tropezás o no saltás, te agarran y morís.
+- **El árbol grande:** como el de los monos. Hay que subir muy rápido mientras ellos lo escarban; tarda más que los otros en caer. Si no pasaste
+  a tiempo al otro lado del barranco, se cae con vos y morís.
+- Del otro lado, un poco de calma. Vuelven los matorrales, la maleza y los árboles; el fondo sigue siendo de troncos caídos.
+- **Enseguida sale el Yvy Póra** de entre las malezas y te hace correr otra vez. Acá sí hay estacas que matan. Mucha acción: saltos, lianas, caídas.
+- **La cueva:** entrás y es oscuridad total, no hay nada. Se cortan los controles. Se escucha un fuego que se prende y ahí está el **Pombero**,
+  con la leña encendida en la mano. Se da vuelta y camina; el niño lo sigue solo, 5 o 6 segundos. Solo se ven él, su fuego y el niño al acercarse.
+- Salen del otro lado: el Pombero prende una fogata con su leña y se sienta al lado, como la primera vez. Vuelve el control.
+- Se puede agarrar una leña, como siempre. **Falta decidir para qué sirve esta vez.** Oscar paró acá.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
