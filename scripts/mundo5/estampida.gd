@@ -117,6 +117,9 @@ func _largar(t: Dictionary) -> void:
 		for i in int(t["animales"][e]):
 			cola.append(e)
 	cola.shuffle()
+	for i in range(cola.size() - 1, cola.size() / 2, -1):      # los chicos, en la primera mitad: el final de la manada son grandes que se ven venir
+		if not cola[i] in MATAN and cola.any(func(e): return e in MATAN):
+			cola.insert(randi() % (cola.size() / 2), cola.pop_at(i))
 	var x := _izquierda() - SALEN
 	for i in cola.size():
 		var a := AnimalHuye.new()
