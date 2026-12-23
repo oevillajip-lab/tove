@@ -4,6 +4,7 @@ con alfa, base abajo). Cada uno lleva su <pieza>.json con las ramas vacías: se 
 trepar (si no alcanzan, lianas, piedras o troncos para llegar).
 Los arbustos y matorrales (B*.png, M*.png) van a vegetacion/flora/<ID>/<variante>.png: una carpeta por
 especie, para las matas del camino de su mundo (escena.json, matas_camino.carpetas).
+Los pindó (PINDO) salen a vegetacion/arboles/pindo_<1..3>.png.
 Uso: python3 herramientas/cortar_flora_arboles.py"""
 import glob, json, os, sys
 import numpy as np
@@ -12,6 +13,15 @@ sys.path.insert(0, os.path.dirname(__file__))
 from cortar_lamina import cortar
 
 DEST = "vegetacion/arboles"
+PINDO = "fuentes/vegetacion/pindo_3_oscar.jpg"     # tres pindó de Oscar en una fila -> pindo_1..3 (tronco para trepar)
+
+
+def sin_ramas(nom):
+    if not os.path.exists(nom + ".json"):
+        json.dump({"nota": "ramas sin marcar: [[x, y], ...] por rama, en px del dibujo", "ramas": []},
+                  open(nom + ".json", "w"), indent="\t")
+
+
 def guardar(alfa, nom):
     rgba = np.zeros(alfa.shape + (4,), np.uint8)
     rgba[..., 3] = (np.clip(alfa * 1.4, 0, 1) * 255).astype(np.uint8)   # macizo: sin grises
@@ -27,6 +37,10 @@ for ruta in sorted(glob.glob("fuentes/flora-v2/ChatGPT/[BM]*.png")):
             guardar(alfa, f"{carpeta}/{(f % 2) * 3 + c + 1}")
     print(ruta)
 
+for c, alfa in enumerate(cortar(PINDO, 1, 3)[0]):
+    guardar(alfa, f"{DEST}/pindo_{c + 1}")
+    sin_ramas(f"{DEST}/pindo_{c + 1}")
+
 for ruta in sorted(glob.glob("fuentes/flora-v2/ChatGPT/[AP]*.png")):
     a, b = os.path.basename(ruta)[:-4].split("-")
     filas = cortar(ruta, 4, 3)
@@ -36,7 +50,5 @@ for ruta in sorted(glob.glob("fuentes/flora-v2/ChatGPT/[AP]*.png")):
             v = (f % 2) * 3 + c + 1
             nom = f"{DEST}/{especie.lower()}_{v}"
             guardar(alfa, nom)
-            if not os.path.exists(nom + ".json"):
-                json.dump({"nota": "ramas sin marcar: [[x, y], ...] por rama, en px del dibujo", "ramas": []},
-                          open(nom + ".json", "w"), indent="\t")
+            sin_ramas(nom)
     print(ruta, [len(r) for r in filas])

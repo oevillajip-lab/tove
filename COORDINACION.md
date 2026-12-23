@@ -6,13 +6,16 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Ao Ao y pindó de Oscar:** modelo `fuentes/3d/ao_ao/ao_ao_tripo.fbx` (cuatro patas, 32 huesos, sin movimientos) y tres
+  palmeras cortadas en `vegetacion/arboles/pindo_1..3.png`. Oscar: el Ao Ao es el **final del mundo 5**; el niño se salva trepando el pindó
+  (`Climbing_1.fbx`). Hoy el Ao Ao del mundo 6 es una silueta fija. Falta acordar la escena antes de programar.
 - 23/12/2026 · Don Claudio · **Nadie flota (regla de Oscar):** todo lo que camina se apoya con `Terreno.apoyo` / `Animado.apoyo`: toma el punto
   más bajo del suelo bajo sus patas y lo mete 6 px más el 5 % de su alto. Usarlo siempre en personajes y animales nuevos, nunca `altura_en` solo.
   Pendiente: el Yvy Póra del fondo (A7, B16, C16) casi no se distingue, queda del mismo color delante de un tronco.
 - 23/12/2026 · Don Claudio · **Comienzo:** el peñasco mide la mitad; el niño cae en un claro sin pasto y queda tendido pegado al suelo (`Apertura._pegar`).
   Animaciones de Oscar: `caer_alto`, `impacto` y `levantarse` (Falling, Falling Flat Impact, Standing Up).
 - 23/12/2026 · Don Claudio · **Teju Jagua:** las cabezas van metidas en la roca todo el empuje (`contacto` en `animar_teju_jagua.py`).
-- 23/12/2026 · Don Claudio · **Mundo 6, Ao Ao:** guardado `fuentes/3d/nino/Climbing_1.fbx` para trepar el pindó. No hay arte de pindó:
+- 23/12/2026 · Don Claudio · **Mundo 6, Ao Ao:** guardado `fuentes/3d/nino/Climbing_1.fbx` para trepar el pindó. No había arte de pindó (ya llegó, ver arriba):
   `vegetacion/fondo/palmera.png` es chica y borrosa, y el «pindó» de F24 hoy es `trepar_5`. Se le pidió a Oscar.
 - 23/12/2026 · Don Claudio · **Animales de primer plano:** caminan por su propia loma (`MonteFrente`), nunca sobre el camino, las rocas ni los pozos del niño.
   **Yvy Póra del fondo:** en la orilla de la fauna, con el color de su capa y su tamaño real (0,36), lejos de las talas (A7, B16, C16).
