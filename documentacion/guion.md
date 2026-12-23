@@ -206,7 +206,17 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - **Terremoto** (cinemática, controles apagados): el piso se mueve, se parte la tierra con partículas y se abre una grieta para bajar.
   Los Ao Ao se confunden y giran sin saber qué pasa.
 - Vuelve el control y vienen otra vez. La única salida es bajar por la abertura: saltar de piedra en piedra, en zigzag. Sin árboles abajo.
-- Oscar va a mandar un **dibujo** de cómo es la grieta.
+- Dibujo de la grieta: `fuentes/mundo5/grieta_dibujo_oscar.png` (parte 9).
+
+**Dictado de Oscar, parte 9 (24/12) · Bajar por la grieta** (dibujo: `fuentes/mundo5/grieta_dibujo_oscar.png`)
+
+- Un tajo angosto y largo en la tierra maciza, en zigzag hasta abajo, de bordes irregulares. Baja de saliente en saliente, a un lado y al otro:
+  derecho, izquierda, derecha, izquierda, derecho, derecha, izquierda, derecha (el tramo más largo, en escalones) e izquierda hasta el fondo.
+- El tramo tiene que ser **largo**. Al principio no pasa nada: se baja de a poco, sigue el terremoto y caen partículas.
+- Después caen piedras más grandes y hay que bajar rápido.
+- **La grieta empieza a cerrarse**, con más temblores: acá se pone difícil. Si te alcanza el cierre, morís aplastado.
+- Al final se llega a **terreno firme otra vez, con matorrales y demás**. Arriba se ve la piedra enorme o el terreno de donde bajaste, para que se
+  entienda que estás abajo de grutas y piedras gigantes. Oscar paró acá.
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
