@@ -17,7 +17,7 @@ const ALTO := 240.0                       # lugar libre sobre los escalones
 const SALVA := [6, 18, 31, 43]            # descansos donde se guarda
 const MATAS := ["vegetacion/plantas/arbusto.png", "vegetacion/plantas/helecho_bajo.png", "vegetacion/plantas/hierbas.png", "vegetacion/plantas/arbusto_espinoso.png"]
 const IZQ := 39000.0
-const DER := 49400.0
+const DER := 57600.0
 
 var tramos: Array = []                    # [desde_x, hasta_x (la punta), y]
 var _rng := RandomNumberGenerator.new()
@@ -40,9 +40,9 @@ func _armar() -> void:
 			[x_l + 2290, y_b + 470], [x_l + 2200, y_b + 392]], false)   # donde se traba la piedra
 	suelo("fondo_1", [[x_l - 30, y_b - 2], [x_l + 300, y_b + 6], [x_l + 640, y_b + 30], [x_l + 980, y_b + 44], [x_l + 1300, y_b + 66], [x_l + 1600, y_b + 78],
 			[x_l + 1858, y_b + 90]], y_b + 1100, 8.0, {})
-	suelo("fondo_2", [[x_l + 2370, y_b + 92], [x_l + 2700, y_b + 82], [x_l + 3200, y_b + 96], [x_l + 3900, y_b + 86], [DER, y_b + 92]], y_b + 1100, 8.0, {})
+	suelo("fondo_2", [[x_l + 2370, y_b + 92], [x_l + 2700, y_b + 82], [x_l + 3200, y_b + 96]], y_b + 1100, 8.0, {})
 	for q in [[250, 60, 0], [470, 74, 1], [760, 58, 2], [1010, 82, 3], [1210, 64, 1], [1490, 90, 0], [1660, 62, 2], [2480, 96, 3], [2650, 70, 0], [2900, 110, 1],
-			[3080, 78, 2], [3300, 120, 3], [3480, 84, 1], [3700, 104, 0]]:
+			[3080, 78, 2]]:
 		planta(MATAS[q[2]], x_l + q[0], q[1], 0.15, {}, y_b - 60)
 	liana(x_l + 1870 + 160, y_b - 40, 430)
 	for i in SALVA:
@@ -112,9 +112,10 @@ func _macizos(x_l: float, y_b: float) -> void:
 	der.append([e[1] + 12, e[2] + 56])
 	der.append([maxf(e[0], e[1]) + 20, e[2] + 86])
 	for q in [[560, -300], [700, -352], [860, -330], [980, -420], [1200, -398], [1380, -486], [1620, -450], [1760, -470], [1900, -425], [2050, -440], [2200, -480], [2360, -600],
-			[2480, -720], [2800, -650], [3100, -730], [3500, -640], [3900, -700], [4700, -620], [5300, -690]]:
+			[2480, -720], [2700, -980], [2960, -1240], [3300, -1420], [3900, -1530], [4600, -1490], [5300, -1560], [6000, -1470], [6500, -1290],
+			[6900, -1010], [7300, -900], [7900, -960], [8500, -880], [9200, -950], [9900, -860], [10500, -900], [11100, -700]]:
 		der.append([x_l + q[0], y_b + q[1]])
-	der.append_array([[DER, y_b - 640], [DER, 1225]])
+	der.append_array([[x_l + 12200, y_b - 840], [DER, y_b - 900], [DER, 1225]])
 	der.reverse()
 	roca("derecha", _quebrar(der), false)
 

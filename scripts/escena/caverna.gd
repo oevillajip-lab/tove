@@ -2,7 +2,7 @@ class_name Caverna
 extends Polygon2D
 ## El fondo de roca de un lugar que queda adentro de la montaña. Va detrás de todo lo que se juega y delante del paisaje.
 
-const TAM := Vector2(2700.0, 1560.0)
+const TAM := Vector2(3900.0, 2100.0)
 
 var _escena: Escena
 

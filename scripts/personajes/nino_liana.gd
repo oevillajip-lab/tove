@@ -12,6 +12,7 @@ const IMPULSO := 0.36           # balanceo normal y realista (lo justo para toma
 const MAX_AMPLITUD := 0.22      # vaivén normal (~13°), sin péndulo exagerado
 const SUAVE := 0.45             # desde acá la liana frena de a poco (no rebota contra un tope)
 const TOMA := 0.5               # cuánto del envión se lleva la liana al agarrarla
+const DURA := 0.16              # en una liana gruesa queda esta parte del vaivén
 const PIES := 136.0             # colgado de las manos, los pies quedan acá abajo
 const REBOTE := 0.25            # cuánto del vaivén le queda al chocar contra la roca
 const VEL_TREPA := 55.0         # px/s subiendo o bajando por la liana
@@ -75,7 +76,7 @@ func _tomar(lia: Liana, c: Vector2) -> void:
 	lia.sacudir(1.0, c.y)
 	_dist = clampf(c.distance_to(lia.global_position), 80.0, lia.largo)
 	var tangente := Vector2(-cos(lia.angulo), -sin(lia.angulo))
-	lia.vel_ang = clampf(nino.velocity.dot(tangente) * TOMA / _dist, -0.35, 0.35)
+	lia.vel_ang = clampf(nino.velocity.dot(tangente) * TOMA / _dist, -0.35, 0.35) * (DURA if lia.dura else 1.0)
 	nino.trepando = true
 	_colgado = 0.0
 	_sube_k = 0.0
@@ -111,8 +112,9 @@ func _physics_process(delta: float) -> void:
 	var acel := -Liana.GRAVEDAD / _dist * sin(a)
 	var w2 := Liana.GRAVEDAD / _dist
 	var amplitud := sqrt(a * a + liana.vel_ang * liana.vel_ang / w2)
-	if absf(e) > 0.1 and amplitud < MAX_AMPLITUD and e * liana.vel_ang <= 0.06:
-		acel -= e * IMPULSO
+	var vaiven := DURA if liana.dura else 1.0
+	if absf(e) > 0.1 and amplitud < MAX_AMPLITUD * vaiven and e * liana.vel_ang <= 0.06:
+		acel -= e * IMPULSO * vaiven
 	if absf(a) > SUAVE:
 		acel -= signf(a) * 12.0 * (absf(a) - SUAVE)
 	liana.vel_ang = (liana.vel_ang + acel * delta) * (1.0 - 0.03 * delta)

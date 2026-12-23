@@ -87,12 +87,13 @@ func revisar(x_nino: float, nino: Nino, escena: Escena) -> void:
 				var b := MonosGigantes.new()
 				juego.add_child(b)
 				b.iniciar(e, nino)
-			"yacare", "buho", "pombero", "lluvia", "kurupi", "kurupi_persigue", "mboi_tui", "ao_ao", "rio_hondo", "estampida", "ao_ao_persigue", "cueva_pombero", "yvy_monte", "grieta":
+			"yacare", "buho", "pombero", "lluvia", "kurupi", "kurupi_persigue", "mboi_tui", "ao_ao", "rio_hondo", "estampida", "ao_ao_persigue", "cueva_pombero", "yvy_monte", "grieta", "tramo_lianas", "monai":
 				var cls: Dictionary = {
 					"kurupi": EventoKurupi, "mboi_tui": EventoMboiTui, "ao_ao": EventoAoAo,
 					"yacare": Yacare, "buho": Buho, "pombero": EventoPombero,
 					"lluvia": Lluvia, "kurupi_persigue": PersecucionKurupi, "rio_hondo": RioHondo, "estampida": Estampida, "ao_ao_persigue": PersecucionAoAo,
-					"cueva_pombero": CuevaPombero, "yvy_monte": YvyMonte, "grieta": Grieta
+					"cueva_pombero": CuevaPombero, "yvy_monte": YvyMonte, "grieta": Grieta,
+					"tramo_lianas": TramoLianas, "monai": CuevaMonai
 				}
 				var b = cls[e["tipo"]].new()
 				juego.add_child(b)
