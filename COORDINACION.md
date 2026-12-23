@@ -14,7 +14,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   (`Climbing_1.fbx`). Hoy el Ao Ao del mundo 6 es una silueta fija. Falta acordar la escena antes de programar.
 - 23/12/2026 · Don Claudio · **Nadie flota (regla de Oscar):** todo lo que camina se apoya con `Terreno.apoyo` / `Animado.apoyo`: toma el punto
   más bajo del suelo bajo sus patas y lo mete 6 px más el 5 % de su alto. Usarlo siempre en personajes y animales nuevos, nunca `altura_en` solo.
-  Pendiente: el Yvy Póra del fondo (A7, B16, C16) casi no se distingue, queda del mismo color delante de un tronco.
+  El Yvy Póra del fondo pasó a A9-A10, B20 y C8, donde no lo tapa ningún árbol. Es un secreto (Oscar): mismo color que su capa.
 - 23/12/2026 · Don Claudio · **Comienzo:** el peñasco mide la mitad; el niño cae en un claro sin pasto y queda tendido pegado al suelo (`Apertura._pegar`).
   Animaciones de Oscar: `caer_alto`, `impacto` y `levantarse` (Falling, Falling Flat Impact, Standing Up).
 - 23/12/2026 · Don Claudio · **Teju Jagua:** las cabezas van metidas en la roca todo el empuje (`contacto` en `animar_teju_jagua.py`).
