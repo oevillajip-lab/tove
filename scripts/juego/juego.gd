@@ -299,6 +299,7 @@ func _reaparecer() -> void:
 	if jaguar:
 		jaguar.reiniciar()
 	nino.reaparecer(donde + Vector2(0, -40))
+	gestos.olvidar()
 	camara.global_position = camara._destino()      # la cámara salta con él, sin quedarse mirando el pozo
 
 

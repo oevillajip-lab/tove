@@ -37,6 +37,7 @@ RADIO = 0.014
 CABEZA = 0.09     # parte envuelta de arriba
 
 SUYA = {}
+SENTIDO = -1.0    # el giro que va hacia adelante y abajo
 
 GRUPOS = {
     "nino": {
@@ -50,13 +51,17 @@ GRUPOS = {
             # el mismo salto del niño sin leña (Jump.fbx, los mismos cuadros), con la leña en la mano:
             # los saltos "de antorcha" de Mixamo son un brinco parado, rígido
             "antorcha_salto": {"fbx": "Jump.fbx", "cuadros": [3, 6, 9, 11, 14, 19], "fps": 10, "bucle": False, "ancla": "pies"},
-            "antorcha_encender": {"fbx": "Torch_Light_From_Fire.fbx", "paso": 2, "fps": 15, "bucle": False},
-            "antorcha_golpe": {"fbx": "Torch_Melee_Attack.fbx", "paso": 2, "fps": 24, "bucle": False, "momento": 12, "libre": 15},
+            "antorcha_encender": {"fbx": "Torch_Light_From_Fire.fbx", "paso": 2, "fps": 15, "bucle": False, "libre": 42},
+            # sacudirla: el cuerpo sigue en lo suyo (parado o corriendo) y el brazo la revolea; "agita": sacudidas por vuelta
+            "antorcha_agitar": {"fbx": "Torch_Idle.fbx", "cuadros": list(range(1, 11)), "fps": 30, "agita": 1, "tronco": 9.0},
+            "antorcha_agitar_correr": {"fbx": "Torch_Run.fbx", "paso": 1, "fps": 30, "agita": 2, "tronco": 3.0},
             # el brazo que tira es el derecho: la leña va en esa mano y sale de ella al estirarlo
-            "antorcha_lanzar": {"fbx": "Torch_Throw_Up.fbx", "cuadros": list(range(7, 50, 2)), "fps": 20, "bucle": False, "mano": "Right", "palo_hasta": 25, "momento": 9},
+            "antorcha_lanzar": {"fbx": "Torch_Throw_Up.fbx", "cuadros": list(range(7, 50, 2)), "fps": 20, "bucle": False, "mano": "Right", "palo_hasta": 25, "momento": 9,
+                                "orden": [0, 2, 4, 6, 7, 8, 9, 10, 11, 13, 15, 18, 21], "libre": 11},
             # se agacha con la mano vacía, la cierra sobre la leña acostada en el suelo y se levanta con ella
-            "antorcha_recoger": {"fbx": "Unarmed_Grab_Torch_From_Floor.fbx", "cuadros": list(range(13, 107, 3)), "fps": 19, "bucle": False,
-                                 "palo_desde": 46, "acostada": 85, "momento": 11, "libre": 22},
+            "antorcha_recoger": {"fbx": "Unarmed_Grab_Torch_From_Floor.fbx", "cuadros": list(range(13, 107, 3)), "fps": 24, "bucle": False,
+                                 "palo_desde": 46, "acostada": 85, "momento": 11, "libre": 12,
+                                 "orden": [1, 3, 5, 7, 8, 9, 10, 11, 14, 17, 19, 20, 21, 22, 23, 25, 27]},
         },
     },
     "pombero": {
@@ -149,6 +154,24 @@ def sostener(arm, sc, cuadros, brazo, suelta=0):
                 b.keyframe_insert("rotation_quaternion" if b.rotation_mode == "QUATERNION" else "rotation_euler", frame=f)
 
 
+def agitar(arm, sc, cuadros, lado, der, vueltas, tronco):
+    """Revolea la leña de atrás y arriba hacia adelante y abajo: el hombro manda, el codo y la muñeca lo siguen."""
+    eje = der.cross(Vector((0, 0, 1))).normalized()              # hacia la cámara: gira en el plano que se ve
+    n = len(cuadros)
+    for i, f in enumerate(cuadros):
+        sc.frame_set(f)
+        for hueso, centro, amplio, atras in [("Spine1", tronco * 0.6, tronco, 0.0), (lado + "Arm", 12.0, 38.0, 0.06),
+                                             (lado + "ForeArm", -8.0, 24.0, 0.12), (lado + "Hand", 6.0, 30.0, 0.18)]:
+            b = arm.pose.bones["mixamorig:" + hueso]
+            giro = centro + amplio * math.sin(2 * math.pi * (vueltas * i / n - atras))
+            mundo = arm.matrix_world @ b.matrix
+            q = Matrix.Rotation(math.radians(SENTIDO * giro), 4, eje)
+            p = mundo.to_translation()
+            b.matrix = arm.matrix_world.inverted() @ Matrix.Translation(p) @ q @ Matrix.Translation(-p) @ mundo
+            bpy.context.view_layer.update()
+            b.keyframe_insert("rotation_quaternion" if b.rotation_mode == "QUATERNION" else "rotation_euler", frame=f)
+
+
 def render(grupo, nombre, cfg, tmp):
     g = GRUPOS[grupo]
     brazo = brazo_de(os.path.join(g["origen"], "standing_torch.fbx"), g["mano"]) if cfg.get("brazo") else None
@@ -162,6 +185,8 @@ def render(grupo, nombre, cfg, tmp):
         sostener(arm, sc, cuadros, brazo, cfg.get("suelta", 0))
     lado = cfg.get("mano", g["mano"])
     palo = None if cfg.get("sin") else antorcha(arm, lado, sc, f0)[0]
+    if "agita" in cfg:
+        agitar(arm, sc, list(cuadros), lado, der, cfg["agita"], cfg["tronco"])
     if palo and "acostada" in cfg:
         SUYA[palo.name] = palo.matrix_basis.copy()
     imgs, puntas, colas = [], [], []
@@ -193,8 +218,6 @@ def render(grupo, nombre, cfg, tmp):
     d.pop("mano", None)
     if "avance" in cfg:              # px del dibujo que pisan los pies por vuelta: así no patina
         d["avance"] = cfg["avance"]
-    if "libre" in cfg:               # desde este cuadro el niño puede salir andando
-        d["libre"] = cfg["libre"]
     if puntas:
         if "momento" in cfg:         # cuadro en que la leña cambia de lugar, y dónde está su otra punta
             d["momento"] = cfg["momento"]

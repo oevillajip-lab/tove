@@ -123,6 +123,11 @@ func cantidad(nombre: String) -> int:
 	return sprite_frames.get_frame_count(nombre) if datos.has(nombre) else 0
 
 
+## Qué cuadros usa el gesto cuando el niño lo hace rápido de verdad (anim.json "orden"): sin las pausas. Si no trae, todos.
+func orden(nombre: String) -> Array:
+	return datos[nombre].get("orden", range(cantidad(nombre))) if datos.has(nombre) else []
+
+
 ## Dónde quedan los pies al terminar (anim.json "fin"), en píxeles de pantalla.
 func fin(nombre: String) -> Vector2:
 	var f: Array = datos[nombre].get("fin", [0, 0])

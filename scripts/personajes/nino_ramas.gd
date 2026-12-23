@@ -12,7 +12,7 @@ enum Estado { NADA, AGARRANDO, COLGADO, SUBIENDO, BAJANDO }
 
 const CABEZA := 95.0          # la rama tiene que estar entre la cabeza y las manos estiradas
 const DURA_AGARRAR := 0.25
-const DURA_SUBIR := 1.45
+const DURA_SUBIR := 0.9
 const DURA_BAJAR := 0.72      # subir_rama en reversa, ágil y natural
 
 var nino: Nino
@@ -156,9 +156,8 @@ func _process(delta: float) -> void:
 			if _t >= DURA_SUBIR:
 				_terminar(true)
 				return
-			var n := nino.animado.cantidad("subir_rama")
-			var i := int(_t / DURA_SUBIR * n)
-			nino.animado.poner("subir_rama", mini(n - 1, i))
+			var orden := nino.animado.orden("subir_rama")
+			nino.animado.poner("subir_rama", orden[mini(orden.size() - 1, int(_t / DURA_SUBIR * orden.size()))])
 
 
 func _aplicar_vaiven() -> void:

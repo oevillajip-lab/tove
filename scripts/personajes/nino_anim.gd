@@ -3,6 +3,7 @@ extends RefCounted
 ## Elige la animación del niño según lo que está haciendo, y le da una estela
 ## suave (bordes desenfocados en la dirección del movimiento) cuando se mueve rápido.
 
+const CORRE_LENA := ["antorcha_correr", "antorcha_agitar_correr"]      # las mismas piernas, cuadro por cuadro
 const ESTELA := 0.011            # cuánto se estira el desenfoque por px/s de velocidad
 
 var _hundir := 0.0
@@ -95,7 +96,12 @@ func _poner(nombre: String, cuadro := -1, velocidad := 1.0) -> void:
 	if otra != nombre and cuadro >= 0:
 		var n := a.cantidad(nombre)
 		cuadro = mini(a.cantidad(otra) - 1, int(float(cuadro) / maxf(1.0, n - 1) * (a.cantidad(otra) - 1))) if n > 0 else 0
-	a.poner(otra, cuadro, velocidad)
+	var iba := a.frame if cuadro < 0 and a.animation != otra and a.animation in CORRE_LENA and otra in CORRE_LENA else -1
+	if otra == "antorcha_agitar" and a.animation != otra:
+		iba = 1                              # con la leña ya levantada: arranca hacia adelante
+	a.poner(otra, -1 if otra == "antorcha_agitar" else cuadro, velocidad)
+	if iba >= 0:
+		a.frame = iba                        # empieza a sacudirla sin perder el paso
 
 
 ## Bordes desenfocados en la dirección del movimiento (más al correr, saltar o caer).

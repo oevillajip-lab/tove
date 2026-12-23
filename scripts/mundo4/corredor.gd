@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _agarra(gap: float) -> bool:
-	return gap < TOCA and absf(nino.global_position.y - position.y) < 130.0
+	return gap < TOCA and Alcance.llega(nino, position, INF, 130.0)
 
 
 ## Para los que andan en manada (AoAo): cuánto puede correr, si puede saltar a ese lugar y qué hace si no.

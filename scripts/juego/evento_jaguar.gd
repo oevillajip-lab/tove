@@ -84,7 +84,7 @@ func _physics_process(delta: float) -> void:
 				nino.mirando = 1.0
 				jasy.esperar = true
 				_silbar(-3.0)
-			elif nino.activo and nx - jaguar.position.x < SALTO and nino.global_position.y > _suelo(nx) - 60.0:
+			elif nino.activo and nx - jaguar.position.x < SALTO and nino.pies_y() > _suelo(nx) - 60.0:
 				_estado = "salta"
 				_t = 0.0
 				_salto_desde = jaguar.position.x

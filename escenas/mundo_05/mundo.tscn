@@ -225,24 +225,6 @@ pasto = false
 
 [node name="Plantas" type="Node2D" parent="." unique_id=51438558]
 
-[node name="P4_tronco_chico_22" type="Sprite2D" parent="Plantas" unique_id=1486718419]
-position = Vector2(42860, 1102.8187)
-scale = Vector2(0.25892857, 0.25892857)
-texture = ExtResource("3_vjqbp")
-offset = Vector2(-193.5, -224)
-script = ExtResource("4_nnacr")
-alto = 58.0
-solido = true
-
-[node name="P4_tronco_chico_23" type="Sprite2D" parent="Plantas" unique_id=1183344569]
-position = Vector2(44010, 1119.2134)
-scale = Vector2(0.23214285, 0.23214285)
-texture = ExtResource("3_vjqbp")
-offset = Vector2(-193.5, -224)
-script = ExtResource("4_nnacr")
-alto = 52.0
-solido = true
-
 [node name="P5_arbusto_6" type="Sprite2D" parent="Plantas" unique_id=327364316]
 position = Vector2(43577, 9698.499)
 scale = Vector2(0.17751479, 0.17751479)

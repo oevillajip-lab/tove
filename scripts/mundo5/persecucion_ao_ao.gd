@@ -28,6 +28,7 @@ var _todos := false            # ya se sumaron todos
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	nino = n
+	add_to_group("peligros")
 	escena = esc
 	_cfg = cfg
 	_refuerzos = cfg["refuerzos_x"]
@@ -50,6 +51,10 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	if n.global_position.x > float(cfg["pindo_x"]) + 200.0:      # se entró más adelante (pruebas, mundos.html)
 		_vista = true
 		_pasar("calma")
+
+
+func acecha() -> bool:
+	return fase in ["entra", "gestos", "corto", "corre", "pindo", "atrapado"]
 
 
 func _pasar(f: String) -> void:

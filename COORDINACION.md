@@ -4,6 +4,16 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · Nadie es intocable, cerco nuevo de los Yvy Póra y fuego que mata
+
+- Subiendo, agarrando algo o sacudiendo la leña ya no se es intocable (`Alcance`). Agarrar 0,25 s hasta tenerlo, subir ~0,9 s, sacudir 0,33 s sin frenar.
+- Cerco (E43): 11 s sacudiendo sin moverse; arrimarse mata; uno lo agarra, llega el viento y la llama lo toca. Corre a la derecha, los de ahí corren
+  a la izquierda y se prende el resto. Muriendo en el incendio ya no vuelven. Los que arden y cruzan a ciegas no matan; los que lo siguen, sí.
+- Espinal del mundo 2: quema al que se queda pegado. La lluvia apaga la leña en ~3 s. Cascada C16 comprobada: la apaga.
+- Ao Ao e Yvy Póra en `peligros`: no se guarda el punto de control en plena persecución. Al reaparecer hay que levantar el dedo y volver a deslizar.
+- Troncos escondidos de E43 y E45 sacados; lanzas de E34 y E35 más altas y sin pasto; marcadores en todos los pisos.
+- Probado con 0 errores: dedos, lianas, mundos 3, 4 y 5 por tramos y revivir (2b, 3, 4, 5a–c). Falta que Oscar lo sienta en el teléfono.
+
 ### 23/12 · Don Claudio · En el fondo nadie aparece ni desaparece a la vista; los ka'i huyen de verdad
 
 - `scripts/nucleo/vista.gd` (`Vista`): el ancho real de la pantalla en cualquier teléfono. Fauna del fondo, cacerías, estampida lejana y

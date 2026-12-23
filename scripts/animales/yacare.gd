@@ -74,7 +74,7 @@ func _physics_process(delta: float) -> void:
 					global_position.x = clampf(global_position.x + signf(dx) * NADA * delta, agua.x0 + 90.0, agua.x1 - 90.0)
 				var mueve := absf(global_position.x - antes) > 0.01
 				animado.poner("nadar" if mueve else "acecho", -1, 0.6 if mueve else 1.0)
-			if nino.activo and not nino.trepando and nino.en_agua and absf(dx) < ALCANCE:
+			if nino.activo and nino.en_agua and nino.pies_y() > agua.superficie - 6.0 and absf(dx) < ALCANCE:
 				estado = Estado.MUERDE
 				_t = 0.0
 				_mordio = false

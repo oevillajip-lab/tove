@@ -7,7 +7,7 @@ extends Node2D
 ##       cerco: lo de YvyCerco}
 
 const VEL := 285.0
-const TARDA := 0.25            # s hasta que se levanta el primero; los demás, de a uno
+const TARDA := 0.8            # s hasta que se levanta el primero; los demás, de a uno
 const ALCANCE := 50.0
 
 var nino: Nino
@@ -19,6 +19,7 @@ var _murio := false
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	nino = n
+	add_to_group("peligros")
 	_lena_x = float(cfg["lena_x"])
 	for t in cfg["tierras"]:
 		var bichos: Array[YvyPora] = []
@@ -31,6 +32,10 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	cerco = YvyCerco.new()
 	add_child(cerco)
 	cerco.iniciar(cfg["cerco"], n, esc, tierras[-1]["bichos"])
+
+
+func acecha() -> bool:
+	return nino.activo and tierras.any(func(t): return t["sin"] > 0.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -57,7 +62,7 @@ func _tierra(t: Dictionary, delta: float) -> void:
 	var aca: bool = p.x > t["x"] - 20.0 and p.x < t["hasta_x"] + 20.0
 	if con or not aca:
 		t["sin"] = 0.0
-	elif not nino.trepando or t["sin"] > 0.0:      # recién cuando pisa su tierra (no colgado del borde)
+	elif not nino.colgado_de_borde() or t["sin"] > 0.0:      # recién cuando pisa su tierra (no colgado del borde)
 		t["sin"] += delta
 	for i in t["bichos"].size():
 		var b: YvyPora = t["bichos"][i]
@@ -77,8 +82,7 @@ func _tierra(t: Dictionary, delta: float) -> void:
 
 
 func toca(b: YvyPora) -> bool:
-	var d := nino.global_position - b.position
-	return absf(d.x) < ALCANCE * b.scale.x and absf(d.y) < 90.0 and not nino.trepando
+	return Alcance.llega(nino, b.position, ALCANCE * b.scale.x, YvyPora.ALTO)
 
 
 ## Uno lo agarra: igual que en la persecución.

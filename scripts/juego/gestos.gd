@@ -10,7 +10,7 @@ extends Control
 ##   arriba de rama/borde: deslizar abajo y soltar = bajar y caer; mantener = bajar y quedar colgado
 ##   en liana: mantener = colgado; deslizar lados = balanceo; arriba/abajo = subir/bajar;
 ##             deslizar a un lado y soltar = saltar hacia ese lado; levantar todos los dedos = caer
-##   nadando: el dedo apoyado marca hacia dónde nada (adelante, abajo se hunde, arriba sale)
+##   nadando: el dedo apoyado marca hacia dónde nada
 ##   doble toque ... agarrar objeto / soltar piedra / golpear con leña / encender fogata / agarrarse a liana de ladera
 
 const UMBRAL := 40.0          # px para que cuente como deslizar
@@ -37,8 +37,8 @@ static var tactil := false             # true cuando se juega con pantalla táct
 static var agarrando := false          # hay un dedo manteniendo el agarre (la mano del niño)
 static var subir_colgado := false      # colgado de rama o borde: deslizó otra vez hacia arriba para subir
 static var solto_liana_dir := 0.0      # al soltar en una liana, hacia qué costado deslizó (-1, 0, 1)
-static var mira := Vector2.ZERO        # dónde soltó el dedo que apuntaba (pantalla)
-static var mira_dir := Vector2.ZERO    # dirección de deslizamiento al apuntar
+static var mira := Vector2.ZERO        # dónde soltó el dedo que apuntaba (pantalla)...
+static var mira_dir := Vector2.ZERO    # ... y hacia dónde deslizó
 static var mira_valida := false        # deslizó mientras apuntaba
 var _rumbo := 0                # hacia dónde venía corriendo...
 var _rumbo_t := 1.0            # ... y hace cuánto (s) levantó ese dedo; en el aire no corre el tiempo
@@ -103,6 +103,14 @@ func _aplicar() -> void:
 		if not _puestas.has(a):
 			Input.action_press(a)
 	_puestas = quiere
+
+
+## Reapareció: los dedos que quedaron apoyados no cuentan hasta que se levanten y vuelvan a deslizar.
+func olvidar() -> void:
+	_dedos.clear()
+	_pulsos.clear()
+	_rumbo_t = 1.0
+	_aplicar()
 
 
 func _otro_avanza(i: int) -> bool:
@@ -216,8 +224,8 @@ func _soltar(i: int) -> void:
 			_lado_t = 0.0
 		if _dedos.is_empty() and _lado_t < JUNTOS:
 			solto_liana_dir = _lado
-	if d.rol == "" and d.t < QUIETO and d.pos.distance_to(d.ini) < 20.0:
-		var es_doble := _intervalo > 0.0 and _anterior.distance_to(d.pos) < 185.0
+	if d.rol == "" and d.t < QUIETO and d.pos.distance_to(d.ini) < (UMBRAL if con_objeto else 20.0):
+		var es_doble := sin_tirar or _intervalo > 0.0 and _anterior.distance_to(d.pos) < 185.0      # rodeado, cada toque de cualquier dedo la sacude
 		doble_toque = es_doble
 		_intervalo = 0.42 if (not es_doble or con_objeto) else 0.0
 		_anterior = d.pos

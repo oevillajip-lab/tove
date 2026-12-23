@@ -22,7 +22,7 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 		for i in CUANTAS:
 			var f := float(i) / (CUANTAS - 1) * 2.0 - 1.0
 			var sx := x + f * 44.0 + rng.randf_range(-5.0, 5.0)
-			var alto := (112.0 - 26.0 * absf(f)) * rng.randf_range(0.82, 1.12)
+			var alto := (168.0 - 40.0 * absf(f)) * rng.randf_range(0.82, 1.12)
 			var s := Silueta.crear("res://objetos/estacas/%d.png" % ((i * 5 + int(x)) % 6), alto)
 			s.offset = Vector2(-s.texture.get_width() / 2.0, -s.texture.get_height())
 			s.scale.x *= rng.randf_range(0.8, 1.05)

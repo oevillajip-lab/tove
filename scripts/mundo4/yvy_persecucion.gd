@@ -24,6 +24,8 @@ var _hecho := false           # el manso ya hizo lo suyo
 
 func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 	nino = n
+	if not cfg.get("manso", false):
+		add_to_group("peligros")
 	_vel = float(cfg.get("velocidad", _vel))
 	_apura = float(cfg.get("apura", 0.0))
 	_manso = cfg.get("manso", false)
@@ -37,6 +39,10 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 		_lado.append(0.0)
 	for f in cfg.get("falsos", []):
 		add_child(YvyPora.mata(dx + float(f), terreno.altura_en(dx + float(f))))
+
+
+func acecha() -> bool:
+	return nino.activo and _bichos.any(func(b): return b.estado in [YvyPora.Estado.LEVANTA, YvyPora.Estado.CORRE])
 
 
 func _physics_process(delta: float) -> void:
@@ -85,7 +91,7 @@ func _uno(i: int, delta: float) -> void:
 		if i == _bichos.size() - 1:
 			v += _apura * clampf((b.position.x - float(_tierras[i][0])) / largo, 0.0, 1.0)
 		b.correr(signf(d + 0.01), v, float(_tierras[i][0]) + 45.0, float(_tierras[i][1]) - 45.0, delta)
-		if absf(d) < ALCANCE and absf(p.y - b.position.y) < 90.0 and not nino.trepando:
+		if Alcance.llega(nino, b.position, ALCANCE, YvyPora.ALTO):
 			b.agarrar()
 			nino.morir()                     # primero: morir() no avisa si ya no está activo
 			nino.atrapado(true)

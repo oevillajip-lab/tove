@@ -8,6 +8,7 @@ enum Estado { ARBUSTO, LEVANTA, CORRE, ESCONDE, AGARRA, CAE }
 
 const MATA := "res://vegetacion/frente/arbusto.png"
 const MATA_ALTO := 128.0
+const ALTO := 150.0           # hasta dónde llega con los brazos
 const HUNDIDO := 62.0         # px bajo tierra mientras es arbusto: solo asoma la punta de su copa
 const LEVANTA := 0.62         # s que tarda en levantarse...
 const ESCONDE := 0.5          # ... y en volver a ser arbusto

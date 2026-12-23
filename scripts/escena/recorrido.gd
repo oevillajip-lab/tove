@@ -245,6 +245,11 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		res["hora"].append([float(h[0]) + dx, h[1]])
 	for r in d.get("pasto", {}).get("sin", []):
 		res["pasto"]["sin"].append([float(r[0]) + dx, float(r[1]) + dx])
+	for e in d.get("eventos", []):
+		if e.get("tipo", "") == "estacas":      # las puntas se ven: ahí no hay pasto que las tape
+			for m in e["montones"]:
+				var ex := float(e["x"]) + float(m) + dx
+				res["pasto"]["sin"].append([ex - 120.0, ex + 95.0])
 	var fr: Dictionary = d.get("frente", {})
 	var k := float(res["frente"]["paralaje"]) / float(fr.get("paralaje", res["frente"]["paralaje"]))
 	for p in fr.get("piezas", []):   # el frente se mueve con su paralaje: se corre en su espacio

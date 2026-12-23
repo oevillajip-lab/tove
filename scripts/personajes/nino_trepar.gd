@@ -39,6 +39,11 @@ func en_el_borde() -> bool:
 	return _colgado or not _secuencia.is_empty()
 
 
+## La altura de los pies: cuelgan por debajo del borde del que se agarra.
+func pies_y() -> float:
+	return _esquina.y + nino.animado.pies_en(_anim, nino.animado.frame)
+
+
 ## En el aire: si las manos llegan al borde de delante, se agarra y queda colgado
 ## (o sube directo si viene de una liana de ladera con directo = true).
 func agarrar(dir: float, anim := "subir", directo := false) -> bool:
@@ -94,7 +99,7 @@ func _probar_subir(dir: float, directo: bool) -> bool:
 	if not _rayo(esquina + Vector2(dir * 24, -40), esquina + Vector2(dir * 24, -150)).is_empty():
 		return false   # no hay lugar arriba
 	var cuadros := []
-	for i in nino.animado.cantidad(_anim):
+	for i: int in nino.animado.orden(_anim):
 		if cuadros.is_empty() and esquina.y + nino.animado.pies_en(_anim, i) > abajo + 4.0:
 			continue
 		cuadros.append(i)
@@ -124,7 +129,7 @@ func _probar_bajar(dir: float) -> bool:
 	_esquina = esquina
 	_mirar = -dir
 	var total := nino.animado.cantidad("subir")
-	_cuadros_subir = range(1, total)
+	_cuadros_subir = nino.animado.orden("subir")
 	var rev: Array = []
 	for i in range(total - 1, 0, -2):
 		rev.append(i)
@@ -211,6 +216,10 @@ func _process(delta: float) -> void:
 		_corrido = _corrido.move_toward(Vector2.ZERO, delta * 130.0)
 		nino.animado.position = _corrido
 	_t += delta
+	if _secuencia.size() <= 3 and _al_terminar == _al_subir and nino.eje() * _mirar > 0.0:      # ya está arriba: si quiere correr, corre
+		_secuencia.clear()
+		_terminar()
+		return
 	if _t >= 1.0 / nino.animado.fps(_anim):
 		_t = 0.0
 		_secuencia.pop_front()

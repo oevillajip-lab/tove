@@ -8,6 +8,7 @@ extends Node2D
 const ACTIVOS := true
 const VERSION := "local"        # la compilación pone acá el número de prueba: se ve qué versión está abierta
 const TRAMO := 1000.0
+const HONDO := 12000.0          # hasta dónde busca pisos: la grieta del mundo 5 baja hasta casi 11000
 
 var nino: Nino
 var _inicios: Array[float] = []
@@ -49,9 +50,9 @@ static func _nombre(mundo: int, tramo: int) -> String:
 func _pisos(t: Terreno, x: float) -> Array[float]:
 	var res: Array[float] = []
 	var desde := -6000.0
-	while desde < 1400.0:
+	while desde < HONDO:
 		var y := t.altura_en(x, desde)
-		if is_nan(y) or y > 1400.0:
+		if is_nan(y) or y > HONDO:
 			break
 		if not _adentro(t, Vector2(x, y - 12.0)):   # un piso de verdad: arriba hay aire
 			res.append(y)

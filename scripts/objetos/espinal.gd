@@ -5,11 +5,13 @@ extends Node2D
 ## leña encendida cerca lo prende (está en el grupo "miedo_fuego", como murciélagos y
 ## pecaríes): el fuego corre de un lado al otro, arde unos segundos (hay que esperar) y lo
 ## consume hasta abrir el paso. Sin leña, hay que volver a la fogata a encenderla.
+## El que se queda pegado al fuego se quema: hay que apartarse y esperar a que se consuma.
 ## cfg: {x, ancho (px), alto (px), y (opcional: desde qué altura buscar el suelo)}
 
 const PIEZAS := ["res://vegetacion/plantas/arbusto_espinoso.png", "res://vegetacion/plantas/cardo.png"]
 const ARDE := 6.0               # s que tarda en consumirse
 const ANCHO_FUEGO := 2.2       # cuánto se ensancha la llama (una sola) para cubrir la mata
+const QUEMA := 1.8              # s desde que prende hasta que mata: el rato para apartarse
 const CRECE := 2.2              # s que tarda el fuego en tomar toda la mata
 
 var _ancho := 280.0
@@ -112,6 +114,11 @@ func _process(delta: float) -> void:
 	for s in _matas:
 		s.scale.y = float(s.get_meta("k")) * (1.0 - come * 0.95)
 		s.modulate.a = 1.0 - smoothstep(0.7, 1.0, come)
+	if _t > QUEMA and _t < ARDE:
+		var n := get_tree().get_first_node_in_group("nino") as Nino
+		if n and Alcance.llega(n, position, _ancho * 0.5 + lerpf(65.0, 20.0, come), _alto):
+			n.morir()
+			n.atrapado(true)
 	if _cuerpo and _t > ARDE - 1.0:   # ya casi no queda: se pasa
 		_cuerpo.queue_free()
 		_cuerpo = null

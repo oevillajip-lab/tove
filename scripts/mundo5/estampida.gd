@@ -222,7 +222,7 @@ func _correr(delta: float) -> void:
 			nino.morir()
 			nino.atrapado(true)
 			nino.animado.speed_scale = 1.8
-		elif not a.has_meta("choco") and not nino.trepando:
+		elif not a.has_meta("choco") and not nino.colgado_de_borde():
 			a.set_meta("choco", true)                   # uno chico: trastabilla y va más lento un rato
 			nino.lento = Nino.TRASTABILLA
 			nino.velocity.x *= 0.4

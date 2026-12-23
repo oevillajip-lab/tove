@@ -131,8 +131,7 @@ func _mover(paso: float) -> void:
 
 
 func _atrapo() -> bool:
-	var d := nino.global_position - global_position
-	return absf(d.x) < 45.0 and absf(d.y) < 80.0
+	return Alcance.llega(nino, global_position, 45.0, 80.0)
 
 
 func _quitar_si_se_fue() -> void:

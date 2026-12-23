@@ -2,7 +2,7 @@ class_name NinoLena
 extends Node2D
 ## La raja de leña encendida. El niño la enciende en una fogata (tocar cerca del fuego,
 ## animación antorcha_encender). Con ella en la mano salta pero no trepa ni se agarra
-## de bordes, ramas ni lianas. Tocar = golpe (espanta murciélagos y pecaríes);
+## de bordes, ramas ni lianas. Tocar = sacudirla (espanta murciélagos y pecaríes), parado, corriendo o en el aire: nunca lo frena;
 ## mantener y soltar = la lanza hacia arriba (queda en el suelo, encendida, y se
 ## vuelve a tomar tocando cerca). La llama va en la punta de cada cuadro (anim.json "punta").
 
@@ -10,13 +10,16 @@ const GOLPE_RADIO := 460.0          # hasta dónde espanta sacudir la antorcha (
 const MIEDO_RADIO := 300.0          # la llama encendida cerca: los pecaríes no se acercan
 const LANZA := Vector2(370.0, -1060.0)
 const TOMAR := 110.0
-const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata o a la leña
+const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata...
+const PASO_RECOGER := 1.0       # ... y a la leña tirada va de un tranco
+const SACUDE := 1.0 / 3.0       # s de una sacudida (una vuelta de antorcha_agitar)
 const ENCENDER := "antorcha_encender"
 const RECOGER := "antorcha_recoger"
 
 var _va := {}                    # a dónde se está acomodando: {x, mira, luego}
 var _en_fogata: Fogata = null    # la que está encendiendo: la llama nace en su fuego, no bajo tierra
 var _acomodo := 0.0
+var _sacude := 0.0               # s que le quedan de sacudirla
 var _moja := 0.0                 # cuánto la mojó la lluvia (0..1)
 var nino: Nino
 var tiene := false
@@ -49,6 +52,10 @@ func _al_morir() -> void:
 func anim(nombre: String) -> String:
 	if not tiene:
 		return nombre
+	if _sacude > 0.0:
+		match nombre:
+			"quieto", "agachado_rama": return "antorcha_agitar"
+			"correr", "sigilo", "trastabillar": return "antorcha_agitar_correr"
 	match nombre:
 		"quieto": return "antorcha_quieto"
 		"aterrizar_fuerte": return "antorcha_sigilo"
@@ -69,6 +76,7 @@ func llama() -> Vector2:
 
 
 func _process(delta: float) -> void:
+	_sacude = maxf(0.0, _sacude - delta)
 	# cayendo a un pozo, la llama se pierde en la oscuridad del fondo (Terreno._profundidad)
 	var hondo := nino.limite_caida - 750.0
 	fuego.modulate.a = 1.0 - smoothstep(hondo - 15.0, hondo + 50.0, fuego.global_position.y)
@@ -102,13 +110,13 @@ func _process(delta: float) -> void:
 
 ## Doble toque: golpea con la leña, la recoge del suelo o la enciende en la fogata.
 func tocar() -> bool:
-	if not nino.activo or nino.congelado or nino.manos.ocupado() or not _va.is_empty():
+	if not nino.activo or nino.congelado or not nino.manos.listo() or not _va.is_empty():
 		return false
 	if nino.objeto_en_mano:   # con una piedra en la mano, doble toque es soltarla (ObjetosMundo)
 		return false
 	if tiene:
-		_golpe()   # espanta al instante al sacudir la antorcha (sin esperar al final de la animación)
-		nino.manos.hacer("antorcha_golpe", _golpe)
+		_sacude = minf(_sacude + SACUDE, SACUDE * 1.5)      # toques seguidos: la sigue sacudiendo, sin parar
+		_golpe()
 		return true
 	if _suelta and _suelta.quieta() and _suelta.global_position.distance_to(nino.global_position) < TOMAR:
 		_ir_a_recoger()
@@ -127,8 +135,9 @@ func tocar() -> bool:
 func _acomodarse(delta: float) -> void:
 	_acomodo += delta
 	var dx: float = _va["x"] - nino.global_position.x
-	if absf(dx) > 3.0 and _acomodo < 3.0:
-		nino.guion = signf(dx) * PASO_ACOMODO
+	var paso: float = _va.get("paso", PASO_ACOMODO)
+	if absf(dx) > 3.0 * paso / PASO_ACOMODO and _acomodo < 3.0:
+		nino.guion = signf(dx) * paso
 		return
 	nino.guion = 0.0
 	nino.velocity.x = 0.0
@@ -160,24 +169,23 @@ func _ir_a_recoger() -> void:
 	if is_nan(y) or absf(y - _suelta.global_position.y) > 40.0:      # ahí no hay dónde pararse: del otro lado
 		mira = -mira
 	_acomodo = 1.5
-	_va = {"x": _suelta.global_position.x - mira * medio, "mira": mira, "luego": _agacharse}
+	_va = {"x": _suelta.global_position.x - mira * medio, "mira": mira, "luego": _agacharse, "paso": PASO_RECOGER}
 
 
 func _agacharse() -> void:
 	if _suelta == null:
 		return
 	var a := nino.animado
-	var en := float(a.datos[RECOGER]["momento"]) / a.fps(RECOGER)
+	var en := a.orden(RECOGER).find(a.datos[RECOGER]["momento"]) / a.fps(RECOGER)
 	_suelta.a_la_mano(nino.global_position + _de_la_mano(RECOGER, "punta"), nino.global_position + _de_la_mano(RECOGER, "cola"), en)
 	nino.manos.hacer(RECOGER, _recoger)
 
 
 ## Dónde queda la punta (o la otra punta, "cola") de la leña en el cuadro "momento" de esa animación.
 func _de_la_mano(cual: String, que: String) -> Vector2:
-	var a := nino.animado
-	var cfg: Dictionary = a.datos[cual]
+	var cfg: Dictionary = nino.animado.datos[cual]
 	var p: Array = cfg["cola"] if que == "cola" else cfg["punta"][int(cfg["momento"])]
-	return Vector2(float(p[0]) * nino.mirando, float(p[1])) * float(cfg["escala"]) * a.tam
+	return Vector2(float(p[0]) * nino.mirando, float(p[1])) * float(cfg["escala"]) * nino.animado.tam
 
 
 ## Reaparece con ella en la mano, encendida (en los tramos que sin leña no se pueden pasar).
@@ -192,13 +200,8 @@ func dar() -> void:
 
 ## Cuánto adelante de los pies queda la punta de la leña cuando toca el fuego (el cuadro más bajo).
 func _alcance() -> float:
-	var a := nino.animado
-	var cfg: Dictionary = a.datos.get(ENCENDER, {})
-	var mejor := [0.0, -INF]
-	for p in cfg.get("punta", []):
-		if float(p[1]) > mejor[1]:
-			mejor = [float(p[0]), float(p[1])]
-	return mejor[0] * float(cfg.get("escala", 1.0)) * a.tam
+	var baja: Array = (nino.animado.datos[ENCENDER]["punta"] as Array).reduce(func(a, b): return b if b[1] > a[1] else a)
+	return float(baja[0]) * float(nino.animado.datos[ENCENDER]["escala"]) * nino.animado.tam
 
 
 ## Espanta lo que esté cerca (murciélagos, pecaríes): todos los del grupo "miedo_fuego".

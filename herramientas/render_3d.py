@@ -208,6 +208,9 @@ def guardar(nombre, cfg, imgs, ancla, destino, fin, manos, subida=None):
              "escala": round(ALTO_JUEGO / (ALTO_MODELO * PX_M), 4)}
     if "momento" in cfg:
         datos["momento"] = cfg["momento"]   # el cuadro en que agarra, suelta o lanza
+    for k in ("orden", "libre"):           # el gesto ágil: qué cuadros usa, sin las pausas; y desde cuál ya puede salir corriendo
+        if k in cfg:
+            datos[k] = cfg[k]
     datos["mano"] = manos          # dónde está la mano en cada cuadro (para llevar objetos)
     if cfg.get("en_lugar"):        # trepando: las manos quedan siempre en el ancla (sobre la liana)
         datos["mano"] = [[0, 0]] * len(imgs)

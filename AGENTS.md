@@ -117,6 +117,10 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - **El fuego nunca nace de la nada (Oscar, 23/12).** Crece siempre desde uno que ya existe: alguien que arde toca a otro o a una mata, y de
   ahí a la de al lado. En el cerco de los Yvy Póra el niño nunca pierde el control y es él quien quema al primero. Los relatos de Oscar se
   hacen en su orden y completos: si algo no se entiende se pregunta, no se reemplaza.
+- **Nadie es intocable (Oscar, 23/12).** Todo lo que hace daño lo hace si el niño está a su alcance, esté agarrando algo, sacudiendo la leña o
+  subiendo. Se mide con `Alcance.llega`, nunca con `nino.trepando` (esa marca solo dice que está ocupado). Lo salva la altura de verdad.
+  Los gestos son rápidos porque se les sacan las pausas (`"orden"` y `"libre"` en anim.json), no por pasarlos acelerados. Sacudir la leña no
+  frena: `antorcha_agitar` (parado) y `antorcha_agitar_correr`. El fuego también mata al que se queda (`Espinal`, `Incendio`).
 - **Qué mata en una manada:** del pecarí para arriba matan; los animales chicos solo hacen trastabillar.
 
 ### Acertijos y encuentros
