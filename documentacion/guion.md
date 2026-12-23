@@ -95,6 +95,16 @@ Bajo, ancho, dueño de las lianas. Anda con su yaguareté (*propuesta: es el mis
 El descanso después del miedo. Cuando sale Mbói Tu'ĩ, el jugador no sabe de qué lado está. Agacha la cabeza y espera. Subirse es volver a confiar.
 Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poco y nada lo remarca.
 
+#### Mundo 5 nuevo · La tierra del Ao Ao (relato de Oscar, 23/12/2026; EN CURSO, no programar todavía)
+
+1. Mbói Tu'ĩ lo deja del otro lado. El niño camina un poco y **el suelo va cambiando**: más árido, más rocoso, casi desértico, con más tierra.
+2. **Se sacan los matorrales** y quedan muy pocos. Tiene que sentirse un lugar distinto a todo lo anterior.
+3. **Muchas palmeras** (pindó): empieza la zona del Ao Ao.
+4. **La tierra nunca es recta:** ondulaciones y protuberancias pequeñas. Son deformaciones del terreno, no obstáculos: se pasan caminando.
+5. **Obstáculos nuevos**, pensados para este lugar. Falta que Oscar cuente cómo.
+
+Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
+
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
 
 La manada lo persigue. El único refugio es el pindó, como en la leyenda. **Ya no se inclinan con respeto.** Cavan las raíces hasta que el borde del barranco,

@@ -6,6 +6,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Mundo 5 nuevo:** Oscar empezó a contarlo; está anotado en `documentacion/guion.md` («La tierra del Ao Ao»). Nada programado: falta el resto.
 - 23/12/2026 · Don Claudio · **Mbói Tu'ĩ, escena nueva** (`paseo_mboi.gd`, mundos 4 y 5): retrocede retorciéndose, baja la cabeza a los ojos del niño y
   lo mira de frente, gira, él sube, cruzan, sale a tierra con los brazos, se enrolla, él baja, vuelve al agua, lo mira, se yergue y se hunde.
   Oscar va a contar el mundo 5: **no programar su final ni el Ao Ao hasta tener su relato.**
