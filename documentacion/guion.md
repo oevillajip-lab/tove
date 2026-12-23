@@ -268,6 +268,10 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - Los dos troncos secos del fondo son sus cuernos. Baja la cabeza, lo mira de cerca, se desenrosca y descubre la salida que tapaba. No hace daño.
 - Modelo: el esqueleto de Tripo no sirve y no hace falta; se prepara igual que Mbói Tu'ĩ (`preparar_mboi_tui.py`). Captura en `fuentes/3d/monai/`.
 
+**Fin del mundo 5 (Oscar, 24/12):** termina con la salida de la cueva de Moñái. Dictado completo. Después empieza el **mundo 6, donde aparecería Luisón**
+(Oscar: «creo»; sin cerrar). El mundo 6 viejo, con el Ao Ao, ya no va: eso pasa en el 5. Modelo de Moñái: `fuentes/3d/monai/monai_tripo.fbx`
+(una sola malla de 5999 puntos; las vueltas no se pegan: sirve).
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
