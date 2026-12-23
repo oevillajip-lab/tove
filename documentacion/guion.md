@@ -118,6 +118,18 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - El fondo se vuelve desolador: troncos, niebla y nada. Ya casi no quedan árboles.
 - Lo que cae en el fondo cae por la tala. En el camino, el Ao Ao tumba los árboles, nunca las palmeras.
 
+**Dictado de Oscar, parte 2 (24/12) · Las palmeras y la estampida**
+
+- El niño aprende un movimiento nuevo: trepa las palmeras agarrándose del tronco, de a poco (`Climbing_1.fbx`).
+- **Todos los árboles del camino se trepan.** Con ramas muy altas, tienen lianas (el samu'ũ, por ejemplo). Para no abusar de las lianas:
+  rocas al lado del árbol para subir y saltar a las ramas, o un árbol chico desde el que se salta al grande.
+- **La estampida.** Primero se escucha de lejos, y crece, el ruido de muchos pecaríes. Vienen de derecha a izquierda, contra el niño: una manada
+  muy grande (20 a 30). Hay que subirse a un árbol. Huyen de algo: anuncian lo que viene.
+- Después se puede bajar y seguir. Más adelante viene otro grupo mezclado: ciervos, tapires, pecaríes, oso hormiguero y otros herbívoros. Nunca jaguar.
+- Ninguno ataca: todos huyen. Pero no se apartan: si el niño está abajo, lo atropellan.
+- Por grupos, y cada animal con su propia corrida (ritmo, tamaño, distancia), para que no parezcan copias.
+- Al final de esta parte: se nota que pasa algo, pero todavía no se sabe qué.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
