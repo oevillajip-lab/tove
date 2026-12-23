@@ -102,6 +102,8 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 3. **Muchas palmeras** (pindó): empieza la zona del Ao Ao.
 4. **La tierra nunca es recta:** ondulaciones y protuberancias pequeñas. Son deformaciones del terreno, no obstáculos: se pasan caminando.
 5. **Obstáculos nuevos**, pensados para este lugar. Falta que Oscar cuente cómo.
+6. **El fondo también cambia: deforestación.** De acá en adelante pocos árboles y muchos troncos y árboles caídos; el bosque ya está casi vacío.
+   Se arma en capas como siempre, con láminas nuevas de Oscar (prompt pasado el 23/12).
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
