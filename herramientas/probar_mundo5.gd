@@ -56,3 +56,23 @@ func _empujar() -> void:
 	await _cuadros(200)
 	Input.action_release("izquierda")
 	comprobar(n.activo and mio(n.global_position.x) - _x5() < 4100.0, "y puede volver")
+
+
+func _cruce() -> void:                    # E21 a E24: Mbói Tu'ĩ lo cruza sobre el lomo
+	_mas_alla = _x5()
+	_con(["mboi_tui"])
+	var x := _x5() + 20600.0
+	await _poner(x, j.escena.terreno.altura_en(x0 + x, j.escena.alturas[4] - 5200.0) - 20.0)
+	Input.action_press("derecha")
+	var t := 0
+	while t < 200 and not n.congelado:
+		await _cuadros(1)
+		t += 1
+	Input.action_release("derecha")
+	comprobar(n.congelado, "empieza el encuentro (x %d, y %d)" % [mio(n.global_position.x) - _x5(), n.global_position.y - j.escena.alturas[4]])
+	t = 0
+	while t < 2600 and n.congelado:
+		await _cuadros(1)
+		t += 1
+	await _cuadros(30)
+	comprobar(n.activo and not n.congelado and n.is_on_floor() and mio(n.global_position.x) - _x5() > 23000.0, "lo deja del otro lado a los %.1f s (x %d)" % [t / 60.0, mio(n.global_position.x) - _x5()])

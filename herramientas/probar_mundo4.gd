@@ -1,16 +1,17 @@
 extends "res://herramientas/probar_mundo3.gd"
 ## El mundo 4 entero, jugado por partes, cada una con sus eventos. Partes: ida, vuelta, monos, yvy, pecaries, barrancos,
-## rio, fondo, deslizada, kurupi (cada una se puede correr aparte y a la vez que las otras).
+## rio, fondo, deslizada, kurupi, laguna (cada una se puede correr aparte y a la vez que las otras).
 ## godot --headless --fixed-fps 60 --path . --script res://herramientas/probar_mundo4.gd -- --captura=prueba [--solo=ida,vuelta] [--fotos=/tmp/f]
 var dy := 0.0
 var _todos: Array = []
+var _mas_alla := 0.0                      # hasta dónde se toman los eventos (el mundo 5 la corre)
 var _cada := 0
 var _cuadro := 0
 const PASOS_VUELTA := [4535, 4515, 4500, 4480]
 
 
 func _probar() -> void:
-	var solo := "ida,vuelta,monos,yvy,pecaries,barrancos,rio,fondo,deslizada,kurupi"
+	var solo := "ida,vuelta,monos,yvy,pecaries,barrancos,rio,fondo,deslizada,kurupi,laguna"
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--fotos="):
 			fotos = a.trim_prefix("--fotos=")
@@ -115,7 +116,7 @@ func _bajar() -> void:
 
 ## Deja solo los eventos de esos tipos (del mundo 4) para esta parte.
 func _con(tipos: Array) -> void:
-	j.eventos.pendientes = _todos.filter(func(e): return e["tipo"] in tipos and float(e["disparo_x"]) > x0 - 2000.0 and float(e["disparo_x"]) < x0 + 27000.0)
+	j.eventos.pendientes = _todos.filter(func(e): return e["tipo"] in tipos and float(e["disparo_x"]) > x0 - 2000.0 and float(e["disparo_x"]) < x0 + 27000.0 + _mas_alla)
 
 
 func _nodo(clase: Variant) -> Node:
@@ -398,43 +399,75 @@ func _deslizada() -> void:
 	comprobar(not n.activo and absf(mio(n.global_position.x) - montones[0]) < 80.0, "el que no salta se clava en el primero " + _donde())
 
 
-func _kurupi() -> void:
+func _kurupi() -> void:                   # la escena y la corrida entera; si se frena lo agarran y vuelve a arrancar
 	_con(["kurupi_persigue", "yacare"])
 	await _poner(20700, dy - 1840)
 	j.punto_control = n.global_position
-	await _correr_final(true)
-	await _cuadros(200)                       # reaparece: la segunda vez arranca enseguida
-	comprobar(n.activo, "reaparece " + _donde())
-	await _correr_final(false)
-
-
-func _correr_final(primera: bool) -> void:
 	Input.action_press("derecha")
-	var k: PersecucionKurupi
 	var t := 0
-	while t < 1500 and n.activo:
+	while t < 1700 and n.activo and (_nodo(PersecucionKurupi) == null or _nodo(PersecucionKurupi)._fase != "corre"):
 		await _cuadros(1)
 		t += 1
-		k = _nodo(PersecucionKurupi)
-		if k and k._fase == "corre":
-			break
-	comprobar(k != null and k._fase == "corre", "la escena termina y vuelve el control a los %.1f s %s" % [t / 60.0, _donde()])
-	var faltan := [22545, 23545, 24395, 25195]
-	var cerca := INF
-	t = 0
-	while n.activo and t < 1200 and mio(n.global_position.x) < 26385.0:
-		await _cuadros(1)
-		t += 1
-		if not faltan.is_empty() and mio(n.global_position.x) > faltan[0]:
-			faltan.pop_front()
-			await _saltar()
-		for c in k._jaguares + [k._kurupi]:
-			if c.visible:
-				cerca = minf(cerca, n.global_position.x - c.position.x)
-	comprobar(n.activo and k._jaguares.all(func(g): return g.visible), "corre hasta la laguna en %.1f s con todos detrás; el más cerca llegó a %d px %s" % [t / 60.0, cerca, _donde()])
+	comprobar(n.activo and t < 1700, "la escena termina y vuelve el control a los %.1f s %s" % [t / 60.0, _donde()])
+	await _correr_a(23300.0)
+	Input.action_release("derecha")           # se frena: lo alcanzan
 	t = 0
 	while n.activo and t < 400:
 		await _cuadros(1)
 		t += 1
+	comprobar(not n.activo, "si se frena, lo agarran %s" % _donde())
+	while not n.activo and t < 1200:
+		await _cuadros(1)
+		t += 1
+	Input.action_press("derecha")
+	await _cuadros(60)
+	await _correr_a(33310.0 - 1950.0)
 	Input.action_release("derecha")
-	comprobar(not n.activo and mio(n.global_position.x) > 26380.0, "en la laguna los yacarés lo matan %s" % _donde())
+
+
+## Corre y salta en cada borde, con los de atrás pisándole los talones.
+func _correr_a(hasta: float) -> void:
+	var k: PersecucionKurupi = _nodo(PersecucionKurupi)
+	var cerca := INF
+	var t := 0
+	var saltos := 0
+	while n.activo and t < 2400 and mio(n.global_position.x) < hasta:
+		await _cuadros(1)
+		t += 1
+		if n.is_on_floor() and _borde(n.global_position.x + 24.0):
+			saltos += 1
+			await _saltar()
+		for c in k.todos():
+			if c.visible:
+				cerca = minf(cerca, n.global_position.x - c.position.x)
+	comprobar(n.activo and mio(n.global_position.x) >= hasta, "corre %.1f s y salta %d barrancos; el más cerca llegó a %d px %s" % [t / 60.0, saltos, cerca, _donde()])
+
+
+func _borde(x: float) -> bool:
+	var y: float = j.escena.terreno.altura_en(x, n.global_position.y - 60.0)
+	return is_nan(y) or y > n.global_position.y + 160.0
+
+
+func _laguna() -> void:                   # lo último de la corrida, Mbói Tu'ĩ y el cruce al mundo 5
+	_con(["kurupi_persigue", "yacare"])
+	await _poner(20620, dy - 1840)
+	await _cuadros(2)
+	var k: PersecucionKurupi = _nodo(PersecucionKurupi)
+	k._vista = true                       # como si ya hubiera visto la escena
+	await _poner(33310.0 - 1300.0, dy - 1660)
+	Input.action_press("derecha")
+	var t := 0
+	var huyeron := false
+	var cruzo := false
+	while t < 3600 and not (cruzo and not n.congelado):
+		await _cuadros(1)
+		t += 1
+		huyeron = huyeron or (k._fase == "laguna" and k._jaguares.all(func(g): return not g.visible) and not k.kurupi().visible)
+		cruzo = cruzo or mio(n.global_position.x) > 37700.0
+	Input.action_release("derecha")
+	comprobar(huyeron, "los jaguares y Kurupí se van")
+	comprobar(n.activo and cruzo and not n.trepando and n.is_on_floor(), "cruza sobre Mbói Tu'ĩ y vuelve el control a los %.1f s %s" % [t / 60.0, _donde()])
+	await _cuadros(420)
+	comprobar(get_nodes_in_group("yacares").is_empty() and n.brillo < 0.05 and not is_instance_valid(j.camara._quien), "no queda nadie, se apagó el brillo y la cámara lo sigue (yacarés %d, brillo %.2f)" % [get_nodes_in_group("yacares").size(), n.brillo])
+	await _ir(38600.0 + 300.0)
+	comprobar(n.activo and mio(n.global_position.x) > 38600.0, "entra caminando al mundo 5 %s" % _donde())

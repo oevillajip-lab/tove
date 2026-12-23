@@ -2,12 +2,11 @@ class_name PersecucionKurupi
 extends Node2D
 ## El final del mundo 4. El niño camina solo unos pasos, la cámara se abre y queda a la derecha; por
 ## la izquierda sube Kurupí de un salto desde abajo del paredón, enorme, y avanza a paso lento. Desde la derecha viene el Jasy Jateré, se
-## agacha como en una plegaria y al levantarse le echa su polvo de luna: el niño brilla y corre
-## más. Vuelve el control y empieza la corrida: Kurupí primero, y de a uno se suman su jaguar, los
-## Yvy Póras del camino, otros dos jaguares y los murciélagos. Termina en la laguna.
-## Si muere, la escena no se repite entera: ya brilla y Kurupí arranca enseguida.
+## inclina, levanta la vara al cielo y le echa su polvo de luna (JasyLuna): el niño brilla y corre más. Vuelve el control y empieza la corrida: Kurupí primero, y de a uno se suman su jaguar, los
+## Yvy Póras del camino, otros dos jaguares y los murciélagos. Termina en la laguna (FinalLaguna).
+## Si muere, la escena no se repite: vuelve al último punto de control, ya brilla y Kurupí arranca enseguida.
 ## cfg: {tipo: "kurupi_persigue", x (dónde se detiene), jaguares: [dx, ...] (desde dónde se suma cada
-##       uno), borde_x (el paredón), yvys: [dx, ...] (arbustos que se levantan), murcielagos: dx}
+##       uno), borde_x (el paredón), fin_x (la laguna), yvys: [dx, ...] (arbustos que se levantan), murcielagos: dx}
 
 const APURO := 1.3
 const VEL_YVY := 385.0
@@ -17,17 +16,18 @@ var escena: Escena
 var _cam: Camara
 var _x := 0.0
 var _borde_x := 0.0
-var _fase := "espera"          # espera, camina, sube, entra, jasy, polvo, corre, atrapado, murio
+var _fase := "espera"          # espera, camina, sube, entra, jasy, polvo, corto, corre, laguna, atrapado, murio
 var _t := 0.0
 var _kurupi: Corredor
-var _jasy: Animado
+var _jasy: JasyLuna
+var _fin_x := INF
+var _desde_aca := 0.0          # donde arrancó esta vez
 var _jaguares: Array[Corredor] = []
 var _desde: Array[float] = []
 var _yvys: Array[YvyPora] = []
 var _bichos: NubeMurcielagos
 var _bichos_x := 0.0
 var _estela: PolvoLuna
-var _cae := 0.0                # el salto del Jasy
 var _vista := false            # la escena completa se ve una sola vez
 
 
@@ -36,6 +36,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	escena = esc
 	_x = float(cfg["x"])
 	_borde_x = float(cfg.get("borde_x", _x - 1250.0))
+	_fin_x = float(cfg.get("fin_x", INF))
 	_kurupi = _corredor("res://mitos/kurupi", 300.0, 60.0, 0.6)
 	_kurupi.salta = "salto_corriendo"
 	_kurupi.velocidad = 430.0
@@ -50,11 +51,9 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 		y.iniciar(_x + float(d), esc.terreno)
 		_yvys.append(y)
 	_bichos_x = _x + float(cfg.get("murcielagos", 99999))
-	_jasy = Animado.new()
-	_jasy.cargar("res://personajes/jasy_jatere")
-	_jasy.z_index = 5
-	_jasy.visible = false
+	_jasy = JasyLuna.new()
 	add_child(_jasy)
+	_jasy.iniciar(nino, esc.terreno)
 
 
 func _corredor(carpeta: String, deja: float, vaiven: float, ritmo: float) -> Corredor:
@@ -86,6 +85,7 @@ func _physics_process(delta: float) -> void:
 			if x > _x - 160.0 and nino.is_on_floor():
 				_cam = get_viewport().get_camera_2d() as Camara
 				nino.congelado = true
+				_desde_aca = x
 				_pasar("camina" if not _vista else "corto")
 		"camina":                            # unos pasos solo, y se detiene
 			nino.guion = 0.4 if x < _x else 0.0
@@ -118,51 +118,40 @@ func _physics_process(delta: float) -> void:
 				_t = 0.0
 				Ambiente.tocar(self, "jaguar_rugido", -8.0, 0.7)
 			elif _kurupi.animado.animation == "lanzazo" and _t > 0.7:
-				_jasy.visible = true
-				_jasy.mirando = -1.0
-				_jasy.position = Vector2(_x + 900.0, 0.0)
+				_jasy.poner_en(_x + 900.0, -1.0)
 				Ambiente.tocar(self, "jasy_silbido", -6.0)
 				_pasar("jasy")
 			if _kurupi.position.x > _x - 820.0 and _cam:
 				nino.mirando = 1.0               # la cámara ya está abierta: no la mueve
 		"jasy":
-			var meta := _x + 150.0
-			_jasy.position.x = move_toward(_jasy.position.x, meta, 330.0 * delta)
-			_apoyar(_jasy)
-			_jasy.poner("correr")
-			if _jasy.position.x <= meta:
+			if _jasy.llegar(_x + 165.0, delta):
 				_pasar("polvo")
 		"polvo":
-			_apoyar(_jasy)
-			var n := _jasy.cantidad("aparecer") - 1
-			var baja := clampf(1.0 - _t / 0.8, 0.0, 1.0)       # se agacha...
-			var sube := clampf((_t - 1.3) / 0.7, 0.0, 1.0)     # ... y al levantarse lo echa
-			_jasy.poner("aparecer", int(round(maxf(baja, sube) * n * 0.7)))
-			if _t > 1.5 and _estela == null:
-				PolvoLuna.echar(self, _jasy.position + Vector2(-20, -70), nino.global_position + Vector2(0, -90))
+			if _jasy.bendecir(delta):
 				_brillar(1.4)
 				_kurupi.animado.play("lanzazo")
-			if _t > 3.2:
+			if _jasy.termino():
 				_largar()
 		"corto":
 			if _t > 0.35 and _estela == null:
-				_entrar(-760.0)
+				_kurupi.poner_en(_piso_atras(_desde_aca - 760.0))
+				_kurupi.visible = true
 				_brillar(0.4)
 			if _t > 0.8:
 				_largar()
 		"corre":
 			_correr(delta, x)
-		"murio":
-			pass
-	if _fase in ["corre", "murio", "atrapado"]:
-		_irse_jasy(delta)
+			if x > _fin_x - 1900.0 and not _jasy.visible:
+				_jasy.poner_en(_fin_x - 110.0, -1.0)         # lo espera en la orilla
+			if x > _fin_x - 420.0 and nino.is_on_floor():
+				_pasar("laguna")
+				var f := FinalLaguna.new()
+				add_child(f)
+				f.iniciar(self, _fin_x)
+	if _fase in ["corre", "murio", "atrapado"] and nino.global_position.x < _fin_x - 1900.0:
+		_jasy.irse(delta)
 	if _fase in ["murio", "atrapado"] and _t > 0.5 and nino.activo:
 		_reponer()
-
-
-func _entrar(dx: float) -> void:
-	_kurupi.poner_en(_x + dx)
-	_kurupi.visible = true
 
 
 func _brillar(dura: float) -> void:
@@ -200,7 +189,7 @@ func _correr(delta: float, x: float) -> void:
 		if y.estado == YvyPora.Estado.CORRE and absf(x - y.position.x) < 50.0 and absf(nino.global_position.y - y.position.y) < 90.0:
 			y.agarrar()
 			_atrapar()
-	if _bichos == null and x > _bichos_x:
+	if _bichos == null and x > _bichos_x and x < _fin_x - 1500.0:
 		_bichos = NubeMurcielagos.new()
 		add_child(_bichos)
 		_bichos.iniciar(nino)
@@ -222,32 +211,37 @@ func _piso_atras(x: float) -> float:
 	return x
 
 
-func _apoyar(a: Animado) -> void:
-	var y := escena.terreno.altura_en(a.position.x, nino.global_position.y - 300.0)
-	if not is_nan(y):
-		a.position.y = y + 4.0
+func kurupi() -> Corredor:
+	return _kurupi
 
 
-## El Jasy se queda haciéndoles frente un instante y se pierde entre las matas del fondo.
-func _irse_jasy(delta: float) -> void:
-	if not _jasy.visible:
-		return
-	if _jasy.position.x > nino.global_position.x + 1500.0:
-		_jasy.visible = false
-		return
-	_jasy.mirando = 1.0
-	_jasy.poner("correr")
-	_jasy.position.x += 740.0 * delta
-	var y := escena.terreno.altura_en(_jasy.position.x + 30.0, nino.global_position.y - 300.0)
-	if is_nan(y) and _cae == 0.0:            # un barranco: lo salta
-		_cae = -330.0
-	if _cae != 0.0:
-		_cae += 1900.0 * delta
-		_jasy.position.y += _cae * delta
-		if _cae > 0.0 and not is_nan(y) and _jasy.position.y >= y:
-			_cae = 0.0
-	if _cae == 0.0:
-		_apoyar(_jasy)
+func jasy() -> JasyLuna:
+	return _jasy
+
+
+func todos() -> Array[Corredor]:
+	var r: Array[Corredor] = [_kurupi]
+	r.append_array(_jaguares)
+	return r
+
+
+## Salió Mbói Tu'ĩ: los jaguares huyen, los Yvy Póra vuelven a ser arbustos y los murciélagos se dispersan.
+func asustar() -> void:
+	for g in _jaguares:
+		g.set_meta("huye", true)
+		g.animado.poner("correr")
+	for y in _yvys:
+		y.esconderse()
+	if _bichos:
+		_bichos.irse()
+
+
+## Del otro lado de la laguna: se le apaga el brillo y sigue solo.
+func terminar() -> void:
+	create_tween().tween_property(nino, "brillo", 0.0, 3.0)
+	if _estela:
+		_estela.queue_free()
+		_estela = null
 
 
 func _alcanzo(quien: Corredor) -> void:
@@ -270,7 +264,7 @@ func _atrapar() -> void:
 
 ## Reapareció: todos vuelven a esperar.
 func _reponer() -> void:
-	for c in _jaguares + [_kurupi]:
+	for c in todos():
 		c.corriendo = false
 		c.visible = false
 	for y in _yvys:

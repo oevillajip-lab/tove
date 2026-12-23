@@ -1,5 +1,14 @@
 {
-	"montes_frente": [{"x": 10400, "animal": "aguara_guasu"}, {"x": 18400, "animal": "venado"}],
+	"montes_frente": [
+		{
+			"x": 10400,
+			"animal": "aguara_guasu"
+		},
+		{
+			"x": 18400,
+			"animal": "venado"
+		}
+	],
 	"flora": [
 		"b02",
 		"b07",

@@ -138,6 +138,12 @@ C. Cómo se ve
 - Siete cabezas. Animaciones con `python3 herramientas/animar_teju_jagua.py` (malla y pesos en `teju_pesos.py`), desde
   `fuentes/3d/teju_jagua/teju_jagua_rig_tripo.fbx`. Todas empiezan y terminan en la misma postura: se encadenan sin saltos.
 
+## Mbói Tu'ĩ (22/12/2026)
+
+- Es la malla 3D moviéndose en vivo, no cuadros: `scripts/mitos/mboi_tui.gd` calcula la columna y `shaders/serpiente.gdshader` la dobla.
+  Gigante y lenta. Para un movimiento nuevo se agrega una postura a `POSTURAS`; el giro es en tres dimensiones (`girar`).
+- Llevar al niño sobre el lomo: siempre con `PaseoMboi` (final del mundo 4 y lago del mundo 5).
+
 ## Reglas y criterios acordados el 18/12/2026 (usarlos en TODOS los mundos)
 
 **Forma del mundo**

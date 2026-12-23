@@ -1,5 +1,14 @@
 {
-	"montes_frente": [{"x": 8000, "animal": "carpincho"}, {"x": 13500, "animal": "tapir"}],
+	"montes_frente": [
+		{
+			"x": 8000,
+			"animal": "carpincho"
+		},
+		{
+			"x": 13500,
+			"animal": "tapir"
+		}
+	],
 	"flora": [
 		"b03",
 		"b08",
@@ -10,7 +19,7 @@
 	],
 	"nota_flora": "especies de flora propias del Mundo 5 (Mbói Tu'ĩ · El estero vivo)",
 	"nombre": "Mundo 5: Mbói Tu'ĩ · El estero vivo",
-	"corrida_y": 2818,
+	"corrida_y": 2988,
 	"nota_corrida_y": "el mundo 4 baja: este y los que siguen empiezan a la altura donde termina",
 	"largo": 26000,
 	"nota_mundo": "Seis tramos estilo Limbo/Inside: bóveda del estero, panal de avispas y tapir, charco del yacaré y pared escalable, pendiente resbalosa hacia abismo con liana, charco de pirañas con tronco empujable y encuentro articulado con Mbói Tu'ĩ cruzando el lago.",

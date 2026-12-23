@@ -55,14 +55,14 @@ def posar(arm, frente, angulos):
             apuntar(arm, frente, hueso, g)
 
 
-def armar(claves, fps):
-    """Una escena con el niño y la animación encadenada, cuadro por cuadro."""
-    arm, sc, co = R.escena(os.path.join(NINO, "Running.fbx"))
+def armar(claves, fps, carpeta=NINO):
+    """Una escena con el modelo de esa carpeta y la animación encadenada, cuadro por cuadro."""
+    arm, sc, co = R.escena(os.path.join(carpeta, "Running.fbx"))
     posturas = []
     prestado = None
     for _, (fbx, cuadro, angulos) in claves:
         if fbx != prestado:
-            R.prestada(arm, os.path.join(NINO, fbx))
+            R.prestada(arm, os.path.join(carpeta, fbx))
             prestado = fbx
         sc.frame_set(cuadro)
         accion, arm.animation_data.action = arm.animation_data.action, None   # si no, la animación pisa la postura

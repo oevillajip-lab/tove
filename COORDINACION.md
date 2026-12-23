@@ -6,6 +6,14 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio · **Final del mundo 4 y Mbói Tu'ĩ** (pedido de Oscar). Corrida de Kurupí tres veces más larga (D22 a D34, ~27 s, 13
+  barrancos: solos, de a dos, de a tres y dos que bajan) con punto de control en D28. Gesto nuevo del Jasy (`bendecir`, `jasy_luna.gd`): se
+  inclina, vara al cielo y el polvo cae de la punta. En la laguna (`final_laguna.gd`) se corta el control: todos frenan, los yacarés, jaguares,
+  murciélagos e Yvy Póra se van, sale Mbói Tu'ĩ, amenaza a Kurupí y él se va; el niño sube a su lomo, el Jasy se deshace en polvo y cruzan con la
+  luna grande (`claro_luna`, el mismo del mundo 3) hasta el mundo 5 (~45 s).
+  **Mbói Tu'ĩ** (`mboi_tui.gd`) no son láminas: es su malla 3D siguiendo la curva de la columna en vivo (`serpiente.gdshader`,
+  `preparar_mboi_tui.py`). Posturas en `POSTURAS`; `poner()`, `girar()`. `PaseoMboi` hace el cruce y también lo usa el lago de E21–E24, donde
+  reemplaza a la silueta vieja. Pruebas: `probar_mundo4 --solo=kurupi,laguna` y `probar_mundo5 --solo=cruce`. Falta verlo en teléfono y con sonido.
 - 22/12/2026 · Don Claudio · **Comienzo del juego nuevo** (pedido de Oscar; `apertura.gd`): no se juega, se mira. El niño corre por lo alto
   de un peñasco nuevo (`Penasco_inicio`, x −3400 a −20: lo ya armado no se movió) con los tres hombres detrás, salta y cae 1800 px sin
   cortes. Ellos frenan en la orilla y miran para abajo. Él queda tirado 1,5 s, se levanta y vuelve el control (15 s en total). La persecución

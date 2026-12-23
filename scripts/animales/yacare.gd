@@ -6,7 +6,7 @@ extends Node2D
 ## muerde: el niño se hunde y vuelve al último punto. El charco se cruza por la liana.
 ## cfg: {agua_x (un punto del charco), lugar_x (dónde espera; si no, en el medio)}
 
-enum Estado { ACECHA, MUERDE }
+enum Estado { ACECHA, MUERDE, HUYE }
 
 const NADA := 30.0              # px/s acechando: nada lento
 const CABEZA := 5               # cuadro de "morder" con la cabeza más alta y la boca abierta
@@ -32,6 +32,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	if agua == null:
 		queue_free()
 		return
+	add_to_group("yacares")
 	z_index = 2                  # detrás del agua (z 3): lo de abajo de la superficie no se ve
 	animado = Animado.new()
 	animado.cargar("res://animales/yacare")
@@ -81,6 +82,13 @@ func _physics_process(delta: float) -> void:
 				animado.mirando = signf(dx) if dx != 0.0 else 1.0
 				animado.poner("morder", 0)
 				animado.play("morder")
+		Estado.HUYE:                       # nada rápido para el otro lado y se hunde
+			animado.mirando = 1.0
+			animado.poner("nadar", -1, 1.6)
+			global_position.x += 250.0 * minf(1.0, _t) * delta
+			global_position.y += 38.0 * maxf(0.0, _t - 1.2) * delta
+			if _t > 4.0:
+				queue_free()
 		Estado.MUERDE:
 			# la boca (unos 125 px adelante del ancla) va hasta el niño
 			var meta := nino.global_position.x - animado.mirando * 125.0
@@ -90,6 +98,12 @@ func _physics_process(delta: float) -> void:
 				_morder()
 			if not animado.is_playing():
 				estado = Estado.ACECHA
+
+
+## Salió algo más grande que él: se va.
+func irse() -> void:
+	estado = Estado.HUYE
+	_t = 0.0
 
 
 func _morder() -> void:
