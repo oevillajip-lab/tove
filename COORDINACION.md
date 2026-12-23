@@ -64,6 +64,13 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+### 23/12 · Don Claudio · Controles a dos manos
+
+- `gestos.gd` rehecho por dentro: antes los dos dedos compartían la misma acción y al levantar el que saltaba frenaba al que corría.
+- Probado con dos dedos simulados: saltar torcido, sigilo con uno y avance con otro, colgarse y soltar de a uno. Falta el teléfono.
+- Con los dedos, soltar todo en una liana es caer, también con vaivén; para saltar hay que deslizar a un lado y soltar.
+- Pendiente de acordar con Oscar: con piedra en la mano, mantener = sigilo y deslizar y soltar = tirar.
+
 ### 23/12 · Don Claudio · Los Yvy Póra y el incendio como los contó Oscar; leña, dedo y Ao Ao
 
 - **Cerco (E43), rehecho entero.** El niño nunca pierde el control. Sacudir la leña los frena cada vez menos → se apaga → recién ahí el

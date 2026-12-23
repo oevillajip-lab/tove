@@ -149,6 +149,11 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 
 El dedo representa la mano / el agarre del niño. Implementado en `gestos.gd`, `juego.gd`, `lanzar.gd` y los módulos de `nino`.
 
+- **Dos manos (Oscar, 23/12).** Los dos dedos nunca chocan. El primero que avanza (izquierdo o derecho) manda y solo se para al
+  levantar ese. El otro salta y se sujeta, y no lo frena aunque salga torcido o se apoye antes. Colgado de rama o liana se puede
+  levantar cualquiera de los dos; al levantar todos, cae. Sigilo: parado, un dedo quieto lo mantiene y el otro avanza; al soltar el
+  del sigilo, corre. En las lianas de ladera alcanza un dedo. En el código cada dedo guarda lo que pide y `Gestos._aplicar` los junta:
+  ningún dedo aprieta ni suelta acciones directo. Comprobar con `herramientas/probar_dedo.gd` (dos, sigilo, liana).
 - **Base.** Deslizar a un lado y mantener = correr; mantener quieto = agacharse; desde ahí deslizar a un lado = sigilo despacio; arriba = saltar.
 - **Lianas.** Saltar y soltar no agarra; tocar y mantener al pasar al alcance = se sujeta y no se suelta mientras mantengas el dedo. Manteniendo: balancear (izq/der) y subir/bajar (arriba/abajo). Deslizar a un costado y soltar = salta hacia ese lado (se puede encadenar otra liana/rama/borde volviendo a mantener). Soltar sin costado = cae. Las 3 variantes trenzadas anchas en ochos de `fuentes/vegetacion/lianas_12_oscar.png` no se usan como lianas colgantes (se reservan para usar acostadas sobre el monte ocultando puntas).
 - **Ramas y bordes salientes.** Saltar y soltar = salta y cae sin agarrarse. Saltar y mantener (o mantener al pasar al alcance) = se agarra y queda colgado. Colgado: deslizar hacia arriba = sube y queda arriba; soltar = cae. Arriba de rama o borde: deslizar abajo y soltar = baja y cae; deslizar abajo y mantener = baja y queda colgado.

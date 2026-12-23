@@ -214,8 +214,8 @@ func soltar(saltando: bool, dir := 0.0) -> void:
 	nino.global_position += Vector2(0, 136.0)
 	nino.trepando = false
 	v = v.limit_length(440.0)
-	# Si soltó sin dirección explícita pero la liana ya llevaba balanceo claro, aprovecha ese envión para saltar
-	if not saltando and absf(v.x) > 75.0:
+	# Con teclado, si la liana llevaba balanceo claro aprovecha ese envión para saltar; con los dedos, soltar todo es caer
+	if not Gestos.tactil and not saltando and absf(v.x) > 75.0:
 		saltando = true
 		dir = signf(v.x)
 	if saltando and dir != 0.0:
