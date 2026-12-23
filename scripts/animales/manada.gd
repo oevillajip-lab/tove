@@ -159,7 +159,7 @@ func _borrar_lejanos() -> void:
 		var huye: bool = p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
 		var se_fue: bool = p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
 		if huye or se_fue:
-			if p.global_position.x > p.cueva_x + 260.0 or absf(p.global_position.x - nino.global_position.x) > (FUERA if huye else 1500.0):
+			if p.global_position.x > p.cueva_x + 260.0 or absf(p.global_position.x - nino.global_position.x) > (FUERA if huye else Vista.medio(self) + 500.0):
 				if p.global_position.x < p.cueva_x and _se_ve(p.global_position.x):
 					continue
 				if miembros.any(func(c): return c.madre == p):

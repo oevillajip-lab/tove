@@ -4,6 +4,7 @@ extends Node2D
 
 var tono := Color.BLACK
 var centro := 0.0
+var corre := 0.0                       # px/s que se corre este plano mientras el niño avanza
 var posaderos: Array[Sprite2D] = []
 var primer_matorral := 0
 var _arbustos: Array[Sprite2D] = []
@@ -95,6 +96,7 @@ func altura(x: float) -> float:
 
 func pintar(paleta: Dictionary, cam: Vector2, dt: float) -> void:
 	var punto := (get_parent() as Node2D).to_local(cam)
+	corre = lerpf(corre, clampf((punto.x - centro) / maxf(dt, 0.001), -300.0, 300.0), 0.1)
 	centro = punto.x
 	position.y = punto.y + (-120.0 if _lejos else -3.0) - Camara.SUBIDA
 	tono = paleta["monte"].lerp(paleta["niebla"], 0.13) if _lejos else paleta["arboles"]

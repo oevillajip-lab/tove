@@ -73,6 +73,9 @@ profundidad, extendé el fondo hasta la octava o novena capa.
 - **Una escena de fauna a la vez en todo el fondo.** Puede intervenir un animal
   solo, una manada o varios animales que interactúan. Evitá que se crucen especies
   sin reaccionar entre sí, como un jaguar y un aguará guazú que se ignoran.
+- **Todo entra y sale de la pantalla (Oscar, 23/12).** Ningún animal ni mito, tampoco en los planos del fondo, aparece ni desaparece a la
+  vista ni con transparencia: entra desde afuera y sale por sus propios medios. Usá `Vista`, nunca una distancia fija. Comprobar con
+  `herramientas/probar_fondo.gd`.
 - **Variá al azar la escena y la pausa entre apariciones.** Esperá a que termine
   la acción y salgan de cuadro sus protagonistas antes de iniciar la siguiente.
   El niño puede seguir avanzando mientras tanto.

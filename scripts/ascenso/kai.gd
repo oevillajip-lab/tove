@@ -13,7 +13,7 @@ extends Node2D
 ## cfg: {tipo: "kai", x (el tronco), suelo_y, monos: [[dx, y], ...], ancho, alto: [min, max],
 ##       carayas: [[dx, y], ...] (en la misma copa), espanta (pedradas para que se vayan todos),
 ##       altos, bajos: [[dx, y], ...] (más ramas por donde se mueven; a las bajas llega la piedra: KaiVaiven),
-##       huida: [[dx, y], ...] (por dónde se escapan: copa, repisa, bultos, cima, lejos)}
+##       huida: [[dx, y], ...] (por dónde se escapan, KaiHuida: copa, borde del cerro, la otra punta, liana, suelo; de ahí siguen corriendo)}
 ## Mientras vigilan, cada tanto uno sacude el árbol al azar (así se entiende por qué tiran al niño).
 
 enum Estado { VIGILAN, SACUDEN, SE_FUERON }
@@ -166,7 +166,7 @@ func golpeado(pos: Vector2) -> bool:
 ## Se escapa por el entorno (KaiHuida): de la copa a la repisa del peñasco, arriba y lejos.
 func _huir(a: Animado, espera: float, grita := true) -> void:
 	_rutina(a).parar()
-	var camino := KaiHuida.camino(a.global_position, _huida, nino.global_position, suelo)
+	var camino := KaiHuida.camino(a.global_position, _huida, suelo)
 	KaiHuida.huir(a, espera, grita, camino, signf(nino.global_position.x - a.global_position.x + 0.1))
 
 

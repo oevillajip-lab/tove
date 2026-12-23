@@ -19,9 +19,7 @@ func iniciar(cfg: Dictionary, l: BaseLejana) -> void:
 	add_to_group("caza")
 	presa = _animal(String(cfg.get("presa", "venado")))
 	cazador = _animal(String(cfg.get("cazador", "jaguar")))
-	var cam := get_viewport().get_camera_2d()
-	var centro := lejana.to_local(cam.get_screen_center_position()).x if cam else 0.0
-	presa.position.x = centro - 1500.0           # entran por la izquierda (desde fuera de la pantalla) y van a la derecha
+	presa.position.x = Vista.centro(lejana) - Vista.medio(self) - 200.0           # entran por la izquierda (desde fuera de la pantalla) y van a la derecha
 	cazador.position.x = presa.position.x - 520.0
 	presa.poner("correr")
 	cazador.poner("correr")
@@ -60,7 +58,7 @@ func _process(delta: float) -> void:
 		if a == cazador and _estado == "salta" and _t < 0.4:
 			a.position.y -= sin(_t / 0.4 * PI) * 22.0
 		a.pintar(lejana.color)
-	if _t > 40.0:
+	if _estado == "mira" and Vista.fuera(lejana, presa.position.x, 250.0) or _estado == "corren" and _t > 40.0:
 		queue_free()
 
 

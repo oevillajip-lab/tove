@@ -25,7 +25,7 @@ func iniciar(plano: Orilla, escala: float) -> void:
 	_escala = escala
 	_vel = VENADO * escala
 	_salta_en = _claro() - ENVION * escala
-	var x := minf(plano.centro - 1000.0, _salta_en - 600.0)
+	var x := minf(plano.centro - Vista.medio(self) - 150.0, _salta_en - 600.0)
 	_desde = x
 	_presa = _crear("res://animales/venado", x, 1.0)
 	_ao = _crear("res://mitos/ao_ao", x - 520.0 * escala, 1.05)
@@ -99,7 +99,7 @@ func _physics_process(delta: float) -> void:
 			_ao.poner("correr")
 			_ao.position.x += _vel * 0.75 * minf(1.0, _t) * delta
 	_poner(minf(1.0, delta * 16.0))
-	if minf(absf(_presa.position.x - _plano.centro), absf(_ao.position.x - _plano.centro)) > 1500.0:
+	if minf(absf(_presa.position.x - _plano.centro), absf(_ao.position.x - _plano.centro)) > Vista.medio(self) + 250.0:
 		queue_free()
 
 

@@ -41,7 +41,7 @@ func _soltar() -> void:
 	_ultimo = cual
 	var a := AnimalHuye.new()
 	add_child(a)
-	a.iniciar(cual, _suelo, float(_centro.call()) - 1150.0 - 140.0 * tamano, tamano, tono.call() if tono.is_valid() else Color.BLACK, desenfoque, asoma)
+	a.iniciar(cual, _suelo, float(_centro.call()) - Vista.medio(self) - 200.0 - 140.0 * tamano, tamano, tono.call() if tono.is_valid() else Color.BLACK, desenfoque, asoma)
 	_espera = (0.28 if _seguidos > 0 else randf_range(0.5, 1.6)) / ritmo
 
 
@@ -49,7 +49,7 @@ func _process(delta: float) -> void:
 	_espera -= delta
 	if ritmo > 0.0 and _espera <= 0.0:
 		_soltar()
-	var fin := float(_centro.call()) + 1200.0 + 140.0 * tamano
+	var fin := float(_centro.call()) + Vista.medio(self) + 200.0 + 140.0 * tamano
 	for a: AnimalHuye in get_children():
 		a.correr(delta, tamano)
 		if tono.is_valid():

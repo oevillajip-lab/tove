@@ -137,4 +137,6 @@ func _process(delta: float) -> void:
 	var plano := planos[0] if tipo == "pecari" else planos[1]
 	_fauna = FaunaFondo.new()
 	plano.add_child(_fauna)
-	_fauna.iniciar(tipo, plano, -1.0 if _rng.randf() < 0.5 else 1.0)
+	if not _fauna.iniciar(tipo, plano, -1.0 if _rng.randf() < 0.5 else 1.0):   # ningún árbol por entrar en pantalla
+		_fauna.free()
+		_espera = 0.4

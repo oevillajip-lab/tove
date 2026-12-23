@@ -4,6 +4,13 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · En el fondo nadie aparece ni desaparece a la vista; los ka'i huyen de verdad
+
+- `scripts/nucleo/vista.gd` (`Vista`): el ancho real de la pantalla en cualquier teléfono. Fauna del fondo, cacerías, estampida lejana y
+  animales sueltos entran desde afuera y se borran afuera, sin transparencias. Los monos del fondo ya están en su rama cuando llega el árbol.
+- `KaiHuida`: saltan al cerro, corren, en el borde se dan vuelta, bajan de cabeza por la liana, siguen corriendo y cruzan el río nadando.
+- Pruebas: `herramientas/probar_fondo.gd` (mundo_1, 1b, 2, 2b, 3, 4 y `huida`). En los saltos y giros vale la corrida sin ventana.
+
 ### 23/12 · Don Claudio · El viento salva al niño del cerco de los Yvy Póra (E43)
 
 - `yvy_cerco.gd`: la cámara se cierra con ellos; con la llama por apagarse los tiene encima, esperando. Llega el viento (primero sin

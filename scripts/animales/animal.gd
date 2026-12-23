@@ -7,6 +7,8 @@ extends Node2D
 ##       "huir" (quieto, pastando; cuando el niño se acerca sale corriendo: lo oye de más lejos
 ##       cuanto más ruido hace, así en sigilo se llega más cerca).
 
+const FUERA := 260.0        # px más allá del borde: ahí entra y ahí se borra
+
 enum Estado { CRUZA, PERSIGUE, FRENA, VUELVE, PASTA, HUYE }
 
 var nombre := ""
@@ -53,7 +55,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	elif cfg.get("modo", "") == "huir":
 		estado = Estado.PASTA
 		_vel_huir = float(cfg.get("velocidad_huir", 560))
-	var margen := 1050.0 if capa == "lejos" else 1400.0   # justo fuera de la pantalla
+	var margen := Vista.medio(self) + FUERA   # justo fuera de la pantalla
 	position.x = float(cfg.get("x", _centro_pantalla() - direccion * margen))
 	if capa == "lejos":
 		_mover(0.0)
@@ -137,9 +139,7 @@ func _quitar_si_se_fue() -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
-	var dx := position.x - _centro_pantalla()
-	var lejos := absf(dx) > 1500.0
-	if not lejos:
+	if not Vista.fuera(get_parent(), position.x, FUERA + 40.0):
 		_visto = true
 	elif _visto or (_t > 30.0 and estado != Estado.PASTA):
 		queue_free()
