@@ -14,6 +14,7 @@ const GRUESO := 0.050           # de la columna al lomo (en medidas del modelo)
 # inclinación del cuello en cuatro tramos y de la cabeza (grados: 0 adelante, 90 arriba), cuánto se estira,
 # cuánto asoma la base del cuello (px) dónde van los brazos y cuánto abre el pico (0 a 1)
 const PICO := Vector2(-10.0, 36.0)     # grados: cerrado y abierto del todo (vino modelado entreabierto)
+const GRITOS := [Vector2(0.3, 1.15), Vector2(2.02, 2.8)]      # de cuándo a cuándo suena cada uno en mboi_grito.ogg (s)
 const POSTURAS := {
 	"hundida": [[60.0, 80.0, 80.0, 60.0], 0.0, 1.0, -1050.0, -70.0, 0.0],
 	"alta": [[62.0, 98.0, 108.0, 92.0], -8.0, 1.25, -70.0, 0.0, 0.1],
@@ -32,6 +33,8 @@ var velocidad := 0.0            # px/s: la escena la mueve con ir()
 var ondula := 1.0               # cuánto se mece el cuerpo
 var retuerce := 0.0             # el cuello serpentea de lado a lado (0 a 1)
 var habla := 0.0                # la cabeza se mueve apenas, como si dijera algo (0 a 1)
+var _grito := INF               # s desde que gritó
+var _tono := 1.0
 var brazada := 0.0              # los brazos tiran uno por vez: así sube a tierra (0 a 1)
 var enrosca := 0.0              # el cuerpo enrollado debajo de ella, en espiral (0 a 1)
 var alza := 0.0                 # px por encima del agua: apoyada en tierra
@@ -49,6 +52,20 @@ var _puntos: Array[Vector4] = []
 var _efectos: Efectos
 var _agua: Agua
 var _gota := 0.0
+
+
+## Grita dos veces, abriendo el pico justo mientras suena.
+func gritar(db := 0.0, tono := 1.0) -> void:
+	_grito = 0.0
+	_tono = tono
+	Ambiente.tocar(self, "mboi_grito", db, tono)
+
+
+func _abre_grito() -> float:
+	var k := 0.0
+	for g: Vector2 in GRITOS:
+		k = maxf(k, smoothstep(g.x - 0.12, g.x + 0.12, _grito) * (1.0 - smoothstep(g.y - 0.2, g.y + 0.15, _grito)))
+	return k * (0.8 + 0.08 * sin(_t * 31.0))
 
 
 func iniciar(esc: Escena, x: float, mira: float) -> void:
@@ -114,6 +131,7 @@ func _en(s: float) -> Vector4:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
+	_grito += delta * _tono
 	_k = minf(1.0, _k + delta / _dura)
 	_giro[2] = minf(1.0, _giro[2] + delta / _giro[3])
 	var k := smoothstep(0.0, 1.0, _k)
@@ -161,7 +179,7 @@ func _curvar() -> void:
 	_mat.set_shader_parameter("columna", _puntos)
 	_mat.set_shader_parameter("escala", escala)
 	_mat.set_shader_parameter("cabeza", Vector2(deg_to_rad(_pose[1] + sin(_t * 0.7) * 2.5 + sin(_t * 3.4) * 7.0 * habla), angulos[N - 1].y))
-	var pico: float = _pose[5] + 0.05 * sin(_t * 1.1) + 0.55 * habla * maxf(0.0, sin(_t * 6.8) * (0.7 + 0.3 * sin(_t * 2.3)))
+	var pico: float = _pose[5] + 0.05 * sin(_t * 1.1) + _abre_grito()
 	_mat.set_shader_parameter("boca", deg_to_rad(lerpf(PICO.x, PICO.y, clampf(pico, 0.0, 1.0))))
 	var b := deg_to_rad(_pose[4])
 	var tira := sin(_t * 3.2) * 0.75 * brazada

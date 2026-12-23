@@ -148,6 +148,31 @@ def inventados():
     print("inventados: rama_cruje, liana, aterrizar, captura")
 
 
+def gritos_de_mitos():
+    """Los mitos gigantes, armados con animales de verdad mucho más graves y lentos."""
+    pirincho, jaguar, caraya = (os.path.join(FUENTE, f) for f in
+                                ("08e18130-pirincho.mp3", "730f35f1-jaguar-1.mp3", "caraya_aullido.m4a"))
+    fin = "alimiter=limit=0.8,loudnorm=I=-16:TP=-2[s]"
+    # Mbói Tu'ĩ, cabeza de loro: dos gritos de pirincho, con el mismo una octava más abajo y un gruñido debajo
+    ffmpeg("-ss", "1.35", "-t", "1.5", "-i", pirincho, "-ss", "0.3", "-t", "1.2", "-i", jaguar, "-filter_complex",
+           "[0]aformat=channel_layouts=mono,aresample=44100,highpass=f=900,asplit[a][b];"
+           "[a]asetrate=44100*0.42,aresample=32000,atempo=1.3[a2];"
+           "[b]asetrate=44100*0.21,aresample=32000,atempo=2.0,atempo=1.3,volume=1.5[b2];"
+           "[1]aformat=channel_layouts=mono,aresample=44100,asetrate=44100*0.5,aresample=32000,volume=1.1[c];"
+           "[a2][b2][c]amix=inputs=3:normalize=0:duration=longest,lowpass=f=5000,aecho=0.8:0.5:170|330:0.25|0.14,"
+           "afade=t=in:d=0.03," + fin,
+           "-map", "[s]", "-ar", str(TASA), "-c:a", "libvorbis", "-q:a", "4", os.path.join(DESTINO, "mboi_grito.ogg"))
+    # Moñái: rugido de jaguar a media velocidad y el aullido del carayá muy grave, con el eco de la cueva
+    ffmpeg("-ss", "0.3", "-t", "1.5", "-i", jaguar, "-ss", "0.5", "-t", "1.35", "-i", caraya, "-filter_complex",
+           "[0]aformat=channel_layouts=mono,aresample=44100,asplit[a][b];[a]asetrate=44100*0.6,aresample=32000[a2];"
+           "[b]asetrate=44100*0.36,aresample=32000,atempo=1.6,volume=1.6[b2];"
+           "[1]aformat=channel_layouts=mono,aresample=44100,asetrate=44100*0.55,aresample=32000,volume=0.9[c];"
+           "[a2][b2][c]amix=inputs=3:normalize=0:duration=longest,equalizer=f=110:t=q:w=1:g=5,lowpass=f=4200,"
+           "afade=t=in:d=0.12,afade=t=out:st=2.0:d=0.6,apad=pad_dur=1.6,aecho=0.8:0.6:210|430|760:0.35|0.24|0.15," + fin,
+           "-map", "[s]", "-ar", str(TASA), "-c:a", "libvorbis", "-q:a", "4", os.path.join(DESTINO, "monai_rugido.ogg"))
+    print("mboi_grito, monai_rugido")
+
+
 def main():
     os.makedirs(DESTINO, exist_ok=True)
     for n, (f, filt, lufs, rec) in SUELTOS.items():
@@ -159,6 +184,7 @@ def main():
     for n, (f, filt, cuantos, largo) in GOLPES.items():
         golpes(n, os.path.join(FUENTE, f), filt, cuantos, largo)
     inventados()
+    gritos_de_mitos()
     voces()
 
 

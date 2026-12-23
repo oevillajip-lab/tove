@@ -13,6 +13,9 @@ from pathlib import Path
 import bpy
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).parent))
+import mandibula
+
 FBX = Path(__file__).resolve().parent.parent / "fuentes/3d/monai/monai_tripo.fbx"
 # la columna en reposo, de la punta de la cola al cráneo (x, y, z), a ojo; después se centra sola
 COLUMNA = np.array([[.122, -.408, .01], [.05, -.342, .025], [-.033, -.325, .03], [-.142, -.225, .035], [-.067, -.142, .04], [.033, -.137, .045],
@@ -22,6 +25,8 @@ COLUMNA = np.array([[.122, -.408, .01], [.05, -.342, .025], [-.033, -.325, .03],
                     [.183, .08, .16], [.05, .108, .12], [-.05, .118, .12], [-.12, .118, .2], [-.135, .118, .29], [-.07, .118, .42],
                     [.02, .118, .54], [.06, .118, .64], [.035, .118, .73], [-.03, .118, .785], [-.075, .118, .775]])
 CRANEO = COLUMNA[-1]
+# de la boca (x, z): bisagra, comisura, hueco entre las puntas y mentón
+BOCA = np.array([[-.176, .716], [-.207, .693], [-.288, .655], [-.243, .632]])
 N = 400
 CUELLO = .845                              # de acá a la cabeza va la malla original
 GRUESO = [.004, .024, .036, .051, .058, .066, .070, .071, .071, .070, .068]   # medio grueso, de la cola a la cabeza
@@ -86,7 +91,7 @@ def sumar_tubo(tri, cuerpo, rig):
     a, b = (i * lados + k).ravel(), (i * lados + (k + 1) % lados).ravel()
     caras = np.vstack([np.stack([a, b, a + lados], 1), np.stack([b, b + lados, a + lados], 1)]) + len(cuerpo)
     tri = np.vstack([tri, caras])
-    return tri, np.ones(len(tri), bool), np.vstack([cuerpo, tubo]), np.vstack([rig, np.zeros((len(tubo), 4))])
+    return tri, np.ones(len(tri), bool), np.vstack([cuerpo, tubo]), np.vstack([rig, np.zeros((len(tubo), rig.shape[1]))])
 
 
 def main():
@@ -131,13 +136,15 @@ def main():
     q = v - CRANEO
     lejos = np.where(es_cabeza, np.clip(np.linalg.norm(q, axis=1) / .09, 0, 1), 0)
     cuerpo[:, 3] = np.where(lejos > .5, -q[:, 1], cuerpo[:, 3])
-    rig = np.stack([-q[:, 0], q[:, 2], lejos, 0 * lejos], 1)
+    boca = mandibula.peso(v, tri, es_cabeza & (v[:, 0] < -.09), *BOCA)
+    rig = np.stack([-q[:, 0], q[:, 2], lejos, 0 * lejos, boca], 1)
     bien = (np.ptp(cuerpo[tri, 0], axis=1) < .05) & (cuerpo[tri, 0].min(1) > CUELLO)
     tri, bien, cuerpo, rig = sumar_tubo(tri[bien], cuerpo, rig)
     print("torsión", np.degrees(ang), "largo", largo, "triángulos sacados", (~bien).sum(), "radio", radio[::40].round(3))
     print("lomo en el cuello", lomo[330].round(2), "inclinación del cráneo", np.degrees(np.arctan2(t[2], -t[0])))
     json.dump({"largo": float(largo), "hombro": 1.0, "caras": tri[bien].ravel().tolist(), "cuerpo": cuerpo.round(5).ravel().tolist(),
-               "rigido": rig.round(5).ravel().tolist()}, open(sys.argv[1], "w"))
+               "rigido": rig[:, :4].round(5).ravel().tolist(), "pico": rig[:, 4].round(4).tolist(),
+               "bisagra": [round(CRANEO[0] - BOCA[0, 0], 5), round(BOCA[0, 1] - CRANEO[2], 5)]}, open(sys.argv[1], "w"))
     print("puntos", len(cuerpo), "triángulos", bien.sum())
 
 

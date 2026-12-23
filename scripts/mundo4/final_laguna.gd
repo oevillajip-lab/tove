@@ -72,7 +72,7 @@ func _physics_process(delta: float) -> void:
 			_huir(delta)
 			if _pasa(1.7, delta):
 				_serpiente.poner("ataque", 0.6)
-				Ambiente.tocar(self, "jaguar_rugido", 2.0, 0.45)
+				_serpiente.gritar(2.0, 0.85)
 				if _cam:
 					_cam.temblar(12.0, 0.9)
 			if _pasa(3.6, delta):

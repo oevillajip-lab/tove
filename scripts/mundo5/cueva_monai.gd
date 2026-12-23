@@ -10,7 +10,9 @@ const CAMINO := 1190.0            # lo que se desliza hasta tener la cabeza dela
 const ESPERA := 2.0               # s que se ven los dos troncos quietos antes de que se mueva
 const LLEVA := 7.0
 const LEVANTADA := 38.0           # despierta: la cabeza a nivel, mirándolo (grados)
-const MIRA := 4.2
+const MIRA := 6.4
+const RUGE := 2.6                 # s de mirarlo de cerca hasta que le ruge en la cara...
+const DURA_RUGIDO := 2.3          # ... y lo que dura
 const ESTIRA := 5.0
 const TUNEL := 1500.0             # largo del pasadizo
 const GRABADOS := [{"panel": 3, "dx": 400, "dy": -152, "escala": 0.74}, {"panel": 2, "dx": 905, "dy": -150, "escala": 0.74, "espejo": true}]
@@ -125,7 +127,8 @@ func _physics_process(delta: float) -> void:
 				_ir("mira")
 		"mira":
 			_cam.encuadrar(self, 190.0, 1.05, 20.0)
-			monai.inclina = LEVANTADA - 12.0 * smoothstep(0.4, 1.8, _t) + 8.0 * smoothstep(3.0, MIRA, _t)
+			monai.inclina = LEVANTADA - 12.0 * smoothstep(0.4, 1.8, _t) + 8.0 * smoothstep(RUGE + DURA_RUGIDO, MIRA, _t)
+			_rugir(delta)
 			_llevar()
 			if _t > MIRA:
 				monai.empatar(_parte)
@@ -150,6 +153,18 @@ func _physics_process(delta: float) -> void:
 				_terminar()
 
 
+## Abre la boca despacio, le ruge en la cara (no le hace nada) y la cierra.
+func _rugir(delta: float) -> void:
+	var fin := RUGE + DURA_RUGIDO
+	var ruge := smoothstep(RUGE - 0.1, RUGE + 0.35, _t) * (1.0 - smoothstep(fin - 0.4, fin, _t))
+	monai.boca = 0.2 * smoothstep(1.4, RUGE - 0.3, _t) * (1.0 - smoothstep(fin, fin + 0.9, _t)) + ruge * (0.74 + 0.06 * sin(_t * 23.0))
+	monai.inclina += 9.0 * ruge
+	if _t - delta < RUGE and _t >= RUGE:
+		Ambiente.tocar(self, "monai_rugido", 0.0)
+	if ruge > 0.3:
+		_temblar(delta, 4.0)
+
+
 func _despertar() -> void:
 	_parte = monai.parte_en(nino.global_position.x)
 	nino.soltar_todo()
@@ -168,7 +183,7 @@ func _llevar() -> void:
 	nino.velocity = Vector2.ZERO
 	nino.mirando = 1.0
 	nino.global_position = Vector2(l.x, minf(l.y, _o.y) + 6.0)
-	if fase == "lleva" and _t > ESPERA and _t < LLEVA + ESPERA - 0.6:
+	if fase == "lleva" and _t > ESPERA and _t < LLEVA + ESPERA - 0.6 or fase == "mira" and _t > RUGE and _t < RUGE + DURA_RUGIDO:      # se agacha del susto
 		nino.animado.poner("agachado_rama", 0)
 	else:
 		nino.animado.poner("quieto")

@@ -17,11 +17,14 @@ const GRUESO := [0.006, 0.024, 0.035, 0.051, 0.056, 0.066, 0.072, 0.071, 0.070, 
 
 const DORMIDA := -24.0          # la cabeza dormida: los cuernos quedan parados
 
+const MANDIBULA := Vector2(-26.0, 20.0)     # grados: cerrada y abierta del todo (vino modelada entreabierta)
+
 var avance := 0.0               # px que se deslizó por el camino "dormida"
 var avance_2 := 0.0             # y por el camino "se_va"
 var mezcla := 0.0
 var inclina := DORMIDA              # la cabeza, además de lo que sigue (grados)
 var respira := 1.0
+var boca := 0.0                 # 0 cerrada, 1 abierta del todo
 var largo := 0.0
 var _a: Array[Vector4] = []     # x, y, inclinación, giro cada PASO px
 var _b: Array[Vector4] = []
@@ -40,6 +43,7 @@ func iniciar() -> void:
 	_mat.shader = sh
 	_mat.set_shader_parameter("grande", 1.0)
 	_mat.set_shader_parameter("escala", ESCALA)
+	_mat.set_shader_parameter("bisagra", malla.get_meta("bisagra"))
 	for d in [Vector2(-0.8, 0), Vector2(0.8, 0), Vector2(0, -0.8), Vector2.ZERO]:   # las primeras, borde suave
 		var m := MeshInstance2D.new()
 		m.mesh = malla
@@ -176,5 +180,6 @@ func curvar() -> void:
 	for i in N:
 		_puntos[i] = punto(float(i) / (N - 1))
 	_mat.set_shader_parameter("columna", _puntos)
+	_mat.set_shader_parameter("boca", deg_to_rad(lerpf(MANDIBULA.x, MANDIBULA.y, boca)))
 	var c := _puntos[N - 1]
 	_mat.set_shader_parameter("cabeza", Vector2(c.z + deg_to_rad(inclina + sin(_t * 0.7) * 1.5), c.w + 0.14))

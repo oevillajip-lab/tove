@@ -57,7 +57,10 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - Teju Jagua (siete mandíbulas), Mbói Tu'ĩ (pico) y Ao Ao abren y cierran la boca: `herramientas/mandibula.py` reparte los puntos
   entre arriba y abajo con tres marcas (bisagra, comisura, hueco entre los dientes). El "hueso de mandíbula" del Ao Ao era toda la cara.
 - Teju: animación nueva `rugir` (después de levantarse), bosteza al despertar, jadea y resopla al empujar. Movimientos en `teju_poses.py`.
-- Mbói: el sexto valor de cada postura es cuánto abre el pico; con `habla` lo mueve. En 2D Godot no acepta CUSTOM2: va en UV.x.
+- Mbói: el sexto valor de cada postura es cuánto abre el pico. En 2D Godot no acepta CUSTOM2: va en UV.x.
+- Voces: `MboiTui.gritar()` suena y abre el pico a la vez (tiempos en `GRITOS`): al atacar a Kurupí, al mirar al niño y al despedirse.
+  Moñái (`Monai.boca`) le ruge en la cara y el niño se agacha del susto; no le hace daño. Los dos sonidos salen de
+  `gritos_de_mitos` (pirincho, jaguar y carayá más graves), en `preparar_sonidos.py`. Falta que Oscar los apruebe de oído.
 
 ## Estado actual
 

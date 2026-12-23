@@ -1,4 +1,4 @@
-"""Le agrega mandíbula a un modelo que vino con la boca abierta y sin hueso ahí (Teju Jagua, Mbói Tu'ĩ).
+"""Le agrega mandíbula a un modelo que vino con la boca abierta y sin hueso ahí (Teju Jagua, Mbói Tu'ĩ, Moñái).
 
 Se marca a ojo, vista de costado (x, z): la bisagra, la comisura y un punto del hueco entre los dientes de adelante.
 Delante de la comisura cada punto es de arriba o de abajo según a qué punta (hocico o mentón) se llega antes caminando

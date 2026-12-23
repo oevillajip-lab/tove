@@ -56,6 +56,8 @@ func _physics_process(delta: float) -> void:
 				serpiente.poner("mira", 2.2)
 			_arrimar(nino.global_position.x + DE_FRENTE, 300.0, delta)
 			serpiente.habla = smoothstep(4.0, 4.6, _t) * (1.0 - smoothstep(6.6, 7.2, _t))
+			if _pasa(4.15, delta):
+				serpiente.gritar(-2.0)
 			if _t > 7.4:
 				serpiente.girar(1.0, 3.2)
 				serpiente.poner("ofrece", 3.2)
@@ -128,6 +130,8 @@ func _physics_process(delta: float) -> void:
 				_ir("despide")
 		"despide":                           # lo mira a la cara una vez más, y se yergue
 			serpiente.habla = smoothstep(3.0, 3.4, _t) * (1.0 - smoothstep(4.2, 4.6, _t))
+			if _pasa(3.05, delta):
+				serpiente.gritar(-6.0, 1.1)
 			if _pasa(4.8, delta):
 				serpiente.poner("alta", 2.0)
 				_soltar()
