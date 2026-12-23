@@ -45,6 +45,7 @@ func iniciar(datos: Dictionary, n: Nino, t: Terreno, a: Agua) -> void:
 	cfg = datos
 	nino = n
 	add_to_group("miedo_fuego")   # solo huyen al sacudir la leña (espantar), nunca por llevarla quieta
+	add_to_group("peligros")
 	add_to_group("oyentes")       # si les tirás piedras, vienen a atacar directo
 	_terreno = t
 	_agua = a
@@ -309,9 +310,19 @@ func _lejos_de(p: Vector2) -> float:
 	return d
 
 
-## Después de atraparlo: cada uno vuelve a su lugar para tomar agua.
-func reiniciar() -> void:
-	if _huyen:   # ya se habían ido: no vuelven
+## Lo están corriendo: mientras tanto no se guarda el punto de control (Peligros).
+func acecha() -> bool:
+	return _alarma >= 0.0 and not _huyen and not ida
+
+
+## El niño ya los había pasado: "donde" (donde reaparece) queda del otro lado del agua, a la misma altura.
+func _ya_paso(donde: Vector2) -> bool:
+	return miembros.any(func(p): return absf(p.position.y - donde.y) < 700.0) and miembros.all(func(p): return donde.x > p.bebe_x)
+
+
+## Después de atraparlo: cada uno vuelve a su lugar para tomar agua. Si reaparece más allá, ya no están.
+func reiniciar(donde: Vector2) -> void:
+	if _huyen or _ya_paso(donde):   # ya se habían ido: no vuelven
 		for p in miembros:
 			p.queue_free()
 		miembros.clear()

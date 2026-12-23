@@ -105,73 +105,29 @@ func _estampida(x: float) -> Estampida:
 	return _nodo(Estampida)
 
 
-## Un animal solo lo tira y se levanta; los chicos se saltan.
+## Los chicos lo hacen trastabillar, sin matarlo ni tumbarlo.
 func _solos() -> void:
-	var e := await _estampida(7100)
-	comprobar(e != null and j.escena.get_tree() != null, "empieza la estampida " + _donde())
-	var cayo := false
-	for k in 500:
-		await _cuadros(1)
-		if n.derribo.activo and not cayo:
-			cayo = true
-			await _foto("cae")
-		if cayo and not n.derribo.activo:
-			break
-	comprobar(cayo and n.activo and n.is_on_floor(), "un animal solo lo tira y se levanta " + _donde())
-	comprobar(await _ir(8700), "sigue entre los que pasan " + _donde())
-
-
-## Espera arriba a que pase la tanda i y comprueba que sigue vivo.
-func _pasa(e: Estampida, i: int, arriba: String) -> void:
-	comprobar(n.activo, "llega a tiempo a " + arriba + " " + _donde())
-	var visto := 0
-	for k in 1500:
-		await _cuadros(1)
-		var t: Dictionary = e._tandas[i]
-		visto = maxi(visto, (t["vivos"] as Array).size())
-		if k == 260:
-			await _foto("arriba_%d" % i)
-		if t["estado"] == "paso" or not n.activo:
-			break
-	comprobar(n.activo and visto > 10 and e._tandas[i]["estado"] == "paso", "la manada (%d) pasa por abajo " % visto + _donde())
-
-
-func _manada_1() -> void:
-	var e := await _estampida(8600)
-	await _ir(8790)
-	for k in 900:                         # abajo, lo matan
-		await _cuadros(1)
-		if not n.activo:
-			break
-	comprobar(not n.activo, "quedándose abajo, la manada lo mata " + _donde())
-	for k in 500:
-		await _cuadros(1)
-		if n.activo:
-			break
-	await _cuadros(5)
-	comprobar(n.activo and mio(n.global_position.x) > 8000 and e._tandas[4]["estado"] == "espera", "reaparece antes del árbol y la tanda vuelve a esperar " + _donde())
-	await _ir(9435)
-	comprobar(await _colgarse_y_subir(), "se sube a la rama " + _donde())
-	await _pasa(e, 4, "la rama")
-
-
-func _manada_2() -> void:
-	var e := await _estampida(9980)
-	await _ir(10665)
-	comprobar(await _colgarse_y_subir(), "se sube al árbol chico " + _donde())
-	await _pasa(e, 5, "el árbol chico")
-
-
-func _manada_3() -> void:
-	var e := await _estampida(11350)
-	await _ir(11985)
-	comprobar(await _palmera(190), "se abraza a la palmera " + _donde())
-	await _pasa(e, 6, "la palmera")
-
-
-func _manada_4() -> void:
-	var e := await _estampida(12620)
+	await _estampida(7100)
+	var lento := false
 	Input.action_press("derecha")
+	for k in 700:
+		await _cuadros(1)
+		if n.lento > 0.0 and not lento:
+			lento = true
+			await _foto("trastabilla")
+		if mio(n.global_position.x) > 8700.0:
+			break
+	Input.action_release("derecha")
+	comprobar(lento and n.activo, "un animal chico lo hace trastabillar y sigue " + _donde())
+
+
+## Se sube al refugio que tiene al lado (el juego anda normal, sin saltear nada).
+func _subirse(r: int) -> bool:
+	match r:
+		9330: return await _ir(9435) and await _colgarse_y_subir()
+		9709, 11988, 14029: return await _ir(r - 3) and await _palmera(190)
+		10640: return await _ir(10665) and await _colgarse_y_subir()
+	Input.action_press("derecha")                     # la liana del árbol grande
 	for k in 600:
 		await _cuadros(1)
 		if mio(n.global_position.x) > 13030 or not n.activo:
@@ -182,19 +138,129 @@ func _manada_4() -> void:
 		if n.en_liana():
 			break
 	Input.action_release("derecha")
-	comprobar(n.en_liana(), "se cuelga de la liana " + _donde())
 	await _cuadros(170)
-	await _soltar_dedo_en_liana()
-	await _pasa(e, 7, "la liana")
+	Input.action_release("saltar")                    # deja de subir sin soltarse
+	return n.en_liana()
 
 
-## Deja de subir sin soltarse: el dedo sigue apoyado, quieto.
-func _soltar_dedo_en_liana() -> void:
-	Input.action_release("saltar")
+func _bajarse() -> void:
+	if n._tronco.activo or n.en_liana():
+		Gestos.solto_liana_dir = 1.0 if n.en_liana() else 0.0
+		await _deslizar(Vector2(120, 0))
+		await _cuadros(3)
+		await _soltar_dedo()
+	else:
+		await _deslizar(Vector2(0, 120))
+		await _cuadros(4)
+		await _soltar_dedo()
+	for k in 200:
+		await _cuadros(1)
+		if n.is_on_floor() and n.global_position.y > dy + 800.0:
+			break
+
+
+## De árbol en árbol, bajando en cada claro: del refugio "de" al "a", con un claro entero.
+func _claro(de: int, a: int) -> void:
+	var e := await _estampida(de - 190.0)
+	e._abrir_claro(0.0)
+	comprobar(await _subirse(de), "sube a %d " % de + _donde())
+	for vuelta in 2:
+		while e.carril != "pasa" and n.activo:
+			await _cuadros(1)
+		if vuelta == 0:
+			await _foto("arriba_%d" % de)
+			while e.carril == "pasa" and n.activo:
+				await _cuadros(1)
+			comprobar(n.activo, "la manada pasa por abajo de %d " % de + _donde())
+			await _cuadros(25)                        # lo que tarda uno en darse cuenta
+			await _bajarse()
+			print("abajo, faltan ", snappedf(e._reloj, 0.1), " de ", e.carril, " ", _donde())
+			var ok := await _subirse(a)
+			print("arriba, faltan ", snappedf(e._reloj, 0.1), " de ", e.carril, " ", _donde())
+			comprobar(ok, "llega a %d en un claro " % a + _donde())
+	while e.carril == "pasa" and n.activo:
+		await _cuadros(1)
+	comprobar(n.activo, "a salvo en %d " % a + _donde())
+
+
+func _claro_1() -> void:
+	await _claro(9330, 9709)
+
+
+func _claro_2() -> void:
+	await _claro(9709, 10640)
+
+
+func _claro_3() -> void:
+	await _claro(10640, 11988)
+
+
+func _claro_4() -> void:
+	await _claro(11988, 13030)
+
+
+func _claro_5() -> void:
+	await _claro(13030, 14029)
+
+
+## Entra corriendo a la primera manada: alcanza para llegar al primer árbol. Quedándose abajo, lo mata; y al reaparecer
+## tiene el control y tiempo de sobra para subirse, desde cualquier punto de control.
+func _revivir_1() -> void:
+	await _revivir([[8560, 9330], [9960, 10640]])
+
+
+func _revivir_2() -> void:
+	await _revivir([[11330, 11988], [12600, 13030]])
+
+
+func _revivir_3() -> void:
+	await _revivir([[13800, 14029]])
+
+
+func _revivir(puntos: Array) -> void:
+	var e: Estampida
+	for c in puntos:
+		if e == null:
+			e = await _estampida(c[0])
+		else:
+			await _poner(c[0], j.escena.terreno.altura_en(x0 + c[0], dy + 500) - 10.0)
+			j.punto_control = n.global_position
+			e._reponer(0.0)
+		await _cuadros(10)
+		await _ir(c[0] + 230.0)
+		for k in 1500:
+			await _cuadros(1)
+			if not n.activo:
+				break
+		comprobar(not n.activo, "quedándose abajo lo mata " + _donde())
+		for k in 500:
+			await _cuadros(1)
+			if n.activo:
+				break
+		await _cuadros(2)
+		comprobar(n.activo and not e.acecha() and absf(mio(n.global_position.x) - c[0]) < 60.0, "reaparece en %d sin nada encima " % c[0] + _donde())
+		await _cuadros(50)
+		comprobar(await _subirse(c[1]), "y llega al árbol " + _donde())
+		await _bajarse()
+
+
+## Corriendo sin subirse nunca lo alcanzan; y los Ao Ao no salen mientras quede una manada.
+func _de_corrida() -> void:
+	var e := await _estampida(8600)
+	await _ir(14600)
+	comprobar(not n.activo, "de corrida, sin subirse, no se pasa " + _donde())
+	for k in 300:
+		await _cuadros(1)
+	_con5(["ao_ao_persigue"])
+	e.carril = "pasa"
+	e._largar({"animales": {"tatu": 1}, "largo": 100})
+	await _poner(15860, j.escena.terreno.altura_en(x0 + 15860, dy + 500) - 10.0)
+	await _cuadros(30)
+	comprobar(not n.congelado or not e.acecha(), "los Ao Ao esperan a que termine de pasar")
 
 
 func _silencio() -> void:
-	var e := await _estampida(13850)
+	var e := await _estampida(14200)
 	comprobar(await _ir(14700), "camina hacia el silencio " + _donde())
 	for k in 1800:
 		await _cuadros(1)

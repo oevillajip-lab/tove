@@ -4,6 +4,13 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · Revivir a salvo en todo el juego y estampida con claros
+
+- Bug: la manada que mataba en la estampida volvía a salir al reaparecer, y los Ao Ao empezaban con ella todavía pasando. Corregido.
+- Estampida: manada → claro → vibra → manada. El claro dura lo justo para bajar, correr al refugio siguiente y subirse
+  (`refugios_x`). Pecarí, venado, ñandú, tapir, aguará guazú y oso hormiguero matan; los chicos hacen trastabillar.
+- `herramientas/probar_revivir.gd` muere después de cada punto de control de los cinco mundos: en todos se puede seguir.
+
 ### 23/12 · Don Claudio · Cuevas con grabados rupestres del Paraguay
 
 - Cueva del Pombero (E35–E37): el cerro es más ancho y alto que la pantalla y la bóveda más alta; al salir, atrás queda roca.

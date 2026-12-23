@@ -1,23 +1,35 @@
 class_name Estampida
 extends Node2D
 ## Los animales del monte huyen de algo, todos de izquierda a derecha, en tres planos a la vez. En el fondo y adelante no
-## paran; por el carril del niño vienen en tandas, con claros. Antes de cada una vibra el piso y crece el tropel.
-## Un animal solo lo tira al suelo; una manada lo mata: hay que estar arriba de un árbol. Al final dejan de pasar y queda
-## el silencio. Cada tanda sale cuando el niño llega a su x, así siempre hay un árbol a mano.
-## cfg: {disparo_x, x (hasta dónde corre el primer plano), silencio_x,
-##       tandas: [{x, aviso (s), mata, animales: {especie: cuántos}, largo (px de punta a punta)}]}
+## paran nunca; por el carril del niño vienen en manadas, con claros: vibra el piso y crece el tropel, pasa la manada y se
+## abre un claro que dura lo justo para bajar, correr al árbol siguiente y subirse. Los grandes (MATAN) matan al que esté
+## abajo; los chicos solo lo hacen trastabillar. Al final dejan de pasar y queda el silencio.
+## cfg: {disparo_x, x (hasta dónde corre el primer plano), silencio_x, sueltos: [{x, animales: {chico: cuántos}, largo}],
+##       manada_x (desde acá hay manadas), ultima_x (pasando esto no sale otra), refugios_x: [x de cada árbol],
+##       manadas: [{animales, largo (px de punta a punta)}]: se van turnando}
 
+const MATAN := ["pecari", "venado", "tapir", "nandu", "aguara_guasu", "oso_hormiguero"]
+const AVISO := 3.0             # s que vibra el piso antes de que salgan
+const BAJA := 1.2              # s que lleva bajar de un árbol...
+const SUBE := 2.6              # ... y subirse al otro
+const HOLGURA := 1.1           # s de más: justo, pero alcanza
+const RESPIRO := 1.4           # s de más después de reaparecer
 const GRANDES := ["tapir", "nandu", "venado", "aguara_guasu", "pecari", "oso_hormiguero"]
 const TODOS := ["pecari", "venado", "tapir", "nandu", "aguara_guasu", "oso_hormiguero", "carpincho", "coati", "zorro", "tatu", "aguti", "lagarto", "tapiti"]
 const TAM_FRENTE := 2.8
 const DEBAJO := 46.0           # px que el suelo del frente va por debajo del camino: el niño se sigue viendo
 const PASO := 16.0
+const SALEN := 170.0           # px fuera de la pantalla
 const CADA_CAZA := [8.0, 6.0, 9.5]
 
 var nino: Nino
 var escena: Escena
 var _cfg := {}
-var _tandas: Array = []        # cada una: su cfg + {estado: "espera" | "avisa" | "pasa" | "paso", t, animales}
+var carril := "libre"          # libre (todavía no hay manadas), claro, avisa, pasa, fin
+var _reloj := 0.0              # s que le quedan al claro o al aviso
+var _manada := 0               # cuál toca
+var _vivos: Array[AnimalHuye] = []
+var _sueltos: Array = []       # los que faltan largar
 var _frente: PlanoHuida
 var _fondos: Array[PlanoHuida] = []
 var _tropel: AudioStreamPlayer
@@ -37,11 +49,8 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	_cfg = cfg
 	z_index = 5
 	AnimalHuye.preparar(TODOS)
-	for t in cfg["tandas"]:
-		var d: Dictionary = t.duplicate()
-		d["estado"] = "paso" if float(t["x"]) < n.global_position.x - 300.0 else "espera"
-		d["vivos"] = []
-		_tandas.append(d)
+	add_to_group("peligros")
+	_reponer(0.0)
 	_tropel = AudioStreamPlayer.new()
 	var s: AudioStreamOggVorbis = load("res://sonidos/tropel.ogg").duplicate()
 	s.loop = true
@@ -103,59 +112,79 @@ func _izquierda() -> float:
 
 
 func _largar(t: Dictionary) -> void:
-	t["estado"] = "pasa"
 	var cola: Array = []
 	for e in t["animales"]:
 		for i in int(t["animales"][e]):
 			cola.append(e)
 	cola.shuffle()
-	var x := _izquierda() - 170.0
+	var x := _izquierda() - SALEN
 	for i in cola.size():
 		var a := AnimalHuye.new()
 		add_child(a)
 		a.iniciar(cola[i], _alto, x)
 		a.z_index = randi() % 2
-		(t["vivos"] as Array).append(a)
-		x -= float(t.get("largo", 1400)) / cola.size() * randf_range(0.45, 1.55)
+		_vivos.append(a)
+		x -= float(t["largo"]) / cola.size() * randf_range(0.45, 1.55)
 	if "pecari" in t["animales"]:
 		Ambiente.tocar(self, "pecari_alarma", -9.0)
+
+
+## Se abre un claro: dura lo que lleva llegar al árbol siguiente (menos el aviso y lo que tardan ellos en llegar hasta él).
+func _abrir_claro(de_mas := 0.0) -> void:
+	var x := nino.global_position.x
+	var lejos := 700.0
+	for r in _cfg["refugios_x"]:
+		if float(r) > x + 150.0:
+			lejos = float(r) - x
+			break
+	var llegan := (x - _izquierda() + SALEN) / AnimalHuye.VEL["pecari"]
+	carril = "claro"
+	_reloj = maxf(0.4, BAJA + lejos / Nino.CORRER + SUBE + HOLGURA - AVISO - llegan) + de_mas
 
 
 func _physics_process(delta: float) -> void:
 	_t += delta
 	var x := nino.global_position.x
-	if not nino.activo and not nino.derribo.activo:
+	if not nino.activo:
 		_murio = true
 	elif _murio:
 		_murio = false
-		_reponer()
+		_reponer(RESPIRO)
+	for s in _sueltos.duplicate():
+		if x > float(s["x"]) and nino.activo:
+			_sueltos.erase(s)
+			_largar(s)
+	_reloj -= delta
 	var cerca := 0.0
-	var quedan := 0
-	for t in _tandas:
-		match t["estado"]:
-			"espera":
-				quedan += 1
-				if x > float(t["x"]) and nino.activo:
-					t["estado"] = "avisa"
-					t["t"] = 0.0
-			"avisa":
-				quedan += 1
-				t["t"] += delta
-				cerca = maxf(cerca, float(t["t"]) / float(t["aviso"]) * (0.7 if t.get("mata", false) else 0.15))
-				if t["t"] >= float(t["aviso"]):
-					_largar(t)
-			"pasa":
-				quedan += 1
-				cerca = maxf(cerca, 1.0 if t.get("mata", false) else 0.2)
-				_pasar(t, delta)
-	var hay := quedan > 0 and x < float(_cfg["silencio_x"])
-	var lento := smoothstep(-1.0, 4.0, _t) * (1.0 if quedan > 2 else 0.5)
+	match carril:
+		"libre":
+			if x > float(_cfg["manada_x"]) and nino.activo:
+				_abrir_claro()
+		"claro", "avisa":
+			if carril == "avisa":
+				cerca = 0.75 * (1.0 - _reloj / AVISO)
+			if x > float(_cfg["ultima_x"]):
+				carril = "fin"
+			elif _reloj <= 0.0 and carril == "claro":
+				carril = "avisa"
+				_reloj = AVISO
+			elif _reloj <= 0.0:
+				carril = "pasa"
+				_largar(_cfg["manadas"][_manada % _cfg["manadas"].size()])
+				_manada += 1
+		"pasa":
+			cerca = 1.0
+			if _vivos.all(func(a): return a.position.x > x + 260.0):      # pasó el último
+				_abrir_claro()
+	_correr(delta)
+	var hay := not _fin and x < float(_cfg["silencio_x"])
+	var lento := smoothstep(-1.0, 4.0, _t)
 	_frente.ritmo = 0.9 * lento if hay else 0.0
 	for p in _fondos:
 		p.ritmo = 2.2 * lento if hay else 0.0
 	_cazar(delta, hay)
 	_sonar(maxf(cerca, 0.3 * lento if hay else 0.0), delta)
-	if not hay and not _fin and _frente.cuantos() == 0 and _fondos.all(func(p): return p.cuantos() == 0):
+	if not hay and not _fin and _vivos.is_empty() and _frente.cuantos() == 0 and _fondos.all(func(p): return p.cuantos() == 0):
 		_fin = true
 	if _fin or x > float(_cfg["silencio_x"]):
 		Ambiente.callado = true
@@ -177,25 +206,27 @@ func _cazar(delta: float, hay: bool) -> void:
 	_cazas += 1
 
 
-func _pasar(t: Dictionary, delta: float) -> void:
-	var vivos: Array = t["vivos"]
-	for a: AnimalHuye in vivos.duplicate():
+func _correr(delta: float) -> void:
+	var borde := _izquierda() + get_viewport_rect().size.x + 260.0
+	for a: AnimalHuye in _vivos.duplicate():
 		a.correr(delta)
-		if a.position.x > _izquierda() + get_viewport_rect().size.x + 260.0:
-			vivos.erase(a)
+		if a.position.x > borde and a.position.x > nino.global_position.x + 260.0:
+			_vivos.erase(a)
 			a.queue_free()
 			continue
 		var m := a.medida()
 		var sobre := a.position.y - nino.pies_y()       # cuánto más arriba que sus patas van los pies del niño
-		if nino.activo and absf(a.position.x - nino.global_position.x) < m.x * 0.3 + 10.0 and sobre < m.y * 0.62 and sobre > -90.0:
-			if t.get("mata", false):
-				nino.morir()
-				nino.atrapado(true)
-				nino.animado.speed_scale = 1.8
-			else:
-				nino.derribo.tirar(1.0)
-	if vivos.is_empty():
-		t["estado"] = "paso"
+		if not nino.activo or absf(a.position.x - nino.global_position.x) > m.x * 0.3 + 10.0 or sobre > m.y * 0.62 or sobre < -90.0:
+			continue
+		if a.especie in MATAN:
+			nino.morir()
+			nino.atrapado(true)
+			nino.animado.speed_scale = 1.8
+		elif not a.has_meta("choco") and not nino.trepando:
+			a.set_meta("choco", true)                   # uno chico: trastabilla y va más lento un rato
+			nino.lento = Nino.TRASTABILLA
+			nino.velocity.x *= 0.4
+			Ambiente.tocar(self, "aterrizar", -10.0, 1.2)
 
 
 ## El tropel crece, y el piso vibra apenas: se siente antes de verlos.
@@ -208,14 +239,24 @@ func _sonar(quiere: float, delta: float) -> void:
 		(get_viewport().get_camera_2d() as Camara).temblar(1.0 + 4.0 * _fuerza, 0.4)
 
 
-## Reapareció: las tandas que le quedan por delante vuelven a esperar.
-func _reponer() -> void:
-	for t in _tandas:
-		if t["estado"] in ["avisa", "pasa"] or float(t["x"]) > nino.global_position.x:
-			t["estado"] = "espera"
-			for a in t["vivos"]:
-				a.queue_free()
-			t["vivos"] = []
+## Empieza o reapareció: no queda ningún animal suelto en su carril, y si ya hay manadas arranca con un claro.
+func _reponer(respiro: float) -> void:
+	var x := nino.global_position.x
+	for a in _vivos:
+		a.queue_free()
+	_vivos.clear()
+	_sueltos = _cfg["sueltos"].filter(func(s): return float(s["x"]) > x - 300.0)
+	if x < float(_cfg["manada_x"]):
+		carril = "libre"
+	elif x < float(_cfg["ultima_x"]):
+		_abrir_claro(respiro)
+	else:
+		carril = "fin"
+
+
+## Mientras pasa una manada no se guarda el punto de control, ni empieza otro peligro.
+func acecha() -> bool:
+	return carril == "pasa" or _vivos.any(func(a): return a.especie in MATAN)
 
 
 func termino() -> bool:

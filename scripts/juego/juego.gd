@@ -227,7 +227,10 @@ func _aterrizo(p: Vector2, f: float) -> void:
 	Ambiente.tocar(self, "aterrizar", -16.0 + f * 6.0)
 
 
+## Con algo encima (una manada pasando) no se guarda: al morir se vuelve al punto de antes de ese peligro.
 func _puntos_de_control() -> void:
+	if Peligros.hay(self):
+		return
 	for p in escena.datos.get("puntos_control", []):
 		var v := Vector2(p[0], p[1])
 		if nino.global_position.x >= v.x and v.x > punto_control.x and nino.is_on_floor() and nino.activo:
@@ -290,11 +293,12 @@ func _devolver() -> void:
 func _reaparecer() -> void:
 	_capturado = false
 	_volviendo = false
+	var donde := _donde_reaparece()
 	for m in manadas:
-		m.reiniciar()
+		m.reiniciar(donde)
 	if jaguar:
 		jaguar.reiniciar()
-	nino.reaparecer(_donde_reaparece() + Vector2(0, -40))
+	nino.reaparecer(donde + Vector2(0, -40))
 	camara.global_position = camara._destino()      # la cámara salta con él, sin quedarse mirando el pozo
 
 

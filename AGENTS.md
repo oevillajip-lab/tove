@@ -107,6 +107,12 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
   salida a la vez. Toda cueva, sin excepción, lleva en la pared del fondo grabados reales del Paraguay, como raspados
   (`grabados`). No inventar signos: salen de `crear_grabados.py`, que cita los estudios.
 
+- **Revivir a salvo (Oscar, 23/12).** Al morir se vuelve a un lugar fijo donde se pueda seguir jugando, nunca en medio de lo que mató.
+  Lo que persigue o arrasa va en el grupo `peligros` y contesta `acecha()`: mientras tanto no se guarda el punto de control ni
+  empieza otro peligro (`Peligros`). Al reaparecer cada peligro arranca de cero y el que ya se pasó no vuelve; una persecución
+  recién sale cuando el niño se mueve. Comprobar con `herramientas/probar_revivir.gd`.
+- **Qué mata en una manada:** del pecarí para arriba matan; los animales chicos solo hacen trastabillar.
+
 ### Acertijos y encuentros
 
 - Hacé que el niño observe, pruebe, vuelva sobre sus pasos y vea qué cambió.

@@ -7,13 +7,14 @@ extends Node2D
 ## cfg: {disparo_x, x (donde se frena), tamanos, refuerzos_x: [desde qué x se suma cada uno], pindo_x, segunda_x, fin_x,
 ##       arboles: [{x, golpes, limite_x...}]}
 
+const ARRANCA := 70.0          # px que se mueve después de reaparecer hasta que vuelven
 const DESPUES := 620.0         # px que se avanza después de una palmera antes de que vuelvan
 
 var nino: Nino
 var escena: Escena
 var manada: ManadaAoAo
 var arboles: Array[ArbolTumbado] = []
-var fase := "espera"           # espera, entra, gestos, corto, corre, pindo, calma, fin, atrapado
+var fase := "espera"           # espera, entra, gestos, corto, corre, pindo, calma, fin, atrapado, aguarda
 var _cfg := {}
 var _cam: Camara
 var _t := 0.0
@@ -21,6 +22,7 @@ var _vista := false
 var _refuerzos: Array = []
 var _en: ArbolTumbado          # el árbol que están golpeando
 var _vuelven := 0.0            # desde qué x vuelven a salir
+var _quieto := 0.0             # dónde reapareció
 var _todos := false            # ya se sumaron todos
 
 
@@ -59,11 +61,11 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	_cam = get_viewport().get_camera_2d() as Camara
 	var x := nino.global_position.x
-	if not nino.activo and not nino.derribo.activo and fase != "atrapado":
+	if not nino.activo and fase != "atrapado":
 		_pasar("atrapado")
 	match fase:
 		"espera":
-			if x > float(_cfg["x"]) - 140.0 and nino.is_on_floor() and nino.activo:
+			if x > float(_cfg["x"]) - 140.0 and nino.is_on_floor() and nino.activo and not Peligros.hay(self):   # si todavía pasa la estampida, sin control lo pisarían
 				nino.congelado = true
 				_pasar("corto" if _vista else "entra")
 		"entra":
@@ -93,6 +95,9 @@ func _physics_process(delta: float) -> void:
 			for i in fila.size():
 				if _t > 2.5 + 1.0 * i and not fila[i].modo in [AoAo.Modo.VA, AoAo.Modo.GIRA]:
 					fila[i].ir(fila[i].position.x - 2600.0, 300.0)
+		"aguarda":                                # recién salen cuando el niño arranca: nunca lo agarran parado
+			if absf(x - _quieto) > ARRANCA:
+				_retomar(x)
 		"atrapado":
 			if _t > 0.5 and nino.activo:
 				_reponer()
@@ -204,6 +209,11 @@ func _reponer() -> void:
 			t.reponer()
 	nino.congelado = false
 	_cam.soltar(self)
+	_quieto = x
+	_pasar("aguarda")
+
+
+func _retomar(x: float) -> void:
 	if x > float(_cfg["fin_x"]):
 		_pasar("fin")
 	elif x > float(_cfg["pindo_x"]) + 200.0:
