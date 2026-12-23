@@ -4,6 +4,12 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · Lo de adelante no tapa ni flota
+
+- El tapir de A15 pasaba entero sobre el pozo: `MonteFrente` se reemplazó por `CruceFrente` (animales) y `Frente` (árboles).
+- El mundo 1 no tiene ninguna pantalla entera pareja: ahí no cruza ninguno. Cruzan en B12, B28 y C23, y en la estampida del 5.
+- Sin lugar libre a 1400 px, el árbol o la planta gigante no se pone (pasa en A13–A18 y en casi todo el mundo 5).
+
 ### 23/12 · Don Claudio · Bocas de los mitos
 
 - Teju Jagua (siete mandíbulas), Mbói Tu'ĩ (pico) y Ao Ao abren y cierran la boca: `herramientas/mandibula.py` reparte los puntos

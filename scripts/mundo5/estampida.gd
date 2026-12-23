@@ -9,7 +9,7 @@ extends Node2D
 
 const GRANDES := ["tapir", "nandu", "venado", "aguara_guasu", "pecari", "oso_hormiguero"]
 const TODOS := ["pecari", "venado", "tapir", "nandu", "aguara_guasu", "oso_hormiguero", "carpincho", "coati", "zorro", "tatu", "aguti", "lagarto", "tapiti"]
-const TAM_FRENTE := 2.0
+const TAM_FRENTE := 2.8
 const DEBAJO := 46.0           # px que el suelo del frente va por debajo del camino: el niño se sigue viendo
 const PASO := 16.0
 const CADA_CAZA := [8.0, 6.0, 9.5]
@@ -71,14 +71,15 @@ func _armar_frente() -> void:
 	var camino := func(x: float) -> float:
 		var y := _alto((x + 0.4 * medio) / 1.4)
 		return y_ref if is_nan(y) else y
+	_frente = PlanoHuida.new()               # detrás de su tierra: solo se les ve el lomo (la regla de CruceFrente)
+	capa.add_child(_frente)
 	var base := BaseFrente.new()
 	capa.add_child(base)
 	var x0 := float(_cfg["disparo_x"]) * 1.4 - 0.4 * medio - 300.0
 	var x1 := float(_cfg["x"]) * 1.4 - 0.4 * medio
 	base.armar(x0, x1, 900.0, DEBAJO, camino, y_ref + 1500.0)
-	_frente = PlanoHuida.new()
-	capa.add_child(_frente)
-	_frente.iniciar(base.suelo, func(): return capa.to_local(get_viewport().get_camera_2d().get_screen_center_position()).x, GRANDES, TAM_FRENTE, 5.0)
+	_frente.iniciar(func(x): return base.suelo(x) - DEBAJO, func(): return capa.to_local(get_viewport().get_camera_2d().get_screen_center_position()).x, GRANDES, TAM_FRENTE, 5.0)
+	_frente.asoma = CruceFrente.LOMO
 	var x := x0 + 1000.0
 	while x < x1 - 1000.0:                   # matas en su borde: se nota que corren sobre algo
 		var m := Silueta.crear("res://vegetacion/frente/%s.png" % ["arbusto", "matorral", "helecho"][randi() % 3], randf_range(130, 210), Color.BLACK, 9.0, 8.0, x)

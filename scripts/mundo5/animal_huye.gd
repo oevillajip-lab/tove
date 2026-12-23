@@ -8,12 +8,14 @@ const VEL := {"pecari": 440.0, "venado": 510.0, "tapir": 430.0, "nandu": 520.0, 
 
 var especie := ""
 var vel := 0.0
+var asoma := 1.0           # qué parte de su alto se ve por encima del suelo (los de adelante, solo el lomo)
 var _anim := "huir"
 var _suelo: Callable
 
 
-func iniciar(cual: String, suelo: Callable, x: float, tamano := 1.0, color := Color.BLACK, desenfoque := 0.0) -> void:
+func iniciar(cual: String, suelo: Callable, x: float, tamano := 1.0, color := Color.BLACK, desenfoque := 0.0, se_ve := 1.0) -> void:
 	especie = cual
+	asoma = se_ve
 	_suelo = suelo
 	cargar("res://animales/" + cual, color, desenfoque)
 	_anim = "huir" if tiene("huir") else "correr"
@@ -28,7 +30,7 @@ func iniciar(cual: String, suelo: Callable, x: float, tamano := 1.0, color := Co
 
 
 func _pisar(k: float) -> void:
-	var y := apoyo(_suelo, position.x)
+	var y := apoyo(_suelo, position.x) if asoma == 1.0 else float(_suelo.call(position.x)) + medida().y * (1.0 - asoma)
 	if not is_nan(y):
 		position.y = lerpf(position.y, y - pies_en(_anim, frame), k)
 

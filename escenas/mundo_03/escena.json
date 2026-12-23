@@ -1,5 +1,6 @@
 {
-	"montes_frente": [{"x": 24000, "animal": "pecari"}],
+	"arboles_frente": [14000, 22600, 24600],
+	"cruces_frente": [{"x": 23000, "animal": "tapir"}],
 	"yvy_lejos": [7600],
 	"flora": [
 		"b02",

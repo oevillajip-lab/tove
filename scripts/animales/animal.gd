@@ -2,7 +2,7 @@ class_name Animal
 extends Node2D
 ## Un animal que aparece de a uno. Su arte y datos están en animales/<nombre>/.
 ## capa: "carril" (el mismo suelo del niño), "lejos" (chico y gris, sobre la base
-##       lejana de la capa de árboles). Los de primer plano van con su monte (MonteFrente).
+##       lejana de la capa de árboles). Los de primer plano son otra cosa (CruceFrente).
 ## modo: "cruzar" (pasa y se va), "persecucion" (corre tras el niño y luego se rinde) o
 ##       "huir" (quieto, pastando; cuando el niño se acerca sale corriendo: lo oye de más lejos
 ##       cuanto más ruido hace, así en sigilo se llega más cerca).

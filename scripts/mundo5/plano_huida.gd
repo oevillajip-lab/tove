@@ -7,6 +7,7 @@ var ritmo := 0.0             # cuántos por segundo (0 = ya no sale ninguno; los
 var especies: Array = []
 var tamano := 1.0
 var desenfoque := 0.0
+var asoma := 1.0             # qué parte de cada animal se ve por encima del suelo
 var tono := Callable()       # color de su plano (vacío: negro)
 var al_pasar := Callable()   # (x, dir): roza las matas de su plano
 var _suelo: Callable
@@ -40,7 +41,7 @@ func _soltar() -> void:
 	_ultimo = cual
 	var a := AnimalHuye.new()
 	add_child(a)
-	a.iniciar(cual, _suelo, float(_centro.call()) - 1150.0 - 140.0 * tamano, tamano, tono.call() if tono.is_valid() else Color.BLACK, desenfoque)
+	a.iniciar(cual, _suelo, float(_centro.call()) - 1150.0 - 140.0 * tamano, tamano, tono.call() if tono.is_valid() else Color.BLACK, desenfoque, asoma)
 	_espera = (0.28 if _seguidos > 0 else randf_range(0.5, 1.6)) / ritmo
 
 

@@ -1,7 +1,7 @@
 class_name BaseFrente
 extends Node2D
 ## El suelo propio de la capa del frente (la 1): sigue la forma general del camino, un poco más abajo, y se hunde en las
-## dos puntas, así lo que cruza aparece subiendo su loma y se va bajándola. Lo usan MonteFrente y la estampida.
+## dos puntas, así lo que cruza aparece subiendo su loma y se va bajándola. Lo usa la estampida.
 
 const HONDO := 380.0         # cuánto baja en las puntas: más que cualquier animal
 const TRAMO := 125.0

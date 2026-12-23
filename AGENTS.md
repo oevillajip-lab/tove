@@ -65,6 +65,11 @@ profundidad, extendé el fondo hasta la octava o novena capa.
   de fauna y aves desenfocadas en primerísimo plano.
   Todo animal o mito del fondo lleva exactamente el `tono` de su plano, nunca uno más oscuro (Oscar, 23/12). Si no se lee, se le
   abre un claro entre los troncos; no se lo oscurece.
+- **Lo gigante de adelante nunca molesta (Oscar, 23/12).** Los animales de tierra que pasan pegados a la cámara muestran solo
+  el lomo (20 %) por encima del pasto, nunca panza ni patas; pasan solo con el niño a nivel del suelo y si toda la pantalla es
+  suelo parejo, sin pozo, barranco ni charco a la vista (`CruceFrente`, `cruces_frente`). Los árboles gigantes desenfocados dan
+  profundidad, pero no tapan nada que se salte, se trepe o se resuelva: `Frente` los corre solo al claro más cercano
+  (`ZonasClave`, `arboles_frente`). Comprobar con `herramientas/probar_frente.gd` y mirando capturas.
 - **Una escena de fauna a la vez en todo el fondo.** Puede intervenir un animal
   solo, una manada o varios animales que interactúan. Evitá que se crucen especies
   sin reaccionar entre sí, como un jaguar y un aguará guazú que se ignoran.

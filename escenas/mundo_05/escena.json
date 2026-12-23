@@ -1,4 +1,5 @@
 {
+	"arboles_frente": [28500, 40400],
 	"nota_mundo": "La tierra del Ao Ao (relato de Oscar en documentacion/guion.md). El mundo.tscn se arma por partes con herramientas/mundo5/parte_N.gd: agregan piezas, no tocan las que hay.",
 	"nombre": "Mundo 5: La tierra del Ao Ao",
 	"corrida_y": -2514,

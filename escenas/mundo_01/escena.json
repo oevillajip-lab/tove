@@ -1,5 +1,5 @@
 {
-	"montes_frente": [{"x": 14500, "animal": "tapir"}],
+	"arboles_frente": [2900, 7800, 10300, 17800, 24900],
 	"yvy_lejos": [9200],
 	"nombre": "Mundo 1: de la siesta a la noche",
 	"largo": 25000,

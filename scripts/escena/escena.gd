@@ -12,6 +12,7 @@ const HONDO := 950.0             # a qué altura empieza la oscuridad de los poz
 var datos := {}
 var largo := 8000.0
 var terreno: Terreno
+var zonas: ZonasClave             # lo que nunca se tapa (desde decorar)
 var lejana: BaseLejana        # base 2: suelo lejano donde caminan los animales de fondo
 var luna: Luna
 var aguas: Array[Agua] = []
@@ -49,13 +50,19 @@ func cargar(rutas: Array) -> void:
 		add_child(agua)
 		agua.armar(a, terreno)
 		aguas.append(agua)
-	var f := Frente.new()
-	add_child(f)
-	f.armar(datos.get("frente", {}), datos.get("montes_frente", []))
 
 
 ## El decorado se apoya en el suelo, así que va después de que exista la física.
 func decorar() -> void:
+	zonas = ZonasClave.new()
+	zonas.armar(self)
+	var frente := Frente.new()
+	add_child(frente)
+	frente.armar(self)
+	for c in datos.get("cruces_frente", []):
+		var cruce := CruceFrente.new()
+		add_child(cruce)
+		cruce.iniciar(c, self)
 	var camino := BaseCamino.new()
 	add_child(camino)
 	camino.armar(datos.get("matas_tramos", []), self)

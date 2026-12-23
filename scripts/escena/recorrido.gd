@@ -31,7 +31,7 @@ func unir(rutas: Array) -> Dictionary:
 			res = d.duplicate(true)
 			for k in ["decorado", "arboles", "lianas", "eventos", "suelo", "aguas", "fogatas",
 					"objetos", "puntos_control", "hora", "matas_tramos", "guardados", "arboles_altos", "hondos",
-					"montes_frente", "yvy_lejos"]:
+					"cruces_frente", "arboles_frente", "yvy_lejos"]:
 				res[k] = []
 			res["pasto"] = d.get("pasto", {}).duplicate(true)
 			res["pasto"]["sin"] = []
@@ -225,8 +225,10 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		res["aguas"].append(c)
 	for e in d.get("eventos", []):
 		res["eventos"].append(_evento(e, dx))
-	for m in d.get("montes_frente", []):
-		res["montes_frente"].append(_evento(m, dx))
+	for c in d.get("cruces_frente", []):
+		res["cruces_frente"].append(_evento(c, dx))
+	for x in d.get("arboles_frente", []):
+		res["arboles_frente"].append(float(x) + dx)
 	if d.has("talado"):
 		res["talado"] = d["talado"].map(func(x): return float(x) + dx)
 	for n in d.get("niebla", []):       # la niebla de la noche sigue creciendo: [x, fuerza]
