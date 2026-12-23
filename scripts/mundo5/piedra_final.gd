@@ -54,6 +54,15 @@ func reponer(r: RocaRueda) -> void:
 	roca.position = Vector2(_x + LUGAR, _apoyo(_x + LUGAR))
 
 
+## Volvió a la bajada: la piedra es otra vez de BajadaGrieta.
+func olvidar() -> void:
+	estado = Estado.NADA
+	if roca:
+		roca.asentar(false)
+		roca.rodar(false)
+		roca.visible = false
+
+
 func trabada(r: RocaRueda) -> void:
 	dejar(r)
 	roca.position = Vector2(_otro - RocaRueda.RADIO - 8.0, _y + 306.0 - RocaRueda.RADIO)

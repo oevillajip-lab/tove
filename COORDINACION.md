@@ -10,7 +10,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - Cerco (E43): 11 s sacudiendo sin moverse; arrimarse mata; uno lo agarra, llega el viento y la llama lo toca. Corre a la derecha, los de ahí corren
   a la izquierda y se prende el resto. Quemados, o ya con los Ao Ao, no vuelven aunque muera (`probar_mundo5b.gd --solo=no_vuelven`). Los que arden y cruzan a ciegas no matan; los que lo siguen, sí.
 - **Un solo tramo:** desde el cerco (E43) hasta tirarse a la grieta no se guarda nada; el que muere vuelve a 42380 con la tierra entera. Si los Yvy Póra
-  ya se habían quemado no salen, pero los Ao Ao sí. Ya adentro del barranco, muere y aparece al borde (o en el descanso ya alcanzado), sin Ao Ao.
+  ya se habían quemado no salen, pero los Ao Ao sí. Ya adentro del barranco, muere y aparece al borde, sin Ao Ao.
+  En el barranco se guarda solo en la entrada, en el medio (43545, 6195) y después de pasar la piedra (45827, 9770) (Oscar, 23/12).
   Comprobar con `probar_mundo5c.gd --solo=un_tramo`.
 - Espinal del mundo 2: quema al que se queda pegado. La lluvia apaga la leña en ~3 s. Cascada C16 comprobada: la apaga.
 - Ao Ao e Yvy Póra en `peligros`: no se guarda el punto de control en plena persecución. Al reaparecer hay que levantar el dedo y volver a deslizar.

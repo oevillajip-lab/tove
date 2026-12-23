@@ -3,7 +3,7 @@ extends Node2D
 ## Bajar por la grieta. Todo sale de una bajada medida con el niño real ("tiempos" de grieta.json, uno por escalón: los mide
 ## probar_mundo5c.gd --solo=medir). La piedra pasa por cada punta MARGEN segundos después: siempre se puede, nunca hay azar.
 ## Al principio caen piedritas, después piedras; desde el primer descanso rueda la piedra y detrás se cierra la grieta.
-## En cada descanso donde se guarda, el margen vuelve a empezar entero.
+## En cada descanso ("salva") el margen vuelve a empezar entero; se guarda solo en el del medio.
 
 signal al_fondo(roca: RocaRueda)
 

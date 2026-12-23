@@ -14,7 +14,7 @@ const PATAS := [[1, 2], [-1, 3], [1, 3], [-1, 3], [1, 2], [-1, 2], [1, 3], [-1, 
 const BOCA := [43100.0, 43330.0]          # el tajo en la superficie
 const ANCHO := 235.0                      # lo que queda para caer en cada vuelta
 const ALTO := 240.0                       # lugar libre sobre los escalones
-const SALVA := [6, 18, 31, 43]            # descansos donde se guarda
+const SALVA := [6, 18, 31, 43]            # descansos: la piedra vuelve a venir con todo su margen
 const MATAS := ["vegetacion/plantas/arbusto.png", "vegetacion/plantas/helecho_bajo.png", "vegetacion/plantas/hierbas.png", "vegetacion/plantas/arbusto_espinoso.png"]
 const IZQ := 39000.0
 const DER := 57600.0
@@ -45,9 +45,9 @@ func _armar() -> void:
 			[3080, 78, 2]]:
 		planta(MATAS[q[2]], x_l + q[0], q[1], 0.15, {}, y_b - 60)
 	liana(x_l + 1870 + 160, y_b - 40, 430)
-	for i in SALVA:
+	for i in [SALVA[2]]:                 # se guarda solo en el medio; en la entrada lo hace Grieta
 		control((tramos[i][0] + tramos[i][1]) / 2.0, "Guardar", tramos[i][2])
-	for p in [[45900, piso(45900)], [x_l + 640, y_b + 30], [x_l + 2500, y_b + 88]]:
+	for p in [[x_l + 2500, y_b + 88]]:
 		control(p[0], "Guardar", p[1])
 	guardar(RUTA)
 	var ya := _tiempos()

@@ -230,6 +230,7 @@ func _reponer() -> void:
 	var x := nino.global_position.x
 	if not _abajo():
 		bajada.activa = false
+		final.olvidar()
 		if _entro:
 			_pasar("borde")
 			return
@@ -244,4 +245,5 @@ func _reponer() -> void:
 	elif nino.pies_y() > _o.y + float(_datos["fondo_y"]) - 40.0:
 		final.reponer(bajada.roca)
 	else:
+		final.olvidar()
 		bajada.reponer()

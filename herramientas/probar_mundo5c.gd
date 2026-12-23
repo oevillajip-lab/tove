@@ -259,3 +259,22 @@ func _un_tramo() -> void:
 	_soltar_teclas()
 	comprobar(n.activo and g.fase == "baja", "vuelve a bajar " + _donde())
 	comprobar(await _zigzag(g.bajada._en, 18, 9), "y sigue " + _donde())
+
+
+## Del medio para abajo no se guarda hasta pasar la piedra: muriendo en el fondo se vuelve al medio y se baja otra vez.
+func _al_medio() -> void:
+	var m := tr_medio(31)
+	await _grieta(m[0], m[1])
+	await _cuadros(30)
+	comprobar(j.punto_control.distance_to(Vector2(x0 + m[0], dy + m[1])) < 120.0, "en el medio se guarda " + str(j.punto_control - Vector2(x0, dy)))
+	for paso in ["quieta", "trabada"]:
+		await _poner(float(g._datos["fondo_x"]) + 700.0, float(g._datos["fondo_y"]) + dy + 10.0)
+		if paso == "quieta":
+			g.final.reponer(g.bajada.roca)
+		else:
+			g.final.trabada(g.bajada.roca)
+		await _cuadros(20)
+		await _revive()
+		comprobar(n.activo and g.bajada._escalon() == 31 and g.final.estado == PiedraFinal.Estado.NADA and not g.bajada.roca.visible, "con la piedra %s vuelve al medio " % paso + _donde())
+		comprobar(await _zigzag(31, 40, 10), "y baja de nuevo con la piedra atrás " + _donde())
+		_soltar_teclas()

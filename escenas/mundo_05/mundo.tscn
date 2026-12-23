@@ -926,28 +926,8 @@ script = ExtResource("10_t2qar")
 position = Vector2(42380, 1087.7296)
 script = ExtResource("10_t2qar")
 
-[node name="P5_control_18" type="Node2D" parent="Puntos" unique_id=522037216]
-position = Vector2(43058.5, 2190)
-script = ExtResource("10_t2qar")
-clase = "Guardar"
-
-[node name="P5_control_19" type="Node2D" parent="Puntos" unique_id=1035659847]
-position = Vector2(43701.5, 4116)
-script = ExtResource("10_t2qar")
-clase = "Guardar"
-
 [node name="P5_control_20" type="Node2D" parent="Puntos" unique_id=104329544]
 position = Vector2(43545.5, 6195)
-script = ExtResource("10_t2qar")
-clase = "Guardar"
-
-[node name="P5_control_21" type="Node2D" parent="Puntos" unique_id=2068684990]
-position = Vector2(43520, 8088)
-script = ExtResource("10_t2qar")
-clase = "Guardar"
-
-[node name="P5_control_23" type="Node2D" parent="Puntos" unique_id=1911819648]
-position = Vector2(43967, 9712)
 script = ExtResource("10_t2qar")
 clase = "Guardar"
 
