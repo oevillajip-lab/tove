@@ -187,6 +187,17 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - Hasta que, en un momento, **empiezan a pararse todos**. Oscar paró acá.
 - A los Ao Ao el fuego no les hace nada: contra ellos solo sirve el pindó.
 
+**Dictado de Oscar, parte 7 (24/12) · Rodeado**
+
+- Después de cruzar varias veces, quedás en el medio y se paran todos, los de atrás y los de adelante. Parece que el fuego ya no hace efecto.
+- Se acercan despacito, unos parados y otros como matorral que se mueve, hasta encerrarte en un punto.
+- **Sacudir la leña los aleja un poquito** y se quedan quietos; después se acercan otra vez. Son demasiados. Lo único que impide que te maten es la leña.
+
+*Propuesta de salida (Don Claudio, SIN APROBAR): soltar el fuego.* Al sacudir caen chispas; una prende un pastito seco y los de ese lado retroceden
+mucho más. La leña se va apagando. La salida es tirarla al matorral seco: lo único que te protege es lo que hay que soltar. El fuego crece y se
+expande con el viento, el círculo se rompe y los Yvy Póra huyen. Corrés con ellos al lado, que ya no te persiguen: escapan de lo mismo, como los
+animales de la estampida. Termina saltando a un barranco con agua, donde el fuego se detiene. Atrás queda todo negro y con humo.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
