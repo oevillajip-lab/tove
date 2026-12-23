@@ -1,15 +1,16 @@
 class_name Camara
 extends Camera2D
 ## Sigue al niño mirando un poco hacia adelante.
-## El suelo queda en la parte de abajo de la pantalla (~75 % del alto). Trepando o colgado,
-## el niño baja al ~62 %: se ve hacia dónde sigue la subida. Sube tanto como el mundo
+## El suelo queda al 63 % del alto: abajo queda tierra negra para los pulgares, que así no tapan
+## la acción (Oscar, 22/12). Los fondos suben lo mismo (SUBIDA). Trepando o colgado, el niño va al 57 %: se ve hacia dónde sigue la subida. Sube tanto como el mundo
 ## ("arriba", lo calcula Recorrido por lo más alto del suelo).
 ## Un evento puede pedir otro encuadre mientras dura (encuadrar/soltar): cuánto mira adelante
 ## y cuánto se acerca. El cambio va y vuelve de a poco; si el evento desaparece, vuelve solo.
 
 const ADELANTE := 220.0
-const ALTURA_SUELO := 0.75
-const ALTURA_TREPANDO := 0.62
+const ALTURA_SUELO := 0.63
+const ALTURA_TREPANDO := 0.57
+const SUBIDA := (0.75 - ALTURA_SUELO) * 1080.0   # px que subió todo desde el encuadre con que se armó el fondo
 const RAPIDEZ_ENCUADRE := 1.2     # 1/s: ~2,5 s para llegar al encuadre pedido (o volver)
 
 var objetivo: Node2D

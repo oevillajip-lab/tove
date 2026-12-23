@@ -5,7 +5,8 @@ extends Node2D
 ## se ramifica entre las matas). Corre igual que el niño; en la última tierra puede ir apurando.
 ## Si el niño queda fuera de su alcance, arbusto otra vez.
 ## cfg: {tipo: "yvy_pora", tierras: [[desde_x, hasta_x, arbusto_x], ...], falsos: [dx, ...] (matas iguales que no son él), apura (px/s
-##       de más al final de la última tierra), velocidad}
+##       de más al final de la última tierra), velocidad, manso: true (mundo 2: una sola vez se mueve
+##       raro cuando el niño ya pasó, y nunca se levanta)}
 
 const PASO := 85.0            # px que el niño lo tiene que pasar para que se levante
 const ALCANCE := 52.0
@@ -17,12 +18,15 @@ var _lado: Array[float] = []  # de qué lado del arbusto estaba el niño
 var _vel := Nino.CORRER
 var _apura := 0.0
 var _murio := false
+var _manso := false
+var _hecho := false           # el manso ya hizo lo suyo
 
 
 func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 	nino = n
 	_vel = float(cfg.get("velocidad", _vel))
 	_apura = float(cfg.get("apura", 0.0))
+	_manso = cfg.get("manso", false)
 	var dx := float(cfg["x"])                # las x de las tierras se cuentan desde "x"
 	for t in cfg["tierras"]:
 		_tierras.append([dx + float(t[0]), dx + float(t[1])])
@@ -65,7 +69,12 @@ func _uno(i: int, delta: float) -> void:
 			return
 		if signf(d) != _lado[i]:             # ya lo pasó
 			_lado[i] = signf(d)
-			b.levantarse(signf(d))
+			if not _manso:
+				b.levantarse(signf(d))
+			elif not _hecho:
+				_hecho = true
+				b.inquietar(2.2)
+				Ambiente.tocar(self, "hojas", -10.0, 0.7)
 		return
 	if not aca:
 		b.esconderse()

@@ -6,6 +6,15 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio · Primer plano, Yvy Póra de lejos y encuadre (pedido de Oscar):
+  - **Encuadre:** la acción sube ~0,7 cm (el suelo al 63 % del alto, antes 75 %): abajo queda tierra negra para los pulgares. Los
+    fondos, la luna y el urutau suben lo mismo (`Camara.SUBIDA`); nada cambió de tamaño ni de lugar en el mundo.
+  - **Animales de primer plano:** se sacaron los cruces al azar (los que volaban o se borraban). Ahora cruzan caminando dentro de
+    un monte desenfocado (`MonteFrente`, `montes_frente` en escena.json: A15, B4, B23, C25, E9, E14, F11, F19), una vez y hasta salir
+    de cuadro. Nunca donde haya pozos, agua o un encuentro a ±1100 px (los taparía).
+  - **Yvy Póra de lejos** (`YvyLejano`, `yvy_lejos` en escena.json): A10, B11 y C15. Un arbusto del fondo tiembla, se para, camina,
+    mira y vuelve a ser arbusto. Una vez por mundo, siempre en el mismo lugar. En B16, además, una mata del camino se mueve rara
+    cuando el niño ya pasó (`manso`), y nunca se levanta.
 - 22/12/2026 · Don Claudio. **Revisión de Oscar (Prueba 215).** Hecho: B51, el escalón tapado por el pasto en la unión de los mundos 2 y 3 ahora es una subida suave. C11 (y todo lo que se empuja): solo con doble toque, que lo pone en posición; avanzar solo no empuja y en C11 cae al barranco. **Diagnosticado, esperando su OK:**
   - B42: la colonia de murciélagos (zona x 37400–40600) obliga a correr atrás hasta 36750; el tronco de 39560 lo frena en 39699 y `guion` no se suelta nunca (sin límite de tiempo en `murcielagos.gd`, estado ECHAN).
   - B45 y C4: `FondoVivo._actualizar_frente`. El cruce recorre una distancia fija del mundo: si va para el mismo lado que el niño se borra en plena pantalla; y su altura queda fija al nacer, así que si la cámara baja queda en el aire.

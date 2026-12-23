@@ -48,7 +48,7 @@ func iniciar(datos: Dictionary, esc: Escena) -> void:
 	if cam:   # cerca del final la cámara ya no avanza: el encuentro tiene que pasar antes
 		var medio := esc.get_viewport().get_visible_rect().size.x / 2.0 / cam.zoom.x
 		_c_encuentro = minf(_c_encuentro, cam.limit_right - medio - 40.0)
-	_luna = Vector2(float(cfg.get("luna_dx", 300)), float(cfg.get("luna_dy", -330)))
+	_luna = Vector2(float(cfg.get("luna_dx", 300)), float(cfg.get("luna_dy", -330)) - Camara.SUBIDA * 0.8)
 	var x := float(cfg.get("arbol_x", _c_encuentro + _luna.x))
 	_luna.x = x - _c_encuentro                           # la luna, justo encima del árbol en ese momento
 	var suelo := esc.terreno.altura_en(x)

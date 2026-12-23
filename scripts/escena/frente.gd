@@ -5,7 +5,7 @@ extends Parallax2D
 ## Cada tanto cae una hoja grande (HojasFrente).
 
 
-func armar(f: Dictionary) -> void:
+func armar(f: Dictionary, montes := []) -> void:
 	scroll_scale = Vector2(float(f.get("paralaje", 1.4)), float(f.get("vertical", 1.0)))
 	z_index = 20
 	for d in f.get("piezas", []):
@@ -27,6 +27,10 @@ func armar(f: Dictionary) -> void:
 			s.scale *= 1.25
 			_encima(d, s)
 		add_child(s)
+	for m in montes:
+		var monte := MonteFrente.new()
+		add_child(monte)
+		monte.iniciar(m, scroll_scale.x)
 	add_child(HojasFrente.new())
 
 

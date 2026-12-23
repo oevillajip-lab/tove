@@ -1,4 +1,6 @@
 {
+	"montes_frente": [{"x": 24000, "animal": "pecari"}],
+	"yvy_lejos": [14000],
 	"flora": [
 		"b02",
 		"b09",

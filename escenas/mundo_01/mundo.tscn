@@ -945,16 +945,6 @@ ajustes = {
 "direccion": 1.0
 }
 
-[node name="animal_4700" type="Node2D" parent="Eventos" unique_id=1263124134]
-position = Vector2(4700, 0)
-script = ExtResource("32_3dmb1")
-tipo = "animal"
-ajustes = {
-"animal": "tapir",
-"capa": "frente",
-"direccion": 1.0
-}
-
 [node name="manada_4800" type="Node2D" parent="Eventos" unique_id=1601543752]
 position = Vector2(4800, 0)
 script = ExtResource("32_3dmb1")

@@ -2,7 +2,7 @@ class_name Animal
 extends Node2D
 ## Un animal que aparece de a uno. Su arte y datos están en animales/<nombre>/.
 ## capa: "carril" (el mismo suelo del niño), "lejos" (chico y gris, sobre la base
-##       lejana de la capa de árboles) o "frente" (enorme y desenfocado, delante de todo).
+##       lejana de la capa de árboles). Los de primer plano van con su monte (MonteFrente).
 ## modo: "cruzar" (pasa y se va), "persecucion" (corre tras el niño y luego se rinde) o
 ##       "huir" (quieto, pastando; cuando el niño se acerca sale corriendo: lo oye de más lejos
 ##       cuanto más ruido hace, así en sigilo se llega más cerca).
@@ -20,7 +20,6 @@ var lejana: BaseLejana
 var animado: Animado
 
 var _alto := 80.0
-var _sx := 0.0       # capa frente: posición horizontal relativa a la cámara
 var _t := 0.0
 var _visto := false
 var _huye := false
@@ -43,8 +42,6 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	match capa:
 		"lejos":
 			color = lejana.color; desenfoque = 1.0; escala = float(cfg.get("escala", 0.40))
-		"frente":
-			desenfoque = 14.0; escala = 4.0; z_index = 25
 		_:
 			z_index = 5
 	animado = Animado.new()
@@ -56,7 +53,6 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	elif cfg.get("modo", "") == "huir":
 		estado = Estado.PASTA
 		_vel_huir = float(cfg.get("velocidad_huir", 560))
-	_sx = -direccion * 1300.0
 	var margen := 1050.0 if capa == "lejos" else 1400.0   # justo fuera de la pantalla
 	position.x = float(cfg.get("x", _centro_pantalla() - direccion * margen))
 	if capa == "lejos":
@@ -118,12 +114,6 @@ func _physics_process(delta: float) -> void:
 
 
 func _mover(paso: float) -> void:
-	if capa == "frente":
-		var cam := get_viewport().get_camera_2d()
-		if cam:
-			_sx += direccion * paso * 3.0
-			global_position = cam.get_screen_center_position() + Vector2(_sx, 540.0 + _alto * scale.y * 0.25)
-		return
 	if capa == "lejos":
 		position.x += direccion * paso * scale.x
 		position.y = lejana.altura_en(position.x) + 3.0 + _alto * scale.y * 0.18
@@ -147,7 +137,7 @@ func _quitar_si_se_fue() -> void:
 	var cam := get_viewport().get_camera_2d()
 	if cam == null:
 		return
-	var dx := _sx if capa == "frente" else position.x - _centro_pantalla()
+	var dx := position.x - _centro_pantalla()
 	var lejos := absf(dx) > 1500.0
 	if not lejos:
 		_visto = true

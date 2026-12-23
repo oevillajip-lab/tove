@@ -51,7 +51,7 @@ func cargar(rutas: Array) -> void:
 		aguas.append(agua)
 	var f := Frente.new()
 	add_child(f)
-	f.armar(datos.get("frente", {}))
+	f.armar(datos.get("frente", {}), datos.get("montes_frente", []))
 
 
 ## El decorado se apoya en el suelo, así que va después de que exista la física.
@@ -244,7 +244,7 @@ func _capa(c: Dictionary) -> void:
 			m.set_shader_parameter("velocidad", float(c.get("velocidad", 0.2)))
 			if c["tipo"] == "niebla_baja":   # franja pegada al suelo, entre la base 2 y el camino
 				m.set_shader_parameter("banda", float(c.get("ancho", 60)) / 1080.0)
-				m.set_shader_parameter("centro", float(c.get("y", 800)) / 1080.0)
+				m.set_shader_parameter("centro", (float(c.get("y", 800)) - Camara.SUBIDA) / 1080.0)
 			r.material = m
 			p.add_child(r)
 			_nieblas.append(m)

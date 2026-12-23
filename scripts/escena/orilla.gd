@@ -93,7 +93,7 @@ func altura(x: float) -> float:
 func pintar(paleta: Dictionary, cam: Vector2, dt: float) -> void:
 	var punto := (get_parent() as Node2D).to_local(cam)
 	centro = punto.x
-	position.y = punto.y + (-120.0 if _lejos else -3.0)
+	position.y = punto.y + (-120.0 if _lejos else -3.0) - Camara.SUBIDA
 	tono = paleta["monte"].lerp(paleta["niebla"], 0.13) if _lejos else paleta["arboles"]
 	_hojas.set_shader_parameter("color", tono)
 	_copas.set_shader_parameter("color", tono)

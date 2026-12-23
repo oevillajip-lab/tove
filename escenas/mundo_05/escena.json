@@ -1,4 +1,5 @@
 {
+	"montes_frente": [{"x": 8000, "animal": "carpincho"}, {"x": 13500, "animal": "tapir"}],
 	"flora": [
 		"b03",
 		"b08",

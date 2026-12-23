@@ -1,4 +1,6 @@
 {
+	"montes_frente": [{"x": 3000, "animal": "carpincho"}, {"x": 22100, "animal": "oso_hormiguero"}],
+	"yvy_lejos": [10900],
 	"flora": ["b01", "b06", "b13", "b18", "m05", "m10", "m17"],
 	"nota_flora": "especies de flora (vegetacion/flora) que suman a las matas del camino de este mundo; cada especie en un solo mundo",
 	"aguas": [
