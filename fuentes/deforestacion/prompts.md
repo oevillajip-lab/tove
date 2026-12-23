@@ -19,3 +19,9 @@ Llegó `lomas_taladas.jpg` (24/12): sirve para la capa más lejana (sacarle las 
 ## 4. Troncos gigantes para las capas del medio (3 filas x 2 columnas)
 
 Lámina de siluetas para un videojuego, formato horizontal 16:9, máxima resolución, fondo blanco puro y liso. 6 dibujos muy grandes ordenados en una cuadrícula de 3 filas y 2 columnas, todos distintos. Cada dibujo llena casi toda su celda, pero no toca a otro dibujo ni al borde de la imagen. Cada dibujo es una silueta negra plena, negro puro macizo, sin líneas internas, sin anillos, sin grises, sin textura, sin sombras y sin línea de suelo ni base de tierra. Vista exactamente de costado, estilo realista y dramático, bordes nítidos e irregulares. Tema: árboles gigantes y centenarios de la selva de Sudamérica, talados. Los troncos son enormes, muy gruesos y pesados. Fila 1: a la izquierda, un árbol gigante caído y acostado, con un plato enorme de raíces arrancadas en alto; a la derecha, un árbol gigante caído con toda su copa seca de ramas gruesas, sin hojas. Fila 2: a la izquierda, un tocón gigantesco y ancho, con corte astillado y raíces enormes como paredes; a la derecha, un tocón gigante muy alto, rajado y roto en punta. Fila 3: a la izquierda, un tronco gigante caído y apoyado sobre su propio tocón, inclinado; a la derecha, varios troncos gigantes caídos unos encima de otros, desordenados, con ramas quebradas. Sin hojas, sin personas, sin animales, sin máquinas, sin herramientas, sin texto, sin números, sin marcos ni líneas de cuadrícula.
+
+## Árboles que se rompen y caen (24/12/2026, de Oscar)
+
+- `caida_grande_4x4.jpg`: 4 árboles (filas) x 4 cuadros de la caída (~250 px de alto).
+- `caida_chica_8x6.jpg`: 8 árboles (filas) x 6 cuadros (~130 px de alto).
+- Todos caen hacia la derecha. Sin cortar todavía: se cortan al armar el mundo 5, con el pie del árbol como ancla fija de cada fila.

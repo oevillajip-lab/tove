@@ -105,6 +105,10 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 6. **El fondo también cambia: deforestación.** De acá en adelante pocos árboles y muchos troncos y árboles caídos; el bosque ya está casi vacío.
    Se arma en capas como siempre, con láminas nuevas de Oscar (prompt pasado el 23/12).
    Los troncos del fondo tienen que ser grandes y notarse. **La transición es de a poco**: nunca un corte de golpe ni nada que termine cortado.
+7. **Regla del Ao Ao (Oscar, 24/12):** cuando aparece, el niño puede subirse a cualquier árbol, pero el Ao Ao los rompe y se caen
+   (láminas en `fuentes/deforestacion/caida_*.jpg`). **Las palmeras no las ataca: son su punto débil.** El que sube a una palmera se salva.
+   Se sube con el movimiento 3D `fuentes/3d/nino/Climbing_1.fbx`. Las palmeras caídas del fondo son por la tala, nunca por él.
+8. Oscar va a dictar el mundo entero; recién con eso se arma todo junto (terreno, fondo, árboles y piezas cortadas).
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
