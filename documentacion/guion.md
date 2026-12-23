@@ -218,6 +218,14 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - Al final se llega a **terreno firme otra vez, con matorrales y demás**. Arriba se ve la piedra enorme o el terreno de donde bajaste, para que se
   entienda que estás abajo de grutas y piedras gigantes. Oscar paró acá.
 
+**Dictado de Oscar, parte 10 (24/12) · La grieta es muy difícil**
+
+- Trayecto **muy largo**. Los Ao Ao se ven arriba solo al comienzo, mientras se va cerrando; después se baja mucho y ya no se ven.
+- Vienen **piedras rodando detrás del niño, muy rápido**, y matan. Zigzag, zigzag, zigzag, sin parar: un solo error y te aplasta.
+- **Tiene que ser muy difícil, pero posible siempre:** se calcula con números (velocidad del niño, caída, saltos y piedra). La gente va a pensar
+  que hay algún truco, y en realidad es ser muy rápido nomás.
+- Al armarlo: medir la bajada perfecta con el niño real, dar un margen chico y fijo sobre ese tiempo, y probar que se gana siempre igual, sin azar.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
