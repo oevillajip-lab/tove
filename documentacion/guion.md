@@ -158,6 +158,11 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - **El pindó:** te subís a una palmera y no te hacen nada. Llegan los demás, dan vueltas abajo, miran hacia arriba, te ven, huelen todo y se alejan.
 - Bajás y seguís caminando. Oscar paró el dictado acá.
 
+**Aclaración de Oscar (24/12) · Dónde empieza el mundo 5**
+
+- El mundo 5 **empieza con Mbói Tu'ĩ**: te salva del Kurupí, te pasa al otro lado del lago y ahí arranca. Es su única aparición: no vuelve a salir.
+- El mundo 5 viejo (tapir, pirañas y segundo cruce) había quedado a medio terminar y no va más. Lo reemplaza entero este relato.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
