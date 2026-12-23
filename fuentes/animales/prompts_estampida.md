@@ -1,7 +1,7 @@
 # Corridas para la estampida del mundo 5 · pedidas el 24/12/2026
 
 Sin matorrales se ven las patas. Ya corren bien (6 cuadros): pecarí y venado. Tapir, oso hormiguero, carpincho y coatí tienen solo 2 cuadros;
-el aguará guasu solo camina. Guardar acá como `huida_grandes.png` y `huida_chicos.png` (4 filas x 6 columnas) y `huida_mas.png` (3 filas x 6 columnas).
+el aguará guasu solo camina. Guardar acá como `huida_grandes`, `huida_chicos` (4 filas x 6 columnas) y `huida_mas` (3 filas x 6 columnas). Llegaron las tres el 24/12 (.jpg); sin cortar todavía.
 
 ## 1. Grandes
 

@@ -140,6 +140,24 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - De golpe, desde atrás (izquierda), aparece el **Ao Ao**: controles apagados, la cámara se aleja y el niño se queda quieto.
   El Ao Ao hace gestos de toro: patea la tierra, mueve la cabeza y se prepara para atacar.
 
+**Dictado de Oscar, parte 4 (24/12) · La estampida grande y la persecución**
+
+- **Tamaños en proporción real:** tapir y ñandú grandes; aguará guasu alto; oso hormiguero y carpincho medianos; coatí, zorro, tatú, agutí y lagarto
+  chicos; tapití el más chico. Láminas en `fuentes/animales/huida_*.jpg`.
+- **La estampida corre en tres lugares a la vez:** el carril del niño; el primer plano (grandes, desenfocados, con su base y matorrales para que se note
+  que corren sobre algo); y el fondo, entre los árboles caídos, al tamaño de su capa.
+- En el fondo y adelante no paran nunca. **En el carril vienen por tandas, con claros:** bajás del árbol, corrés, vuelve a vibrar todo, vienen otra
+  vez y subís a otro árbol.
+- La pantalla vibra un poco mientras pasan, y vibra antes de cada tanda como aviso.
+- De a poco dejan de pasar, hasta que no queda ninguno: ni adelante, ni en el carril, ni en el fondo. Silencio.
+- **Aparece el Ao Ao** (parte 3): más grande que todos los animales que pasaron, pero no gigante. Y te persigue sin parar.
+- **Persecución:** correr, liana al otro lado, barranco, caerse y deslizarse un poco (acá sin estacas), desnivel y seguir corriendo.
+- **Árboles que caen:** cuando está por alcanzarte subís a un árbol. Él escarba, lo embiste y lo tumba; mientras cae, saltás al otro árbol o a una
+  liana y seguís. Se repite, siempre distinto (`fuentes/deforestacion/caida_*.jpg`).
+- **Andan en manada:** se van sumando otros de distintos tamaños, 5 o 6 en total.
+- **El pindó:** te subís a una palmera y no te hacen nada. Llegan los demás, dan vueltas abajo, miran hacia arriba, te ven, huelen todo y se alejan.
+- Bajás y seguís caminando. Oscar paró el dictado acá.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
