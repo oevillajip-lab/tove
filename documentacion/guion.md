@@ -233,6 +233,14 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - Todo lo que alcanza o no alcanza al niño en este mundo se calcula con números, no a ojo.
 - El mundo sigue: Oscar lo quiere más largo. Falta pensar qué viene después de la piedra.
 
+**Dictado de Oscar, parte 12 (24/12) · La piedra vuelve a rodar**
+
+- La piedra es medio circular: con el golpe cae y se queda quieta. El niño zafa y se va caminando por un terreno en leve pendiente hacia abajo.
+- **Otro terremoto:** la piedra se suelta y rueda por la pendiente detrás de él. Hay que correr.
+- Llega a un barranco que no se puede pasar saltando, pero hay una liana. Cuando la piedra está por alcanzarlo, salta, se agarra y sube un poquito.
+- **La piedra pasa por debajo** y choca con fuerza contra el borde de enfrente. Ahí queda trabada.
+- Ahora sirve de apoyo: el niño se sube a esa piedra y pasa al otro lado para seguir. Oscar paró acá.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
