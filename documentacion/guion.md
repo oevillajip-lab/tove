@@ -241,6 +241,19 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - **La piedra pasa por debajo** y choca con fuerza contra el borde de enfrente. Ahí queda trabada.
 - Ahora sirve de apoyo: el niño se sube a esa piedra y pasa al otro lado para seguir. Oscar paró acá.
 
+**Dictado de Oscar, parte 13 (24/12) · Dentro de la montaña y el tramo de las lianas**
+
+- **Arriba siempre se ven rocas:** está dentro de una montaña. La liana del barranco cuelga de esas piedras; se balancea pero no llega al otro lado.
+  Solo sirve para zafar de la piedra.
+- Cruza por la piedra, camina un poquito y encuentra **árboles enormes** (los del arte, agrandados), sin ramas al alcance y con **muchísimas
+  lianas distintas**. Tramo largo.
+- **Lianas gruesas y duras:** se balancean muy poquito. No alcanza con el vaivén: hay que saltar sí o sí a la siguiente.
+- **Algunas se sueltan:** hacen un ruido y, medio segundo después de agarrarse, caen. Otras aguantan.
+- Hay que **subir todo lo que se pueda** en cada liana, hasta el techo que forman los árboles.
+- **Murciélagos:** acá no hacen retroceder, te atacan para echarte. Si te tocan, te sueltan de la liana y caés; hay que volver a mantener apretado
+  para agarrarse más abajo. También se puede soltar uno mismo para esquivarlos y volver a agarrarse.
+- No se van: te siguen todo el tramo, con un tiempito entre ataque y ataque para subir y saltar a la siguiente.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
