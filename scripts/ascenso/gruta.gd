@@ -10,7 +10,6 @@ extends Node2D
 ## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color, oscura, hondo,
 ## radio (hasta dónde alumbra el fuego), grabados (paneles rupestres, solo en las oscuras)}
 
-const GRABADO := preload("res://shaders/grabado.gdshader")
 const PASO := 30.0
 const MAX_ARRIBA := 900.0
 const BOCA := 5                  # tramos (de PASO) en que la boca se curva
@@ -59,20 +58,9 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		pared.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW   # la luz solo pinta la pared de la gruta
 		pared.add_child(luz)
 		for g in cfg.get("grabados", []):
-			luz.alumbrar(_grabado(pared, g, Vector2(x0, linea[0].y)))
-
-
-## Un panel de grabados en la pared ({panel, dx, dy: su centro desde el comienzo del camino, escala, espejo}): dibujos en objetos/grabados.
-func _grabado(pared: Polygon2D, g: Dictionary, desde: Vector2) -> ShaderMaterial:
-	var s := Sprite2D.new()
-	s.texture = load("res://objetos/grabados/%d.png" % int(g["panel"]))
-	s.position = desde + Vector2(float(g["dx"]), float(g["dy"]))
-	s.scale = Vector2.ONE * float(g.get("escala", 1.0))
-	s.flip_h = g.get("espejo", false)
-	s.material = ShaderMaterial.new()
-	s.material.shader = GRABADO
-	pared.add_child(s)
-	return s.material
+			var grabado := Grabado.crear(g, Vector2(x0, linea[0].y))
+			pared.add_child(grabado)
+			luz.alumbrar(grabado)
 
 
 ## Las bocas de la gruta no son un corte recto: en los primeros y últimos tramos la pared del

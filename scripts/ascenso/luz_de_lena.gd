@@ -9,12 +9,12 @@ var radio := 360.0
 
 var _lena: NinoLena
 var _t := 0.0
-var _grabados: Array[ShaderMaterial] = []
+var _grabados: Array[Grabado] = []
 
 
 ## Este grabado de la pared se ve con esta luz.
-func alumbrar(m: ShaderMaterial) -> void:
-	_grabados.append(m)
+func alumbrar(g: Grabado) -> void:
+	_grabados.append(g)
 
 
 func _ready() -> void:
@@ -42,13 +42,12 @@ func _process(delta: float) -> void:
 	var f := _lena.fuego if _lena.encendida() else get_tree().get_first_node_in_group("luz_de_cueva") as Fuego   # otro que lleva fuego
 	visible = f != null and f.visible
 	if not visible:
-		for m in _grabados:
-			m.set_shader_parameter("alcance", 0.0)
+		for g in _grabados:
+			g.alumbrar(global_position, 0.0)
 		return
 	_t += delta
 	global_position = f.global_position
 	var titila := 1.0 + sin(_t * 11.0) * 0.04 + sin(_t * 23.0 + 1.7) * 0.03
 	scale = Vector2.ONE * radio * 2.0 / 256.0 * titila * f.scale.x
-	for m in _grabados:
-		m.set_shader_parameter("fuego", global_position)
-		m.set_shader_parameter("alcance", radio * titila * f.scale.x)
+	for g in _grabados:
+		g.alumbrar(global_position, radio * titila * f.scale.x)

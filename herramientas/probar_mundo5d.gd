@@ -110,6 +110,16 @@ func _monai() -> void:
 	comprobar(n.activo and c.fase == "fin" and mio(n.global_position.x) > m6["pared_x"] + 1740.0, "sale de la cueva " + _donde())
 
 
+## El pasadizo solo, con sus grabados: para mirarlo sin hacer todo el encuentro.
+func _pasadizo() -> void:
+	m6 = JSON.parse_string(FileAccess.get_file_as_string(MONTANA))
+	await _montana(["monai"], m6["pared_x"] + 40.0)
+	Input.action_press("derecha")
+	await _cuadros(330)
+	Input.action_release("derecha")
+	comprobar(n.activo and mio(n.global_position.x) > m6["pared_x"] + 900.0, "camina por el pasadizo " + _donde())
+
+
 ## Si cae al peñasco del árbol, hay una liana para volver a la rama. Y si cae al fondo, vuelve al borde con todas las lianas.
 func _penasco() -> void:
 	m6 = JSON.parse_string(FileAccess.get_file_as_string(MONTANA))

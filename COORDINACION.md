@@ -10,6 +10,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - El fuego alumbra más (`radio` de la gruta: 560 en el mundo 3 y 780 en el 5). En las grietas del mundo 3 ya no se ve el cielo.
 - Grabados en la pared (`grabados` de la gruta, `herramientas/crear_grabados.py`, `shaders/grabado.gdshader`): réplicas de los signos
   de Cerro Guasu / Jasuka Venda (Amambay), el estilo de pisadas de Itá Letra. Fuentes: Lasheras y Fatás 2013 y 2015 (Altamira).
+- También en la cueva de Moñái: en el pasadizo de salida, a contraluz (`Grabado`, `GRABADOS` en `cueva_monai.gd`). Las tres cuevas los tienen.
 
 ### 23/12 · Don Claudio · El Pombero sostiene la leña y los Ao Ao caminan
 

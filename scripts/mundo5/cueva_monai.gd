@@ -13,6 +13,7 @@ const LEVANTADA := 38.0           # despierta: la cabeza a nivel, mirándolo (gr
 const MIRA := 4.2
 const ESTIRA := 5.0
 const TUNEL := 1500.0             # largo del pasadizo
+const GRABADOS := [{"panel": 3, "dx": 400, "dy": -152, "escala": 0.74}, {"panel": 2, "dx": 905, "dy": -150, "escala": 0.74, "espejo": true}]
 const SUBE := 1150.0              # px/s por la pared
 
 var nino: Nino
@@ -25,6 +26,7 @@ var _parte := 0.0                 # en qué parte del cuerpo va parado
 var _solido: StaticBody2D
 var _tapon: StaticBody2D
 var _luz: Sprite2D
+var _grabados := Node2D.new()
 var _cam: Camara
 var _polvo := 0.0
 
@@ -38,7 +40,7 @@ func iniciar(cfg: Dictionary, n: Nino, _esc: Escena) -> void:
 	if n.global_position.x > _pared:              # ya había pasado
 		_terminar()
 		return
-	_luz.modulate.a = 0.0
+	_aclarar(0.0)
 	monai = Monai.new()
 	monai.position = _o
 	add_child(monai)
@@ -82,6 +84,19 @@ func _poner_luz() -> void:
 	_luz.position = Vector2(_pared + 60.0, _o.y - 1400.0)
 	_luz.z_index = -1
 	add_child(_luz)
+	for cfg in GRABADOS:                          # la claridad de la salida les pega de costado
+		var grabado := Grabado.crear(cfg, Vector2(_pared, _o.y))
+		grabado.material.set_shader_parameter("brillo", Vector3(0.62, 0.7, 0.82))
+		grabado.alumbrar(Vector2(_pared + TUNEL, _o.y - 200.0), 1900.0)
+		grabado.z_index = -1
+		_grabados.add_child(grabado)
+	add_child(_grabados)
+
+
+## Cuánto entra la claridad de la salida (0 a 1): sin ella tampoco se ven los grabados.
+func _aclarar(cuanto: float) -> void:
+	_luz.modulate.a = cuanto
+	_grabados.modulate.a = cuanto
 
 
 func _ir(f: String) -> void:
@@ -128,7 +143,7 @@ func _physics_process(delta: float) -> void:
 			monai.avance_2 += SUBE * minf(1.0, _t / 1.6) * delta
 			_temblar(delta, 6.0)
 			var cola := monai.punto(0.12)
-			_luz.modulate.a = smoothstep(900.0, 2600.0, -cola.y - 300.0 + cola.x - 1500.0) if cola.x > 0.0 else 0.0
+			_aclarar(smoothstep(900.0, 2600.0, -cola.y - 300.0 + cola.x - 1500.0) if cola.x > 0.0 else 0.0)
 			if nino.congelado and _t > 2.4:
 				_soltar()
 			if monai.punto(0.0).y < -1500.0:
@@ -181,7 +196,7 @@ func _terminar() -> void:
 	fase = "fin"
 	Ambiente.callado = false
 	if monai:
-		_luz.modulate.a = 1.0
+		_aclarar(1.0)
 		monai.queue_free()
 		_tapon.queue_free()
 	set_physics_process(false)

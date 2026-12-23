@@ -3,6 +3,7 @@ shader_type canvas_item;
 // agarra luz, así que el relieve cambia cuando el fuego se mueve. El alfa del dibujo es la hondura.
 uniform vec2 fuego = vec2(0.0);
 uniform float alcance = 0.0;                       // px que alumbra (0: apagado)
+uniform vec3 brillo = vec3(0.72, 0.47, 0.25);       // el filo iluminado
 varying vec2 mundo;
 
 void vertex() {
@@ -17,5 +18,5 @@ void fragment() {
 	float antes = texture(TEXTURE, UV + hacia / max(d, 1.0) * TEXTURE_PIXEL_SIZE * 2.6).a;
 	float filo = clamp(antes - hondo, 0.0, 1.0);
 	float sombra = hondo * 0.8;
-	COLOR = vec4(vec3(0.72, 0.47, 0.25) * filo, max(sombra, filo * 0.6) * luz);
+	COLOR = vec4(brillo * filo, max(sombra, filo * 0.6) * luz);
 }
