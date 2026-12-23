@@ -22,6 +22,8 @@
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/gigante_guapoy.png" id="13_q6e24"]
 [ext_resource type="Script" path="res://scripts/editor/pieza_liana.gd" id="13_vjqbp"]
 [ext_resource type="Texture2D" path="res://vegetacion/arboles/gigante.png" id="20_nhu3p"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/a10_1.png" id="21_a10v"]
+[ext_resource type="Texture2D" path="res://vegetacion/arboles/a14_1.png" id="22_a14v"]
 
 [node name="Mundo" type="Node2D" unique_id=223044220]
 script = ExtResource("1_kwtww")
@@ -391,6 +393,36 @@ scale = Vector2(0.19753087, 0.19753087)
 texture = ExtResource("7_2cpj2")
 offset = Vector2(-185.5, -405)
 script = ExtResource("4_nnacr")
+
+[node name="Arbol_viento_1" type="Sprite2D" parent="Plantas"]
+z_index = 2
+position = Vector2(42190, 1119)
+scale = Vector2(2.199313, 2.199313)
+texture = ExtResource("21_a10v")
+offset = Vector2(-159.5, -291)
+script = ExtResource("4_nnacr")
+alto = 640.0
+viento = 10.0
+
+[node name="Arbol_viento_2" type="Sprite2D" parent="Plantas"]
+z_index = 2
+position = Vector2(43010, 1112)
+scale = Vector2(2.354949, 2.354949)
+texture = ExtResource("22_a14v")
+offset = Vector2(-144.0, -293)
+script = ExtResource("4_nnacr")
+alto = 690.0
+viento = 10.0
+
+[node name="Arbol_viento_3" type="Sprite2D" parent="Plantas"]
+z_index = 2
+position = Vector2(43640, 1126)
+scale = Vector2(-2.474227, 2.474227)
+texture = ExtResource("21_a10v")
+offset = Vector2(-159.5, -291)
+script = ExtResource("4_nnacr")
+alto = 720.0
+viento = 10.0
 
 [node name="Arboles" type="Node2D" parent="." unique_id=276724658]
 

@@ -61,6 +61,20 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+### 23/12 · Don Claudio · Los Yvy Póra y el incendio como los contó Oscar; leña, dedo y Ao Ao
+
+- **Cerco (E43), rehecho entero.** El niño nunca pierde el control. Sacudir la leña los frena cada vez menos → se apaga → recién ahí el
+  vendaval (árboles y cabezas de matorral doblados) → revive solo la antorcha → el juego espera a que él alcance a uno y lo queme → ese prende
+  solo a los que toca → de ellos el fuego salta a las matas (`Incendio.brote`) y de mata en mata. Nada se prende solo.
+- **Morir en el incendio** ya no mata dos veces: se apaga en el acto. Cerco e incendio están en `peligros`.
+- **Leña:** `antorcha_recoger` (estaba el FBX y no se usaba) y `LenaSuelta`: se para al lado, se agacha y la mano cae justo sobre ella.
+  Al tirarla sale de la mano que tira. `"libre"` en anim.json: desde ese cuadro moverse corta el gesto.
+- **Dedo:** saltar levantando el dedo, o apoyarlo en el aire, ya no frena al caer. Rodeado, el dedo quieto no apunta: deslizar corre.
+- **Ao Ao:** ataca y mata apenas se tocan las siluetas (`AtaqueAoAo`). No salta un barranco si le va a caer encima al que recién cruzó.
+- **Laderas:** un bulto ya no hace resbalar al niño para atrás sin control.
+- Pruebas: `probar_mundo5b` (cerco, incendio, quieto), `probar_dedo` (salto, con_lena, toca). `probar_cuestas` está vieja: apunta a cuestas
+  que ya no existen (fallaba igual antes).
+
 - 23/12/2026 · Don Claudio · **Comienzo, caída nueva (Oscar):** ya no cae de panza. Usa el salto normal, toca con los pies, se le doblan las
   rodillas (`aterrizar_fuerte` → `caer_frente`), queda tendido un momento y se levanta. `caer_alto` e `impacto` quedan sin uso en la apertura.
 - 23/12/2026 · Don Claudio · **Ao Ao, correcciones de Oscar:** matan siempre que tocan; ataca uno y los demás esperan su turno zapateando

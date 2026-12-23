@@ -3,6 +3,7 @@ extends Node
 ## Agarrar, soltar y lanzar objetos con un gesto de verdad: se agacha a juntarlo,
 ## lo deja en el suelo o lo tira con el brazo. El objeto cambia de mano justo en el
 ## cuadro "momento" de la animación (anim.json); mientras, el niño no se mueve.
+## "libre" (anim.json): desde ese cuadro, moverse corta el gesto y sale andando.
 ## También soporta encadenar dos tramos de animación (ej.: agacharse sin palo y levantarse con la leña).
 
 var nino: Nino
@@ -74,6 +75,9 @@ func _process(delta: float) -> void:
 		_hecho = true
 		if _al_momento.is_valid():
 			_al_momento.call()
+	if _hecho and i >= int(nino.animado.datos[_anim].get("libre", 999)) and nino.eje() != 0.0:      # ya hizo lo suyo: si quiere salir corriendo, corre
+		abortar()
+		return
 	if i >= _hasta:
 		var fin := _al_fin
 		_anim = ""

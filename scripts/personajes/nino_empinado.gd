@@ -18,6 +18,7 @@ const SENTADO := 14             # ... hasta acá va sentado, con la cabeza alta 
 const LEVANTARSE := 21          # ... y desde acá se levanta
 const RECOSTADO := 0.9          # se inclina un poco menos que la cuesta: las piernas se ven
 const PIQUITO := 0.15           # s pisando al revés que todavía no cambian hacia dónde baja la cuesta
+const BULTO := 0.3              # lo mismo, resbalando: si dura más, es que la cuesta terminó
 const AIRE := 0.12              # s en el aire que cuentan como salto (no un bache)
 
 var n: Nino
@@ -72,6 +73,12 @@ func revisar(delta: float) -> void:
 	var nrm := n.get_floor_normal()
 	var pisa := n.is_on_floor() and (resbalando or absf(nrm.x) > PENDIENTE) and _pisa_cuesta()
 	_en = pisa and absf(nrm.x) > PENDIENTE
+	var contra := resbalando and _en and signf(nrm.x) != _abajo
+	if contra and _al_reves < BULTO:                    # un bulto que mira para el otro lado no lo hace resbalar para atrás
+		_al_reves += delta
+		_fuera = 0.0
+		_aire = 0.0
+		return
 	if resbalando and pisa and _tobogan and not _en:   # un bulto a mitad de la cuesta no lo frena
 		_fuera = 0.0
 		_aire = 0.0
@@ -79,7 +86,7 @@ func revisar(delta: float) -> void:
 	if _en and n.sigilo() and _abajo != 0.0 and signf(nrm.x) != _abajo and _al_reves < PIQUITO:
 		_al_reves += delta   # un piquito del borde rugoso mira al revés: la cuesta sigue siendo la misma
 		_aire = 0.0
-	elif _en:
+	elif _en and not contra:
 		_al_reves = 0.0
 		_abajo = signf(nrm.x)
 		_fuera = 0.0

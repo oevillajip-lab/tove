@@ -12,6 +12,8 @@ enum Modo { QUIETO, PERSIGUE, ESPERA, VA, GESTO, GIRA }
 const LUGAR := 265.0               # px que ocupa uno, de hocico a cola
 const SUELTO := 1.3                # corriendo van más abiertos
 const LEJOS_ALTO := 115.0          # más arriba que esto el niño está fuera de su alcance
+const NO_ENCIMA := 400.0            # no salta un barranco si va a caer a menos de esto del niño...
+const DUDA := 2.2                  # ... salvo que se quede ahí parado estos segundos
 const IMPACIENTE := ["escarbar", "encabritarse", "escarbar", "encabritarse", "oler", "quieto"]
 
 var modo := Modo.QUIETO
@@ -29,6 +31,9 @@ var _trabado := 0.0
 var _mira := 0.0                   # s hasta volver a fijarse si puede seguir
 var _iba := false                  # esperando para seguir hacia su lugar (no para perseguir)
 var _tras_giro := Callable()
+var _reloj := 0.0
+var _desde := INF                  # desde cuándo duda en saltar
+var ataque := AtaqueAoAo.new(self)
 
 
 func armar(n: Nino, t: Terreno, tamano: float, todos: Array[AoAo]) -> void:
@@ -136,9 +141,15 @@ func llego() -> bool:
 
 func _physics_process(delta: float) -> void:
 	hace += delta
-	if _alcanza():
-		gesto("embestir", 1)
-		alcanzo.emit(self)
+	_reloj += delta
+	if ataque.falta >= 0.0:
+		_pisar(delta)
+		if ataque.paso(delta):
+			alcanzo.emit(self)
+		return
+	if ataque.toca():
+		ataque.empezar()
+		_pego = true                       # este golpe es para él, no para el árbol
 		return
 	if modo in [Modo.GIRA, Modo.GESTO, Modo.QUIETO]:
 		_pisar(delta)
@@ -166,13 +177,7 @@ func _physics_process(delta: float) -> void:
 					animado.play(_luego)
 
 
-## Lo toca: lo mata, esté corriendo, caminando o parado. Solo se salva abrazado a una palmera.
-func _alcanza() -> bool:
-	return visible and nino.activo and not nino.congelado and not nino.en_palmera() \
-		and absf(nino.global_position.x - position.x) < TOCA * maxf(0.9, animado.tam) and absf(position.y - nino.pies_y()) < LEJOS_ALTO
-
-
-func _agarra(_gap: float) -> bool:      # ya lo mira _alcanza()
+func _agarra(_gap: float) -> bool:      # ya lo mira AtaqueAoAo
 	return false
 
 
@@ -251,6 +256,12 @@ func _se_puede_pasar() -> bool:
 func _puede_saltar(b: float) -> bool:
 	if nino.en_liana() and (b - nino.global_position.x) * animado.mirando > -60.0:      # cuelga sobre el barranco: no le ganan de mano
 		return false
+	if not nino.activo or absf(b - nino.global_position.x) > NO_ENCIMA:
+		_desde = INF
+	else:                                              # recién cruzó: no le cae encima, le deja arrancar
+		_desde = minf(_desde, _reloj)
+		if _reloj - _desde < DUDA:
+			return false
 	var lados := [b, b]
 	for k in 2:
 		var dir := -1.0 if k == 0 else 1.0

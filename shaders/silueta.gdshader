@@ -36,7 +36,7 @@ void vertex() {
 	VERTEX.x += mece * UV.y;
 	// un vendaval (ráfaga por encima de 1) inclina la planta entera desde el pie, a bocanadas
 	if (rafaga > 1.0 && viento > 0.0 && !ancla_arriba && (arbol || copa >= 1.0)) {
-		VERTEX.x += (1.0 - UV.y) * (rafaga - 1.0) * viento * 5.0 * (0.8 + 0.2 * sin(TIME * 3.4 + fase + MODEL_MATRIX[3].x * 0.01));
+		VERTEX.x += (1.0 - UV.y) * min((rafaga - 1.0) * viento * 5.0, 0.4 / TEXTURE_PIXEL_SIZE.y) * (0.8 + 0.2 * sin(TIME * 3.4 + fase + MODEL_MATRIX[3].x * 0.01));
 	}
 	baja = (VERTEX.x - hunde_en.x) / (hunde_en.y - hunde_en.x);
 }
@@ -54,7 +54,8 @@ void fragment() {
 		float peso = clamp((lejos - (1.0 - copa)) / max(copa, 0.01), 0.0, 1.0);
 		float f = fase + uv.x * ondas_x * 6.2832;
 		float onda = 0.75 * sin(TIME * 1.1 + f) + 0.25 * sin(TIME * 2.7 + f * 1.9);
-		onda = onda * (1.0 + rafaga * 0.6) + rafaga * 1.8;      // la ráfaga inclina todo hacia un lado (no vibra)
+		float r = ancla_arriba || copa < 1.0 ? rafaga : min(rafaga, 1.0);   // lo que pasa de 1 ya lo inclina vertex()
+		onda = onda * (1.0 + r * 0.6) + r * 1.8;      // la ráfaga inclina todo hacia un lado (no vibra)
 		onda += sacudida * sin(TIME * 13.0) * 2.5;
 		// Reducir el desplazamiento en el margen de copas sin espacio lateral.
 		if (arbol) {

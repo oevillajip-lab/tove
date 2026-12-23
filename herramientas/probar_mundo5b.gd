@@ -140,23 +140,79 @@ func _sin_lena() -> void:
 	comprobar(not n.activo, "sin la leña lo agarran " + _donde())
 
 
-func _cerco() -> void:
-	var m := await _monte(42300)
+## Sacude la leña cada tanto hasta que se apaga y el viento la revive. Nunca tiene que perder el control.
+func _hasta_ataca(m: YvyMonte) -> void:
 	await _corre(42570)
 	comprobar(m.cerco.fase == "cerco", "se paran todos " + _donde())
+	var vistas := []
 	var seg := 0
-	for k in 1500:
+	var preso := 0
+	for k in 1800:
 		await _cuadros(1)
 		seg += 1
+		preso += int(n.congelado or n.guion != 0.0)
+		if not vistas.has(m.cerco.fase):
+			vistas.append(m.cerco.fase)
+			print("   ", m.cerco.fase, " a los %.1f s" % (seg / 60.0))
 		if m.cerco._calma > 2.6 and m.cerco.fase == "cerco":
 			await _doble()
-		if m.cerco.fase == "fuego" or not n.activo:
+		if m.cerco.fase == "ataca" or not n.activo:
 			break
-	comprobar(n.activo and m.cerco.fase == "fuego", "sacudiendo la leña aguanta hasta el viento (%.1f s)" % (seg / 60.0))
-	comprobar(await _corre(45600, [42790, 43940]), "corre del incendio y pasa los charcos caminando " + _donde())
-	await _cuadros(300)
-	comprobar(m.cerco.bichos.all(func(b): return b.estado == YvyPora.Estado.CAE), "los Yvy Póra caen y se consumen")
+	comprobar(n.activo and vistas == ["cerco", "apagada", "viento", "ataca"], "se apaga la leña, viene el viento y revive")
+	comprobar(preso == 0, "nunca pierde el control")
+
+
+## Va hasta el que tiene adelante y le sacude la leña.
+func _quemar_uno(m: YvyMonte) -> void:
+	for k in 5:
+		Input.action_press("derecha")
+		await _cuadros(16)
+		Input.action_release("derecha")
+		await _cuadros(2)
+		await _doble()
+		for i in 40:
+			await _cuadros(1)
+			if m.cerco.fase == "fuego":
+				return
+
+
+func _ardiendo(m: YvyMonte) -> int:
+	return m.cerco.bichos.filter(func(b): return b._fuego != null).size()
+
+
+func _cerco() -> void:
+	var m := await _monte(42300)
+	await _hasta_ataca(m)
+	await _cuadros(120)
+	comprobar(m.cerco.fase == "ataca" and _ardiendo(m) == 0, "sin atacar no se prende ninguno")
+	await _quemar_uno(m)
+	comprobar(m.cerco.fase == "fuego" and _ardiendo(m) == 1 and not m.cerco.incendio.arde(), "quema a uno, y solo a ese")
+	comprobar(await _corre(45600, [42790, 43940]), "corre del incendio y pasa los charcos " + _donde())
+	comprobar(_ardiendo(m) > 4, "se pasaron el fuego (%d)" % _ardiendo(m))
+	await _cuadros(200)
 	comprobar(not n.lena.tiene and n.activo, "la leña se consumió " + _donde())
+
+
+## Muere en medio del incendio: vuelve sin fuego, con la leña, y puede jugarlo de nuevo.
+func _incendio() -> void:
+	var m := await _monte(42300)
+	for vez in 2:
+		m.cerco._falta = 3.0
+		m.cerco._visto = false
+		await _hasta_ataca(m)
+		await _quemar_uno(m)
+		comprobar(m.cerco.fase == "fuego", "quema a uno")
+		for k in 1500:                           # se queda ahí: el fuego crece y lo alcanza
+			await _cuadros(1)
+			if not n.activo:
+				break
+		comprobar(not n.activo, "si no corre, el fuego lo alcanza")
+		for k in 400:
+			await _cuadros(1)
+			if n.activo:
+				break
+		await _cuadros(120)
+		comprobar(n.activo and n.lena.tiene and m.cerco.fase == "espera" and _ardiendo(m) == 0, "vuelve a salvo, con la leña " + _donde())
 
 
 func _quieto() -> void:                      # el que no sacude la leña, o no corre del fuego, muere
@@ -184,15 +240,3 @@ func _trepar_ya() -> bool:
 	await _soltar_dedo()
 	Input.action_release("derecha")
 	return n.activo and n.global_position.y - dy < 1100.0
-
-
-func _incendio() -> void:                    # solo el viento y la corrida del fuego
-	var m := await _monte(42300)
-	await _corre(42570)
-	m.cerco._falta = 2.5
-	for k in 600:
-		await _cuadros(1)
-		if m.cerco.fase == "fuego":
-			break
-	comprobar(await _corre(45600, [42790, 43940]), "corre del incendio " + _donde())
-	await _cuadros(120)

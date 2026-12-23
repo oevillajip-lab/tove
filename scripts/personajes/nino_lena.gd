@@ -9,18 +9,19 @@ extends Node2D
 const GOLPE_RADIO := 460.0          # hasta dónde espanta sacudir la antorcha (pecaríes y murciélagos)
 const MIEDO_RADIO := 300.0          # la llama encendida cerca: los pecaríes no se acercan
 const LANZA := Vector2(370.0, -1060.0)
-const TOMAR := 90.0
+const TOMAR := 110.0
+const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata o a la leña
+const ENCENDER := "antorcha_encender"
+const RECOGER := "antorcha_recoger"
 
-const PASO_ACOMODO := 0.55      # camina (no corre) hasta su lugar frente a la fogata
-var _fogata: Node2D = null       # la fogata a la que se está acomodando para encender
+var _va := {}                    # a dónde se está acomodando: {x, mira, luego}
 var _en_fogata: Fogata = null    # la que está encendiendo: la llama nace en su fuego, no bajo tierra
 var _acomodo := 0.0
 var _moja := 0.0                 # cuánto la mojó la lluvia (0..1)
 var nino: Nino
 var tiene := false
 var fuego: Fuego
-var _suelta: Node2D = null          # la leña en el suelo (tirada)
-var _vel := Vector2.ZERO
+var _suelta: LenaSuelta = null          # la leña en el suelo (tirada)
 var _vel_lanza := Vector2.ZERO      # velocidad elegida al apuntar y lanzar
 
 
@@ -39,13 +40,9 @@ func iniciar(n: Nino) -> void:
 
 ## Muere con la leña en la mano: la suelta (sigue ardiendo donde cae; en el agua se apaga).
 func _al_morir() -> void:
-	_fogata = null
-	if not tiene:
-		return
-	_olvidar_suelta()
-	tiene = false
-	_suelta = _palo(llama())
-	_vel = Vector2(90.0 * nino.mirando, -220.0)
+	_va = {}
+	if tiene:
+		_soltar_con(Vector2(90.0 * nino.mirando, -220.0))
 
 
 ## La animación que corresponde con la leña en la mano.
@@ -83,16 +80,16 @@ func _process(delta: float) -> void:
 		var a := nino.animado
 		if a.datos.get(a.animation, {}).has("punta"):
 			fuego.global_position = nino.global_position + a.punta()
-			if _en_fogata and a.animation == "antorcha_encender":   # la punta se hunde: la llama, en el fuego
+			if _en_fogata and a.animation == ENCENDER:   # la punta se hunde: la llama, en el fuego
 				fuego.global_position.y = minf(fuego.global_position.y, _en_fogata.fuego.global_position.y)
-			elif a.animation != "antorcha_encender":
+			elif a.animation != ENCENDER:
 				_en_fogata = null
-	if _fogata:
+	if not _va.is_empty():
 		_acomodarse(delta)
 		return
 	if not nino.activo or nino.congelado or nino.manos.ocupado():
 		return
-	if tiene and Input.is_action_just_released("apuntar"):
+	if tiene and Input.is_action_just_released("apuntar") and not Gestos.sin_tirar:
 		_vel_lanza = Vector2(LANZA.x * nino.mirando, LANZA.y)
 		if Gestos.mira_valida and Gestos.mira_dir.length() > Gestos.UMBRAL:
 			if absf(Gestos.mira_dir.x) > 15.0:
@@ -105,7 +102,7 @@ func _process(delta: float) -> void:
 
 ## Doble toque: golpea con la leña, la recoge del suelo o la enciende en la fogata.
 func tocar() -> bool:
-	if not nino.activo or nino.congelado or nino.manos.ocupado() or _fogata:
+	if not nino.activo or nino.congelado or nino.manos.ocupado() or not _va.is_empty():
 		return false
 	if nino.objeto_en_mano:   # con una piedra en la mano, doble toque es soltarla (ObjetosMundo)
 		return false
@@ -113,42 +110,74 @@ func tocar() -> bool:
 		_golpe()   # espanta al instante al sacudir la antorcha (sin esperar al final de la animación)
 		nino.manos.hacer("antorcha_golpe", _golpe)
 		return true
-	if _suelta and _suelta.global_position.distance_to(nino.global_position) < TOMAR:
-		nino.manos.hacer("agarrar", _recoger)
+	if _suelta and _suelta.quieta() and _suelta.global_position.distance_to(nino.global_position) < TOMAR:
+		_ir_a_recoger()
 		return true
 	for f in get_tree().get_nodes_in_group("fogatas"):
 		if f.encendida and (f as Node2D).global_position.distance_to(nino.global_position) < 220.0:   # mojada no prende
-			_fogata = f                    # primero camina hasta su lugar frente al fuego
+			var lado := signf(f.global_position.x - nino.global_position.x)     # primero camina hasta su lugar frente al fuego
+			lado = lado if lado != 0.0 else nino.mirando
 			_acomodo = 0.0
+			_va = {"x": f.global_position.x - lado * _alcance(), "mira": lado, "luego": _encender.bind(f)}
 			return true
 	return false
 
 
-## Camina normal hasta donde, agachado, la punta de la leña llega justo a la base de la llama;
-## ahí se pone de frente al fuego y la enciende.
+## Camina normal hasta el lugar justo; ahí se pone de frente y hace lo suyo.
 func _acomodarse(delta: float) -> void:
 	_acomodo += delta
-	var fx := _fogata.global_position.x
-	var lado := signf(fx - nino.global_position.x)
-	if lado == 0.0:
-		lado = nino.mirando
-	var meta := fx - lado * _alcance()
-	var dx := meta - nino.global_position.x
+	var dx: float = _va["x"] - nino.global_position.x
 	if absf(dx) > 3.0 and _acomodo < 3.0:
 		nino.guion = signf(dx) * PASO_ACOMODO
 		return
 	nino.guion = 0.0
 	nino.velocity.x = 0.0
-	nino.mirando = lado
-	_en_fogata = _fogata as Fogata
-	_fogata = null
-	# Se agacha SIN palo (agarrar 0..17); abajo toma la leña de la fogata y se levanta ya encendida (antorcha_encender 32..fin)
+	nino.mirando = _va["mira"]
+	var luego: Callable = _va["luego"]
+	_va = {}
+	luego.call()
+
+
+## Se agacha SIN palo (agarrar 0..17); abajo toma la leña de la fogata, con la punta justo en la base de la llama, y se
+## levanta ya encendida (antorcha_encender 32..fin).
+func _encender(f: Fogata) -> void:
+	_en_fogata = f
 	nino.manos.hacer_tramo("agarrar", 0, 17, func():
 		_olvidar_suelta()
 		tiene = true
 		fuego.visible = true
 		fuego.encender(true)
-		nino.manos.hacer_tramo("antorcha_encender", 32, -1))
+		nino.manos.hacer_tramo(ENCENDER, 32, -1))
+
+
+## La leña está acostada en el suelo: se para del lado que no arde, donde al agacharse la mano cae justo sobre ella.
+func _ir_a_recoger() -> void:
+	var p := _de_la_mano(RECOGER, "punta")
+	var medio := absf(p.x + _de_la_mano(RECOGER, "cola").x) / 2.0
+	var mira := _suelta.lado()
+	var t: Terreno = get_tree().get_first_node_in_group("escena").terreno
+	var y := t.altura_en(_suelta.global_position.x - mira * medio, nino.global_position.y - 90.0)
+	if is_nan(y) or absf(y - _suelta.global_position.y) > 40.0:      # ahí no hay dónde pararse: del otro lado
+		mira = -mira
+	_acomodo = 1.5
+	_va = {"x": _suelta.global_position.x - mira * medio, "mira": mira, "luego": _agacharse}
+
+
+func _agacharse() -> void:
+	if _suelta == null:
+		return
+	var a := nino.animado
+	var en := float(a.datos[RECOGER]["momento"]) / a.fps(RECOGER)
+	_suelta.a_la_mano(nino.global_position + _de_la_mano(RECOGER, "punta"), nino.global_position + _de_la_mano(RECOGER, "cola"), en)
+	nino.manos.hacer(RECOGER, _recoger)
+
+
+## Dónde queda la punta (o la otra punta, "cola") de la leña en el cuadro "momento" de esa animación.
+func _de_la_mano(cual: String, que: String) -> Vector2:
+	var a := nino.animado
+	var cfg: Dictionary = a.datos[cual]
+	var p: Array = cfg["cola"] if que == "cola" else cfg["punta"][int(cfg["momento"])]
+	return Vector2(float(p[0]) * nino.mirando, float(p[1])) * float(cfg["escala"]) * a.tam
 
 
 ## Reaparece con ella en la mano, encendida (en los tramos que sin leña no se pueden pasar).
@@ -164,7 +193,7 @@ func dar() -> void:
 ## Cuánto adelante de los pies queda la punta de la leña cuando toca el fuego (el cuadro más bajo).
 func _alcance() -> float:
 	var a := nino.animado
-	var cfg: Dictionary = a.datos.get("antorcha_encender", {})
+	var cfg: Dictionary = a.datos.get(ENCENDER, {})
 	var mejor := [0.0, -INF]
 	for p in cfg.get("punta", []):
 		if float(p[1]) > mejor[1]:
@@ -180,30 +209,25 @@ func _golpe() -> void:
 
 
 func _soltar_al_aire() -> void:
-	_olvidar_suelta()
-	tiene = false
-	_suelta = _palo(llama())           # el palo, negro, girando en el aire
-	_vel = _vel_lanza if _vel_lanza != Vector2.ZERO else Vector2(LANZA.x * nino.mirando, LANZA.y)
+	_soltar_con(_vel_lanza if _vel_lanza != Vector2.ZERO else Vector2(LANZA.x * nino.mirando, LANZA.y))
 	_vel_lanza = Vector2.ZERO
 
 
-## El palo de leña suelto (negro), puesto en el mundo.
-func _palo(donde: Vector2) -> Line2D:
-	var p := Line2D.new()
-	p.points = PackedVector2Array([Vector2(-26, 0), Vector2(26, 0)])
-	p.width = 6.0
-	p.default_color = Color.BLACK
-	p.z_index = 9
-	get_parent().get_parent().add_child(p)
-	p.global_position = donde
-	return p
+## Sale de la mano, desde donde la tenía.
+func _soltar_con(vel: Vector2) -> void:
+	_olvidar_suelta()
+	tiene = false
+	var cola := llama() + Vector2(-0.35 * nino.mirando, 1.0).normalized() * LenaSuelta.LARGO
+	if nino.animado.animation == "antorcha_lanzar":
+		cola = nino.global_position + _de_la_mano("antorcha_lanzar", "cola")
+	_suelta = LenaSuelta.crear(nino.get_parent(), llama(), cola, vel)
 
 
 ## La lluvia la moja: chisporrotea, se apaga y el palo apagado queda en el suelo
 ## (ya no sirve; para otra hay que volver a una fogata). Si está volando, espera a que caiga.
 ## (La llama es hija del niño: se oculta enseguida para que no lo siga mientras se apaga.)
 func apagar() -> void:
-	if not encendida() or (_suelta and _vel != Vector2.ZERO):
+	if not encendida() or (_suelta and not _suelta.quieta()):
 		return
 	fuego.encender(false)
 	fuego.visible = false
@@ -211,21 +235,16 @@ func apagar() -> void:
 	fuego.scale = Vector2.ONE
 	Ambiente.tocar(nino, "fuego", -16.0, 1.8)   # chisporrotea al mojarse
 	if _suelta:
-		Humo.en(_suelta, _suelta.global_position + Vector2(24, -4).rotated(_suelta.rotation), 5.0, 0.8)
+		Humo.en(_suelta, _suelta.punta(), 5.0, 0.8)
 		_suelta = null                 # queda tirada donde estaba, apagada y humeando
 		return
 	tiene = false
-	var palo := _palo(llama())
-	Humo.en(palo, palo.global_position + Vector2(24, -2), 5.0, 0.8)
-	var t: Terreno = get_tree().get_first_node_in_group("escena").terreno
-	var x := palo.global_position.x + nino.mirando * 30.0
-	var y := t.altura_en(x, nino.global_position.y - 150.0)
-	if is_nan(y):                      # sobre un pozo: se cae y se pierde
+	Humo.en(nino.get_parent(), llama(), 5.0, 0.8)
+	var palo := LenaSuelta.crear(nino.get_parent(), llama(), llama() + Vector2(0, LenaSuelta.LARGO), Vector2(40.0 * nino.mirando, 0.0))
+	while palo.mover(get_physics_process_delta_time(), nino) == LenaSuelta.Paso.VUELA:      # cae sola, apagada; en un pozo se pierde
+		await get_tree().physics_frame
+	if palo.global_position.y > nino.limite_caida:
 		palo.queue_free()
-		return
-	var tw := palo.create_tween()
-	tw.tween_property(palo, "global_position", Vector2(x, y - 3.0), 0.35).set_ease(Tween.EASE_IN)
-	tw.parallel().tween_property(palo, "rotation", 0.15, 0.35)
 
 
 ## La lluvia la va mojando (0 seca, 1 empapada): la llama se achica y titila cada vez más;
@@ -235,7 +254,7 @@ func mojar(f: float) -> void:
 		return
 	_moja = f
 	fuego.scale = Vector2.ONE * lerpf(1.0, 0.3, f)
-	if f >= 1.0 and _suelta and _vel != Vector2.ZERO:   # volando (cruzó un chorro): se apaga ya y cae apagada
+	if f >= 1.0 and _suelta and not _suelta.quieta():   # volando (cruzó un chorro): se apaga ya y cae apagada
 		if fuego.visible:
 			fuego.encender(false)
 			fuego.visible = false
@@ -246,62 +265,27 @@ func mojar(f: float) -> void:
 
 
 func _volar(delta: float) -> void:
-	if _vel != Vector2.ZERO:
-		var antes := _suelta.global_position
-		_vel.y += Nino.GRAVEDAD * delta
-		var sig := antes + _vel * delta
-		# colisión contra paredes y techos sólidos: nunca atraviesa roca
-		var q := PhysicsRayQueryParameters2D.create(antes, sig)
-		q.collision_mask = Nino.CAPA_SUELO
-		q.exclude = [nino.get_rid()]
-		var hit := nino.get_world_2d().direct_space_state.intersect_ray(q)
-		if not hit.is_empty():
-			sig = hit.position + hit.normal * 4.0
-			if absf(hit.normal.x) > 0.5:
-				_vel.x = -_vel.x * 0.25
-			elif hit.normal.y > 0.5:
-				_vel.y = maxf(_vel.y * -0.15, 0.0)
-			else:
-				_suelta.global_position = sig
-				_suelta.rotation = 0.15
-				_vel = Vector2.ZERO
-		_suelta.global_position = sig
-		if _vel != Vector2.ZERO:
-			_suelta.rotation += delta * 9.0 * signf(_vel.x + 0.01)
-		var esc: Escena = get_tree().get_first_node_in_group("escena")
-		# si cae al agua, chisporrotea y se apaga al instante
-		var agua: Agua = esc.agua_en(_suelta.global_position.x) if esc else null
-		if agua and _suelta.global_position.y >= agua.superficie - 4.0:
-			agua.onda(_suelta.global_position.x, 0.8)
-			var fx: Efectos = get_tree().get_first_node_in_group("efectos")
-			if fx:
-				fx.salpicar(Vector2(_suelta.global_position.x, agua.superficie), "chica", 0.8)
-			_vel = Vector2.ZERO
-			apagar()
-			return
-		var t: Terreno = esc.terreno
-		var y := t.altura_en(_suelta.global_position.x, _suelta.global_position.y - 40.0)
-		if not is_nan(y) and _vel.y > 0.0 and _suelta.global_position.y >= y - 3.0:
-			_suelta.global_position.y = y - 3.0
-			_suelta.rotation = 0.15
-			_vel = Vector2.ZERO
-			if _moja >= 1.0:          # se mojó en el aire (un chorro): al caer se apaga
+	if not _suelta.quieta():
+		match _suelta.mover(delta, nino):
+			LenaSuelta.Paso.AGUA:                # se apaga al instante
 				apagar()
 				return
-		elif _suelta.global_position.y > nino.limite_caida:   # cayó a un pozo: se perdió
-			_suelta.queue_free()
-			_suelta = null
-			fuego.encender(false)
-			fuego.visible = false
-			return
-	fuego.global_position = _suelta.global_position + Vector2(24, -4).rotated(_suelta.rotation)
+			LenaSuelta.Paso.QUIETA:
+				if _moja >= 1.0:                 # se mojó en el aire (un chorro): al caer se apaga
+					apagar()
+					return
+			LenaSuelta.Paso.POZO:
+				_olvidar_suelta()
+				fuego.encender(false)
+				fuego.visible = false
+				return
+	fuego.global_position = _suelta.punta()
 
 
 func _recoger() -> void:
 	if _suelta == null:            # se cayó a un pozo mientras se agachaba
 		return
-	_suelta.queue_free()
-	_suelta = null
+	_olvidar_suelta()
 	tiene = true
 
 
@@ -310,4 +294,3 @@ func _olvidar_suelta() -> void:
 	if _suelta:
 		_suelta.queue_free()
 		_suelta = null
-		_vel = Vector2.ZERO

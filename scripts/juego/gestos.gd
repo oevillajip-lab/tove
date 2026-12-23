@@ -16,6 +16,7 @@ extends Control
 
 const UMBRAL := 40.0          # px para que cuente como deslizar
 const QUIETO := 0.22          # s apoyado sin mover para que cuente como "mantener"
+const SIGUE := 0.5            # s para volver a apoyar el dedo sin dejar de correr (saltar levantando el dedo)
 const DEMORA_AGARRE := 0.16   # s manteniendo tras deslizar arriba para confirmar que quiere sujetarse
 
 var con_objeto := false
@@ -29,6 +30,7 @@ var _intervalo := 0.0
 var _anterior := Vector2.ZERO
 var _era_colgado := false
 var _era_liana := false
+static var sin_tirar := false          # con la leña y rodeado: el dedo quieto no apunta, así deslizar siempre corre
 static var tactil := false             # true cuando se juega con pantalla táctil
 static var agarrando := false          # hay un dedo manteniendo el agarre (la mano del niño)
 static var subir_colgado := false      # colgado de rama o borde: deslizó otra vez hacia arriba para subir
@@ -36,6 +38,8 @@ static var solto_liana_dir := 0.0      # al soltar en una liana, hacia qué cost
 static var mira := Vector2.ZERO        # dónde soltó el dedo que apuntaba (pantalla)
 static var mira_dir := Vector2.ZERO    # dirección de deslizamiento al apuntar
 static var mira_valida := false        # deslizó mientras apuntaba
+var _rumbo := 0                # hacia dónde venía corriendo...
+var _rumbo_t := 1.0            # ... y hace cuánto (s) levantó ese dedo; en el aire no corre el tiempo
 var _dedos := {}              # índice -> {ini, pos, t, t_agarre, en_aire_ini, rol, dir, y_ref, v_acc}
 var _pulsos := {}             # acción -> segundos que le quedan apretada (saltar)
 
@@ -94,23 +98,29 @@ func _deslizar(i: int, d: Dictionary) -> void:
 			d.y_ref = d.pos.y
 	if d.rol == "sigilo" and absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
 		d.rol = "sigilo_mover"   # mantiene sigilo y avanza despacito
-	if d.rol in ["", "mover", "sigilo_mover"] and absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
+	if d.rol in ["", "mover", "sigilo_mover", "agarre"] and absf(v.x) > UMBRAL and absf(v.x) > absf(v.y):
 		var dir := int(signf(v.x))
-		if d.dir != dir:
-			_soltar_eje(d.dir)
-			Input.action_press("derecha" if dir > 0 else "izquierda")
-			d.dir = dir
+		_correr(d, dir)
 		if d.rol == "":
 			d.rol = "mover"
 		d.ini = d.pos - Vector2(dir * UMBRAL, 0)
 		d.y_ref = d.pos.y
 	elif d.rol == "" and v.y < -UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_pulsar("saltar")
+		if d.dir == 0 and _rumbo_t < SIGUE:      # levantó el dedo para saltar: sigue corriendo para el mismo lado
+			_correr(d, _rumbo)
 		d.rol = "agarre"         # solo activa agarre si sigue manteniendo >= DEMORA_AGARRE; si suelta, solo salta
 		d.t_agarre = 0.0
 		d.ini = d.pos
 	elif d.rol == "" and v.y > UMBRAL * 1.3 and absf(v.y) > absf(v.x):
 		_poner(i, "bajar")
+
+
+func _correr(d: Dictionary, dir: int) -> void:
+	if d.dir != dir:
+		_soltar_eje(d.dir)
+		Input.action_press("derecha" if dir > 0 else "izquierda")
+		d.dir = dir
 
 
 ## Nadando: cada eje por su cuenta, así también se nada en diagonal.
@@ -174,6 +184,9 @@ func _poner(i: int, accion: String) -> void:
 func _soltar(i: int) -> void:
 	var d: Dictionary = _dedos[i]
 	_dedos.erase(i)
+	if d.rol in ["mover", "agarre"] and d.dir != 0:
+		_rumbo = d.dir
+		_rumbo_t = 0.0
 	if en_liana:
 		if d.dir != 0:
 			solto_liana_dir = float(d.dir)
@@ -261,15 +274,25 @@ func _process(delta: float) -> void:
 		if _pulsos[a] <= 0.0:
 			Input.action_release(a)
 			_pulsos.erase(a)
+	if not en_aire:
+		_rumbo_t += delta
 	for i in _dedos:
 		var d: Dictionary = _dedos[i]
 		d.t += delta
+		if d.rol == "" and d.en_aire_ini and not en_aire and _rumbo_t < SIGUE and d.t > 0.05 \
+				and not (en_liana or en_colgado or en_escalar or en_nado):      # cayó con el dedo apoyado: sigue corriendo
+			_correr(d, _rumbo)
+			d.rol = "mover"
+			d.ini = d.pos - Vector2(_rumbo * UMBRAL, 0)
+			d.y_ref = d.pos.y
 		if d.rol == "agarre" or d.salto_mov:
 			d.t_agarre += delta
 		if not en_aire and d.salto_mov and d.t_agarre > 0.25:
 			d.salto_mov = false
 		if d.rol == "" and d.t > QUIETO and d.pos.distance_to(d.ini) < 20.0:
 			if en_liana or en_colgado or en_escalar or en_aire or en_nado:
+				continue
+			if con_objeto and sin_tirar:
 				continue
 			if con_objeto and not _alguno("mover"):
 				d.ini = d.pos

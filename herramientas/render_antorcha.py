@@ -36,6 +36,8 @@ LARGO = 0.42      # palo (m), con el modelo de ~1 m
 RADIO = 0.014
 CABEZA = 0.09     # parte envuelta de arriba
 
+SUYA = {}
+
 GRUPOS = {
     "nino": {
         "origen": "fuentes/3d/nino", "destino": "personajes/nino/animaciones",
@@ -49,8 +51,12 @@ GRUPOS = {
             # los saltos "de antorcha" de Mixamo son un brinco parado, rígido
             "antorcha_salto": {"fbx": "Jump.fbx", "cuadros": [3, 6, 9, 11, 14, 19], "fps": 10, "bucle": False, "ancla": "pies"},
             "antorcha_encender": {"fbx": "Torch_Light_From_Fire.fbx", "paso": 2, "fps": 15, "bucle": False},
-            "antorcha_golpe": {"fbx": "Torch_Melee_Attack.fbx", "paso": 2, "fps": 20, "bucle": False},
-            "antorcha_lanzar": {"fbx": "Torch_Throw_Up.fbx", "paso": 2, "fps": 20, "bucle": False},
+            "antorcha_golpe": {"fbx": "Torch_Melee_Attack.fbx", "paso": 2, "fps": 24, "bucle": False, "momento": 12, "libre": 15},
+            # el brazo que tira es el derecho: la leña va en esa mano y sale de ella al estirarlo
+            "antorcha_lanzar": {"fbx": "Torch_Throw_Up.fbx", "cuadros": list(range(7, 50, 2)), "fps": 20, "bucle": False, "mano": "Right", "palo_hasta": 25, "momento": 9},
+            # se agacha con la mano vacía, la cierra sobre la leña acostada en el suelo y se levanta con ella
+            "antorcha_recoger": {"fbx": "Unarmed_Grab_Torch_From_Floor.fbx", "cuadros": list(range(13, 107, 3)), "fps": 19, "bucle": False,
+                                 "palo_desde": 46, "acostada": 85, "momento": 11, "libre": 22},
         },
     },
     "pombero": {
@@ -89,6 +95,23 @@ def antorcha(arm, lado, sc, f0):
     bpy.context.view_layer.update()
     palo.matrix_world = Matrix.Translation(centro + eje * LARGO * 0.32) @ rot
     return palo, eje
+
+
+def acostar(arm, palo, lado, der, f, desde, hasta):
+    """Recién tomada, la leña está como estaba en el suelo (a lo largo, la punta hacia adelante); al levantarla toma de a poco
+    la posición de la mano."""
+    k = min(1.0, max(0.0, (f - desde) / (hasta - desde)))
+    k = k * k * (3 - 2 * k)
+    palo.matrix_basis = SUYA[palo.name]
+    bpy.context.view_layer.update()
+    mano = (R.hueso(arm, lado + "HandMiddle1") + R.hueso(arm, lado + "HandMiddle2")) / 2
+    m = palo.matrix_world.copy()
+    eje = (m.to_3x3() @ Vector((0, 0, 1))).normalized()
+    plano = (der + Vector((0, 0, 0.12))).normalized()
+    nuevo = plano.lerp(eje, k).normalized()
+    giro = eje.rotation_difference(nuevo).to_matrix().to_4x4()
+    palo.matrix_world = Matrix.Translation(mano) @ giro @ Matrix.Translation(-mano) @ m
+    bpy.context.view_layer.update()
 
 
 def rumbo(arm):
@@ -137,12 +160,19 @@ def render(grupo, nombre, cfg, tmp):
     cuadros = cfg["cuadros"] if "cuadros" in cfg else range(f0, f1 + 1, cfg["paso"])   # como render_3d: cuadros absolutos
     if brazo:
         sostener(arm, sc, cuadros, brazo, cfg.get("suelta", 0))
-    palo = None if cfg.get("sin") else antorcha(arm, g["mano"], sc, f0)[0]
-    imgs, puntas = [], []
+    lado = cfg.get("mano", g["mano"])
+    palo = None if cfg.get("sin") else antorcha(arm, lado, sc, f0)[0]
+    if palo and "acostada" in cfg:
+        SUYA[palo.name] = palo.matrix_basis.copy()
+    imgs, puntas, colas = [], [], []
     for i, f in enumerate(cuadros):
         sc.frame_set(f)
         if palo:
+            palo.hide_render = not cfg.get("palo_desde", -1) <= f <= cfg.get("palo_hasta", 10 ** 6)
+            if "acostada" in cfg:
+                acostar(arm, palo, lado, der, f, cfg["palo_desde"], cfg["acostada"])
             m = palo.matrix_world
+            colas.append(R.a_pantalla(m @ Vector((0, 0, -LARGO / 2)), der))
             puntas.append(R.a_pantalla(m @ Vector((0, 0, LARGO / 2)), der))
         sc.render.filepath = os.path.join(tmp, f"{i:03d}.png")
         bpy.ops.render.render(write_still=True)
@@ -163,7 +193,12 @@ def render(grupo, nombre, cfg, tmp):
     d.pop("mano", None)
     if "avance" in cfg:              # px del dibujo que pisan los pies por vuelta: así no patina
         d["avance"] = cfg["avance"]
+    if "libre" in cfg:               # desde este cuadro el niño puede salir andando
+        d["libre"] = cfg["libre"]
     if puntas:
+        if "momento" in cfg:         # cuadro en que la leña cambia de lugar, y dónde está su otra punta
+            d["momento"] = cfg["momento"]
+            d["cola"] = [round(colas[cfg["momento"]][0] - ancla[0]), round(colas[cfg["momento"]][1] - ancla[1])]
         d["punta"] = [[round(p[0] - ancla[0]), round(p[1] - ancla[1])] for p in puntas]
     json.dump(d, open(ruta, "w"), indent="\t")
 

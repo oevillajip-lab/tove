@@ -114,6 +114,9 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
   Lo que persigue o arrasa va en el grupo `peligros` y contesta `acecha()`: mientras tanto no se guarda el punto de control ni
   empieza otro peligro (`Peligros`). Al reaparecer cada peligro arranca de cero y el que ya se pasó no vuelve; una persecución
   recién sale cuando el niño se mueve. Comprobar con `herramientas/probar_revivir.gd`.
+- **El fuego nunca nace de la nada (Oscar, 23/12).** Crece siempre desde uno que ya existe: alguien que arde toca a otro o a una mata, y de
+  ahí a la de al lado. En el cerco de los Yvy Póra el niño nunca pierde el control y es él quien quema al primero. Los relatos de Oscar se
+  hacen en su orden y completos: si algo no se entiende se pregunta, no se reemplaza.
 - **Qué mata en una manada:** del pecarí para arriba matan; los animales chicos solo hacen trastabillar.
 
 ### Acertijos y encuentros
