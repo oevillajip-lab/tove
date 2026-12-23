@@ -34,6 +34,10 @@ varying float baja;
 void vertex() {
 	opacidad = COLOR.a;
 	VERTEX.x += mece * UV.y;
+	// un vendaval (ráfaga por encima de 1) inclina la planta entera desde el pie, a bocanadas
+	if (rafaga > 1.0 && viento > 0.0 && !ancla_arriba && (arbol || copa >= 1.0)) {
+		VERTEX.x += (1.0 - UV.y) * (rafaga - 1.0) * viento * 5.0 * (0.8 + 0.2 * sin(TIME * 3.4 + fase + MODEL_MATRIX[3].x * 0.01));
+	}
 	baja = (VERTEX.x - hunde_en.x) / (hunde_en.y - hunde_en.x);
 }
 

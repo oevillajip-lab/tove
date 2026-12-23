@@ -12,6 +12,6 @@ void vertex() {
 	float punta = clamp(1.0 - v / base_uv, 0.0, 1.0);
 	vec2 mundo = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	float ola = 0.6 + 0.4 * sin(mundo.x * 0.004 - TIME * 2.3);
-	VERTEX.x += fuerza * punta * ((ola + 0.25 * sin(TIME * 6.0 + mundo.x * 0.06)) * (1.0 + rafaga * 0.5) + rafaga * 1.8);
+	VERTEX.x += fuerza * punta * ((ola + 0.25 * sin(TIME * 6.0 + mundo.x * 0.06)) * (1.0 + rafaga * 0.5) + rafaga * 1.8 + max(rafaga - 1.0, 0.0) * 1.6);
 }
 

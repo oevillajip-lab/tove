@@ -26,7 +26,6 @@ var _toco := NAN                         # cuándo tocó el fondo
 var _cerrado := 0
 var _tapas: Array[Polygon2D] = []
 var _piedras: PiedrasQueCaen
-var _espera := 0.0
 var _prox := 1.0
 var _rng := RandomNumberGenerator.new()
 
@@ -51,7 +50,6 @@ func reponer() -> void:
 	_reloj = NAN
 	_toco = NAN
 	_roca_en = -1
-	_espera = 0.0
 	roca.visible = false
 	roca.rodar(false)
 	activa = true
@@ -79,7 +77,7 @@ func _physics_process(delta: float) -> void:
 	if tiempos.is_empty():
 		return
 	if is_nan(_reloj):
-		_arrancar(delta)
+		_arrancar()
 		return
 	_reloj += delta
 	_mover_roca()
@@ -97,12 +95,11 @@ func _piso(i: int) -> void:
 		_toco = _reloj
 
 
-## Reapareció en un descanso: la piedra espera a que se mueva (o unos segundos).
-func _arrancar(delta: float) -> void:
+## Reapareció en un descanso: la piedra recién viene cuando se mueve.
+func _arrancar() -> void:
 	if _en < int(salva[0]) or _en == int(salva[0]) and _cerrado == 0:
 		return
-	_espera += delta
-	if _en < tramos.size() - 1 and (absf(_nino.velocity.x) > 25.0 or _espera > 2.5):
+	if _en < tramos.size() - 1 and absf(_nino.velocity.x) > 25.0:
 		_reloj = tiempos[_en] - DE_MEDIO
 		_sacudir(9.0, 0.8)
 

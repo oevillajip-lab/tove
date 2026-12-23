@@ -137,6 +137,24 @@ func arder(alto := 105.0) -> void:
 	add_child(_fuego)
 
 
+## El viento le sacude las ramas de la cabeza (0 nada, 1 un vendaval).
+func agitar(k: float) -> void:
+	var m := animado.material as ShaderMaterial
+	m.set_shader_parameter("copa", 0.5)
+	m.set_shader_parameter("fase", x_inicial)
+	m.set_shader_parameter("viento", 7.0 * k)
+	m.set_shader_parameter("sacudida", 0.9 * k)
+
+
+## Se tira hacia alguien: f, de 0 a 1.
+func saltar(f: float, x: float) -> void:
+	estado = Estado.AGARRA
+	position.x = x
+	_apoyar()
+	animado.poner("zarpazo", int(f * (animado.cantidad("zarpazo") - 1) * 0.6))
+	animado.position.y = _pies - sin(f * PI) * 70.0
+
+
 func caer() -> void:
 	if estado == Estado.CAE:
 		return

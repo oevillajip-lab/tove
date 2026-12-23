@@ -8,7 +8,7 @@ extends Node
 const CALMA := 0.05
 
 static var callado := false    # el silencio antes del Ao Ao: ni una hoja
-static var tormenta := 0.0     # un vendaval que manda sobre las ráfagas (0 nada, 1 dobla los árboles)
+static var tormenta := 0.0     # un vendaval que manda sobre las ráfagas (0 nada, 1 una ráfaga fuerte, 3 dobla todo el monte)
 static var ahora := CALMA      # para quien quiera saberlo (hojas que caen en la ráfaga)
 
 var _espera := 0.0
@@ -57,10 +57,10 @@ func _process(delta: float) -> void:
 	if callado:
 		r = move_toward(ahora, 0.0, delta * 0.2)
 	if tormenta > 0.0:
-		r = maxf(r, move_toward(ahora, tormenta, delta * 0.9))
+		r = maxf(r, move_toward(ahora, tormenta, delta * 1.6))
 	ahora = r
 	RenderingServer.global_shader_parameter_set("rafaga", r)
-	_soplar(r)
+	_soplar(minf(r, 1.0))
 
 
 ## Ruido filtrado: más grave y suave en calma, más fuerte y agudo en la ráfaga.

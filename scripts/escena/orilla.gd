@@ -27,7 +27,7 @@ func armar(largo: float, lejos: bool) -> void:
 	for m in [_hojas, _copas, seco]:
 		m.shader = preload("res://shaders/silueta.gdshader")
 		m.set_shader_parameter("desenfoque", 1.8 if lejos else 0.9)
-		m.set_shader_parameter("viento", 0.0 if m == seco else 6.0)
+		m.set_shader_parameter("viento", 10.0 if m == seco else 6.0)
 		m.set_shader_parameter("arbol", m == _copas)
 		m.set_shader_parameter("copa", 0.43 if m == _copas else 1.0)
 	var x := -2200.0

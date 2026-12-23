@@ -20,9 +20,15 @@ func _mundo(i: int, desde := 0.0, hasta := 1.0) -> void:
 		await _punto(Vector2(p[0], p[1]))
 
 
+func _quien() -> void:
+	print("   murió por ", get_stack().slice(1, 5).map(func(f): return "%s:%d" % [f["source"].get_file(), f["line"]]))
+
+
 func _punto(c: Vector2) -> void:
 	n.reaparecer(c + Vector2(0, -40))
 	j.punto_control = c
+	if not n.murio.is_connected(_quien):
+		n.murio.connect(_quien)
 	await _cuadros(30)
 	Input.action_press("derecha")
 	for k in 200:
@@ -66,5 +72,10 @@ func _mundo_4a() -> void: await _mundo(4, 0.0, 0.5)
 func _mundo_4b() -> void: await _mundo(4, 0.5, 1.0)
 func _mundo_5a() -> void: await _mundo(5, 0.0, 0.25)
 func _mundo_5b() -> void: await _mundo(5, 0.42, 0.67)
-func _mundo_5c() -> void: await _mundo(5, 0.67, 1.0)
+func _mundo_5c() -> void: await _mundo(5, 0.67, 0.85)
+func _mundo_5d() -> void: await _mundo(5, 0.85, 1.0)
 func _mundo_5ab() -> void: await _mundo(5, 0.25, 0.42)
+
+
+## La bajada de la grieta sola: en x queda debajo del cerco, pero se juega mucho antes.
+func _grieta() -> void: await _mundo(5, 0.8, 0.95)

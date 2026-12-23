@@ -4,6 +4,15 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · El viento salva al niño del cerco de los Yvy Póra (E43)
+
+- `yvy_cerco.gd`: la cámara se cierra con ellos; con la llama por apagarse los tiene encima, esperando. Llega el viento (primero sin
+  sonido): se inclina todo el monte, se les sacuden las ramas de la cabeza y la llama se aviva. Recién después uno se tira y se prende.
+- `yvy_contagio.gd`: el fuego pasa de uno a otro; corren para los dos lados, caen y ahí nace un fuego. Unos pocos lo siguen ardiendo.
+- `incendio.gd`: las llamas nacen chicas y crecen; el frente tarda en tomar velocidad.
+- `Viento.tormenta` por encima de 1 es un vendaval: inclina árboles, matas y pasto de todos los planos.
+- Bug: en los descansos de la grieta la roca bajaba sola y aplastaba al niño recién reaparecido. Ahora viene cuando él se mueve.
+
 ### 23/12 · Don Claudio · Revivir a salvo en todo el juego y estampida con claros
 
 - Bug: la manada que mataba en la estampida volvía a salir al reaparecer, y los Ao Ao empezaban con ella todavía pasando. Corregido.
