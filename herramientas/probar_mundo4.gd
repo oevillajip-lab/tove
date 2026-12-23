@@ -284,9 +284,19 @@ func _pecaries() -> void:
 	await _cuadros(4)
 	comprobar(await _colgarse_y_subir() and n.en_rama, "sube al árbol a tiempo " + _donde())
 	var t := 0
+	var lejos := 0.0
+	var visto := 0                            # desde el árbol se los ve irse saltando el barranco: nadie se borra a la vista
 	while is_instance_valid(m) and not m.ida and n.activo and t < 2700:
+		var antes := {}
+		for p in m.miembros:
+			antes[p.get_instance_id()] = p.global_position.x
 		await _cuadros(1)
 		t += 1
+		for p in m.miembros:
+			lejos = maxf(lejos, mio(p.global_position.x))
+			antes.erase(p.get_instance_id())
+		visto += antes.values().filter(m._se_ve).size()
+	comprobar(visto == 0 and lejos > 9900.0, "saltan el barranco y ninguno desaparece a la vista (llegan a x %d)" % lejos)
 	comprobar(n.activo and m.ida, "esperan abajo y se van a los %.1f s" % (t / 60.0))
 
 

@@ -23,7 +23,7 @@ const CANSANCIO := 30.0         # segundos con el niño cerca hasta que se van d
 const CERCA := 650.0
 const OTRO_PISO := 260.0        # más abajo que esto es otro piso (al pie de un paredón): ni lo oyen ni bajan
 const A_LA_VISTA := 900.0
-const FUERA := 1550.0           # ya salió de cuadro aun en la pantalla más ancha
+const FUERA := 2400.0           # huyendo: recién acá se borran, ya del otro lado de los pozos y fuera de la pantalla
 
 var ida := false                # ya se fueron del juego (los hombres pueden volver)
 var _cerca := 0.0
@@ -158,13 +158,23 @@ func _borrar_lejanos() -> void:
 		var huye: bool = p.estado == Pecari.Estado.HUYE or (p.es_cria() and p.madre.estado == Pecari.Estado.HUYE)
 		var se_fue: bool = p.estado == Pecari.Estado.SE_VA   # ya se fueron a comer: fuera de la vista, no vuelven
 		if huye or se_fue:
-			if p.global_position.x > p.cueva_x + 260.0 or absf(p.global_position.x - nino.global_position.x) > ((FUERA if p.vel_huida > 0.0 else 2400.0) if huye else 1500.0):
+			if p.global_position.x > p.cueva_x + 260.0 or absf(p.global_position.x - nino.global_position.x) > (FUERA if huye else 1500.0):
+				if p.global_position.x < p.cueva_x and _se_ve(p.global_position.x):
+					continue
 				if miembros.any(func(c): return c.madre == p):
 					continue   # la madre no se va sin sus crías
 				miembros.erase(p)
 				p.queue_free()
 	if miembros.is_empty() and not ida:
 		ida = true
+
+
+## Salió de la pantalla de verdad (en cualquier teléfono y con la cámara abierta): nadie lo ve borrarse.
+func _se_ve(x: float) -> bool:
+	var cam := get_viewport().get_camera_2d()
+	if cam == null:
+		return false
+	return absf(x - cam.get_screen_center_position().x) < get_viewport_rect().size.x / cam.zoom.x / 2.0 + 350.0
 
 
 var _grunido := 3.0
