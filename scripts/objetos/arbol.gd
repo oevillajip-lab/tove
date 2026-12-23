@@ -38,8 +38,13 @@ func armar(cfg: Dictionary, base_y: float, copa: Dictionary = {}) -> void:
 	add_child(s)
 	_materiales.append(m)
 	_materiales.append_array(CopaTrepable.montar(self, copa, tex.get_size(), k, espejo))
+	var datos := Carga.json(ruta + ".json")
+	if datos.has("tronco"):
+		var t := TroncoTrepable.new()
+		add_child(t)
+		t.armar(datos["tronco"].map(func(p): return _punto(p, tex.get_size(), k, espejo)), float(datos.get("ancho", 32)) * k)
 	if cfg.get("ramas", true):   # un árbol solo de fondo (el de la liana) no tiene ramas para pararse
-		_ramas(Carga.json(ruta + ".json").get("ramas", []), tex.get_size(), k, espejo)
+		_ramas(datos.get("ramas", []), tex.get_size(), k, espejo)
 
 
 func _ramas(ramas: Array, tam: Vector2, k: float, espejo: bool) -> void:

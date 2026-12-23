@@ -67,6 +67,7 @@ var _empinado: NinoEmpinado       # cuestas: en sigilo se sube, corriendo resbal
 var manos: NinoManos
 var _liana: NinoLiana
 var _escalar: NinoEscalar         # lianas de ladera
+var _tronco: NinoTronco           # palmeras: se trepa abrazado al tronco
 var _empujar: NinoEmpujar         # empujar troncos y árboles a medio caer
 var nado: NinoNadar               # agua honda donde se nada
 var lena: NinoLena                # la leña encendida (Mundo 2)
@@ -101,7 +102,8 @@ func _ready() -> void:
 	lena = NinoLena.new()
 	_empujar = NinoEmpujar.new()
 	nado = NinoNadar.new()
-	for m in [_trepar, _ramas, manos, _liana, _escalar, lena, _empujar, nado]:
+	_tronco = NinoTronco.new()
+	for m in [_trepar, _ramas, manos, _liana, _escalar, _tronco, lena, _empujar, nado]:
 		add_child(m)
 		m.iniciar(self)
 
@@ -149,6 +151,8 @@ func _physics_process(delta: float) -> void:
 	golpe = maxf(0.0, golpe - delta)
 	lento = maxf(0.0, lento - delta)
 	ruido_extra = maxf(0.0, ruido_extra - delta * 2.0)
+	if trepando:                     # agarrado de algo: la caída se mide de nuevo desde donde se suelte
+		_suelo.en_aire = false
 	if trepando or _empujar.paso(delta):
 		return
 	var e := eje() if golpe <= 0.0 else 0.0
@@ -164,7 +168,7 @@ func _physics_process(delta: float) -> void:
 	elif is_on_floor() and velocity.y >= 0.0:
 		_saltando = false
 	if not is_on_floor() and not lena.tiene:
-		if agarrando() and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar() or _escalar.agarrar(46.0, -mirando)):
+		if agarrando() and (_ramas.agarrar() or _trepar.agarrar(mirando) or _escalar.agarrar() or _escalar.agarrar(46.0, -mirando) or _tronco.agarrar()):
 			_saltando = false
 			return
 		if _liana.agarrar(agarrando()):
@@ -290,28 +294,21 @@ func pies_y() -> float:
 
 
 func atrapado(cae: bool) -> void:
-	_trepar.abortar()
-	_ramas.abortar()
-	_liana.abortar()
-	_escalar.abortar()
-	_empujar.abortar()
-	nado.abortar()
-	manos.abortar()
+	_soltar_todo()
 	activo = false
 	velocity = Vector2.ZERO
 	animado.poner("caer" if cae else "quieto", -1 if cae else 0)
 
 
+func _soltar_todo() -> void:
+	for m in [_trepar, _ramas, _liana, _escalar, _tronco, _empujar, nado, manos]:
+		m.abortar()
+
+
 func reaparecer(pos: Vector2) -> void:
 	animado.visible = true
 	animado.speed_scale = 1.0
-	_trepar.abortar()
-	_ramas.abortar()
-	_liana.abortar()
-	_escalar.abortar()
-	_empujar.abortar()
-	nado.abortar()
-	manos.abortar()
+	_soltar_todo()
 	for c in get_collision_exceptions():
 		remove_collision_exception_with(c)
 	animado.rotation = 0.0
@@ -376,7 +373,7 @@ func colgado_de_borde() -> bool:
 
 
 func escalando() -> bool:
-	return _escalar.activo
+	return _escalar.activo or _tronco.activo
 
 
 ## Va a agarrar una liana: estira los brazos hacia ella (NinoAnim).
@@ -387,7 +384,7 @@ func estira_a_liana() -> bool:
 func agarrar_entorno() -> bool:
 	if congelado or objeto_en_mano or lena.tiene or guion != 0.0:
 		return false
-	return not trepando and is_on_floor() and (_escalar.desde_el_pie() or _empujar.tomar())
+	return not trepando and is_on_floor() and (_escalar.desde_el_pie() or _tronco.agarrar(70.0) or _empujar.tomar())
 
 
 ## Bajando por un borde: si ahí cuelga una liana de la pared, queda agarrado a ella.

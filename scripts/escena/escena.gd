@@ -260,7 +260,10 @@ func actualizar(x_nino: float, camara_x: float) -> void:
 	if _monte:
 		_monte.pintar(col, hora)
 		_monte.seguir(get_viewport().get_camera_2d())
+	var talado: Array = datos.get("talado", [INF, INF])
+	var vacio := 0.8 * smoothstep(float(talado[0]), float(talado[1]), x_nino) if talado[0] < INF else 0.0
 	for m in _fondos:
+		m.set_shader_parameter("vacio", vacio)
 		m.set_shader_parameter("cielo_arriba", col["cielo_arriba"])
 		m.set_shader_parameter("cielo_abajo", col["cielo_abajo"])
 		m.set_shader_parameter("monte", col["monte"])

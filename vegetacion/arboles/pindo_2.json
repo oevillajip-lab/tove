@@ -1,4 +1,39 @@
 {
-	"nota": "ramas sin marcar: [[x, y], ...] por rama, en px del dibujo",
-	"ramas": []
+	"nota": "palmera: no tiene ramas; se trepa por el tronco (NinoTronco). tronco = [[x, y], ...] de la copa al pie, en px del dibujo",
+	"ramas": [],
+	"tronco": [
+		[
+			253,
+			325
+		],
+		[
+			236,
+			394
+		],
+		[
+			207,
+			493
+		],
+		[
+			181,
+			592
+		],
+		[
+			163,
+			690
+		],
+		[
+			148,
+			789
+		],
+		[
+			136,
+			888
+		],
+		[
+			130,
+			927
+		]
+	],
+	"ancho": 32
 }

@@ -12,6 +12,8 @@ var ondulacion := 14.0
 var color := Color("#5b5750")
 var animales: Node2D          # acá se agregan los animales lejanos (detrás del pasto)
 
+var ancho := 0.0
+var seco := ShaderMaterial.new()   # troncos caídos: no se mecen (FondoTalado)
 var _relleno: Polygon2D
 var _mat_matas: ShaderMaterial
 var _mat_pasto: Array[ShaderMaterial] = []
@@ -19,7 +21,10 @@ var _mat_pasto: Array[ShaderMaterial] = []
 
 ## cfg: {y, ondulacion, matas: {carpetas, sin, separacion, alto}, pasto: [altos]}
 ## pasto_cfg: la tira de pasto del camino ({archivo}).
-func armar(cfg: Dictionary, ancho: float, pasto_cfg: Dictionary) -> void:
+func armar(cfg: Dictionary, hasta: float, pasto_cfg: Dictionary) -> void:
+	ancho = hasta
+	seco.shader = SHADER_SILUETA
+	seco.set_shader_parameter("desenfoque", 1.5)
 	y_base = float(cfg.get("y", y_base))
 	ondulacion = float(cfg.get("ondulacion", ondulacion))
 	_mat_matas = ShaderMaterial.new()
@@ -61,6 +66,7 @@ func pintar(c: Color) -> void:
 	if _relleno:
 		_relleno.color = c
 	_mat_matas.set_shader_parameter("color", c)
+	seco.set_shader_parameter("color", c)
 	for m in _mat_pasto:
 		m.set_shader_parameter("color", c)
 	for a in animales.get_children() if animales else []:

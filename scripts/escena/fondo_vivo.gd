@@ -52,8 +52,8 @@ func armar(esc: Escena, bosque: Node2D) -> void:
 	for i in esc.inicios.size():
 		var inicio := esc.inicios[i]
 		var fin := esc.inicios[i + 1] if i + 1 < esc.inicios.size() else esc.largo
-		var lugares := [[0.72], [0.16, 0.52, 0.86], [0.035, 0.89], [0.14, 0.78]]
-		for f in lugares[mini(i, 3)]:
+		var lugares := [[0.72], [0.16, 0.52, 0.86], [0.035, 0.89], [0.14, 0.78], []]
+		for f in lugares[mini(i, 4)]:
 			_plantar(lerpf(inicio, fin, f), {})
 
 
@@ -81,6 +81,8 @@ func pintar(col: Dictionary, cam: Vector2, x: float, dt: float) -> void:
 		if _ultimo == -INF:
 			y.iniciar(planos[1].centro + (float(y.get_meta("lugar")) - cam.x) * (planos[1].get_parent() as Parallax2D).scroll_scale.x, planos[1])
 		y.pintar(dt, planos[1].centro, is_processing() and not is_instance_valid(_fauna) and _base.animales.get_child_count() == 0)
+	if _ultimo == -INF and _esc.datos.has("talado"):
+		FondoTalado.aplicar(self, _esc.datos["talado"], cam, _bosque.get_children().filter(func(s): return s is Sprite2D))
 	for i in _talas.size():
 		var t := _talas[i]
 		if _ultimo == -INF:
@@ -92,6 +94,10 @@ func pintar(col: Dictionary, cam: Vector2, x: float, dt: float) -> void:
 		if x >= _lugares[i] and not t.is_processing() and not t.terminado:
 			t.set_process(true)
 	_ultimo = x
+
+
+func base() -> BaseLejana:
+	return _base
 
 
 func ocupada() -> bool:
@@ -114,6 +120,8 @@ func _process(delta: float) -> void:
 		if _espera <= 0 or _reservada:
 			_espera = _rng.randf_range(3.0, 6.5)
 		_reservada = false
+		return
+	if _ultimo > float(_esc.datos.get("talado", [INF])[0]):   # en la tierra talada no queda fauna suelta
 		return
 	if _ultimo == -INF or (_ultimo < _proxima_caza and _proxima_caza - _ultimo < 3800):
 		return

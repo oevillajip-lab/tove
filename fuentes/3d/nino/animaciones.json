@@ -31,5 +31,6 @@
 	"desplomar": {"fbx": "Falling_Down.fbx", "cuadros": [1, 60, 2], "fps": 24, "bucle": false},
 	"nadar": {"fbx": "Swimming.fbx", "cuadros": [1, 67, 2], "fps": 15, "ancla": "cadera", "limpiar": 150},
 	"flotar": {"fbx": "Treading_Water.fbx", "cuadros": [1, 90, 3], "fps": 10, "ancla": "cadera", "limpiar": 150},
-	"nadar_orilla": {"fbx": "Swimming_To_Edge.fbx", "cuadros": [1, 109, 3], "fps": 10, "bucle": false, "ancla": "cadera", "limpiar": 150}
+	"nadar_orilla": {"fbx": "Swimming_To_Edge.fbx", "cuadros": [1, 109, 3], "fps": 10, "bucle": false, "ancla": "cadera", "limpiar": 150},
+	"trepar_tronco": {"fbx": "Climbing_1.fbx", "cuadros": [1, 88, 3], "fps": 30, "ancla": "manos", "en_lugar": true, "sube": true, "limpiar": 100}
 }

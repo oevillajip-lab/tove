@@ -22,15 +22,19 @@ uniform float mece = 0.0;         // px de la imagen: cuelga firme de arriba y l
 uniform float luz = 0.0;           // una linterna lo alumbra: se ilumina el borde del lado de la luz
 uniform vec2 luz_dir = vec2(1.0, 0.0);   // hacia dónde está la luz (en la imagen)
 uniform vec4 luz_color : source_color = vec4(1.0, 0.93, 0.75, 1.0);
+uniform float hunde = 0.0;         // px de la imagen: se hunde de a poco entre hunde_en.x y hunde_en.y (FondoTalado)
+uniform vec2 hunde_en = vec2(0.0, 1.0);
 global uniform float rafaga;      // viento de todo el mundo: 0 calma, 1 ráfaga fuerte (Viento)
 
 // En fragment(), COLOR ya incluye la textura sin desplazar. Para los árboles
 // conservamos solo la modulación del nodo, también cuando se mueve la copa.
 varying float opacidad;
+varying float baja;
 
 void vertex() {
 	opacidad = COLOR.a;
 	VERTEX.x += mece * UV.y;
+	baja = (VERTEX.x - hunde_en.x) / (hunde_en.y - hunde_en.x);
 }
 
 float cobertura(float a) {
@@ -56,7 +60,10 @@ void fragment() {
 		}
 		uv.x -= onda * peso * peso * viento * TEXTURE_PIXEL_SIZE.x;
 	}
-	float a = alfa(TEXTURE, uv);
+	if (hunde > 0.0) {
+		uv.y -= smoothstep(0.0, 1.0, baja) * hunde * TEXTURE_PIXEL_SIZE.y;
+	}
+	float a = uv.y < 0.0 ? 0.0 : alfa(TEXTURE, uv);
 	// Solo en los recortes de Monte, con fuste centrado. Cerrar fisuras
 	// delimitadas por madera sin tapar claros de copa ni espacios bajo las raíces.
 	if (sellar_tronco && uv.y > 0.61 && uv.y < 0.905 && abs(uv.x - 0.5) < 0.10) {

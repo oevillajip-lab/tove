@@ -1,128 +1,103 @@
 {
-	"montes_frente": [
-		{
-			"x": 8000,
-			"animal": "carpincho"
-		},
-		{
-			"x": 13500,
-			"animal": "tapir"
-		}
+	"nota_mundo": "La tierra del Ao Ao (relato de Oscar en documentacion/guion.md). El mundo.tscn se arma por partes con herramientas/mundo5/parte_N.gd: agregan piezas, no tocan las que hay.",
+	"nombre": "Mundo 5: La tierra del Ao Ao",
+	"corrida_y": -2514,
+	"nota_corrida_y": "el suelo de este mundo va en y 900; así empalma con la orilla donde deja Mbói Tu'ĩ (final del mundo 4)",
+	"largo": 6900,
+	"talado": [
+		300,
+		6200
+	],
+	"nota_talado": "el fondo pierde los árboles de a poco entre estas dos x (FondoTalado)",
+	"niebla": [
+		[
+			0,
+			0.9
+		],
+		[
+			6000,
+			0.45
+		]
 	],
 	"flora": [
 		"b03",
-		"b08",
-		"b12",
-		"m04",
-		"m11",
-		"m16"
+		"m11"
 	],
-	"nota_flora": "especies de flora propias del Mundo 5 (Mbói Tu'ĩ · El estero vivo)",
-	"nombre": "Mundo 5: Mbói Tu'ĩ · El estero vivo",
-	"corrida_y": 2988,
-	"nota_corrida_y": "el mundo 4 baja: este y los que siguen empiezan a la altura donde termina",
-	"largo": 26000,
-	"nota_mundo": "Seis tramos estilo Limbo/Inside: bóveda del estero, panal de avispas y tapir, charco del yacaré y pared escalable, pendiente resbalosa hacia abismo con liana, charco de pirañas con tronco empujable y encuentro articulado con Mbói Tu'ĩ cruzando el lago.",
+	"matas_camino": {
+		"carpetas": [
+			"res://vegetacion/plantas"
+		],
+		"sin": [
+			"tacuara",
+			"helecho",
+			"palmito",
+			"ave_paraiso",
+			"flores_umbela",
+			"costilla_adan",
+			"cardo",
+			"orquideas",
+			"bromelia",
+			"enredadera"
+		],
+		"separacion": [
+			520,
+			1250
+		],
+		"alto": [
+			32,
+			74
+		],
+		"semilla": 23,
+		"hundir": 0.12,
+		"viento": 8.0
+	},
+	"nota_matas": "tierra árida: muy pocas matas",
 	"pasto": {
 		"archivo": "res://vegetacion/pasto/tira.png",
-		"alto": 150
-	},
-	"aguas": [
-		{
-			"x0": 9430,
-			"x1": 10370,
-			"y": -4582
-		},
-		{
-			"x0": 17120,
-			"x1": 18380,
-			"y": -4510
-		},
-		{
-			"x0": 20780,
-			"x1": 23140,
-			"y": -4510
-		}
-	],
-	"objetos": [
-		{
-			"nota": "E5 · árbol seco atado con lianas al árbol vivo de x=3980: empujándolo tres veces se corta una liana por vez y cae de puente (como C11 del mundo 3)",
-			"tipo": "tronco_atado",
-			"x": 4140,
-			"y": -4350,
-			"largo": 500,
-			"recostado": -83,
-			"arbol_x": 3990,
-			"amarres_y": [
-				-4664,
-				-4586,
-				-4514
-			]
-		},
-		{
-			"nota": "E5 · pedrera en claro limpio antes del panal de avispas",
-			"tipo": "pedrera",
-			"x": 5240,
-			"y": -4350
-		},
-		{
-			"nota": "E6 · panal de avispas + tapir dormido + árbol inclinado a la derecha trabado por roca; agachado bajo el alero las avispas espantan al tapir y cae la rampa",
-			"tipo": "panal_tapir",
-			"x": 6120,
-			"y": -4350,
-			"alero_x": 5680,
-			"tapir_x": 6120,
-			"arbol_x": 6400
-		},
-		{
-			"nota": "E8-E9 · colonia de murciélagos en la cornisa alta (exige sigilo)",
-			"tipo": "colonia",
-			"x": 7400,
-			"zona": [
-				7400,
-				8500
+		"alto": 95,
+		"sin": [
+			[
+				900,
+				1500
 			],
-			"piso_y": -4590,
-			"retroceso_x": 7020,
-			"cantidad": 6
-		},
-		{
-			"nota": "E17 · pedrera en claro limpio para distraer las pirañas",
-			"tipo": "pedrera",
-			"x": 16500,
-			"y": -4520
-		},
-		{
-			"nota": "E18 · charco profundo con pirañas y tronco liviano empujable en la orilla",
-			"tipo": "piranas",
-			"x": 17150,
-			"ancho": 1200,
-			"agua_y": -4510
-		}
-	],
+			[
+				1720,
+				2520
+			],
+			[
+				2700,
+				4300
+			],
+			[
+				4600,
+				5450
+			],
+			[
+				5600,
+				6300
+			],
+			[
+				6420,
+				60000
+			]
+		]
+	},
+	"aguas": [],
+	"objetos": [],
 	"eventos": [
 		{
-			"nota": "E10 · yacaré vigilando el charco bajo las lianas",
-			"tipo": "yacare",
-			"disparo_x": 9350,
-			"x": 9900,
-			"y": -4582
+			"tipo": "tala",
+			"disparo_x": 900
 		},
 		{
-			"nota": "E21-E24 · Mbói Tu'ĩ articulado llega nadando, se agacha y asiente, lleva al niño por el lago y se sumerge en la otra orilla",
-			"tipo": "mboi_tui",
-			"disparo_x": 20640,
-			"disparo_y": -4520,
-			"radio": 260,
-			"x": 20800,
-			"ancho": 2300,
-			"agua_y": -4510
+			"tipo": "tala",
+			"disparo_x": 4900
 		}
 	],
 	"hondo": [
 		[
 			0,
-			-4019
+			1010
 		]
 	]
 }

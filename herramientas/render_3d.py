@@ -27,6 +27,7 @@ import bpy
 import numpy as np
 from mathutils import Matrix, Vector
 from PIL import Image
+from scipy.ndimage import label
 
 PX_M = 240.0          # píxeles por metro en el dibujo
 LADO = 600            # tamaño del render (se recorta después)
@@ -148,7 +149,8 @@ def renderizar(nombre, cfg, origen, destino, tmp):
             mano[k] = (mano[k][0], mano[k][1] + corre)
     fin = a_pantalla(pies_fin, derecha)    # dónde quedan los pies al terminar (trepar)
     manos = [[round(m[0] - ancla[0]), round(m[1] - ancla[1])] for m in mano]
-    guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]), manos)
+    guardar(nombre, cfg, imgs, ancla, destino, (fin[0] - ancla[0], fin[1] - ancla[1]), manos,
+            [round((s - subida[0]) * PX_M, 1) for s in subida])
 
 
 def prestada(arm, ruta):
@@ -184,10 +186,14 @@ def prestada(arm, ruta):
     return a, b
 
 
-def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
+def guardar(nombre, cfg, imgs, ancla, destino, fin, manos, subida=None):
     if "limpiar" in cfg:   # borra hilos sueltos del modelo (casi transparentes): "limpiar": 64
         for im in imgs:
             im[im[:, :, 3] < cfg["limpiar"], 3] = 0
+            partes, n = label(im[:, :, 3] > 0)
+            for k in range(1, n + 1):            # y las motitas sueltas
+                if (partes == k).sum() < 40:
+                    im[partes == k, 3] = 0
     alfa = np.max([im[:, :, 3] for im in imgs], axis=0)
     ys, xs = np.nonzero(alfa > 10)
     x0, y0 = max(0, xs.min() - 4), max(0, ys.min() - 4)
@@ -205,6 +211,8 @@ def guardar(nombre, cfg, imgs, ancla, destino, fin, manos):
     datos["mano"] = manos          # dónde está la mano en cada cuadro (para llevar objetos)
     if cfg.get("en_lugar"):        # trepando: las manos quedan siempre en el ancla (sobre la liana)
         datos["mano"] = [[0, 0]] * len(imgs)
+        if cfg.get("sube"):        # cuánto subió la cadera en cada cuadro (px del dibujo): el juego lo sigue y las manos no patinan
+            datos["sube"] = subida
     if cfg.get("ancla") == "manos":
         datos["fin"] = [round(fin[0]), round(fin[1])]
     with open(os.path.join(carpeta, "anim.json"), "w") as f:

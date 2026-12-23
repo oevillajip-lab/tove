@@ -223,6 +223,12 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 		res["eventos"].append(_evento(e, dx))
 	for m in d.get("montes_frente", []):
 		res["montes_frente"].append(_evento(m, dx))
+	if d.has("talado"):
+		res["talado"] = d["talado"].map(func(x): return float(x) + dx)
+	for n in d.get("niebla", []):       # la niebla de la noche sigue creciendo: [x, fuerza]
+		for c in res["capas"]:
+			if c.has("crece"):
+				c["crece"].append([float(n[0]) + dx, n[1]])
 	for x in d.get("yvy_lejos", []):
 		res["yvy_lejos"].append(float(x) + dx)
 	for p in d.get("puntos_control", []):

@@ -10,6 +10,8 @@ var _arbustos: Array[Sprite2D] = []
 var _lejos: bool
 var _agua: Color
 var _brillo: Color
+var seco := ShaderMaterial.new()      # troncos caídos: no se mecen (FondoTalado)
+var escala_tala := 0.5
 var _hojas := ShaderMaterial.new()
 var _copas := ShaderMaterial.new()
 var _fase := 0.0
@@ -19,12 +21,13 @@ var _inicio := -INF
 
 func armar(largo: float, lejos: bool) -> void:
 	_lejos = lejos
+	escala_tala = 0.3 if lejos else 0.5
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 312 if lejos else 701
-	for m in [_hojas, _copas]:
+	for m in [_hojas, _copas, seco]:
 		m.shader = preload("res://shaders/silueta.gdshader")
 		m.set_shader_parameter("desenfoque", 1.8 if lejos else 0.9)
-		m.set_shader_parameter("viento", 6.0)
+		m.set_shader_parameter("viento", 0.0 if m == seco else 6.0)
 		m.set_shader_parameter("arbol", m == _copas)
 		m.set_shader_parameter("copa", 0.43 if m == _copas else 1.0)
 	var x := -2200.0
@@ -97,6 +100,7 @@ func pintar(paleta: Dictionary, cam: Vector2, dt: float) -> void:
 	tono = paleta["monte"].lerp(paleta["niebla"], 0.13) if _lejos else paleta["arboles"]
 	_hojas.set_shader_parameter("color", tono)
 	_copas.set_shader_parameter("color", tono)
+	seco.set_shader_parameter("color", tono)
 	_agua = tono.lerp(paleta["niebla"], 0.30)
 	_brillo = _agua.lerp(paleta["cielo_abajo"], 0.28)
 	_reloj += dt
