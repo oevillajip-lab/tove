@@ -10,9 +10,9 @@ const IZQUIERDA := -420       # hasta dónde se ve a la izquierda jugando: el pi
 const DETRAS := [230.0, 330.0, 455.0]   # a cuánto lo siguen
 const CAE := 1300.0           # la caída, algo más lenta que un salto: es larga y tiene que verse
 const CAE_MAX := 980.0
-const TIRADO := 1.5           # s quieto en el suelo
-const HUNDIDO := 7.0          # px que el cuerpo tendido se mete en la base: nunca parece flotar
-const GOLPE := 9              # cuadro de "caer_frente" en que toca el suelo
+const TIRADO := 2.4           # s en el suelo, contando el golpe
+const CADERA := 62.0          # px de los pies a la cadera: cayendo, el dibujo cuelga de ella
+const HUNDIDO := 15.0         # px que el cuerpo tendido se mete en la base: nunca parece flotar (parado, lo de siempre)
 
 var cfg := {}
 var nino: Nino
@@ -86,11 +86,10 @@ func _physics_process(delta: float) -> void:
 			_hombres()
 		"tirado":
 			_pegar()
-			if _t > TIRADO + 1.1:
+			if _t > TIRADO:
 				_pasar("levanta")
 				_cam.soltar(self)
 				nino.animado.poner("levantarse")
-				nino.animado.speed_scale = 1.15
 		"levanta":
 			_pegar()
 			if not nino.animado.is_playing():
@@ -106,15 +105,19 @@ func _caer(delta: float) -> void:
 	_vel.y = minf(_vel.y + CAE * delta, CAE_MAX)
 	_vel.x = move_toward(_vel.x, 200.0, 150.0 * delta)   # cae en el claro del pie, antes del helecho
 	nino.global_position += _vel * delta
-	if _vel.y < -60.0:
-		nino.animado.poner("salto_corriendo")
+	var a := nino.animado
+	var abajo := 0.0                                  # hasta dónde llega el cuerpo
+	if _vel.y < 60.0:
+		a.poner("salto_corriendo")
 	else:                                            # manotea en el aire
-		nino.animado.poner("caer_frente", int(round(2.5 - 2.5 * cos(_t * 5.0))))
+		a.poner("caer_alto")
+		a.position.y = -CADERA
+		abajo = a.pies_en("caer_alto", a.frame) - CADERA
 	var y := terreno.altura_en(nino.global_position.x, nino.global_position.y - 60.0)
-	if _vel.y > 0.0 and nino.global_position.y >= y:
-		nino.animado.poner("caer_frente", GOLPE)
-		nino.animado.play("caer_frente")
-		nino.animado.speed_scale = 1.3
+	if _vel.y > 0.0 and nino.global_position.y + abajo >= y:
+		a.position.y = Nino.HUNDIR
+		a.poner("impacto")
+		_pegar()
 		nino.aterrizo.emit(nino.global_position, 1.0)
 		_cam.temblar(9.0, 0.45)
 		_cam.encuadrar(self, 60.0, 1.12, 0.0)
@@ -125,7 +128,8 @@ func _caer(delta: float) -> void:
 func _pegar() -> void:
 	var a := nino.animado
 	var y := terreno.altura_en(nino.global_position.x, nino.global_position.y - 90.0)
-	nino.global_position.y = y - a.pies_en(a.animation, a.frame) + HUNDIDO - a.position.y
+	var parado := smoothstep(0.45, 0.85, float(a.frame) / a.cantidad("levantarse")) if a.animation == "levantarse" else 0.0
+	nino.global_position.y = y - a.pies_en(a.animation, a.frame) + lerpf(HUNDIDO, Nino.HUNDIR, parado) - a.position.y
 
 
 ## Llegan a la orilla, frenan y miran para abajo.
@@ -146,6 +150,7 @@ func _terminar() -> void:
 		p.queue_free()
 	personas.clear()
 	nino.animado.speed_scale = 1.0
+	nino.animado.position.y = Nino.HUNDIR
 	nino.guion = 0.0
 	nino.trepando = false
 	nino.velocity = Vector2.ZERO

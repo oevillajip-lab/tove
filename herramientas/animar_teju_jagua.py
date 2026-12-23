@@ -27,6 +27,9 @@ FASES = {"H+": 0.0, "F+": 0.25, "H-": 0.5, "F-": 0.75}   # atrás, adelante del 
 TAU = 2 * math.pi
 
 
+METIDO = 24.0          # px que las cabezas se meten en la roca al empujar
+
+
 def suave(x):
     x = min(1.0, max(0.0, x))
     return x * x * (3 - 2 * x)
@@ -257,6 +260,20 @@ def _uno(a):
     return cuadro(*a)
 
 
+def contacto(cuadro, ax, ay):
+    """Hasta dónde llega adelante, contra el borde de la roca (roca_teju.gd: ANCHO, ALTO), fila por fila: las cabezas
+    quedan METIDO px dentro de ella. En píxeles del cuadro, sin contar media roca. (ax, ay): el centro y el piso."""
+    alfa = lambda im: np.array(im.convert("RGBA"))[:, :, 3] > 128
+    e, cuerpo = ESCALA * 2.0, alfa(cuadro)             # 2.0: TejuJagua.TAM
+    roca = alfa(Image.open("objetos/roca_teju.png").resize((296, 228)))
+    dist = []
+    for fila in range(228):
+        k = round((fila - 228 + 12 - 10) / e + ay)      # la roca, 12 px enterrada; él, 10
+        if roca[fila].any() and 0 <= k < len(cuerpo) and cuerpo[k].any():
+            dist.append(np.nonzero(roca[fila])[0].max() - 296 - (np.nonzero(cuerpo[k])[0].min() - ax) * e)
+    return round((max(dist) - METIDO) / e, 1)
+
+
 def main():
     destino = RAIZ / "mitos/teju_jagua"
     for a in sys.argv[1:]:
@@ -281,9 +298,8 @@ def main():
             if largo:
                 datos["avance"] = round(largo * K, 2)
                 datos["tiron"] = tiron
-            if nombre == "empujar":      # hasta dónde llega adelante, a la altura de la roca: ella va pegada ahí
-                piso = int(tp.LIENZO[1] * K)
-                datos["frente"] = [int(tp.LIENZO[0] * K) - m.crop((0, piso - 78, m.width, piso - 20)).getbbox()[0] for m in ims]
+            if nombre == "empujar":
+                datos["frente"] = [contacto(m, int(tp.LIENZO[0] * K), int(tp.LIENZO[1] * K)) for m in ims]
             if pisadas(nombre, n):
                 datos["pisadas"] = pisadas(nombre, n)
             (d / "anim.json").write_text(json.dumps(datos, indent="\t") + "\n")

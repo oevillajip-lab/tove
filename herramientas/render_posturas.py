@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """Movimientos armados encadenando posturas reales del esqueleto (para lo que no hay en Mixamo).
 
-Toma posturas de distintos FBX del niño y pasa de una a otra girando cada hueso; el dibujo sale
-con la misma cámara y medida que render_3d.py.
-
-Uso: xvfb-run -a python3 herramientas/render_posturas.py [destino] [nombres...]
+Toma posturas (fbx, cuadro, {hueso: grados}) y pasa de una a otra girando cada hueso. Lo usa render_jasy.py.
+grados: hacia dónde apunta el hueso visto de costado (0 = adelante, 90 = arriba); sin Left/Right, los dos lados.
 """
 import math
 import os
@@ -15,25 +13,6 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(__file__))
 import render_3d as R
-
-NINO = os.path.join(os.path.dirname(__file__), "..", "fuentes", "3d", "nino")
-F, D = "Fall_Flat.fbx", "Falling_Down.fbx"
-TENDIDO, PARADO = (F, 77, {}), (D, 1, {})
-CODOS = (F, 31, {"Arm": -75, "ForeArm": -35, "Hand": 0})
-GATEANDO = (D, 1, {"Hips": 28, "Neck": 55, "Head": 70, "Arm": -88, "ForeArm": -80, "Hand": -10,
-                   "UpLeg": -92, "Leg": 178, "Foot": 200})
-RODILLA = (D, 1, {"Hips": 62, "Neck": 65, "Head": 75, "LeftUpLeg": -8, "LeftLeg": -92, "LeftFoot": -25,
-                  "RightUpLeg": -100, "RightLeg": 178, "RightFoot": 200,
-                  "LeftArm": -72, "LeftForeArm": -28, "RightArm": -80, "RightForeArm": -70})
-IMPULSO = (D, 1, {"Hips": 58, "Neck": 65, "Head": 78, "LeftUpLeg": -35, "LeftLeg": -112, "LeftFoot": -25,
-                  "RightUpLeg": -70, "RightLeg": -130, "RightFoot": -40,
-                  "LeftArm": -80, "LeftForeArm": -45, "RightArm": -88, "RightForeArm": -70})
-# nombre: (cuadros por segundo, [(segundo, postura), ...]). Postura: (fbx, cuadro, {hueso: grados})
-# grados: hacia dónde apunta el hueso visto de costado (0 = adelante, 90 = arriba); sin Left/Right, los dos lados.
-MOVIMIENTOS = {
-    "levantarse": (20, [(0.0, TENDIDO), (0.3, TENDIDO), (0.95, CODOS), (1.2, CODOS), (1.8, GATEANDO), (2.05, GATEANDO),
-                        (2.6, RODILLA), (2.85, RODILLA), (3.25, IMPULSO), (3.9, PARADO)]),
-}
 
 
 def apuntar(arm, frente, hueso, grados):
@@ -55,7 +34,7 @@ def posar(arm, frente, angulos):
             apuntar(arm, frente, hueso, g)
 
 
-def armar(claves, fps, carpeta=NINO):
+def armar(claves, fps, carpeta):
     """Una escena con el modelo de esa carpeta y la animación encadenada, cuadro por cuadro."""
     arm, sc, co = R.escena(os.path.join(carpeta, "Running.fbx"))
     posturas = []
@@ -82,18 +61,3 @@ def armar(claves, fps, carpeta=NINO):
             h.rotation_quaternion = posturas[j][h.name].slerp(posturas[min(j + 1, len(claves) - 1)][h.name], s)
             h.keyframe_insert("rotation_quaternion", frame=i)
     return arm, sc, co, fin
-
-
-if __name__ == "__main__":
-    destino = sys.argv[1] if len(sys.argv) > 1 else "personajes/nino/animaciones"
-    R.escena(os.path.join(NINO, "Standing_W_Briefcase_Idle.fbx"))
-    arm = [o for o in bpy.data.objects if o.type == "ARMATURE"][0]
-    R.FRENTE.append(R.adelante(arm, bpy.context.scene))
-    for nombre in sys.argv[2:] or MOVIMIENTOS:
-        fps, claves = MOVIMIENTOS[nombre]
-        arm, sc, co, fin = armar(claves, fps)
-        R.escena = lambda _ruta: (arm, sc, co)
-        tmp = "/tmp/render_posturas_" + nombre
-        os.makedirs(tmp, exist_ok=True)
-        R.renderizar(nombre, {"fbx": "", "cuadros": [1, fin, 2], "fps": fps / 2, "bucle": False, "ancla": "pies",
-                              "sin_avance": True, "limpiar": 150}, NINO, destino, tmp)
