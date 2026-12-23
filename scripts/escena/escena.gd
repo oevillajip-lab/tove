@@ -211,11 +211,11 @@ func _capa(c: Dictionary) -> void:
 			p.add_child(bosque)
 			var tex: Texture2D = Carga.textura(c["archivo"])
 			var veces := maxi(int(c.get("repetir", 1)), ceili((largo * p.scroll_scale.x + 4000.0) / (tex.get_width() - 40.0)))
-			for i in veces:   # copias espejadas hasta cubrir todo el recorrido
+			for i in range(-1, veces):   # copias espejadas hasta cubrir todo el recorrido
 				var s := Silueta.crear(c["archivo"], tex.get_height(), Color(c.get("color", "#777777")), float(c.get("desenfoque", 0)))
 				s.centered = false
 				s.position = Vector2(i * (tex.get_width() - 40), float(c.get("y", 0)))
-				s.flip_h = i % 2 == 1   # cada copia espejada: no se nota que se repite
+				s.flip_h = i % 2 != 0   # cada copia espejada: no se nota que se repite
 				s.z_index = -1          # 100 % opaco (sin transparencia) detrás de la acción de BaseLejana
 				var m: ShaderMaterial = s.material
 				m.set_shader_parameter("viento", float(c.get("viento", 10.0)))

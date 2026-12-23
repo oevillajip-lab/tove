@@ -240,7 +240,7 @@ Godot 4.8, renderer GL Compatibility. En esta notebook: `C:\Users\Lenovo\Godot\G
 
 ## Mundo 1 (terminado y pulido; no romperlo)
 
-- **Apertura:** hombres en silueta solo en la primera tierra, hasta el primer barranco (marca `retirada_x`). Nunca saltan ni trepan. Persiguen en grupo; si te alcanzan (a medio cuerpo) **no pegan**: te rodean de pie, se corta el control y **el juego reinicia desde el principio** (se pierden los puntos de control). Si saltás el barranco, se quedan en el borde mirando ~6 s, giran y salen de pantalla; si volvés a su tierra, reaparecen y persiguen. Otras muertes reaparecen en el último punto de control.
+- **Apertura (22/12):** escena sin jugar (`apertura.gd`): el niño corre perseguido por los hombres, salta de un peñasco altísimo, queda tirado, se levanta y ahí se juega. Los hombres solo llegan a la orilla. No se repite al morir.
 - Charco de pecaríes: más rápidos que el niño; se pasa con sigilo, subiendo al árbol y cruzando por la rama. Si colgás bajo de la rama te alcanzan (miden por los pies del niño).
 - Árbol gigante que cae y queda de rampa; liana con balanceo chico (justo para llegar al otro borde).
 - **Final:** mientras está colgado de la liana no aparece el jaguar. Al aterrizar suena el rugido sin verse; al moverse, el jaguar salta el barranco de atrás y persigue (más rápido que el niño). Si lo alcanza salta, cae y queda echado encima tapándolo. Si llega al **Jasy Jateré**: está agachado en el pasto → silba → se levanta → el jaguar frena, mira y huye → el Jasy camina 6 pasos hacia el niño → pausa → gira y se va corriendo con una risa de niño (`sonidos/jasy_risa.ogg`, todavía no existe) → vuelve el control.

@@ -19,7 +19,7 @@ func _entrada() -> void:
 		if n.congelado or is_instance_valid(j.camara._quien):
 			cortes += 1
 	Input.action_release("derecha")
-	comprobar(cortes == 0 and n.activo and mio(n.global_position.x) - _x5() > 2100.0, "entra al mundo 5 y sigue hasta E3, sin corte de cámara ni de control (x %d)" % (mio(n.global_position.x) - _x5()))
+	comprobar(cortes == 0 and n.activo and mio(n.global_position.x) - _x5() > 2100.0, "entra al mundo 5 y sigue hasta E3, sin corte de cámara ni de control (x %d, cortes %d, vivo %s)" % [mio(n.global_position.x) - _x5(), cortes, n.activo])
 
 
 func _empujar() -> void:

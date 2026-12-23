@@ -241,12 +241,12 @@ func _puntos_de_control() -> void:
 # ---------- lo alcanzan: los hombres o los animales ----------
 func registrar_apertura(a: Apertura) -> void:
 	apertura = a
-	if _prueba.has("x"):
+	if not _prueba.is_empty():   # en las pruebas no se mira la escena del comienzo
 		a.saltear()
+	if _prueba.has("x"):
 		var px := float(_prueba["x"])
 		var py := escena.terreno.altura_en(px, float(_prueba.get("y", -500)))
 		nino.reaparecer(Vector2(px, (900.0 if is_nan(py) else py) - 30.0))
-	a.atrapo.connect(func(captores, cae): _capturar(captores, cae, 80.0, false, _empezar_de_nuevo))   # todo de nuevo desde el principio
 
 
 func registrar_jaguar(j: EventoJaguar) -> void:
@@ -263,7 +263,7 @@ func registrar_manada(m: Manada) -> void:
 	m.atrapo.connect(func(captores): _capturar(captores, true, 42.0, true))
 
 
-func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool, al_final := Callable()) -> void:
+func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool) -> void:
 	if _capturado or _volviendo:
 		return
 	_capturado = true
@@ -272,17 +272,7 @@ func _capturar(captores: Array, cae: bool, ancho: float, alboroto: bool, al_fina
 	var c := Captura.new()
 	add_child(c)
 	c.iniciar(nino, captores, cae, ancho, efectos, escena.agua_en(nino.global_position.x), alboroto)
-	c.termino.connect(al_final if al_final.is_valid() else _devolver)
-
-
-## Los hombres lo encontraron por quedarse quieto: todo vuelve a empezar desde el principio.
-func _empezar_de_nuevo() -> void:
-	_volviendo = true
-	Ambiente.tocar(self, "captura", -4.0)
-	var t := create_tween()
-	t.tween_property(self, "_lavado", 1.0, 1.2)
-	t.tween_interval(0.5)
-	t.tween_callback(func(): get_tree().reload_current_scene())
+	c.termino.connect(_devolver)
 
 
 ## Todo se lava a gris (ahí va el collage de sonidos) y vuelve al último punto.
@@ -303,10 +293,7 @@ func _reaparecer() -> void:
 		m.reiniciar()
 	if jaguar:
 		jaguar.reiniciar()
-	if apertura and punto_control.x < apertura.retirada():   # cerca del inicio: vuelven los perseguidores
-		apertura.comenzar()
-	else:
-		nino.reaparecer(_donde_reaparece() + Vector2(0, -40))
+	nino.reaparecer(_donde_reaparece() + Vector2(0, -40))
 	camara.global_position = camara._destino()      # la cámara salta con él, sin quedarse mirando el pozo
 
 

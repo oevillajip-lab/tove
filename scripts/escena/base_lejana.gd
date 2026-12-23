@@ -27,16 +27,16 @@ func armar(cfg: Dictionary, ancho: float, pasto_cfg: Dictionary) -> void:
 	_mat_matas.set_shader_parameter("desenfoque", 1.5)
 	_mat_matas.set_shader_parameter("viento", 8.0)           # las matas lejanas también se mecen
 	_mat_matas.set_shader_parameter("ondas_x", 1.0)
-	Matas.sembrar(self, cfg.get("matas", {}), -300.0, ancho + 300.0, altura_en, _mat_matas)
+	Matas.sembrar(self, cfg.get("matas", {}), -2300.0, ancho + 300.0, altura_en, _mat_matas)
 	animales = Node2D.new()
 	add_child(animales)
 	var borde := PackedVector2Array()
-	var x := -400.0
+	var x := -2400.0
 	while x <= ancho + 400.0:
 		borde.append(Vector2(x, altura_en(x)))
 		x += 40.0
 	var forma := borde.duplicate()
-	forma.append_array([Vector2(ancho + 400.0, 1600), Vector2(-400.0, 1600)])
+	forma.append_array([Vector2(ancho + 400.0, 1600), Vector2(-2400.0, 1600)])
 	_relleno = Polygon2D.new()
 	_relleno.polygon = forma
 	add_child(_relleno)

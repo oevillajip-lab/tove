@@ -40,11 +40,16 @@ script = ExtResource("0_mundo")
 
 [node name="Suelo" type="Node2D" parent="." unique_id=283945590]
 
+[node name="Penasco_inicio" type="Polygon2D" parent="Suelo"]
+color = Color(0, 0, 0, 0.35)
+polygon = PackedVector2Array(-3400, -905, -3000, -898, -2600, -906, -2150, -893, -1700, -902, -1300, -890, -900, -899, -520, -893, -260, -897, -172, -893, -158, -872, -166, -800, -190, -742, -176, -640, -140, -560, -148, -470, -186, -410, -170, -300, -120, -215, -108, -120, -142, -40, -150, 60, -104, 150, -84, 255, -112, 330, -104, 430, -58, 520, -40, 610, -62, 690, -34, 760, -18, 860, -18, 1500, -3400, 1500)
+script = ExtResource("1_wy10k")
+
 [node name="Suelo0" type="Polygon2D" parent="Suelo" unique_id=515658582]
 position = Vector2(-63, -126.270775)
 scale = Vector2(1, 1.0861804)
 color = Color(0, 0, 0, 0.35)
-polygon = PackedVector2Array(0, 900, 600, 902, 1200, 896, 1800, 903, 2318, 902, 2345, 903, 2350, 931, 2350, 1500, 1168.2373, 1500.0001, 0, 1500)
+polygon = PackedVector2Array(0, 900, 533, 901.7767, 600, 902, 793, 900.07, 1200, 896, 1800, 903, 2318, 902, 2345, 903, 2350, 931, 2350, 1500, 1168.2373, 1500.0001, 0, 1500)
 script = ExtResource("1_wy10k")
 
 [node name="Suelo1" type="Polygon2D" parent="Suelo" unique_id=977029495]
@@ -906,24 +911,10 @@ largo = 2035.0
 script = ExtResource("32_3dmb1")
 tipo = "apertura"
 ajustes = {
-"aparecen_tras": 2.5,
+"borde_x": -170.0,
+"entrada_x": -2300.0,
 "personas": ["hombre_machete", "hombre_linterna", "hombre_viejo"]
 }
-
-[node name="entrada_x" type="Node2D" parent="Eventos/apertura_0" unique_id=861615245]
-position = Vector2(637, 852)
-script = ExtResource("33_rqquw")
-clave = "entrada_x"
-
-[node name="parada_x" type="Node2D" parent="Eventos/apertura_0" unique_id=806897788]
-position = Vector2(837, 850)
-script = ExtResource("33_rqquw")
-clave = "parada_x"
-
-[node name="retirada_x" type="Node2D" parent="Eventos/apertura_0" unique_id=1505475861]
-position = Vector2(2473, 901.51245)
-script = ExtResource("33_rqquw")
-clave = "retirada_x"
 
 [node name="animal_1200" type="Node2D" parent="Eventos" unique_id=959953757]
 position = Vector2(1200, 0)

@@ -46,7 +46,7 @@ como fantasma. Es casi nuestra historia: el niño es una y Luisón es la otra. (
 
 ## Primera parte · El que escapa (mundos 1 a 3, hechos)
 
-### Intro automática (decisión de Oscar; los detalles en cursiva son propuesta)
+### Intro automática (hecha el 22/12, pasos 2, 3, 5 y 6; los detalles en cursiva son propuesta y no están)
 
 El jugador no maneja nada, solo mira.
 

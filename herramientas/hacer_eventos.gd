@@ -6,7 +6,6 @@ const JSON_RUTA := "res://escenas/mundo_01/escena.json"
 const MUNDO := "res://escenas/mundo_01/mundo.tscn"
 # qué valores de cada evento son lugares (se vuelven marcas para arrastrar)
 const MARCAS := {
-	"apertura": ["entrada_x", "parada_x", "retirada_x"],
 	"manada": ["desde_x", "bebedero.0", "bebedero.1", "comedero.0", "comedero.1"],
 	"jaguar": ["jasy_x"],
 	"luna": ["arbol_x"],

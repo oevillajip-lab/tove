@@ -200,8 +200,8 @@ func _physics_process(delta: float) -> void:
 	for i in get_slide_collision_count():
 		var c := get_slide_collision(i).get_collider()
 		if c is Node and c.is_in_group("ramas"):
-			en_rama = true
-			if get_slide_collision(i).get_normal().y <= -0.6:
+			if get_slide_collision(i).get_normal().y <= -0.6:   # rozarla de costado no es estar parado en ella
+				en_rama = true
 				_rama_pisada = c
 		elif c is Node:
 			en_tierra = true

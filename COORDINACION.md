@@ -6,6 +6,11 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 22/12/2026 · Don Claudio · **Comienzo del juego nuevo** (pedido de Oscar; `apertura.gd`): no se juega, se mira. El niño corre por lo alto
+  de un peñasco nuevo (`Penasco_inicio`, x −3400 a −20: lo ya armado no se movió) con los tres hombres detrás, salta y cae 1800 px sin
+  cortes. Ellos frenan en la orilla y miran para abajo. Él queda tirado 1,5 s, se levanta y vuelve el control (15 s en total). La persecución
+  jugable se sacó: muriendo se vuelve al punto de control. «Levantarse» se armó con `herramientas/render_posturas.py` (encadena posturas
+  del esqueleto y apunta brazos y piernas: sirve para cualquier gesto que no esté en Mixamo). Prueba: `probar_apertura.gd`.
 - 22/12/2026 · Don Claudio · Primer plano, Yvy Póra de lejos y encuadre (pedido de Oscar):
   - **Encuadre:** la acción sube ~0,7 cm (el suelo al 63 % del alto, antes 75 %): abajo queda tierra negra para los pulgares. Los
     fondos, la luna y el urutau suben lo mismo (`Camara.SUBIDA`); nada cambió de tamaño ni de lugar en el mundo.

@@ -24,6 +24,9 @@ func armar(tramos: Array, escena: Escena) -> void:
 			claros.append([float(o["inicio_x"]) - 250.0, float(o["x"])])
 		elif o.get("tipo", "") == "roca_teju":   # la liana de la que se tira y el lugar donde cae la roca
 			claros.append([float(o["arbol_x"]) - 240.0, float(o["x"]) + 60.0])
+	for e in escena.datos.get("eventos", []):
+		if e.get("tipo", "") == "apertura":   # donde cae el niño al comienzo: se lo ve tirado
+			claros.append([470.0, 680.0])
 	for d in escena.datos.get("decorado", []):
 		if d.get("solido", false) and not d.get("resbala", false):
 			var dx := float(d.get("x", 0))
