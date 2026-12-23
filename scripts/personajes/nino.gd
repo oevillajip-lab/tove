@@ -374,6 +374,11 @@ func colgado_de_borde() -> bool:
 	return _trepar.en_el_borde()
 
 
+## Abrazado a una palmera: lo único que el Ao Ao no toca.
+func en_palmera() -> bool:
+	return _tronco.activo
+
+
 func escalando() -> bool:
 	return _escalar.activo or _tronco.activo
 

@@ -205,14 +205,16 @@ func _silencio() -> void:
 
 ## El Ao Ao, empezando en x. Con "vista", sin la escena de presentación.
 func _ao_ao(x: float, vista := true) -> PersecucionAoAo:
+	var viejo := _nodo(PersecucionAoAo) as Node
+	if viejo:                                 # si no, la manada de la parte anterior sigue cazando
+		viejo.free()
 	_con5(["ao_ao_persigue"])
 	await _poner(x, j.escena.terreno.altura_en(x0 + x, dy + 500) - 10.0)
 	await _cuadros(4)
 	var p: PersecucionAoAo = _nodo(PersecucionAoAo)
 	if vista:
 		p._vista = true
-		p.manada[0].visible = false
-		p.manada[0].gesto("quieto")
+		p.manada.guardar()
 		p._pasar("espera")
 	return p
 
@@ -266,7 +268,7 @@ func _arbol_1() -> void:
 	comprobar(not p.arboles[0].caido, "llegó con el árbol todavía en pie (golpes: %d)" % p.arboles[0].recibidos)
 	comprobar(await _corre(19400), "se cae a la ladera, se desliza y sigue por el llano " + _donde())
 	await _cuadros(60)
-	comprobar(p.manada[0].position.x > x0 + 17700, "el Ao Ao cruzó atrás de él")
+	comprobar(p.manada.todos[0].position.x > x0 + 17700, "el Ao Ao cruzó atrás de él")
 
 
 func _se_cae_con_el_arbol() -> void:
@@ -319,8 +321,8 @@ func _soltar_al_otro_lado() -> void:
 	Gestos.solto_liana_dir = 1.0
 	await _soltar_dedo()
 	await _cuadros(60)
-	Input.action_release("derecha")
-	await _cuadros(20)
+	Input.action_release("derecha")               # sin quedarse parado: lo alcanzan
+	await _cuadros(2)
 
 
 func _pindo() -> void:
@@ -330,9 +332,9 @@ func _pindo() -> void:
 	var rondaron := 0
 	for k in 2400:
 		await _cuadros(1)
-		if k == 500:
+		rondaron = maxi(rondaron, p.manada.todos.filter(func(a): return a.visible and absf(a.position.x - n.global_position.x) < 1500).size())
+		if k == 420:
 			await _foto("ronda")
-			rondaron = p.manada.filter(func(a): return a.visible and absf(a.position.x - n.global_position.x) < 700).size()
 		if p.fase == "calma" or not n.activo:
 			break
 	comprobar(n.activo and rondaron >= 5, "lo rodean %d y no le hacen nada" % rondaron)
@@ -350,7 +352,7 @@ func _barrancos_5() -> void:
 	var p := await _ao_ao(22300)
 	p._pasar("calma")
 	comprobar(await _corre(26000, SALTOS), "salta los seis barrancos con la manada atrás " + _donde())
-	comprobar(p.fase == "segunda", "la manada ya venía corriendo")
+	comprobar(p.fase == "corre", "la manada ya venía corriendo")
 	Input.action_press("derecha")
 	for k in 60:
 		await _cuadros(1)
@@ -363,7 +365,7 @@ func _barrancos_5() -> void:
 			break
 	comprobar(n.en_liana(), "se agarra de la liana " + _donde())
 	await _soltar_al_otro_lado()
-	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > 26440, "cruza con la liana " + _donde())
+	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > 26440, "cruza con la liana %s (activo %s, el más cercano a %d px)" % [_donde(), n.activo, p.manada.por_cercania(n.global_position.x).map(func(a): return absf(a.position.x - n.global_position.x)).front()])
 
 
 func _arbol_grande() -> void:
@@ -388,3 +390,79 @@ func _arbol_grande() -> void:
 	comprobar(await _corre(28600), "a salvo " + _donde())
 	await _cuadros(200)
 	comprobar(n.activo and p.fase == "fin", "la manada queda del otro lado")
+
+
+## Un gigante también cae, y con él el niño.
+func _gigante() -> void:
+	for g in [[21015.0, 3, 1], [26770.0, 4, 1]]:
+		var p := await _ao_ao(float(g[0]) - 300.0)
+		p._todos = true
+		p._largar(400.0)
+		await _cuadros(30)
+		var t: ArbolTumbado = p.arboles[g[1]]
+		var rama: CollisionShape2D = t.arbol.get_children().filter(func(c): return c is StaticBody2D)[g[2]].get_child(1)
+		n.global_position = rama.global_position + (rama.shape as SegmentShape2D).a + Vector2(0, -14)
+		n.velocity = Vector2.ZERO
+		var rama_ok := false
+		for k in 2400:
+			await _cuadros(1)
+			rama_ok = rama_ok or n.en_rama
+			if not n.activo:
+				break
+		comprobar(rama_ok and (t.cayendo or t.caido), "al gigante de %d también lo tumban (golpes: %d)" % [g[0], t.recibidos])
+		var otro := p.arboles[2]                      # el de al lado: si cayó en sus ramas, embisten ese
+		for k in 900:
+			if not n.activo or otro.recibidos > 0:
+				break
+			await _cuadros(1)
+		comprobar(not n.activo or otro.recibidos > 0, "y si no saltó, muere o van por el árbol donde cayó " + _donde())
+		if n.activo:
+			continue
+		for k in 500:
+			await _cuadros(1)
+			if n.activo:
+				break
+		await _cuadros(5)
+		comprobar(t.recibidos == 0 and not t.caido and t._liana.is_in_group("lianas"), "al reaparecer está en pie")
+
+
+## Con toda la manada encima: nunca dos en el mismo lugar, y si el niño se queda quieto en un pedazo chico pasa uno solo.
+func _manada() -> void:
+	for x in [16600.0, 23300.0, 24350.0, 25350.0]:
+		var p := await _ao_ao(x)
+		p._pasar("espera")
+		p._segunda()
+		var junta := INF
+		var muerto := -1
+		var gestos := {}
+		var de_mas := 0
+		for k in 900:
+			await _cuadros(1)
+			var v := p.manada.visibles()
+			for a in v:
+				if a.modo == AoAo.Modo.ESPERA:
+					gestos[a.animado.animation] = true
+				for b in v:
+					if a != b and a._salto.is_empty() and b._salto.is_empty():
+						junta = minf(junta, absf(a.position.x - b.position.x))
+			if not n.activo and muerto < 0:
+				muerto = k
+				de_mas = v.filter(func(a): return absf(a.position.x - n.global_position.x) < 190.0).size()
+				await _foto("manada_%d" % int(x))
+			if muerto >= 0 and k > muerto + 60:
+				break
+		comprobar(muerto >= 0, "en %d lo alcanza y lo mata (cuadro %d)" % [x, muerto])
+		comprobar(junta > 150.0 and de_mas == 1, "ninguno encima de otro: a %d px el más cercano; atacan %d; gestos %s" % [junta, de_mas, gestos.keys()])
+		for k in 500:
+			await _cuadros(1)
+			if n.activo:
+				break
+
+
+## Cómo se ve la cacería del fondo.
+func _caza() -> void:
+	var e := await _estampida(7600)
+	e._caza = 0.0
+	n.activo = false
+	await _cuadros(600)
+	comprobar(e._cazas >= 1, "cacerías en el fondo: %d" % e._cazas)

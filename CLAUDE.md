@@ -213,6 +213,13 @@ C. Cómo se ve
   dibujo por juego y alto (`pared_liana_<a..f>_<alto>.png`, `herramientas/crear_pared_liana.py`). Al llegar arriba el niño
   pasa solo al otro lado (`NinoTrepar.pasar_borde`). El agarre sale de `Silueta.franjas`, no del contorno fino del dibujo.
 
+## Ao Ao (23/12/2026, pedido de Oscar)
+
+- Si toca al niño lo mata, en cualquier momento (corriendo, caminando o parado).
+- **Todo árbol al que suba lo embisten hasta tumbarlo**, también los gigantes. Solo la palmera no la atacan: la rondan y se van; al
+  avanzar vuelven, hasta cruzar el barranco del árbol grande. Todo árbol nuevo de ese tramo va en `arboles` del evento.
+- Nunca se enciman (`ManadaAoAo`): ataca uno; los demás esperan atrás zapateando. A un lugar chico pasa uno solo, saltando.
+
 ## Marcadores temporales (18/12/2026)
 
 - `scripts/juego/marcadores.gd` (`Marcadores.ACTIVOS`): carteles cada 1000 px (A = mundo 1, B = mundo 2, C = mundo 3; A1, A2…)

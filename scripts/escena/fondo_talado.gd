@@ -40,7 +40,7 @@ static func _ralear(plano: Node2D, x0: float, x1: float, escala: float, altura: 
 		if rng.randf() > smoothstep(-0.1, 1.0, (s.position.x - x0) / (x1 - x0)) * 0.96:
 			continue
 		var alto: float = s.texture.get_height() * s.scale.y
-		if escala <= 0.0 or alto < 110.0 or rng.randf() < 0.2:     # muchos claros: se lee cada tronco
+		if escala <= 0.0 or alto < 110.0 or rng.randf() < 0.42:    # muchos claros: se lee cada tronco
 			s.visible = escala <= 0.0 and rng.randf() < 0.06
 			continue
 		_vestir(s, rng, escala * rng.randf_range(0.8, 1.25), altura, seco)

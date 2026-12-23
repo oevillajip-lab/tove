@@ -258,7 +258,7 @@
 			"pindo_x": 21650,
 			"segunda_x": 22650,
 			"fin_x": 27600,
-			"nota_arboles": "golpes: cuántos cabezazos aguanta; limite_x: pasando de ahí ya no está en ese árbol",
+			"nota_arboles": "van TODOS los árboles del tramo: los embisten hasta tumbarlos (las palmeras no). golpes: cuántos aguanta; limite_x: pasando de ahí ya no está en ese árbol",
 			"arboles": [
 				{
 					"x": 17230,
@@ -274,6 +274,21 @@
 					"x": 27470,
 					"golpes": 10,
 					"limite_x": 27850
+				},
+				{
+					"x": 21015,
+					"golpes": 9,
+					"desde_x": 20330,
+					"limite_x": 21700,
+					"liana_x": 20418
+				},
+				{
+					"x": 26770,
+					"golpes": 9,
+					"desde_x": 26080,
+					"limite_x": 27380,
+					"liana_x": 26235,
+					"tendido": 1.33
 				}
 			]
 		},

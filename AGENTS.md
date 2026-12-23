@@ -63,6 +63,8 @@ profundidad, extendé el fondo hasta la octava o novena capa.
   escalas decrecientes que dan profundidad real y dejan ver la luna. Los arbustos y árboles
   chicos de cada base reaccionan al paso de la fauna del fondo, y hay cruces ocasionales
   de fauna y aves desenfocadas en primerísimo plano.
+  Todo animal o mito del fondo lleva exactamente el `tono` de su plano, nunca uno más oscuro (Oscar, 23/12). Si no se lee, se le
+  abre un claro entre los troncos; no se lo oscurece.
 - **Una escena de fauna a la vez en todo el fondo.** Puede intervenir un animal
   solo, una manada o varios animales que interactúan. Evitá que se crucen especies
   sin reaccionar entre sí, como un jaguar y un aguará guazú que se ignoran.

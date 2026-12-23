@@ -12,6 +12,7 @@ const TODOS := ["pecari", "venado", "tapir", "nandu", "aguara_guasu", "oso_hormi
 const TAM_FRENTE := 2.0
 const DEBAJO := 46.0           # px que el suelo del frente va por debajo del camino: el niño se sigue viendo
 const PASO := 16.0
+const CADA_CAZA := [8.0, 6.0, 9.5]
 
 var nino: Nino
 var escena: Escena
@@ -25,6 +26,8 @@ var _t := 0.0
 var _vibra := 0.0
 var _murio := false
 var _fin := false
+var _caza := 5.0               # s hasta la próxima cacería del fondo
+var _cazas := 0
 var _alturas := {}
 
 
@@ -53,7 +56,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 			o.add_child(p)
 			o.move_child(p, o.primer_matorral)
 			p.iniciar(o.altura, func(): return o.centro, GRANDES + ["carpincho", "zorro"], 0.34 if _fondos.is_empty() else 0.58, 1.0)
-			p.tono = func(): return o.tono.darkened(0.4)     # un poco más oscuros que los troncos: se los ve pasar
+			p.tono = func(): return o.tono               # el color de su plano, siempre: son siluetas de esa capa
 			p.al_pasar = o.rozar
 			_fondos.append(p)
 
@@ -149,12 +152,28 @@ func _physics_process(delta: float) -> void:
 	_frente.ritmo = 0.9 * lento if hay else 0.0
 	for p in _fondos:
 		p.ritmo = 2.2 * lento if hay else 0.0
+	_cazar(delta, hay)
 	_sonar(maxf(cerca, 0.3 * lento if hay else 0.0), delta)
 	if not hay and not _fin and _frente.cuantos() == 0 and _fondos.all(func(p): return p.cuantos() == 0):
 		_fin = true
 	if _fin or x > float(_cfg["silencio_x"]):
 		Ambiente.callado = true
 		Viento.callado = true
+
+
+## De qué huyen: en el fondo, un Ao Ao salta sobre uno y lo tumba. Una vez en cada plano.
+func _cazar(delta: float, hay: bool) -> void:
+	_caza -= delta
+	if not hay or _caza > 0.0 or _fondos.is_empty():
+		return
+	var i := (_cazas + 1) % _fondos.size()
+	var o := _fondos[i].get_parent() as Orilla
+	var c := CazaFondo.new()
+	o.add_child(c)
+	o.move_child(c, o.primer_matorral)
+	c.iniciar(o, _fondos[i].tamano)
+	_caza = CADA_CAZA[_cazas % CADA_CAZA.size()]
+	_cazas += 1
 
 
 func _pasar(t: Dictionary, delta: float) -> void:

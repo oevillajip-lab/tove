@@ -6,7 +6,6 @@ extends Node2D
 ## El recorrido está en grieta.json. cfg: {disparo_x, x, y (0: el lugar del mundo), frente_x (desde dónde vienen), tamanos}
 
 const DATOS := "res://escenas/mundo_05/grieta.json"
-const HUECOS := [0.0, 210.0, 390.0, 560.0, 800.0]
 const DE_LA_BOCA := 430.0                # a esta distancia de la boca empieza a temblar
 
 var nino: Nino
@@ -14,7 +13,7 @@ var escena: Escena
 var fase := "espera"                     # espera, frente, sismo, vuelven, baja, fin
 var bajada: BajadaGrieta
 var final: PiedraFinal
-var manada: Array[AoAo] = []
+var manada: ManadaAoAo
 var abierta := false
 var _cfg := {}
 var _datos := {}
@@ -43,16 +42,14 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	add_child(final)
 	final.iniciar(n, esc.terreno, _datos, _o)
 	bajada.al_fondo.connect(final.dejar)
-	for t in cfg["tamanos"]:
-		var a := AoAo.new()
-		add_child(a)
-		a.armar(n, esc.terreno, float(t))
+	manada = ManadaAoAo.new()
+	add_child(manada)
+	manada.iniciar(n, esc.terreno, cfg["tamanos"])
+	manada.alcanzo.connect(_atrapar)
+	for a in manada.todos:
+		a.rumbo = -1.0
 		a.sentido = -1.0
 		a.limite = -INF
-		a.ritmo = randf_range(0.5, 1.1)
-		a.vaiven = 40.0
-		a.alcanzo.connect(func(_c): _atrapar())
-		manada.append(a)
 	if _abajo():
 		_abrir(false)
 		_reponer()
@@ -128,18 +125,16 @@ func _physics_process(delta: float) -> void:
 			_tiembla()
 		"vuelven":
 			if _abajo():
-				for a in manada:                 # se frenan en la boca y miran para abajo
-					a.limite = _boca.y - 30.0 + 105.0 * manada.find(a)
+				for a in manada.todos:           # se frenan en la boca y miran para abajo
+					a.limite = _boca.y - 30.0
 				bajada.reponer()
 				_pasar("baja")
 		"baja":
-			if _t > 9.0 and manada[0].visible:
+			if _t > 9.0 and not manada.visibles().is_empty():
 				_cam.soltar(self)
-				for a in manada:
-					a.visible = false
-					a.gesto("quieto")
+				manada.guardar()
 			elif _t < 7.0 and int(_t * 60.0) % 150 == 40:
-				_ruge(-6.0 - _t * 2.0)
+				manada.ruge(-6.0 - _t * 2.0)
 			if x > _o.x + float(_datos["otro_x"]) + 60.0:
 				_pasar("fin")
 
@@ -147,15 +142,12 @@ func _physics_process(delta: float) -> void:
 ## Aparecen por la derecha, ya corriendo.
 func _salen(x: float) -> void:
 	_pasar("frente")
-	for i in manada.size():
-		var a := manada[i]
+	manada.deja(330.0)
+	for a in manada.todos:
 		a.limite = -INF
-		a.deja = 330.0 + HUECOS[i % HUECOS.size()]
-		a.poner_en(minf(x + 1150.0 + HUECOS[i % HUECOS.size()], _o.x + 49300.0))
-		a.visible = true
-		a.perseguir()
+		manada.sumar(a, 1150.0, 1.0)
 	_cam.encuadrar(self, 40.0, 0.86)
-	_ruge(0.0)
+	manada.ruge(0.0)
 
 
 func _sismo() -> void:
@@ -164,9 +156,9 @@ func _sismo() -> void:
 	_cam.encuadrar(self, 0.0, 0.8)
 	Ambiente.tocar(self, "terremoto", 2.0, 0.8)
 	_cam.temblar(16.0, 4.8)
-	for i in manada.size():
-		var a := manada[i]
-		a.ir(nino.global_position.x + 400.0 + HUECOS[i] * 0.75, 330.0, "quieto")
+	var fila := manada.por_cercania(nino.global_position.x)
+	for i in fila.size():
+		fila[i].ir(nino.global_position.x + 400.0 + AoAo.LUGAR * i, 330.0, "quieto")
 
 
 ## Todo se mueve; a los dos segundos se parte la tierra. Ellos miran para un lado y para el otro.
@@ -177,9 +169,9 @@ func _tiembla() -> void:
 		PiedrasQueCaen.polvo(self, Vector2(_boca.y + randf_range(-420.0, 420.0), _y), 120.0, 8)
 	if _t > 2.1 and not abierta:
 		_abrir()
-	for i in manada.size():
-		var a := manada[i]
-		if _t > 1.1 + 0.25 * i and _t < 4.4 and a.modo == AoAo.Modo.GESTO and a.tiempo() > 0.35 + 0.12 * i:
+	for i in manada.todos.size():
+		var a := manada.todos[i]
+		if _t > 1.1 + 0.25 * i and _t < 4.4 and a.modo == AoAo.Modo.GESTO and a.hace > 0.35 + 0.12 * i:
 			a.encarar(-a.animado.mirando)
 	if _t > 4.9:
 		nino.congelado = false
@@ -190,19 +182,15 @@ func _tiembla() -> void:
 func _volver() -> void:
 	_pasar("vuelven")
 	_cam.encuadrar(self, 0.0, 0.86)
-	_ruge(0.0)
-	for i in manada.size():
-		var a := manada[i]
+	manada.ruge(0.0)
+	manada.deja(170.0)
+	var fila := manada.por_cercania(nino.global_position.x)
+	for i in fila.size():
+		var a := fila[i]
 		a.limite = _boca.y + 20.0
-		a.deja = 170.0 + HUECOS[i]
 		get_tree().create_timer(0.7 + 0.15 * i, false).timeout.connect(func():
 			if fase in ["vuelven", "baja"]:
 				a.perseguir())
-
-
-func _ruge(db: float) -> void:
-	Ambiente.tocar(self, "pecari_grunido", db, 0.5)
-	Ambiente.tocar(self, "jaguar_rugido", db - 4.0, 0.62)
 
 
 func _atrapar() -> void:
@@ -211,7 +199,7 @@ func _atrapar() -> void:
 	nino.morir()
 	nino.atrapado(true)
 	nino.animado.speed_scale = 1.8
-	_ruge(-2.0)
+	manada.ruge(-2.0)
 
 
 ## Reapareció: cada cosa vuelve a como estaba en ese lugar.
@@ -219,18 +207,17 @@ func _reponer() -> void:
 	nino.congelado = false
 	if _cam:
 		_cam.soltar(self)
-	for a in manada:
-		a.visible = false
-		a.gesto("quieto")
+	manada.guardar()
 	var x := nino.global_position.x
 	if not _abajo():
 		bajada.activa = false
 		if not abierta:
 			_pasar("espera")
 			return
-		for i in manada.size():
-			manada[i].poner_en(x + 760.0 + HUECOS[i])
-			manada[i].visible = true
+		for i in manada.todos.size():
+			manada.todos[i].poner_en(x + 760.0 + AoAo.LUGAR * i)
+			manada.todos[i].animado.mirando = -1.0
+			manada.todos[i].visible = true
 		_volver()
 		return
 	_pasar("baja")

@@ -326,6 +326,43 @@ def girar(t):
     return s
 
 
+def encabritarse(t):
+    """Impaciente: se levanta de manos, patalea en el aire, cae zapateando y sacude la cabeza."""
+    s = parado()
+    alza = claves(t, [(0, 0), (0.10, -0.25), (0.30, 1), (0.46, 0.92), (0.56, 0), (1, 0)])
+    s["inclina"] = 27.0 * alza
+    s["z"] = 0.10 * max(0.0, alza) - 0.03 * math.sin(math.pi * tramo(t, 0.54, 0.7))
+    s["x"] = -0.05 * alza
+    s["curva"] = -5.0 * alza
+    s["cuello"] = -8.0 + 14.0 * alza
+    s["boca"] = 16.0 * max(0.0, alza)
+    s["cola"] = 34.0 * math.sin(TAU * 3 * t)
+    for n, f in {"A-": 0.0, "A+": 0.5}.items():
+        k = max(0.0, alza)
+        s["patas"][n] = (0.05 * k + 0.07 * k * math.sin(TAU * (t * 6 + f)), 0.36 * k + 0.05 * k * math.cos(TAU * (t * 6 + f)), -70.0 * k)
+    for n in ("T-", "T+"):
+        s["patas"][n] = (0.07 * max(0.0, alza), 0.0, 0.0)
+    m = tramo(t, 0.6, 0.68) * (1 - tramo(t, 0.88, 1))
+    s["cuello"] += -10.0 * m + 14.0 * m * math.sin(TAU * 4 * t)
+    s["cabeza"] = 22.0 * m * math.sin(TAU * 4 * t - 0.9)
+    return s
+
+
+def devorar(t):
+    """Encima de lo que cazó: la cabeza abajo, muerde y tironea para atrás."""
+    s = parado()
+    tira = max(0.0, math.sin(TAU * t)) ** 0.7
+    s["inclina"] = -9.0 + 5.0 * tira
+    s["x"] = -0.06 * tira
+    s["z"] = -0.045
+    s["cuello"] = -40.0 + 15.0 * tira
+    s["cabeza"] = -12.0 + 9.0 * math.sin(3 * TAU * t)
+    s["boca"] = 12.0 * (1 - tira)
+    s["curva"] = 5.0 * tira
+    s["cola"] = 26.0 * math.sin(2 * TAU * t)
+    return s
+
+
 # nombre: (función, cuadros, fps, bucle, avance en unidades, cuadro del golpe)
 ANIMS = {
     "quieto": (quieto, 20, 10, True, 0, None),
@@ -336,6 +373,8 @@ ANIMS = {
     "saltar": (saltar, 16, 20, False, 0, None),
     "mirar_arriba": (mirar_arriba, 24, 10, True, 0, None),
     "oler": (oler, 24, 14, True, 0, None),
+    "encabritarse": (encabritarse, 34, 20, False, 0, None),
+    "devorar": (devorar, 20, 16, True, 0, None),
     "girar": (girar, 16, 20, False, 0, None),
 }
 _malla = None
