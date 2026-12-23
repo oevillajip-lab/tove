@@ -91,6 +91,9 @@ func _physics_process(delta: float) -> void:
 	if not _nino.activo:
 		return
 	_t += delta
+	if fase == "espera" and _nino.global_position.x > float(_cfg["agua_x"]):      # ya está con los Ao Ao: ellos no salen más
+		_quemo = true
+		_pasar("fin")
 	_cam = get_viewport().get_camera_2d() as Camara
 	Gestos.sin_tirar = acecha()
 	match fase:

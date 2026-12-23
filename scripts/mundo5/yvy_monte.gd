@@ -52,7 +52,12 @@ func _physics_process(delta: float) -> void:
 			nino.lena.dar()
 		cerco.reponer()
 	for t in tierras:
-		if t["bichos"] != cerco.bichos or not cerco.manda():
+		if cerco.termino():              # los de las otras tierras tampoco: se quedan siendo matas
+			t["sin"] = 0.0
+			for b in t["bichos"]:
+				if t["bichos"] != cerco.bichos:
+					b.esconderse()
+		elif t["bichos"] != cerco.bichos or not cerco.manda():
 			_tierra(t, delta)
 
 

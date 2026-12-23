@@ -8,7 +8,7 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 - Subiendo, agarrando algo o sacudiendo la leña ya no se es intocable (`Alcance`). Agarrar 0,25 s hasta tenerlo, subir ~0,9 s, sacudir 0,33 s sin frenar.
 - Cerco (E43): 11 s sacudiendo sin moverse; arrimarse mata; uno lo agarra, llega el viento y la llama lo toca. Corre a la derecha, los de ahí corren
-  a la izquierda y se prende el resto. Muriendo en el incendio ya no vuelven. Los que arden y cruzan a ciegas no matan; los que lo siguen, sí.
+  a la izquierda y se prende el resto. Quemados, o ya con los Ao Ao, no vuelven aunque muera (`probar_mundo5b.gd --solo=no_vuelven`). Los que arden y cruzan a ciegas no matan; los que lo siguen, sí.
 - Espinal del mundo 2: quema al que se queda pegado. La lluvia apaga la leña en ~3 s. Cascada C16 comprobada: la apaga.
 - Ao Ao e Yvy Póra en `peligros`: no se guarda el punto de control en plena persecución. Al reaparecer hay que levantar el dedo y volver a deslizar.
 - Troncos escondidos de E43 y E45 sacados; lanzas de E34 y E35 más altas y sin pasto; marcadores en todos los pisos.

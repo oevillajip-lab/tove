@@ -235,3 +235,19 @@ func _trepar_ya() -> bool:
 	await _soltar_dedo()
 	Input.action_release("derecha")
 	return n.activo and n.global_position.y - dy < 1100.0
+
+
+## Ya llegó a los Ao Ao: muera donde muera, los Yvy Póra no vuelven, ni los del cerco ni los de atrás.
+func _no_vuelven() -> void:
+	var m := await _monte(45900)
+	n.lena.tiene = false
+	for donde in [45900.0, 42380.0, 38600.0]:
+		j.punto_control = Vector2(x0 + donde, j.escena.terreno.altura_en(x0 + donde, dy + 500) - 10.0)
+		n.morir()
+		await _cuadros(200)
+		comprobar(n.activo and not n.lena.tiene, "reaparece " + _donde())
+		await _corre(donde + 300.0)
+		await _cuadros(150)
+		if donde > 45000.0:                  # ahí ya lo pueden estar agarrando los Ao Ao: eso es otra cosa
+			print("   vivo ", n.activo, ", cerco ", m.cerco.fase)
+		comprobar((n.activo or donde > 45000.0) and m.cerco.fase == "fin" and m.tierras.all(func(t): return t["bichos"].all(func(b): return b.es_arbusto() or not b.visible)), "no sale ninguno " + _donde())
