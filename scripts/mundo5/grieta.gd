@@ -3,6 +3,8 @@ extends Node2D
 ## Después de los charcos los Ao Ao vienen de frente: hay que correr para atrás, por lo quemado. Terremoto (sin control): la
 ## tierra se parte, ellos dan vueltas sin entender y vuelven. La única salida es bajar por la grieta (BajadaGrieta) y, abajo,
 ## la piedra todavía sigue (PiedraFinal). Hasta el terremoto, la boca de la grieta está tapada: es suelo como cualquiera.
+## Desde que lo rodean los Yvy Póra hasta tirarse a la grieta es un solo tramo: el que muere vuelve a antes del cerco, con la tierra
+## entera otra vez. Ya adentro, el que muere aparece en el borde y los Ao Ao no están más.
 ## El recorrido está en grieta.json. cfg: {disparo_x, x, y (0: el lugar del mundo), frente_x (desde dónde vienen), tamanos}
 
 const DATOS := "res://escenas/mundo_05/grieta.json"
@@ -10,11 +12,13 @@ const DE_LA_BOCA := 430.0                # a esta distancia de la boca empieza a
 
 var nino: Nino
 var escena: Escena
-var fase := "espera"                     # espera, frente, sismo, vuelven, baja, fin
+var fase := "espera"                     # espera, frente, sismo, vuelven, borde (murió adentro), baja, fin
 var bajada: BajadaGrieta
 var final: PiedraFinal
 var manada: ManadaAoAo
 var abierta := false
+var _entro := false                      # ya se tiró: escapó de los Ao Ao
+var _fondo: Caverna
 var _cfg := {}
 var _datos := {}
 var _o := Vector2.ZERO
@@ -42,6 +46,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	add_child(final)
 	final.iniciar(n, esc.terreno, _datos, _o)
 	bajada.al_fondo.connect(final.dejar)
+	add_to_group("peligros")
 	manada = ManadaAoAo.new()
 	add_child(manada)
 	manada.iniciar(n, esc.terreno, cfg["tamanos"])
@@ -51,10 +56,15 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 		a.sentido = -1.0
 		a.limite = -INF
 	if _abajo():
+		_entro = true
 		_abrir(false)
 		_reponer()
 	else:
 		_tapar()
+
+
+func acecha() -> bool:
+	return fase in ["frente", "sismo", "vuelven"]
 
 
 func _abajo() -> bool:
@@ -77,9 +87,9 @@ func _tapar() -> void:
 
 func _abrir(con_ruido := true) -> void:
 	abierta = true
-	var fondo := Caverna.new()
-	add_child(fondo)
-	fondo.iniciar(escena, _y)
+	_fondo = Caverna.new()
+	add_child(_fondo)
+	_fondo.iniciar(escena, _y)
 	if _tapa_solida:
 		_tapa_solida.queue_free()
 		_tapa_solida = null
@@ -97,6 +107,13 @@ func _abrir(con_ruido := true) -> void:
 		PiedrasQueCaen.polvo(self, Vector2(medio + (k - 1) * 90.0, _y + 6.0), 130.0, 22)
 	Ambiente.tocar(self, "arbol_cae", 0.0, 0.5)
 	_cam.temblar(22.0, 1.4)
+
+
+## Murió antes de tirarse: la tierra está entera, como si no hubiera pasado nada.
+func _sanar() -> void:
+	abierta = false
+	_fondo.queue_free()
+	_tapar()
 
 
 func _pasar(f: String) -> void:
@@ -123,8 +140,11 @@ func _physics_process(delta: float) -> void:
 				_sismo()
 		"sismo":
 			_tiembla()
-		"vuelven":
+		"vuelven", "borde":
 			if _abajo():
+				if not _entro:
+					_entro = true
+					(get_parent() as Juego).punto_control = Vector2(_boca.y + 80.0, _y - 20.0)
 				for a in manada.todos:           # se frenan en la boca y miran para abajo
 					a.limite = _boca.y - 30.0
 				bajada.reponer()
@@ -175,7 +195,6 @@ func _tiembla() -> void:
 			a.encarar(-a.animado.mirando)
 	if _t > 4.9:
 		nino.congelado = false
-		(get_parent() as Juego).punto_control = Vector2(_boca.y + 330.0, _y - 20.0)
 		_volver()
 
 
@@ -211,14 +230,12 @@ func _reponer() -> void:
 	var x := nino.global_position.x
 	if not _abajo():
 		bajada.activa = false
-		if not abierta:
-			_pasar("espera")
+		if _entro:
+			_pasar("borde")
 			return
-		for i in manada.todos.size():
-			manada.todos[i].poner_en(x + 760.0 + AoAo.LUGAR * i)
-			manada.todos[i].animado.mirando = -1.0
-			manada.todos[i].visible = true
-		_volver()
+		if abierta:
+			_sanar()
+		_pasar("espera")
 		return
 	_pasar("baja")
 	_t = 20.0

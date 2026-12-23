@@ -206,3 +206,56 @@ func _frente() -> void:
 	comprobar(await _zigzag(g.bajada._en, 18, 9), "baja hasta el segundo descanso con la piedra atrás " + _donde())
 	_soltar_teclas()
 
+
+func _revive() -> void:
+	n.morir()
+	for k in 300:
+		await _cuadros(1)
+		if n.activo:
+			break
+	await _cuadros(60)
+
+
+## Corre de los Ao Ao hasta que se parte la tierra (fase "vuelven").
+func _hasta_que_se_abre() -> void:
+	await _ir(46200)
+	Input.action_release("derecha")
+	Input.action_press("izquierda")
+	for k in 1400:
+		await _cuadros(1)
+		if absf(mio(n.global_position.x) - 44105.0) < 4.0 and n.is_on_floor() and g.fase == "frente":
+			await _saltar()
+		if g.fase == "vuelven" or not n.activo:
+			break
+	Input.action_release("izquierda")
+
+
+## Un solo tramo: muriendo antes de tirarse vuelve a antes del cerco, con la tierra entera; adentro, al borde y sin Ao Ao.
+func _un_tramo() -> void:
+	await _grieta(45300)
+	j.punto_control = Vector2(x0 + 42380, dy + 1080)
+	await _hasta_que_se_abre()
+	comprobar(g.fase == "vuelven" and g.abierta and mio(j.punto_control.x) == 42380.0, "se abre y no se guardó nada " + _donde())
+	await _revive()
+	comprobar(mio(n.global_position.x) < 42500.0 and not g.abierta and g.fase == "espera", "vuelve a antes del cerco, con la tierra entera " + _donde())
+	comprobar(await _ir(43900), "pasa por encima de donde estaba la grieta " + _donde())
+	await _poner(45300, j.escena.terreno.altura_en(x0 + 45300, dy + 500) - 12.0)
+	await _hasta_que_se_abre()
+	Input.action_press("izquierda")
+	for k in 300:
+		await _cuadros(1)
+		if g.fase == "baja" or not n.activo:
+			break
+	_soltar_teclas()
+	comprobar(n.activo and g.fase == "baja", "se tira de nuevo " + _donde())
+	await _revive()
+	await _cuadros(200)
+	comprobar(n.activo and absf(n.global_position.x - g._boca.y) < 120.0 and n.is_on_floor() and g.manada.visibles().is_empty(), "aparece en el borde, sin Ao Ao " + _donde())
+	Input.action_press("izquierda")
+	for k in 200:
+		await _cuadros(1)
+		if g.fase == "baja" and g.bajada._en >= 0 or not n.activo:
+			break
+	_soltar_teclas()
+	comprobar(n.activo and g.fase == "baja", "vuelve a bajar " + _donde())
+	comprobar(await _zigzag(g.bajada._en, 18, 9), "y sigue " + _donde())
