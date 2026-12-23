@@ -296,13 +296,13 @@ func pies_y() -> float:
 
 
 func atrapado(cae: bool) -> void:
-	_soltar_todo()
+	soltar_todo()
 	activo = false
 	velocity = Vector2.ZERO
 	animado.poner("caer" if cae else "quieto", -1 if cae else 0)
 
 
-func _soltar_todo() -> void:
+func soltar_todo() -> void:
 	for m in [_trepar, _ramas, _liana, _escalar, _tronco, _empujar, nado, derribo, manos]:
 		m.abortar()
 
@@ -310,7 +310,7 @@ func _soltar_todo() -> void:
 func reaparecer(pos: Vector2) -> void:
 	animado.visible = true
 	animado.speed_scale = 1.0
-	_soltar_todo()
+	soltar_todo()
 	for c in get_collision_exceptions():
 		remove_collision_exception_with(c)
 	animado.rotation = 0.0

@@ -7,7 +7,7 @@ extends RefCounted
 ## de escenas/base.json.
 
 ## Claves de los eventos que son posiciones en x (se corren con el mundo).
-const LISTAS_X := ["zona", "bebedero", "comedero", "zona_lena"]
+const LISTAS_X := ["zona", "bebedero", "comedero", "zona_lena", "refuerzos_x"]
 
 var inicios: Array[float] = []      # dónde empieza cada mundo
 var alturas: Array[float] = []      # cuánto se corrió cada mundo en y ("corrida_y")
@@ -254,10 +254,10 @@ func _sumar(res: Dictionary, d: Dictionary, dx: float) -> void:
 func _evento(e: Dictionary, dx: float) -> Dictionary:
 	var c: Dictionary = e.duplicate(true)
 	for k in c:
-		if k == "x" or String(k).ends_with("_x"):
-			c[k] = float(c[k]) + dx
-		elif k in LISTAS_X and c[k] is Array:
+		if k in LISTAS_X and c[k] is Array:
 			c[k] = c[k].map(func(v): return float(v) + dx)
-		elif k == "tandas":                   # las de la estampida llevan su propia x
+		elif k == "x" or String(k).ends_with("_x"):
+			c[k] = float(c[k]) + dx
+		elif k in ["tandas", "arboles"] and c[k] is Array and not c[k].is_empty() and c[k][0] is Dictionary:   # cada uno con su propia x
 			c[k] = c[k].map(func(t): return _evento(t, dx))
 	return c

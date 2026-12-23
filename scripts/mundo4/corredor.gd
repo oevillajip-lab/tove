@@ -68,6 +68,11 @@ func _physics_process(delta: float) -> void:
 			return
 	else:
 		_vel = move_toward(_vel, 0.0, 500.0 * delta)
+	_avanzar(delta)
+
+
+## Un cuadro hacia adelante a _vel: sigue el relieve y salta los barrancos.
+func _avanzar(delta: float) -> void:
 	if not _salto.is_empty():
 		_en_el_aire(delta)
 		return

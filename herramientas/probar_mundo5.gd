@@ -201,3 +201,190 @@ func _silencio() -> void:
 		if e.termino():
 			break
 	comprobar(e.termino() and Ambiente.callado and Viento.callado, "no queda ningún animal: silencio total")
+
+
+## El Ao Ao, empezando en x. Con "vista", sin la escena de presentación.
+func _ao_ao(x: float, vista := true) -> PersecucionAoAo:
+	_con5(["ao_ao_persigue"])
+	await _poner(x, j.escena.terreno.altura_en(x0 + x, dy + 500) - 10.0)
+	await _cuadros(4)
+	var p: PersecucionAoAo = _nodo(PersecucionAoAo)
+	if vista:
+		p._vista = true
+		p.manada[0].visible = false
+		p.manada[0].gesto("quieto")
+		p._pasar("espera")
+	return p
+
+
+## Corre a la derecha hasta x saltando donde se pide (sin soltar).
+func _corre(x: float, saltos := []) -> bool:
+	var ok := await _corre_con_salto(x, saltos)
+	return ok
+
+
+## Debajo de una rama: salta, se cuelga y sube.
+func _a_la_rama(que: String) -> void:
+	comprobar(await _colgarse_y_subir() and n.en_rama, que + " " + _donde())
+
+
+func _entrada() -> void:
+	var p := await _ao_ao(15480, false)
+	Input.action_press("derecha")
+	for k in 200:
+		await _cuadros(1)
+		if n.congelado:
+			break
+	comprobar(n.congelado and p.fase == "entra", "se corta el control " + _donde())
+	for k in 1500:
+		await _cuadros(1)
+		if p.fase == "corre":
+			break
+	comprobar(p.fase == "corre" and not n.congelado, "después de los gestos empieza la corrida")
+	Input.action_release("derecha")
+	for k in 400:
+		await _cuadros(1)
+		if not n.activo:
+			break
+	comprobar(not n.activo, "si se queda quieto lo agarra " + _donde())
+	for k in 400:
+		await _cuadros(1)
+		if n.activo:
+			break
+	await _corre(15820)
+	await _cuadros(60)
+	comprobar(n.activo and p.fase == "corre", "reaparece y arranca sin repetir la escena " + _donde())
+
+
+func _arbol_1() -> void:
+	var p := await _ao_ao(15950)
+	await _corre(17255)
+	await _a_la_rama("se sube al primer árbol")
+	await _corre(17600, [17428])
+	await _cuadros(30)
+	comprobar(n.activo and n.is_on_floor(), "salta de la rama al otro lado " + _donde())
+	comprobar(not p.arboles[0].caido, "llegó con el árbol todavía en pie (golpes: %d)" % p.arboles[0].recibidos)
+	comprobar(await _corre(19400), "se cae a la ladera, se desliza y sigue por el llano " + _donde())
+	await _cuadros(60)
+	comprobar(p.manada[0].position.x > x0 + 17700, "el Ao Ao cruzó atrás de él")
+
+
+func _se_cae_con_el_arbol() -> void:
+	var p := await _ao_ao(16500)
+	await _corre(17255)
+	await _a_la_rama("se sube al primer árbol")
+	for k in 900:
+		await _cuadros(1)
+		if not n.activo:
+			break
+	comprobar(p.arboles[0].cayendo or p.arboles[0].caido, "a los cabezazos el árbol se viene abajo")
+	comprobar(not n.activo, "si no saltó, cae con él y lo agarran " + _donde())
+	for k in 400:
+		await _cuadros(1)
+		if n.activo:
+			break
+	await _cuadros(40)
+	comprobar(n.activo and mio(n.global_position.x) > 16900 and p.arboles[0].recibidos == 0, "reaparece antes del árbol, otra vez en pie " + _donde())
+
+
+func _arbol_2() -> void:
+	var p := await _ao_ao(19300)
+	comprobar(await _corre(20200, [19612]), "salta el barranco chico " + _donde())
+	await _a_la_rama("se sube a la primera rama")
+	await _ir(20260, [], true)
+	await _a_la_rama("se sube a la segunda")
+	Input.action_press("derecha")
+	for k in 200:
+		await _cuadros(1)
+		if mio(n.global_position.x) > 20335:
+			break
+	await _deslizar(Vector2(0, -120))
+	for k in 60:
+		await _cuadros(1)
+		if n.en_liana():
+			break
+	comprobar(n.en_liana(), "salta a la liana " + _donde())
+	await _soltar_al_otro_lado()
+	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > 20560, "cae del otro lado " + _donde())
+	comprobar(not p.arboles[1].caido, "con el árbol todavía en pie (golpes: %d)" % p.arboles[1].recibidos)
+
+
+## Colgado, espera el vaivén hacia la derecha y salta.
+func _soltar_al_otro_lado() -> void:
+	for k in 200:
+		await _cuadros(1)
+		var l := n._liana.liana as Liana if n.en_liana() else null
+		if l == null or (l.vel_ang < 0.0 and l.angulo < -0.12) or k > 90:
+			break
+	Gestos.solto_liana_dir = 1.0
+	await _soltar_dedo()
+	await _cuadros(60)
+	Input.action_release("derecha")
+	await _cuadros(20)
+
+
+func _pindo() -> void:
+	var p := await _ao_ao(20950)
+	await _corre(21610)
+	comprobar(await _palmera(150), "se abraza al pindó " + _donde())
+	var rondaron := 0
+	for k in 2400:
+		await _cuadros(1)
+		if k == 500:
+			await _foto("ronda")
+			rondaron = p.manada.filter(func(a): return a.visible and absf(a.position.x - n.global_position.x) < 700).size()
+		if p.fase == "calma" or not n.activo:
+			break
+	comprobar(n.activo and rondaron >= 5, "lo rodean %d y no le hacen nada" % rondaron)
+	comprobar(p.fase == "calma", "se cansan y se van")
+	await _deslizar(Vector2(0, 120))
+	await _cuadros(200)
+	await _soltar_dedo()
+	comprobar(await _ir(22600), "baja y sigue " + _donde())
+
+
+const SALTOS := [22950, 23510, 23950, 24610, 25000, 25590]
+
+
+func _barrancos_5() -> void:
+	var p := await _ao_ao(22300)
+	p._pasar("calma")
+	comprobar(await _corre(26000, SALTOS), "salta los seis barrancos con la manada atrás " + _donde())
+	comprobar(p.fase == "segunda", "la manada ya venía corriendo")
+	Input.action_press("derecha")
+	for k in 60:
+		await _cuadros(1)
+		if mio(n.global_position.x) > 26062:
+			break
+	await _deslizar(Vector2(0, -120))
+	for k in 60:
+		await _cuadros(1)
+		if n.en_liana():
+			break
+	comprobar(n.en_liana(), "se agarra de la liana " + _donde())
+	await _soltar_al_otro_lado()
+	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > 26440, "cruza con la liana " + _donde())
+
+
+func _arbol_grande() -> void:
+	var p := await _ao_ao(26700)
+	p._pasar("calma")
+	await _corre(27510)
+	await _a_la_rama("primera rama del árbol grande")
+	await _ir(27545, [], true)
+	await _a_la_rama("segunda")
+	await _deslizar(Vector2(0, -120))
+	for k in 40:
+		await _cuadros(4)
+		if k == 10:
+			Gestos.subir_colgado = true
+		if k == 18:
+			await _soltar_dedo()
+	comprobar(n.en_rama, "tercera " + _donde())
+	await _corre(27885, [27690])
+	await _cuadros(40)
+	comprobar(n.activo and n.is_on_floor(), "salta de la punta al otro lado " + _donde())
+	comprobar(not p.arboles[2].caido, "con el árbol todavía en pie (golpes: %d)" % p.arboles[2].recibidos)
+	comprobar(await _corre(28600), "a salvo " + _donde())
+	await _cuadros(200)
+	comprobar(n.activo and p.fase == "fin", "la manada queda del otro lado")
