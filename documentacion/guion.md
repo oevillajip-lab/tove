@@ -175,7 +175,17 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - **La cueva:** entrás y es oscuridad total, no hay nada. Se cortan los controles. Se escucha un fuego que se prende y ahí está el **Pombero**,
   con la leña encendida en la mano. Se da vuelta y camina; el niño lo sigue solo, 5 o 6 segundos. Solo se ven él, su fuego y el niño al acercarse.
 - Salen del otro lado: el Pombero prende una fogata con su leña y se sienta al lado, como la primera vez. Vuelve el control.
-- Se puede agarrar una leña, como siempre. **Falta decidir para qué sirve esta vez.** Oscar paró acá.
+- Se puede agarrar una leña, como siempre. Para qué sirve: parte 6.
+
+**Dictado de Oscar, parte 6 (24/12) · La leña y los muchos Yvy Póra** (idea de la leña aprobada)
+
+- Agarrás la leña y avanzás por una zona repleta de matorrales: son muchísimos Yvy Póra, de distintos tamaños y movimientos.
+- **Con el fuego en la mano no te hacen daño:** se mueven cuando te acercás, expectantes, pero le tienen miedo.
+- Con la leña no se puede trepar ni usar lianas. En los barrancos con liana hay que tirarla al otro lado.
+- **Apenas la soltás, se levantan todos y te persiguen.** Corrés y cruzás. Los de atrás vuelven a ser matorral, pero se levantan los del lado
+  nuevo, hasta que agarrás la leña: ahí se acuestan todos otra vez. Se repite, avanzando.
+- Hasta que, en un momento, **empiezan a pararse todos**. Oscar paró acá.
+- A los Ao Ao el fuego no les hace nada: contra ellos solo sirve el pindó.
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
