@@ -12,17 +12,18 @@ const VUELTAS := 2.0            # enrollada, cuántas vueltas da el cuerpo...
 const SUBE_VUELTA := 11.0       # ... y cuánto sube cada una sobre la de abajo (grados)
 const GRUESO := 0.050           # de la columna al lomo (en medidas del modelo)
 # inclinación del cuello en cuatro tramos y de la cabeza (grados: 0 adelante, 90 arriba), cuánto se estira,
-# cuánto asoma la base del cuello (px) y dónde van los brazos
+# cuánto asoma la base del cuello (px) dónde van los brazos y cuánto abre el pico (0 a 1)
+const PICO := Vector2(-10.0, 36.0)     # grados: cerrado y abierto del todo (vino modelado entreabierto)
 const POSTURAS := {
-	"hundida": [[60.0, 80.0, 80.0, 60.0], 0.0, 1.0, -1050.0, -70.0],
-	"alta": [[62.0, 98.0, 108.0, 92.0], -8.0, 1.25, -70.0, 0.0],
-	"amenaza": [[48.0, 108.0, 136.0, 84.0], -30.0, 1.3, -60.0, 25.0],
-	"ataque": [[52.0, 78.0, 62.0, 26.0], -22.0, 1.45, -50.0, 8.0],
-	"saluda": [[48.0, 62.0, 8.0, -42.0], -38.0, 1.3, -70.0, -60.0],
-	"mira": [[50.0, 48.0, -4.0, -30.0], -8.0, 1.25, -40.0, -55.0],
-	"repta": [[26.0, 50.0, 60.0, 40.0], -10.0, 1.1, 10.0, -75.0],
-	"ofrece": [[16.0, 40.0, 58.0, 52.0], -4.0, 1.1, 8.0, -95.0],
-	"nada": [[24.0, 62.0, 84.0, 74.0], -4.0, 1.12, 0.0, -100.0],
+	"hundida": [[60.0, 80.0, 80.0, 60.0], 0.0, 1.0, -1050.0, -70.0, 0.0],
+	"alta": [[62.0, 98.0, 108.0, 92.0], -8.0, 1.25, -70.0, 0.0, 0.1],
+	"amenaza": [[48.0, 108.0, 136.0, 84.0], -30.0, 1.3, -60.0, 25.0, 1.0],
+	"ataque": [[52.0, 78.0, 62.0, 26.0], 6.0, 1.45, -50.0, 8.0, 1.0],
+	"saluda": [[48.0, 62.0, 8.0, -42.0], -38.0, 1.3, -70.0, -60.0, 0.1],
+	"mira": [[50.0, 48.0, -4.0, -30.0], -8.0, 1.25, -40.0, -55.0, 0.08],
+	"repta": [[26.0, 50.0, 60.0, 40.0], -10.0, 1.1, 10.0, -75.0, 0.25],
+	"ofrece": [[16.0, 40.0, 58.0, 52.0], -4.0, 1.1, 8.0, -95.0, 0.05],
+	"nada": [[24.0, 62.0, 84.0, 74.0], -4.0, 1.12, 0.0, -100.0, 0.12],
 }
 
 var agua_y := 0.0
@@ -62,6 +63,7 @@ func iniciar(esc: Escena, x: float, mira: float) -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = preload("res://shaders/serpiente.gdshader")
 	_mat.set_shader_parameter("hombro", _hombro)
+	_mat.set_shader_parameter("bisagra", malla.get_meta("bisagra"))
 	for d in [Vector2(-0.8, 0), Vector2(0.8, 0), Vector2(0, -0.8), Vector2.ZERO]:   # las primeras, borde suave
 		var m := MeshInstance2D.new()
 		m.mesh = malla
@@ -117,7 +119,7 @@ func _physics_process(delta: float) -> void:
 	var k := smoothstep(0.0, 1.0, _k)
 	for i in 4:
 		_pose[0][i] = lerpf(_de[0][i], _a[0][i], k)
-	for i in range(1, 5):
+	for i in range(1, 6):
 		_pose[i] = lerpf(_de[i], _a[i], k)
 	position.x += velocidad * delta
 	position.y = agua_y - _pose[3] * 0.75 + sin(_t * 1.1) * 9.0 * ondula * (1.0 - enrosca) - alza
@@ -159,6 +161,8 @@ func _curvar() -> void:
 	_mat.set_shader_parameter("columna", _puntos)
 	_mat.set_shader_parameter("escala", escala)
 	_mat.set_shader_parameter("cabeza", Vector2(deg_to_rad(_pose[1] + sin(_t * 0.7) * 2.5 + sin(_t * 3.4) * 7.0 * habla), angulos[N - 1].y))
+	var pico: float = _pose[5] + 0.05 * sin(_t * 1.1) + 0.55 * habla * maxf(0.0, sin(_t * 6.8) * (0.7 + 0.3 * sin(_t * 2.3)))
+	_mat.set_shader_parameter("boca", deg_to_rad(lerpf(PICO.x, PICO.y, clampf(pico, 0.0, 1.0))))
 	var b := deg_to_rad(_pose[4])
 	var tira := sin(_t * 3.2) * 0.75 * brazada
 	_mat.set_shader_parameter("brazos", Vector2(b + sin(_t * 1.3) * 0.10 + tira, b + sin(_t * 1.1 + 1.0) * 0.12 - tira))

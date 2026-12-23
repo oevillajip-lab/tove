@@ -212,7 +212,7 @@ func _temblar(fuerza: float, segundos: float) -> void:
 
 
 ## Se corta el control y la vista se abre: arriba solo hay un lomo que respira entre el pasto. Despierta de a una
-## las cabezas, se levanta, lo mira, camina hasta la roca y la empuja a tirones. Después se queda mirando, da la
+## las cabezas, se levanta, ruge, camina hasta la roca y la empuja a tirones. Después se queda mirando, da la
 ## vuelta a pasos y se va por el campo.
 func _secuencia_teju() -> void:
 	nino.congelado = true
@@ -225,7 +225,7 @@ func _secuencia_teju() -> void:
 	await get_tree().create_timer(2.8, false, true).timeout
 	Ambiente.tocar(self, "arbol_cae", -9.0, 0.36)
 	await _teju.hacer("levantarse")
-	await _teju.hacer("mirar", 1, 1.5)
+	await _teju.rugir()
 	await _teju.hacer("caminar", PASOS)
 	await _teju.hacer("afirmarse")
 	_empujar_roca()

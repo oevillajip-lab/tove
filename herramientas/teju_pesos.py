@@ -8,6 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
+import mandibula
+
 FBX = Path(__file__).resolve().parent.parent / "fuentes/3d/teju_jagua/teju_jagua_rig_tripo.fbx"
 LIENZO = (0.68, 0.68)      # del borde al centro del cuerpo, y del borde de arriba al suelo
 CADERA = np.array([0.06, 0.0, 0.15])
@@ -22,6 +24,16 @@ CUELLOS = np.array([
     [[-0.19, 0.02, 0.30], [-0.23, 0.03, 0.37], [-0.24, 0.04, 0.46], [-0.33, 0.04, 0.53]],
     [[-0.18, -0.02, 0.29], [-0.21, -0.02, 0.35], [-0.20, -0.04, 0.44], [-0.12, -0.09, 0.50]],
     [[-0.18, -0.04, 0.27], [-0.20, -0.07, 0.31], [-0.19, -0.11, 0.35], [-0.12, -0.17, 0.35]]])
+# (bisagra, comisura, hueco entre los dientes) de cada boca, de costado
+BOCAS = np.array([
+    [[-0.4201, 0.2145], [-0.4354, 0.2018], [-0.4566, 0.1853]],
+    [[-0.4235, 0.3253], [-0.4466, 0.3149], [-0.4658, 0.3033]],
+    [[-0.3684, 0.4498], [-0.3915, 0.4436], [-0.4165, 0.4367]],
+    [[-0.3803, 0.3429], [-0.4026, 0.3359], [-0.4207, 0.3198]],
+    [[-0.2723, 0.5043], [-0.2946, 0.4978], [-0.3262, 0.4924]],
+    [[-0.1807, 0.4619], [-0.1588, 0.4561], [-0.1250, 0.4515]],
+    [[-0.1836, 0.3358], [-0.1632, 0.3269], [-0.1316, 0.3188]]])
+CIERRA, ABRE = 17.0, 20.0      # grados: vino modelado con la boca abierta; cerrada las junta y rugiendo abre más
 # (arriba, codo o rodilla, tobillo)
 PATAS = {
     "F+": np.array([[-0.205, 0.105, 0.165], [-0.198, 0.128, 0.110], [-0.236, 0.124, 0.052]]),
@@ -80,7 +92,7 @@ def leer():
 
 
 class Malla:
-    # huesos: 0 cadera, 1 pecho, 2-6 cola, 7-27 cuellos (7 x 3), 28-39 patas (4 x muslo, canilla, pie)
+    # huesos: 0 cadera, 1 pecho, 2-6 cola, 7-27 cuellos (7 x 3), 28-39 patas (4 x muslo, canilla, pie), 40-46 mandíbulas
     _guardada = None
 
     def __init__(self):
@@ -93,7 +105,7 @@ class Malla:
     def _pesar(self):
         v = self.v
         x, y, z = v.T
-        w = np.zeros((len(v), 40))
+        w = np.zeros((len(v), 47))
         w[:, 0] = suave(-0.17, 0.04, x)
         w[:, 1] = 1 - w[:, 0]
         for i in range(5):                                   # la cola toma el peso de a tramos
@@ -115,6 +127,10 @@ class Malla:
         w *= (1 - k0)[:, None]
         for j, q in enumerate((k0 * (1 - k1), k0 * k1 * (1 - k2), k0 * k1 * k2)):
             w[np.arange(len(v)), 7 + 3 * cual + j] += q
+        for k, b in enumerate(BOCAS):
+            q = mandibula.peso(v, self.caras, w[:, 9 + 3 * k] > 0.5, *b) * w[:, 9 + 3 * k]
+            w[:, 40 + k] = q
+            w[:, 9 + 3 * k] -= q
         for i, (n, (a, b, c)) in enumerate(PATAS.items()):
             lado = 1 if n[1] == "+" else -1
             dentro = suave(0.035, 0.065, y * lado) if n[0] == "F" else suave(0.02, 0.05, y * lado)
@@ -158,7 +174,7 @@ class Malla:
 
     def posar(self, s):
         """La malla en la postura s (ver animar_teju_jagua.parado)."""
-        m = np.zeros((40, 4, 4))
+        m = np.zeros((47, 4, 4))
         cad = CADERA + [s["adelante"], s["lado"], s["cadera"]]
         pec = PECHO + [s["adelante"], s["lado"] * 0.8, s["pecho"]]
         inclina = entre(PECHO - CADERA, pec - cad)
@@ -180,6 +196,7 @@ class Malla:
                 g = s["cuellos"][k][j] * (sentido if j == 2 else 1)
                 padre = padre @ en(c[j], rot("y", g) @ rot("z", s["ladeo"][k] * 0.4))
                 m[7 + 3 * k + j] = padre
+            m[40 + k] = padre @ en([BOCAS[k][0][0], 0, BOCAS[k][0][1]], rot("y", -sentido * (s["bocas"][k] * (CIERRA + ABRE) - CIERRA)))
         vuelta = rot("z", s["giro"])
         for i, (n, (a, b, c)) in enumerate(PATAS.items()):
             px, alto, incl = s["patas"][n]

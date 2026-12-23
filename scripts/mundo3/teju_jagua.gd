@@ -36,6 +36,17 @@ func hacer(anim: String, vueltas := 1, ritmo := 1.0) -> void:
 		await termino
 
 
+## Ruge: el sonido empieza cuando abren las bocas (la de arriba primero) y vibra todo.
+func rugir() -> void:
+	get_tree().create_timer(0.4, false, true).timeout.connect(func():
+		Ambiente.tocar(get_parent(), "jaguar_rugido", 0.0, 0.52)
+		Ambiente.tocar(get_parent(), "pecari_grunido", -8.0, 0.4)
+		var cam := get_viewport().get_camera_2d() as Camara
+		if cam:
+			cam.temblar(6.0, 2.4))
+	await hacer("rugir")
+
+
 ## Cuánto llega hacia adelante en este cuadro (px desde su centro).
 func frente(anim := "", cuadro := 0) -> float:
 	var lista: Array = datos["empujar"]["frente"]

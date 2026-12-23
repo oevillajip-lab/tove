@@ -4,6 +4,13 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 23/12 · Don Claudio · Bocas de los mitos
+
+- Teju Jagua (siete mandíbulas), Mbói Tu'ĩ (pico) y Ao Ao abren y cierran la boca: `herramientas/mandibula.py` reparte los puntos
+  entre arriba y abajo con tres marcas (bisagra, comisura, hueco entre los dientes). El "hueso de mandíbula" del Ao Ao era toda la cara.
+- Teju: animación nueva `rugir` (después de levantarse), bosteza al despertar, jadea y resopla al empujar. Movimientos en `teju_poses.py`.
+- Mbói: el sexto valor de cada postura es cuánto abre el pico; con `habla` lo mueve. En 2D Godot no acepta CUSTOM2: va en UV.x.
+
 ## Estado actual
 
 - 23/12/2026 · Don Claudio · **Comienzo, caída nueva (Oscar):** ya no cae de panza. Usa el salto normal, toca con los pies, se le doblan las

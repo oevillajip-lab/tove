@@ -14,6 +14,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+import mandibula
+
 RAIZ = Path(__file__).resolve().parent.parent
 K = 420                 # px del dibujo por unidad del modelo (mide 1 de largo)
 FINO = 3
@@ -25,7 +27,10 @@ CACHE = Path(tempfile.gettempdir()) / "ao_ao_malla.npz"
 
 LOMO = ["tripo::1_Left_Limb_0", "tripo::Spine_0", "tripo::Spine_1", "tripo::Spine_2", "tripo::Head_0"]
 CUELLO = ["tripo::Head_1", "tripo::Head_2", "tripo::Head_3", "tripo::Head_4", "tripo::Head_5"]
-MANDIBULA = "bone_29"
+MANDIBULA = "bone_29"      # vino con toda la cara: acá se le deja solo la mandíbula
+# de costado: bisagra, comisura, hueco entre el colmillo y el hocico, mentón
+BOCA = np.array([[.353, .386], [.381, .379], [.440, .347], [.4217, .297]])
+CIERRA = 16.0              # grados: vino con la boca abierta. "boca" se cuenta desde cerrada; 38, abierta del todo
 COLA = ["bone_30", "bone_31"]
 # cada pata: (huesos, cuántos de arriba quedan fijos al cuerpo, hacia dónde dobla)
 PATAS = {
@@ -99,6 +104,11 @@ class Malla:
         self.i = {n: k for k, n in enumerate(d["nombres"])}
         self.h, self.p = d["cabeza"][:, [0, 2]], d["punta"][:, [0, 2]]
         self.v, self.w, self.caras = d["v"], d["w"], d["caras"]
+        m, craneo = self.i[MANDIBULA], self.i[CUELLO[3]]
+        cara = self.w[:, m] + self.w[:, craneo] + self.w[:, self.i[CUELLO[4]]]
+        q = mandibula.peso(self.v, self.caras, cara > 0.5, *BOCA) * self.w[:, m]
+        self.w[:, craneo] += self.w[:, m] - q
+        self.w[:, m], self.h[m] = q, BOCA[0]
 
     def posar(self, s):
         n = len(self.i)
@@ -124,7 +134,7 @@ class Malla:
             o[b] = o[antes] + rot(g[antes]) @ (self.h[b] - self.h[antes])
             antes = b
         m, craneo = self.i[MANDIBULA], self.i[CUELLO[3]]
-        g[m], o[m] = g[craneo] - s["boca"], o[craneo] + rot(g[craneo]) @ (self.h[m] - self.h[craneo])
+        g[m], o[m] = g[craneo] - s["boca"] + CIERRA, o[craneo] + rot(g[craneo]) @ (self.h[m] - self.h[craneo])
         antes = ix[0]
         for k, nombre in enumerate(COLA):
             b = self.i[nombre]
@@ -203,7 +213,7 @@ def correr(t):
     s["z"] = -0.015 + 0.028 * math.cos(TAU * (t - 0.98))
     s["cuello"] = -16.0 - 8.0 * math.sin(TAU * (t - 0.1))
     s["cabeza"] = -6.0 + 5.0 * math.sin(TAU * (t - 0.25))
-    s["boca"] = 6.0
+    s["boca"] = 15.0 + 12.0 * math.sin(TAU * (t - 0.2))      # jadea con cada galope
     s["cola"] = -28.0 + 14.0 * math.sin(TAU * (t - 0.3))
     return s
 
@@ -217,6 +227,7 @@ def caminar(t):
     s["cuello"] = -9.0 + 4.0 * math.sin(2 * TAU * (t - 0.1))
     s["cabeza"] = 2.5 * math.sin(2 * TAU * (t - 0.2))
     s["cola"] = 12.0 * math.sin(TAU * t)
+    s["boca"] = 8.0 + 6.0 * math.sin(2 * TAU * t)
     return s
 
 
@@ -228,7 +239,7 @@ def quieto(t):
     s["cuello"] = -6.0 + 3.5 * math.sin(TAU * t)
     s["cabeza"] = 3.0 * math.sin(TAU * t - 1.0)
     s["cola"] = 16.0 * math.sin(2 * TAU * t)
-    s["boca"] = 3.0 * r
+    s["boca"] = 3.0 + 8.0 * r
     return s
 
 
@@ -251,7 +262,7 @@ def escarbar(t):
     m = tramo(t, 0.68, 0.74) * (1 - tramo(t, 0.88, 0.94))
     s["cuello"] += 15.0 * m * math.sin(TAU * 3.2 * t)
     s["cabeza"] += 22.0 * m * math.sin(TAU * 3.2 * t - 0.9)
-    s["boca"] = 10.0 * baja + 6 * m
+    s["boca"] = 8.0 * baja + 28.0 * m                      # ruge sacudiendo la cabeza
     s["cola"] = 30.0 * math.sin(TAU * 4 * t) * math.sin(math.pi * t)
     return s
 
@@ -265,6 +276,7 @@ def embestir(t):
     s["cabeza"] = claves(t, [(0, 0), (0.3, -17), (0.54, -22), (0.62, -8), (1, 0)])
     s["inclina"] = claves(t, [(0, 0), (0.34, 5), (0.5, -8), (0.58, -3), (1, 0)])
     s["curva"] = claves(t, [(0, 0), (0.34, 7), (0.54, -8), (0.62, 6), (1, 0)])
+    s["boca"] = claves(t, [(0, 3), (0.3, 12), (0.50, 38), (0.57, 0), (0.68, 0), (0.80, 18), (1, 3)])      # se lanza abierta y muerde
     s["cola"] = claves(t, [(0, 0), (0.5, -40), (1, 0)])
     for n, atras in {"A-": 0.0, "A+": 0.05, "T-": 0.03, "T+": 0.08}.items():
         dx = claves(t, [(0, 0), (0.12 + atras, 0), (0.30 + atras, -0.12), (0.44, -0.12), (0.55, 0.13), (0.72 + atras, 0.13), (0.88 + atras, 0), (1, 0)])
@@ -281,7 +293,7 @@ def saltar(t):
     s["curva"] = claves(t, [(0, -8), (0.25, 9), (0.55, -9), (0.85, -4), (1, -8)])
     s["cuello"] = claves(t, [(0, -14), (0.3, -8), (0.7, 6), (1, -14)])
     s["cola"] = -36.0 * aire
-    s["boca"] = 8.0 * aire
+    s["boca"] = 32.0 * aire
     for n, d in {"A-": 0.0, "A+": 0.05}.items():
         s["patas"][n] = (claves(t, [(0, 0), (0.25 + d, 0.07), (0.5, 0.10), (0.78, 0.22), (1, 0.02)]), claves(t, [(0, 0), (0.28 + d, 0.20), (0.55, 0.17), (0.82, 0.02), (1, 0)]),
                          claves(t, [(0, 0), (0.3, -75), (0.6, -45), (0.82, 5), (1, 0)]))
@@ -298,7 +310,7 @@ def mirar_arriba(t):
     s["inclina"] = 4.0 + 1.0 * r
     s["cuello"] = 24.0 + 5.0 * math.sin(TAU * t)
     s["cabeza"] = 20.0 + 5.0 * math.sin(2 * TAU * t)
-    s["boca"] = 5.0 + 5.0 * r
+    s["boca"] = 4.0 + 32.0 * max(0.0, math.sin(2 * TAU * t)) ** 1.5      # le gruñe dos veces
     s["cola"] = 18.0 * math.sin(2 * TAU * t)
     return s
 
@@ -335,7 +347,7 @@ def encabritarse(t):
     s["x"] = -0.05 * alza
     s["curva"] = -5.0 * alza
     s["cuello"] = -8.0 + 14.0 * alza
-    s["boca"] = 16.0 * max(0.0, alza)
+    s["boca"] = 38.0 * max(0.0, alza)
     s["cola"] = 34.0 * math.sin(TAU * 3 * t)
     for n, f in {"A-": 0.0, "A+": 0.5}.items():
         k = max(0.0, alza)
@@ -357,7 +369,7 @@ def devorar(t):
     s["z"] = -0.045
     s["cuello"] = -40.0 + 15.0 * tira
     s["cabeza"] = -12.0 + 9.0 * math.sin(3 * TAU * t)
-    s["boca"] = 12.0 * (1 - tira)
+    s["boca"] = 32.0 * (1 - tira)
     s["curva"] = 5.0 * tira
     s["cola"] = 26.0 * math.sin(2 * TAU * t)
     return s

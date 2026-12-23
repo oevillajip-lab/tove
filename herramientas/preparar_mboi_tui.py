@@ -15,11 +15,16 @@ from pathlib import Path
 import bpy
 import numpy as np
 
+sys.path.insert(0, str(Path(__file__).parent))
+import mandibula
+
 FBX = Path(__file__).resolve().parent.parent / "fuentes/3d/mboi_tui/mboi_tui_rig_tripo.fbx"
 TRIANGULOS = 0.28          # parte de la malla que se conserva: en silueta no se nota
 # la columna en reposo, de la punta de la cola a la base del cráneo (x, z), a ojo; después se centra sola
 COLUMNA = np.array([[-.487, .029], [-.42, .052], [-.327, .028], [-.249, .073], [-.183, .100], [-.065, .036], [.014, .058], [.106, .103],
                     [.22, .046], [.30, .040], [.36, .075], [.385, .135], [.375, .225], [.352, .305], [.325, .372]])
+# del pico: bisagra, comisura, hueco entre las puntas y punta de abajo
+PICO = np.array([[.3497, .4180], [.3661, .4148], [.4005, .3859], [.3927, .3690]])
 CRANEO, HOMBRO = np.array([.325, .372]), np.array([.355, .295])
 
 
@@ -92,7 +97,9 @@ def main():
     cab = xz - linea[-1]
     usa = brazo > .5
     rig = np.where(usa[:, None], bra, cab)
-    json.dump({"largo": float(largo), "hombro": kh / (len(linea) - 1), "caras": tri.ravel().tolist(),
+    pico = mandibula.peso(v, tri, cabeza > .5, *PICO)
+    json.dump({"pico": pico.round(4).tolist(), "bisagra": (PICO[0] - linea[-1]).round(5).tolist(),
+               "largo": float(largo), "hombro": kh / (len(linea) - 1), "caras": tri.ravel().tolist(),
                "cuerpo": np.stack([i / (len(linea) - 1), a, n, y], 1).round(5).ravel().tolist(),
                "rigido": np.stack([rig[:, 0], rig[:, 1], cabeza, brazo * usa], 1).round(5).ravel().tolist(),
                "reposo": np.degrees(np.arctan2(tan[::20, 1], tan[::20, 0])).round(1).tolist()}, open(sys.argv[1], "w"))
