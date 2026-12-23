@@ -26,8 +26,15 @@ func armar(escena: Escena, n: Nino) -> void:
 		var k := 0
 		var x := desde
 		while x < hasta:
-			for y in _pisos(escena.terreno, x + 40.0):
-				_cartel(Vector2(x + 40.0, y), _nombre(m, k))
+			for dx in range(40, 960, 60):            # si justo ahí hay un pozo, en el primer suelo que siga: ningún tramo sin cartel
+				var pisos := _pisos(escena.terreno, x + dx)
+				if pisos.is_empty() and dx == 940:      # es todo agua: flota en la superficie
+					var agua := escena.agua_en(x + 500.0)
+					pisos.assign([agua.superficie] if agua else [])
+				for y in pisos:
+					_cartel(Vector2(x + dx, y), _nombre(m, k))
+				if not pisos.is_empty():
+					break
 			k += 1
 			x += TRAMO
 	var capa := CanvasLayer.new()
