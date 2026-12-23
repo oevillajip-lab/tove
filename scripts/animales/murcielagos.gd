@@ -2,7 +2,8 @@ class_name Murcielagos
 extends Node2D
 ## Una colonia de murciélagos que cuida un tramo ("zona"). Si el niño pasa haciendo ruido
 ## (corriendo, saltando; en sigilo no), bajan desde arriba de la pantalla, lo rodean y él
-## corre solo hacia atrás hasta "retroceso_x"; después suben y vuelven a cuidar.
+## corre solo un tramo corto hacia atrás (CORRIDA, o hasta "retroceso_x" si está más cerca); si choca con algo,
+## ahí termina: el control siempre vuelve. Después suben y vuelven a cuidar.
 ## Con la leña encendida tardan más en atacar y se quedan un poco lejos de la llama;
 ## un golpe de leña cerca los espanta para siempre.
 ## cfg: {zona: [x0, x1], retroceso_x, cantidad}
@@ -10,6 +11,8 @@ extends Node2D
 enum Estado { CUIDAN, BAJAN, RODEAN, ECHAN, SUBEN, HUYEN }
 
 const VEL := 520.0
+const CORRIDA := 700.0          # lo más que lo hacen retroceder
+const CHOCA := 0.3              # segundos sin avanzar: chocó con algo
 
 var nino: Nino
 var estado := Estado.CUIDAN
@@ -18,6 +21,9 @@ var _retroceso := 0.0
 var _cant := 5
 var _bichos: Array[Dictionary] = []   # {a: Animado, v: Vector2, fase: float}
 var _t := 0.0
+var _hasta := 0.0
+var _lejos := 0.0               # lo más atrás que llegó en esta corrida
+var _quieto := 0.0
 var _tranquilo := false   # entró a la zona en sigilo: este paso no lo atacan (ni al saltar un tronco)
 
 
@@ -45,10 +51,15 @@ func _physics_process(delta: float) -> void:
 		Estado.BAJAN, Estado.RODEAN:
 			if _t > (2.6 if nino.lena.tiene else 1.1):
 				estado = Estado.ECHAN
+				_hasta = maxf(_retroceso, x - CORRIDA)
+				_lejos = x
+				_quieto = 0.0
 				Ambiente.tocar(self, "hojas", -6.0, 1.5)
 		Estado.ECHAN:
 			nino.guion = -1.0 if nino.activo or nino.guion != 0.0 else 0.0
-			if x <= _retroceso or not nino.activo:
+			_quieto = 0.0 if x < _lejos - 1.0 else _quieto + delta
+			_lejos = minf(_lejos, x)
+			if x <= _hasta or _quieto > CHOCA or not nino.activo:
 				nino.guion = 0.0
 				estado = Estado.SUBEN
 				_t = 0.0

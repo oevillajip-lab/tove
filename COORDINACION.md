@@ -6,6 +6,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **B42, murciélagos:** corren al niño 700 px como mucho y, si choca con algo, ahí termina: el control siempre vuelve
+  (vale para todos los mundos). Prueba: `probar_murcielagos.gd`.
 - 22/12/2026 · Don Claudio · **Final del mundo 4 y Mbói Tu'ĩ** (pedido de Oscar). Corrida de Kurupí tres veces más larga (D22 a D34, ~27 s, 13
   barrancos: solos, de a dos, de a tres y dos que bajan) con punto de control en D28. Gesto nuevo del Jasy (`bendecir`, `jasy_luna.gd`): se
   inclina, vara al cielo y el polvo cae de la punta. En la laguna (`final_laguna.gd`) se corta el control: todos frenan, los yacarés, jaguares,
