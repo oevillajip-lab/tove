@@ -22,7 +22,7 @@ const POSTURAS := {
 }
 
 var agua_y := 0.0
-var escala := 1700.0
+var escala := 1275.0            # un cuarto más chica que antes (Oscar, 23/12)
 var velocidad := 0.0            # px/s: la escena la mueve con ir()
 var ondula := 1.0               # cuánto se mece el cuerpo
 var _mat: ShaderMaterial
@@ -111,7 +111,7 @@ func _physics_process(delta: float) -> void:
 	for i in range(1, 5):
 		_pose[i] = lerpf(_de[i], _a[i], k)
 	position.x += velocidad * delta
-	position.y = agua_y - _pose[3] + sin(_t * 1.1) * 9.0 * ondula
+	position.y = agua_y - _pose[3] * 0.75 + sin(_t * 1.1) * 9.0 * ondula
 	_curvar()
 	_mojar(delta)
 

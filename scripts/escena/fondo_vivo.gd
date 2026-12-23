@@ -45,8 +45,8 @@ func armar(esc: Escena, bosque: Node2D) -> void:
 			_plantar(float(e["disparo_x"]), e)
 	for x in esc.datos.get("yvy_lejos", []):
 		var y := YvyLejano.new()
-		_base.add_child(y)
-		_base.move_child(y, _base.animales.get_index())   # el pasto de su base le tapa los pies
+		planos[1].add_child(y)
+		planos[1].move_child(y, planos[1].primer_matorral)   # sus matorrales le tapan los pies
 		y.set_meta("lugar", float(x))
 		_yvys.append(y)
 	for i in esc.inicios.size():
@@ -79,8 +79,8 @@ func pintar(col: Dictionary, cam: Vector2, x: float, dt: float) -> void:
 		plano.pintar(col, cam, dt)
 	for y in _yvys:
 		if _ultimo == -INF:
-			y.iniciar(_base.to_local(cam).x + (float(y.get_meta("lugar")) - cam.x) * p.scroll_scale.x, _base)
-		y.pintar(dt, _base.to_local(cam).x, is_processing() and not is_instance_valid(_fauna) and _base.animales.get_child_count() == 0)
+			y.iniciar(planos[1].centro + (float(y.get_meta("lugar")) - cam.x) * (planos[1].get_parent() as Parallax2D).scroll_scale.x, planos[1])
+		y.pintar(dt, planos[1].centro, is_processing() and not is_instance_valid(_fauna) and _base.animales.get_child_count() == 0)
 	for i in _talas.size():
 		var t := _talas[i]
 		if _ultimo == -INF:

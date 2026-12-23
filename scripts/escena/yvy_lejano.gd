@@ -2,18 +2,17 @@ class_name YvyLejano
 extends Node2D
 ## La previa del Yvy Póra (Oscar): allá lejos, entre los árboles, un arbusto tiembla, se para,
 ## camina, se queda mirando y vuelve a ser arbusto. Una vez por mundo, sin decir qué es.
-## Vive en la base lejana, donde cruzan los animales del fondo, detrás de su pasto.
+## Vive en la orilla donde camina la fauna del fondo (Orilla), con su color y su medida, detrás de sus matorrales.
 
-const TAM := 1.25
-const HUNDE := 34.0          # px dentro del pasto de su base (la niebla le come el borde)
+const TAM := 0.36             # el tamaño que tiene en la persecución, visto en esta capa (como sus animales)
+const HUNDE := 4.0           # px dentro del pasto de su base
 const CAMINA := 7.0           # s caminando
 const PASO := 62.0            # px/s que avanza su caminata a tamaño entero
-const OSCURO := 0.6          # cuánto más oscuro que su plano: se tiene que distinguir
 const ADELANTE := 200.0       # a la derecha del medio de la pantalla cuando el niño llega
 
 var hecho := false
 var activo := false
-var _base: BaseLejana
+var _plano: Orilla
 var _x := 0.0
 var _cuerpo: Animado
 var _mata: Sprite2D
@@ -21,10 +20,10 @@ var _escala := Vector2.ONE
 var _t := 0.0
 
 
-## x: dónde está, en las coordenadas de la base lejana.
-func iniciar(x: float, base: BaseLejana) -> void:
-	_base = base
-	_x = x + ADELANTE
+## x: dónde está, en las coordenadas de su orilla.
+func iniciar(x: float, plano: Orilla) -> void:
+	_plano = plano
+	_x = _claro(x + ADELANTE)
 	_cuerpo = Animado.new()
 	_cuerpo.cargar("res://mitos/yvy_pora", _tono(), 1.0)
 	_cuerpo.tam = TAM
@@ -44,7 +43,7 @@ func pintar(delta: float, centro: float, libre: bool) -> void:
 	if hecho:
 		return
 	if not activo:
-		activo = libre and absf(_x - centro) < 620.0
+		activo = libre and absf(_x - centro) < 380.0
 		return
 	_t += delta
 	var t := _t
@@ -70,14 +69,32 @@ func pintar(delta: float, centro: float, libre: bool) -> void:
 		activo = false
 
 
+## Siempre el color de su plano, como todo lo de su capa.
 func _tono() -> Color:
-	return _base.color.darkened(OSCURO)
+	return _plano.tono
+
+
+## Entre dos troncos de su orilla, donde haya más lugar para verlo caminar.
+func _claro(x: float) -> float:
+	var mejor := x
+	var lugar := -1.0
+	for d in range(-360, 361, 30):
+		var medio := x + d + PASO * TAM * CAMINA * 0.5
+		var libre := 400.0
+		for i in _plano.primer_matorral:
+			var tronco := _plano.get_child(i) as Sprite2D
+			if tronco and tronco != _mata:
+				libre = minf(libre, absf(tronco.position.x - medio))
+		if libre > lugar:
+			lugar = libre
+			mejor = x + d
+	return mejor
 
 
 func _suelo() -> void:
 	position = Vector2(_x, 0.0)
-	_cuerpo.position.y = _base.altura_en(_x + _cuerpo.position.x) + HUNDE
-	_mata.position.y = _base.altura_en(_x + _mata.position.x) + HUNDE
+	_cuerpo.position.y = _plano.altura(_x + _cuerpo.position.x) + HUNDE
+	_mata.position.y = _plano.altura(_x + _mata.position.x) + HUNDE
 
 
 ## k: 0 = arbusto, 1 = de pie.

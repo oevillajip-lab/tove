@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Animales de primer plano:** caminan por su propia loma (`MonteFrente`), nunca sobre el camino, las rocas ni los pozos del niño.
+  **Yvy Póra del fondo:** en la orilla de la fauna, con el color de su capa y su tamaño real (0,36), lejos de las talas (A7, B16, C16).
+  **Mbói Tu'ĩ** 25 % más chico. Pendiente acordado: nueva coreografía del Mbói Tu'ĩ (se retuerce, mira al niño de frente, sale a tierra y se enrolla).
 - 23/12/2026 · Don Claudio · **Jasy del mundo 1:** ya no gira como una hoja (`giro_suave` aplastaba el dibujo). Tiene su media vuelta en 3D
   (`personajes/jasy_jatere/girar`, `render_jasy.py girar`): mira al niño, gira con dos pasitos y sale corriendo.
 - 23/12/2026 · Don Claudio · **D10, pecaríes:** se borraban a 1550 px del niño, que desde el árbol caía justo en el borde del barranco. Ahora lo saltan y siguen;
