@@ -25,7 +25,7 @@ func _correr() -> void:
 		alto = minf(alto, n.global_position.y)
 		cuadros += 1
 	mal += _ver(cuadros < 1300, "la escena termina sola (%.1f s)" % (cuadros / 60.0))
-	mal += _ver(n.global_position.y - alto > 1500.0, "cae desde muy arriba (%d px)" % (n.global_position.y - alto))
+	mal += _ver(n.global_position.y - alto > 600.0 and n.global_position.y - alto < 950.0, "cae de alto, no mortal (%d px)" % (n.global_position.y - alto))
 	mal += _ver(n.activo and not n.trepando and n.guion == 0.0, "vuelve el control")
 	var x := n.global_position.x
 	Input.action_press("derecha")

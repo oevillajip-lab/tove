@@ -6,6 +6,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Comienzo:** el peñasco mide la mitad; el niño cae en un claro sin pasto y queda tendido pegado al suelo (`Apertura._pegar`).
+  Falta: Oscar va a pasar la animación nueva de levantarse despacio; reemplaza a `levantarse`.
 - 23/12/2026 · Don Claudio · **Animales de primer plano:** caminan por su propia loma (`MonteFrente`), nunca sobre el camino, las rocas ni los pozos del niño.
   **Yvy Póra del fondo:** en la orilla de la fauna, con el color de su capa y su tamaño real (0,36), lejos de las talas (A7, B16, C16).
   **Mbói Tu'ĩ** 25 % más chico. Pendiente acordado: nueva coreografía del Mbói Tu'ĩ (se retuerce, mira al niño de frente, sale a tierra y se enrolla).

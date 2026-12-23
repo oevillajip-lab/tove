@@ -1,8 +1,8 @@
 class_name Apertura
 extends Node
 ## El comienzo del juego (Oscar, 22/12): se mira, no se juega, y no tiene cortes. El niño corre por
-## lo alto de un peñasco con los hombres pisándole los talones, salta al vacío y cae desde muy
-## arriba. Ellos llegan al borde y se quedan mirando. Él queda tirado un rato, se levanta, y recién
+## lo alto de un peñasco con los hombres pisándole los talones, salta al vacío y cae de alto,
+## pero no tanto como para matarse (Oscar, 23/12: la mitad). Ellos llegan al borde y se quedan mirando. Él queda tirado un rato, se levanta, y recién
 ## ahí empieza el juego. Se ve una sola vez: muriendo después se vuelve al punto de control.
 ## cfg: {entrada_x, borde_x (la punta del peñasco), personas: [nombres]}
 
@@ -11,6 +11,7 @@ const DETRAS := [230.0, 330.0, 455.0]   # a cuánto lo siguen
 const CAE := 1300.0           # la caída, algo más lenta que un salto: es larga y tiene que verse
 const CAE_MAX := 980.0
 const TIRADO := 1.5           # s quieto en el suelo
+const HUNDIDO := 7.0          # px que el cuerpo tendido se mete en la base: nunca parece flotar
 const GOLPE := 9              # cuadro de "caer_frente" en que toca el suelo
 
 var cfg := {}
@@ -84,12 +85,14 @@ func _physics_process(delta: float) -> void:
 			_caer(delta)
 			_hombres()
 		"tirado":
+			_pegar()
 			if _t > TIRADO + 1.1:
 				_pasar("levanta")
 				_cam.soltar(self)
 				nino.animado.poner("levantarse")
 				nino.animado.speed_scale = 1.15
 		"levanta":
+			_pegar()
 			if not nino.animado.is_playing():
 				_terminar()
 
@@ -101,7 +104,7 @@ func _pasar(fase: String) -> void:
 
 func _caer(delta: float) -> void:
 	_vel.y = minf(_vel.y + CAE * delta, CAE_MAX)
-	_vel.x = move_toward(_vel.x, 240.0, 28.0 * delta)
+	_vel.x = move_toward(_vel.x, 200.0, 150.0 * delta)   # cae en el claro del pie, antes del helecho
 	nino.global_position += _vel * delta
 	if _vel.y < -60.0:
 		nino.animado.poner("salto_corriendo")
@@ -109,7 +112,6 @@ func _caer(delta: float) -> void:
 		nino.animado.poner("caer_frente", int(round(2.5 - 2.5 * cos(_t * 5.0))))
 	var y := terreno.altura_en(nino.global_position.x, nino.global_position.y - 60.0)
 	if _vel.y > 0.0 and nino.global_position.y >= y:
-		nino.global_position.y = y - 9.0             # tendido a la vista, no hundido en el pasto
 		nino.animado.poner("caer_frente", GOLPE)
 		nino.animado.play("caer_frente")
 		nino.animado.speed_scale = 1.3
@@ -117,6 +119,13 @@ func _caer(delta: float) -> void:
 		_cam.temblar(9.0, 0.45)
 		_cam.encuadrar(self, 60.0, 1.12, 0.0)
 		_pasar("tirado")
+
+
+## Tendido o levantándose: lo más bajo de su dibujo, siempre metido en el suelo.
+func _pegar() -> void:
+	var a := nino.animado
+	var y := terreno.altura_en(nino.global_position.x, nino.global_position.y - 90.0)
+	nino.global_position.y = y - a.pies_en(a.animation, a.frame) + HUNDIDO - a.position.y
 
 
 ## Llegan a la orilla, frenan y miran para abajo.
