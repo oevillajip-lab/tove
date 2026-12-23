@@ -111,6 +111,11 @@ func _avanzar(delta: float, dir := sentido) -> void:
 	else:
 		position.x = x
 		position.y = lerpf(position.y, terreno.apoyo(animado, x, arriba), minf(1.0, delta * 18.0))
+	_andar()
+
+
+## Mueve las patas según lo que avanza. Una sola animación por cuadro: poner dos seguidas la reinicia y se desliza.
+func _andar() -> void:
 	animado.poner("correr", -1, clampf(_vel / velocidad, 0.35, 1.35))
 
 

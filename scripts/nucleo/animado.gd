@@ -90,6 +90,13 @@ func poner(nombre: String, cuadro := -1, velocidad := 1.0) -> void:
 		play(nombre)
 
 
+## La empieza de nuevo aunque ya sea la que está puesta.
+func desde_cero(nombre: String) -> void:
+	stop()
+	poner(nombre, 0)
+	play(nombre)
+
+
 func _process(delta: float) -> void:
 	if giro_suave <= 0.0 or not datos.has(animation):
 		return
@@ -134,6 +141,13 @@ func mano() -> Vector2:
 	return position + Vector2(float(m[0]) * esc * mirando, float(m[1]) * esc)
 
 
+## Dónde está la punta de lo que lleva en la mano en el cuadro actual (anim.json "punta"), respecto del nodo.
+func punta() -> Vector2:
+	var lista: Array = datos[animation]["punta"]
+	var p: Array = lista[mini(frame, lista.size() - 1)]
+	return position + Vector2(float(p[0]) * mirando, float(p[1])) * float(datos[animation]["escala"]) * tam
+
+
 ## Dónde poner este personaje para que pise de verdad: el punto más bajo del suelo bajo sus patas (en terreno
 ## desparejo no queda ninguna en el aire) y metido un poco adentro. TODO lo que camina se apoya con esto.
 ## suelo: de x a la altura del suelo (NAN si no hay).
@@ -157,6 +171,12 @@ func medida() -> Vector2:
 		var ref: String = "caminar" if tiene("caminar") else ("correr" if tiene("correr") else String(datos.keys()[0]))
 		_pies["medida"] = Vector2(sprite_frames.get_frame_texture(ref, 0).get_image().get_used_rect().size) * float(datos[ref].get("escala", 1.0))
 	return _pies["medida"] * tam
+
+
+## px/s a los que esa animación no patina: lo que avanzan sus patas por vuelta ("avance" de anim.json).
+func vel_natural(nombre: String) -> float:
+	var d: Dictionary = datos[nombre]
+	return float(d["avance"]) * float(d["escala"]) * tam * fps(nombre) / cantidad(nombre)
 
 
 func fps(nombre: String) -> float:

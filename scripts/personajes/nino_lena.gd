@@ -81,12 +81,8 @@ func _process(delta: float) -> void:
 		_volar(delta)
 	elif tiene:
 		var a := nino.animado
-		var cfg: Dictionary = a.datos.get(a.animation, {})
-		var puntas: Array = cfg.get("punta", [])
-		if not puntas.is_empty():
-			var p: Array = puntas[mini(a.frame, puntas.size() - 1)]
-			var esc := float(cfg.get("escala", 1.0)) * a.tam
-			fuego.global_position = nino.global_position + a.position + Vector2(float(p[0]) * esc * a.mirando, float(p[1]) * esc)
+		if a.datos.get(a.animation, {}).has("punta"):
+			fuego.global_position = nino.global_position + a.punta()
 			if _en_fogata and a.animation == "antorcha_encender":   # la punta se hunde: la llama, en el fuego
 				fuego.global_position.y = minf(fuego.global_position.y, _en_fogata.fuego.global_position.y)
 			elif a.animation != "antorcha_encender":

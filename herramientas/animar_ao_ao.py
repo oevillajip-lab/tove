@@ -218,10 +218,14 @@ def correr(t):
     return s
 
 
+PASO = 0.30                                              # lo que pisa cada pata caminando
+
+
 def caminar(t):
     s = parado()
     for n, f in {"T-": 0.0, "A-": 0.25, "T+": 0.5, "A+": 0.75}.items():
-        s["patas"][n] = paso(t - f, 0.20, 0.64, 0.055)
+        dx, z, i = paso(t - f, PASO, 0.64, 0.085)
+        s["patas"][n] = (dx + (0.0 if n[0] == "A" else 0.03), z, i)
     s["z"] = -0.008 + 0.007 * math.cos(2 * TAU * t)
     s["inclina"] = 1.6 * math.sin(2 * TAU * (t + 0.1))
     s["cuello"] = -9.0 + 4.0 * math.sin(2 * TAU * (t - 0.1))
@@ -378,7 +382,7 @@ def devorar(t):
 # nombre: (función, cuadros, fps, bucle, avance en unidades, cuadro del golpe)
 ANIMS = {
     "quieto": (quieto, 20, 10, True, 0, None),
-    "caminar": (caminar, 20, 20, True, 0.20 / 0.64, None),
+    "caminar": (caminar, 20, 20, True, PASO / 0.64, None),
     "correr": (correr, 16, 26, True, 0.33 / 0.36, None),
     "escarbar": (escarbar, 44, 20, False, 0, None),
     "embestir": (embestir, 26, 22, False, 0, 14),

@@ -5,10 +5,12 @@ La leña se agrega acá: una raja de madera de la fogata, atravesando el puño
 (de los nudillos del meñique a los del índice), pegado al hueso de la mano para
 que siga todos los movimientos. En anim.json queda "punta": dónde está la punta
 en cada cuadro, para poner ahí la llama (shader) en el juego.
+Las del Pombero que terminan en "_lena" son sus movimientos de siempre con el brazo sosteniéndola.
 
 Uso: python3 herramientas/render_antorcha.py [nino|pombero] [nombre ...]
 """
 import json
+import math
 import os
 import sys
 
@@ -29,6 +31,7 @@ def limpiar(im):
     im[:, :, 3] = np.minimum(im[:, :, 3], np.array(grueso))
     return im
 
+ESTIRA = {"Arm": -42.0, "ForeArm": 6.0, "Hand": 26.0}   # grados: el Pombero estira el brazo e inclina la leña hacia adelante
 LARGO = 0.42      # palo (m), con el modelo de ~1 m
 RADIO = 0.014
 CABEZA = 0.09     # parte envuelta de arriba
@@ -57,7 +60,12 @@ GRUPOS = {
             "caminar": {"fbx": "walking.fbx", "paso": 1, "fps": 30, "sin": True},   # primero: de pie, mide hacia dónde mira
             "levantarse": {"fbx": "standing_up.fbx", "paso": 3, "fps": 15, "bucle": False, "sin": True},
             "mostrar": {"fbx": "standing_torch.fbx", "paso": 3, "fps": 15, "bucle": False, "sin": True},
-            "quieto": {"fbx": "standing_idle.fbx", "cuadros": list(range(1, 121, 3)), "fps": 10, "bucle": True, "sin": True},   # la pausa neutra entre movimientos   # solo el gesto, sin nada en la mano,
+            "quieto": {"fbx": "standing_idle.fbx", "cuadros": list(range(1, 121, 3)), "fps": 10, "bucle": True, "sin": True},   # la pausa neutra entre movimientos
+            # los mismos con la leña en la mano (la cueva del mundo 5): el brazo sale de su propio gesto con antorcha
+            "caminar_lena": {"fbx": "walking.fbx", "paso": 1, "fps": 30, "brazo": True, "avance": 170.2},
+            "quieto_lena": {"fbx": "standing_idle.fbx", "cuadros": list(range(1, 121, 3)), "fps": 10, "brazo": True},
+            "girar_lena": {"fbx": "left_turn.fbx", "paso": 2, "fps": 14, "bucle": False, "brazo": True},
+            "mostrar_lena": {"fbx": "standing_torch.fbx", "paso": 3, "fps": 15, "bucle": False, "brazo": True, "suelta": 24},
         },
     },
 }
@@ -83,16 +91,54 @@ def antorcha(arm, lado, sc, f0):
     return palo, eje
 
 
+def rumbo(arm):
+    """Hacia dónde mira el cuerpo (vertical, por la línea de las caderas)."""
+    v = R.hueso(arm, "LeftUpLeg") - R.hueso(arm, "RightUpLeg")
+    return Matrix.Rotation(math.atan2(v.y, v.x), 3, "Z").to_quaternion()
+
+
+def brazo_de(ruta, lado):
+    """Cómo tiene el brazo en el primer cuadro de ese movimiento, del hombro a los dedos y respecto del cuerpo;
+    más estirado, para que la llama no le quede contra el sombrero."""
+    arm, sc, _ = R.escena(ruta)
+    sc.frame_set(int(arm.animation_data.action.frame_range[0]))
+    a_cuerpo = rumbo(arm).inverted() @ arm.matrix_world.to_quaternion()
+    estira = lambda n: Matrix.Rotation(math.radians(ESTIRA["Hand" if "Hand" in n else n.split(lado)[1]] if "Shoulder" not in n else 0.0), 3, "X").to_quaternion()
+    return {b.name: estira(b.name) @ a_cuerpo @ b.matrix.to_quaternion() for b in arm.pose.bones
+            if b.name.startswith("mixamorig:" + lado) and not any(p in b.name for p in ("Leg", "Foot", "Toe"))}
+
+
+def sostener(arm, sc, cuadros, brazo, suelta=0):
+    """Le pone ese brazo en todos los cuadros: no se balancea, acompaña al tronco y gira con él.
+    suelta: en cuántos cuadros vuelve de a poco al suyo (0 = nunca)."""
+    for f in cuadros:
+        sc.frame_set(f)
+        k = max(0.0, 1.0 - (f - cuadros[0]) / suelta) if suelta else 1.0
+        if k == 0.0:
+            break
+        gira = arm.matrix_world.to_quaternion().inverted() @ rumbo(arm)
+        suyo = {n: arm.pose.bones[n].matrix.to_quaternion() for n in brazo}
+        for b in arm.pose.bones:                     # vienen ordenados del hombro a los dedos
+            if b.name in brazo:
+                giro = suyo[b.name].slerp(gira @ brazo[b.name], k * k * (3 - 2 * k))
+                b.matrix = Matrix.LocRotScale(b.matrix.to_translation(), giro, b.matrix.to_scale())
+                bpy.context.view_layer.update()
+                b.keyframe_insert("rotation_quaternion" if b.rotation_mode == "QUATERNION" else "rotation_euler", frame=f)
+
+
 def render(grupo, nombre, cfg, tmp):
     g = GRUPOS[grupo]
+    brazo = brazo_de(os.path.join(g["origen"], "standing_torch.fbx"), g["mano"]) if cfg.get("brazo") else None
     arm, sc, co = R.escena(os.path.join(g["origen"], cfg["fbx"]))
     if not R.FRENTE:
         R.FRENTE.append(R.adelante(arm, sc))
     der = R.camara(co, R.FRENTE[0])
     f0, f1 = map(int, arm.animation_data.action.frame_range)
+    cuadros = cfg["cuadros"] if "cuadros" in cfg else range(f0, f1 + 1, cfg["paso"])   # como render_3d: cuadros absolutos
+    if brazo:
+        sostener(arm, sc, cuadros, brazo, cfg.get("suelta", 0))
     palo = None if cfg.get("sin") else antorcha(arm, g["mano"], sc, f0)[0]
     imgs, puntas = [], []
-    cuadros = cfg["cuadros"] if "cuadros" in cfg else range(f0, f1 + 1, cfg["paso"])   # como render_3d: cuadros absolutos
     for i, f in enumerate(cuadros):
         sc.frame_set(f)
         if palo:
@@ -115,6 +161,8 @@ def render(grupo, nombre, cfg, tmp):
     d = json.load(open(ruta))
     d["escala"] = round(g["alto_juego"] / (g["alto"] * R.PX_M), 4)
     d.pop("mano", None)
+    if "avance" in cfg:              # px del dibujo que pisan los pies por vuelta: así no patina
+        d["avance"] = cfg["avance"]
     if puntas:
         d["punta"] = [[round(p[0] - ancla[0]), round(p[1] - ancla[1])] for p in puntas]
     json.dump(d, open(ruta, "w"), indent="\t")

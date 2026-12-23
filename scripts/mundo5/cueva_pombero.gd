@@ -6,12 +6,11 @@ extends Node2D
 ## cfg: {disparo_x, x (donde el niño se frena), boca_x y sale_x (dónde se entra y se sale de lo oscuro), pombero_x, fogata_x, siguiente_x (hasta dónde camina el niño)}
 
 const CAMINA := 100.0
-const MANO := Vector2(22.0, -54.0)          # de dónde sostiene la leña...
-const PUNTA := Vector2(58.0, -86.0)         # ... y dónde está la llama
+## Con la leña en la mano usa sus movimientos "_lena": va dibujada en el puño y la llama sigue su punta.
 ## Lo que hace antes de caminar: [animación, mira, segundos (0 = lo que dure)]
-const ANTES := [["quieto", -1.0, 2.0], ["girar", -1.0, 0.0], ["quieto", 1.0, 0.5]]
+const ANTES := [["quieto_lena", -1.0, 2.0], ["girar_lena", -1.0, 0.0], ["quieto_lena", 1.0, 0.5]]
 ## Y al llegar a la fogata.
-const LUEGO := [["quieto", 1.0, 0.6], ["mostrar", 1.0, 0.0], ["quieto", 1.0, 0.8]]
+const LUEGO := [["quieto_lena", 1.0, 0.6], ["mostrar_lena", 1.0, 0.0], ["quieto", 1.0, 0.8]]
 
 const NEGRO := preload("res://shaders/oscuridad_cueva.gdshader")
 
@@ -21,7 +20,6 @@ var fase := "espera"           # espera, oscuro, antes, camina, prende, rodea, m
 var _cfg := {}
 var _terreno: Terreno
 var _fuego: Fuego
-var _palo: Line2D
 var _t := 0.0
 var _i := 0
 var _vel := 0.0
@@ -40,11 +38,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	animado.giro_suave = 0.0
 	animado.mirando = -1.0
 	add_child(animado)
-	animado.poner("quieto")
-	_palo = Line2D.new()
-	_palo.width = 6.0
-	_palo.default_color = Color.BLACK
-	add_child(_palo)
+	animado.poner("quieto_lena")
 	_fuego = Fuego.new()
 	_fuego.alto = 34.0
 	_fuego.con_humo = false
@@ -111,9 +105,8 @@ func _pasar(f: String) -> void:
 
 func _physics_process(delta: float) -> void:
 	_t += delta
-	var m := animado.mirando
-	_palo.points = PackedVector2Array([MANO * Vector2(m, 1), PUNTA * Vector2(m, 1)])
-	_fuego.position = PUNTA * Vector2(m, 1)
+	if _fuego.visible:
+		_fuego.position = animado.punta()
 	if _negro:
 		_oscurecer(delta)
 	match fase:
@@ -141,10 +134,14 @@ func _physics_process(delta: float) -> void:
 				_pasar("prende")
 				_gesto(LUEGO[0])
 		"prende":
-			if _i == 1 and animado.frame > animado.cantidad("mostrar") * 0.45 and not _fogata().encendida:
+			if _i == 1 and animado.frame > animado.cantidad("mostrar_lena") * 0.45 and not _fogata().encendida:
 				_fogata().encender()
 				_fogata().avivar(1.0)
 				_soltar_palo()
+				var f := animado.frame                 # la deja en el fuego: sigue el gesto con la mano vacía
+				animado.poner("mostrar", f)
+				animado.play("mostrar")
+				animado.frame = f
 			if _gestos(LUEGO):
 				_pasar("rodea")
 		"rodea":                                      # pasa al otro lado del fuego y se da vuelta
@@ -178,7 +175,6 @@ func _seguir() -> void:
 
 
 func _soltar_palo() -> void:
-	_palo.visible = false
 	_fuego.remove_from_group("luz_de_cueva")
 	_fuego.encender(false)
 	_fuego.visible = false
@@ -205,5 +201,6 @@ func _gestos(lista: Array) -> bool:
 func _caminar(delta: float, hasta: float) -> void:
 	animado.mirando = 1.0
 	_vel = move_toward(_vel, CAMINA if hasta - position.x > 40.0 else 45.0, 130.0 * delta)
-	animado.poner("caminar", -1, _vel / 75.0)
+	var anda := "caminar_lena" if _fuego.visible else "caminar"
+	animado.poner(anda, -1, _vel / animado.vel_natural("caminar_lena"))
 	_poner_en(minf(hasta, position.x + _vel * delta))

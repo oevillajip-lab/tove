@@ -35,7 +35,7 @@ func armar(n: Nino, t: Terreno, tamano: float, todos: Array[AoAo]) -> void:
 	iniciar("res://mitos/ao_ao", n, t, n.global_position.x - 3000.0)
 	manada = todos
 	animado.tam = tamano
-	velocidad = 385.0 * tamano     # a esta velocidad el galope no patina (avance de anim.json)
+	velocidad = 385.0 * tamano
 	alto_salto = 70.0
 	ritmo = randf_range(0.5, 1.1)
 	vaiven = 45.0
@@ -75,9 +75,7 @@ func esperar() -> void:
 
 func _otro_gesto() -> void:
 	var cual: String = "mirar_arriba" if _arriba_mio() and randf() < 0.5 else IMPACIENTE[randi() % IMPACIENTE.size()]
-	animado.stop()
-	animado.poner(cual, 0)
-	animado.play(cual)
+	animado.desde_cero(cual)
 	_veces = randi_range(20, 45) if animado.datos[cual].get("bucle", true) else 0      # cuadros, si es de los que no terminan
 	if cual == "encabritarse" and randf() < 0.5:
 		Ambiente.tocar(self, "pecari_grunido", -12.0, randf_range(0.5, 0.65))
@@ -105,9 +103,7 @@ func gesto(cual: String, veces := 0) -> void:
 	_veces = veces
 	_pego = false
 	_pasar(Modo.GESTO)
-	animado.stop()
-	animado.poner(cual, 0)
-	animado.play(cual)
+	animado.desde_cero(cual)
 
 
 ## Mira hacia ese lado (se da vuelta de verdad, a pasitos).
@@ -121,9 +117,7 @@ func _girar(despues: Callable) -> void:
 	corriendo = false
 	_tras_giro = despues
 	_pasar(Modo.GIRA)
-	animado.stop()
-	animado.poner("girar", 0)
-	animado.play("girar")
+	animado.desde_cero("girar")
 
 
 func _pasar(m: Modo) -> void:
@@ -146,18 +140,19 @@ func _physics_process(delta: float) -> void:
 		gesto("embestir", 1)
 		alcanzo.emit(self)
 		return
+	if modo in [Modo.GIRA, Modo.GESTO, Modo.QUIETO]:
+		_pisar(delta)
 	match modo:
+		Modo.QUIETO: animado.poner("quieto")
 		Modo.PERSIGUE: _perseguir(delta)
 		Modo.ESPERA: _esperar(delta)
 		Modo.VA: _ir(delta)
 		Modo.GIRA:
-			_pisar(delta)
 			if not animado.is_playing():
 				animado.mirando = -animado.mirando
 				animado.poner("quieto")
 				_tras_giro.call()
 		Modo.GESTO:
-			_pisar(delta)
 			var golpe := int(animado.datos.get(_luego, {}).get("golpe", -1))
 			if golpe >= 0 and animado.frame >= golpe and not _pego:
 				_pego = true
@@ -167,12 +162,8 @@ func _physics_process(delta: float) -> void:
 				_veces -= 1
 				if _veces == 0:
 					modo = Modo.QUIETO
-					animado.poner("quieto")
 				else:
 					animado.play(_luego)
-		Modo.QUIETO:
-			_pisar(delta)
-			animado.poner("quieto")
 
 
 ## Lo toca: lo mata, esté corriendo, caminando o parado. Solo se salva abrazado a una palmera.
@@ -290,9 +281,14 @@ func _ir(delta: float) -> void:
 		return
 	_vel = move_toward(_vel, _paso_vel, 700.0 * delta)
 	_avanzar(delta, signf(falta) if _salto.is_empty() else animado.mirando)
-	if _salto.is_empty() and modo == Modo.VA:
-		var anda := "caminar" if _paso_vel < 200.0 else "correr"
-		animado.poner(anda, -1, _vel / ((148.0 if anda == "caminar" else 385.0) * animado.tam))
+
+
+## Despacio camina y rápido galopa (con margen, para no ir y venir). El paso avanza justo lo que pisan las patas.
+func _andar() -> void:
+	if _vel > (190.0 if animado.animation == "caminar" else 230.0) * animado.tam:
+		super._andar()
+	else:
+		animado.poner("caminar", -1, _vel / animado.vel_natural("caminar"))
 
 
 func _pisar(delta: float) -> void:
