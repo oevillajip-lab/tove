@@ -123,12 +123,22 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - El niño aprende un movimiento nuevo: trepa las palmeras agarrándose del tronco, de a poco (`Climbing_1.fbx`).
 - **Todos los árboles del camino se trepan.** Con ramas muy altas, tienen lianas (el samu'ũ, por ejemplo). Para no abusar de las lianas:
   rocas al lado del árbol para subir y saltar a las ramas, o un árbol chico desde el que se salta al grande.
-- **La estampida.** Primero se escucha de lejos, y crece, el ruido de muchos pecaríes. Vienen de derecha a izquierda, contra el niño: una manada
+- **La estampida.** Primero se escucha de lejos, y crece, el ruido de muchos pecaríes. Vienen **de izquierda a derecha** (cambiado en la parte 3), desde atrás del niño: una manada
   muy grande (20 a 30). Hay que subirse a un árbol. Huyen de algo: anuncian lo que viene.
 - Después se puede bajar y seguir. Más adelante viene otro grupo mezclado: ciervos, tapires, pecaríes, oso hormiguero y otros herbívoros. Nunca jaguar.
 - Ninguno ataca: todos huyen. Pero no se apartan: si el niño está abajo, lo atropellan.
 - Por grupos, y cada animal con su propia corrida (ritmo, tamaño, distancia), para que no parezcan copias.
 - Al final de esta parte: se nota que pasa algo, pero todavía no se sabe qué.
+
+**Dictado de Oscar, parte 3 (24/12) · El silencio y el Ao Ao**
+
+- **Todo viene de izquierda a derecha**, como todos los malos, para hacerte correr a la derecha. Reemplaza lo dicho en la parte 2.
+- Los animales aparecen después de caminar un poco por el terreno árido, al azar y variados. Se salta, se esquiva o te atropellan.
+- **Atropello:** un animal solo tira al niño y se levanta; una manada lo mata.
+- Acá no hay matorrales que tapen las patas: las corridas tienen que estar bien animadas, con todos sus cuadros.
+- Después, **silencio total**: ni aves ni viento, solo los pasos del niño.
+- De golpe, desde atrás (izquierda), aparece el **Ao Ao**: controles apagados, la cámara se aleja y el niño se queda quieto.
+  El Ao Ao hace gestos de toro: patea la tierra, mueve la cabeza y se prepara para atacar.
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
