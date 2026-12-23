@@ -261,6 +261,13 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 - Oscar preguntó qué hijo de Tau y Kerana falta. Aparecieron cinco (Jasy Jateré, Teju Jagua, Kurupí, Mbói Tu'ĩ, Ao Ao). Faltan **Moñái** y **Luisón**
   (jefe final). Propuesta: acá va Moñái. Sin decidir.
 
+**Moñái en su cueva (idea de Don Claudio; Oscar ya le hizo el modelo en Tripo, 24/12)**
+
+- Tierra firme, los murciélagos se van de golpe, silencio. El niño camina por lomas suaves y redondas: **son su cuerpo enroscado**. Una respira.
+- El piso se desliza, se cortan los controles, la cámara se abre: la cueva entera es él y el niño va sobre su lomo.
+- Los dos troncos secos del fondo son sus cuernos. Baja la cabeza, lo mira de cerca, se desenrosca y descubre la salida que tapaba. No hace daño.
+- Modelo: el esqueleto de Tripo no sirve y no hace falta; se prepara igual que Mbói Tu'ĩ (`preparar_mboi_tui.py`). Captura en `fuentes/3d/monai/`.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
