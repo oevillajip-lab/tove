@@ -170,6 +170,11 @@ func altura_en(x: float, desde := -500.0) -> float:
 	return hit.position.y if hit else NAN
 
 
+## Dónde se apoya un personaje, con las patas metidas en el suelo (Animado.apoyo).
+func apoyo(a: Animado, x: float, desde := -500.0) -> float:
+	return a.apoyo(altura_en.bind(desde), x)
+
+
 ## ¿El suelo en x es una cuesta "empinado"? (se baja corriendo: no es un pozo)
 func es_cuesta(x: float, desde: float) -> bool:
 	var hit := _suelo_en(x, desde)

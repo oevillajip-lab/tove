@@ -89,6 +89,9 @@ func _process(delta: float) -> void:
 				if _t - _llego > float(par[0]):
 					p = par[1]
 			animado.poner(p, 0)
+	if _salto.is_empty():         # los pies, dentro del suelo
+		var y := animado.apoyo(_suelo, global_position.x)
+		animado.position.y = 10.0 if is_nan(y) else y - global_position.y
 	_alumbrar(delta)
 
 

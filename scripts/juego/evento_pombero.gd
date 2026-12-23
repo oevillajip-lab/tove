@@ -52,10 +52,10 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	_terreno = esc.terreno
 	var x := float(cfg.get("x", 0))
 	_freno = float(cfg.get("freno_x", x - 600.0))
-	global_position = Vector2(x, _terreno.altura_en(x, float(cfg.get("y", -200.0)) - 300.0) + 10.0)
 	z_index = 5
 	animado = Animado.new()
 	animado.cargar("res://personajes/pombero")
+	global_position = Vector2(x, _terreno.apoyo(animado, x, float(cfg.get("y", -200.0)) - 300.0))
 	animado.mirando = -1.0       # mira hacia donde viene el niño
 	animado.giro_suave = 0.0     # usa la animación 3D real "girar" (Left_Turn), nunca volteo plano tipo hoja
 	add_child(animado)
@@ -130,8 +130,8 @@ func _caminar(delta: float) -> void:
 		return
 	_vel = move_toward(_vel, CAMINA, 130.0 * delta)
 	var nx := global_position.x + _vel * animado.mirando * delta
-	var y := _terreno.altura_en(nx, global_position.y - 120.0)
-	global_position = Vector2(nx, global_position.y if is_nan(y) else y + 10.0)
+	var y := _terreno.apoyo(animado, nx, global_position.y - 120.0)
+	global_position = Vector2(nx, global_position.y if is_nan(y) else y)
 
 
 ## La silueta entera ya pasó el borde derecho de la pantalla.

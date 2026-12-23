@@ -268,7 +268,7 @@ def contacto(cuadro, ax, ay):
     roca = alfa(Image.open("objetos/roca_teju.png").resize((296, 228)))
     dist = []
     for fila in range(228):
-        k = round((fila - 228 + 12 - 10) / e + ay)      # la roca, 12 px enterrada; él, 10
+        k = round((fila - 228 + 12 - 46) / e + ay)      # la roca, 12 px enterrada; él, 46 (Animado.apoyo)
         if roca[fila].any() and 0 <= k < len(cuerpo) and cuerpo[k].any():
             dist.append(np.nonzero(roca[fila])[0].max() - 296 - (np.nonzero(cuerpo[k])[0].min() - ax) * e)
     return round((max(dist) - METIDO) / e, 1)

@@ -42,7 +42,7 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno) -> void:
 		a.tam = float(f["tam"])
 		a.mirando = float(f["mir"])
 		var tx := x0 + float(f["dx"])
-		var ty := terreno.altura_en(tx, y0 - 200.0)
+		var ty := terreno.apoyo(a, tx, y0 - 200.0)
 		a.position = Vector2(tx, y0 if is_nan(ty) else ty)
 		a.poner("caminar", 0)
 		add_child(a)
@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 				a.poner("caminar", -1, 0.45)
 				a.rotation = lerpf(a.rotation, 0.0, delta * 5.0)
 				a.position.x = clampf(a.position.x + a.mirando * 26.0 * delta, float(t["base_x"]) - PASEO, float(t["base_x"]) + PASEO)
-				var hy := _terreno.altura_en(a.position.x, a.position.y - 160.0)
+				var hy := _terreno.apoyo(a, a.position.x, a.position.y - 160.0)
 				if not is_nan(hy):
 					a.position.y = lerpf(a.position.y, hy, delta * 10.0)
 		return
@@ -125,7 +125,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		var a: Animado = t["nodo"]
 		a.position.x += float(t["vel"]) * delta
-		var hy := _terreno.altura_en(a.position.x, a.position.y - 220.0)
+		var hy := _terreno.apoyo(a, a.position.x, a.position.y - 220.0)
 		if not is_nan(hy):
 			a.position.y = lerpf(a.position.y, hy, delta * 14.0)
 		if not _roto and a.position.x >= _matorral_x - 150.0:

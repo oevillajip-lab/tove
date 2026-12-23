@@ -38,9 +38,9 @@ func poner_en(x: float) -> void:
 	_salto = {}
 	_vel = 0.0
 	position.x = x
-	var y := terreno.altura_en(x, nino.global_position.y - 420.0)
+	var y := terreno.apoyo(animado, x, nino.global_position.y - 420.0)
 	if not is_nan(y):
-		position.y = y + 6.0
+		position.y = y
 
 
 ## Dónde vuelve a haber suelo firme yendo para allá (NAN si no hay).
@@ -78,12 +78,12 @@ func _physics_process(delta: float) -> void:
 		if is_nan(b):                        # no hay otra orilla (el lago): llega hasta acá
 			_vel = 0.0
 		else:
-			_salto = {"a": position, "b": Vector2(b, terreno.altura_en(b, arriba) + 6.0), "t": 0.0,
+			_salto = {"a": position, "b": Vector2(b, terreno.apoyo(animado, b, arriba)), "t": 0.0,
 				"dur": clampf((b - position.x) / maxf(_vel, 380.0), 0.35, 0.9)}
 			return
 	else:
 		position.x = x
-		position.y = lerpf(position.y, terreno.altura_en(x, arriba) + 6.0, minf(1.0, delta * 18.0))
+		position.y = lerpf(position.y, terreno.apoyo(animado, x, arriba), minf(1.0, delta * 18.0))
 	animado.poner("correr", -1, clampf(_vel / velocidad, 0.35, 1.35))
 
 

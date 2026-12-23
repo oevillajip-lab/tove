@@ -126,17 +126,17 @@ func _physics_process(delta: float) -> void:
 				jaguar.visible = false
 				_estado = "listo"
 	if jaguar.visible:
-		var y := _suelo(jaguar.position.x) + (-2.0 if _estado in ["mira", "salta"] else 8.0)   # aterriza a la misma altura en que queda
+		var y := jaguar.apoyo(_suelo, jaguar.position.x)
 		if _estado == "salta":
 			y -= sin(minf(1.0, _t / 0.5) * PI) * 80.0
 		if _estado == "entra":   # el arco del salto sobre el barranco
 			var f := minf(1.0, _t / _br_dur)
-			y = lerpf(_suelo(_salto_desde), _suelo(_salto_hasta), f) + 8.0 - sin(f * PI) * 170.0
+			y = lerpf(jaguar.apoyo(_suelo, _salto_desde), jaguar.apoyo(_suelo, _salto_hasta), f) - sin(f * PI) * 170.0
 		if not _br.is_empty():   # saltando un pozo
 			_br["t"] += delta
 			var f := minf(1.0, _br["t"] / _br["dur"])
 			jaguar.position.x = lerpf(_br["a"], _br["b"], f)
-			y = lerpf(_suelo(_br["a"]), _suelo(_br["b"]), f) + 8.0 - sin(f * PI) * 70.0
+			y = lerpf(jaguar.apoyo(_suelo, _br["a"]), jaguar.apoyo(_suelo, _br["b"]), f) - sin(f * PI) * 70.0
 			jaguar.poner("saltar", mini(3, int(f * 4.0)))
 			if f >= 1.0:
 				_br = {}

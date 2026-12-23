@@ -19,6 +19,7 @@ var _mata: Sprite2D
 var _escala := Vector2.ONE
 var _terreno: Terreno
 var _t := 0.0
+var _pies := 0.0              # lo que entran sus pies en el suelo
 var _raro := 0.0              # cuánto se está moviendo la mata, sin viento
 
 
@@ -59,6 +60,9 @@ func _apoyar() -> void:
 	var y := _terreno.altura_en(position.x)
 	if not is_nan(y):
 		position.y = y
+		_pies = _terreno.apoyo(animado, position.x) - y
+		if estado == Estado.CORRE:
+			animado.position.y = _pies
 
 
 func es_arbusto() -> bool:
@@ -118,7 +122,7 @@ func _hojas(cuantas: int) -> void:
 func _poner(k: float) -> void:
 	var n := animado.cantidad("levantarse") - 1
 	animado.poner("levantarse", int(round(k * n)))
-	animado.position.y = HUNDIDO * (1.0 - smoothstep(0.0, 0.7, k))
+	animado.position.y = _pies + HUNDIDO * (1.0 - smoothstep(0.0, 0.7, k))
 	animado.visible = k > 0.0 or _raro > 0.0
 	_mata.visible = k < 0.98
 	_mata.scale = _escala * Vector2(lerpf(1.0, 0.75, k), lerpf(1.0, 0.12, smoothstep(0.1, 1.0, k)))

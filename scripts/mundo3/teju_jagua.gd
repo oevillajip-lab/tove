@@ -7,7 +7,6 @@ extends Animado
 signal termino
 
 const TAM := 2.0                 # 800 px de alto: más de cinco niños
-const HUNDE := 10.0              # las patas, dentro del pasto
 const ECHADO := 105.0           # echado, además, medio oculto detrás del terreno: solo asoma el lomo
 const VIBRA := {"levantarse": 9.0, "caminar": 7.0, "girar": 5.0, "empujar": 5.0}
 
@@ -60,9 +59,9 @@ func _physics_process(delta: float) -> void:
 	if fin:
 		_fase = _vueltas
 	position.x -= mirando * largo(animation) * (_recorrido(_fase) - _recorrido(antes))
-	var y := _terreno.altura_en(position.x, position.y - 200.0) if _terreno else NAN
+	var y := _terreno.apoyo(self, position.x, position.y - 200.0) if _terreno else NAN
 	if not is_nan(y):
-		position.y = move_toward(position.y, y + HUNDE + ECHADO * _echado(), 120.0 * delta)
+		position.y = move_toward(position.y, y + ECHADO * _echado(), 120.0 * delta)
 	var cuadro := n - 1 if fin else int(fposmod(_fase, 1.0) * n)
 	if cuadro != frame or fin:
 		frame = cuadro if _ritmo > 0.0 else n - 1 - cuadro

@@ -16,6 +16,10 @@ var _cara_ini := false
 var _puesta := ""      # la animación con su ancla ya puesta (compartiendo cuadros, Godot elige una sola sin avisar)
 
 
+const HUNDE := 6.0            # px que toda pata o pie entra en el suelo...
+const HUNDE_ALTO := 0.05      # ... más esta parte de su alto: los grandes se hunden más
+var _medida := Vector2.ZERO   # (ancho, alto) de pie, a tamaño entero
+
 static var _cache := {}       # carpeta -> [SpriteFrames, datos]: varios animales iguales comparten cuadros
 
 
@@ -128,6 +132,25 @@ func mano() -> Vector2:
 	var m: Array = lista[mini(frame, lista.size() - 1)]
 	var esc := float(cfg.get("escala", 1.0)) * tam
 	return position + Vector2(float(m[0]) * esc * mirando, float(m[1]) * esc)
+
+
+## Dónde poner este personaje para que pise de verdad: el punto más bajo del suelo bajo sus patas (en terreno
+## desparejo no queda ninguna en el aire) y metido un poco adentro. TODO lo que camina se apoya con esto.
+## suelo: de x a la altura del suelo (NAN si no hay).
+func apoyo(suelo: Callable, x: float) -> float:
+	var y: float = suelo.call(x)
+	if is_nan(y):
+		return y
+	if _medida == Vector2.ZERO:
+		var ref: String = "caminar" if tiene("caminar") else ("correr" if tiene("correr") else String(datos.keys()[0]))
+		_medida = Vector2(sprite_frames.get_frame_texture(ref, 0).get_image().get_used_rect().size) * float(datos[ref].get("escala", 1.0))
+	var alto := _medida.y * tam
+	var bajo := y
+	for k in [-0.25, -0.12, 0.12, 0.25]:
+		var otro: float = suelo.call(x + _medida.x * tam * k)
+		if not is_nan(otro) and otro - y < alto * 0.25:        # más abajo ya es otro piso
+			bajo = maxf(bajo, otro)
+	return minf(bajo, y + alto * 0.15) + HUNDE + alto * HUNDE_ALTO
 
 
 func fps(nombre: String) -> float:

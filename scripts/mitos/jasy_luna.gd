@@ -36,9 +36,9 @@ func poner_en(x: float, mira: float) -> void:
 
 
 func _apoyar() -> void:
-	var y := terreno.altura_en(position.x, nino.global_position.y - 300.0)
+	var y := terreno.apoyo(self, position.x, nino.global_position.y - 300.0)
 	if not is_nan(y):
-		position.y = y + 4.0
+		position.y = y
 
 
 ## Corre hasta ahí; avisa cuando llegó.

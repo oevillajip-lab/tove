@@ -5,7 +5,7 @@ extends Node2D
 ## Vive en la orilla donde camina la fauna del fondo (Orilla), con su color y su medida, detrás de sus matorrales.
 
 const TAM := 0.36             # el tamaño que tiene en la persecución, visto en esta capa (como sus animales)
-const HUNDE := 4.0           # px dentro del pasto de su base
+const HUNDE := 4.0           # px que su mata entra en la base
 const CAMINA := 7.0           # s caminando
 const PASO := 62.0            # px/s que avanza su caminata a tamaño entero
 const ADELANTE := 200.0       # a la derecha del medio de la pantalla cuando el niño llega
@@ -93,7 +93,7 @@ func _claro(x: float) -> float:
 
 func _suelo() -> void:
 	position = Vector2(_x, 0.0)
-	_cuerpo.position.y = _plano.altura(_x + _cuerpo.position.x) + HUNDE
+	_cuerpo.position.y = _cuerpo.apoyo(_plano.altura, _x + _cuerpo.position.x)
 	_mata.position.y = _plano.altura(_x + _mata.position.x) + HUNDE
 
 

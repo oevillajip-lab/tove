@@ -51,7 +51,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	_guardian.texture = preload("res://mitos/kurupi/kurupi.png")
 	_guardian.hframes = 8
 	_guardian.vframes = 10
-	_guardian.offset.y = -139
+	_guardian.offset.y = -134
 	_guardian.scale = Vector2.ONE * 1.3
 	add_child(_guardian)
 	add_child(_gato)
@@ -81,7 +81,7 @@ func _animar(t: float) -> void:
 	_guardian.modulate.a = 1 - smoothstep(0.72, 1, marcha)
 	var gato_ent := smoothstep(0.0, 1.0, maxf(0.0, 1.0 - t / 2.35))
 	_gato.position.x = -174 + 747 * maxf(gato_ent, salida)
-	_gato.position.y = 5 - _gato.pies_en(_gato.animation, _gato.frame)
+	_gato.position.y = 11 - _gato.pies_en(_gato.animation, _gato.frame)
 	_gato.modulate.a = smoothstep(0, 0.34, t) * (1 - smoothstep(9.25, 10, t))
 	if t >= 5.65 and t < 6.4:
 		var f := (t - 5.65) / 0.75

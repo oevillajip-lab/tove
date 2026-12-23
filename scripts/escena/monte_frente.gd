@@ -136,6 +136,6 @@ func _physics_process(delta: float) -> void:
 	if _animal.visible:
 		_animal.position.x -= _vel * delta
 		_animal.poner("caminar")
-		_animal.position.y = _suelo(_animal.position.x) - _animal.pies_en("caminar", _animal.frame)
+		_animal.position.y = _animal.apoyo(_suelo, _animal.position.x) - _animal.pies_en("caminar", _animal.frame)
 		if _animal.position.x < _x - LOMA.y:
 			_animal.visible = false

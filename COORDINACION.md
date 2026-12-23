@@ -6,6 +6,9 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 
 ## Estado actual
 
+- 23/12/2026 · Don Claudio · **Nadie flota (regla de Oscar):** todo lo que camina se apoya con `Terreno.apoyo` / `Animado.apoyo`: toma el punto
+  más bajo del suelo bajo sus patas y lo mete 6 px más el 5 % de su alto. Usarlo siempre en personajes y animales nuevos, nunca `altura_en` solo.
+  Pendiente: el Yvy Póra del fondo (A7, B16, C16) casi no se distingue, queda del mismo color delante de un tronco.
 - 23/12/2026 · Don Claudio · **Comienzo:** el peñasco mide la mitad; el niño cae en un claro sin pasto y queda tendido pegado al suelo (`Apertura._pegar`).
   Animaciones de Oscar: `caer_alto`, `impacto` y `levantarse` (Falling, Falling Flat Impact, Standing Up).
 - 23/12/2026 · Don Claudio · **Teju Jagua:** las cabezas van metidas en la roca todo el empuje (`contacto` en `animar_teju_jagua.py`).

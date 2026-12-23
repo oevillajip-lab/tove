@@ -41,7 +41,7 @@ func acercarse() -> void:
 
 
 func _apoyar() -> void:
-	var y := _terreno.altura_en(global_position.x)
+	var y := _terreno.apoyo(animado, global_position.x)
 	if not is_nan(y):
 		global_position.y = y
 

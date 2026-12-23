@@ -55,7 +55,7 @@ func iniciar(cfg: Dictionary, n: Nino, _terreno: Terreno = null) -> void:
 	_tapir.cargar("res://animales/tapir")
 	_tapir.tam = 1.05
 	_tapir.mirando = 1.0
-	_tapir.position = Vector2(float(cfg.get("tapir_x", position.x)) - position.x, 4.0)
+	_tapir.position = Vector2(float(cfg.get("tapir_x", position.x)) - position.x, 11.0)
 	_tapir.poner("correr", 0)
 	add_child(_tapir)
 

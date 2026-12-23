@@ -62,7 +62,7 @@ func iniciar(cfg: Dictionary, n: Nino, terreno: Terreno = null) -> void:
 	# Echado en el pasto, detrás de la roca (el arte ya mira hacia la izquierda)
 	_teju = TejuJagua.new()
 	_teju.preparar(terreno, n)
-	_teju.position = Vector2(_roca.position.x + ANCHO * 0.5 + _teju.frente("empujar") + PASOS * _teju.largo("caminar"), _cima_y + TejuJagua.HUNDE + TejuJagua.ECHADO)
+	_teju.position = Vector2(_roca.position.x + ANCHO * 0.5 + _teju.frente("empujar") + PASOS * _teju.largo("caminar"), _cima_y + TejuJagua.ECHADO)
 	_teju.z_index = -3               # detrás de la tierra: el borde y el pasto le tapan las patas
 	add_child(_teju)
 	# La liana que quedó colgando de la rama baja: tirando de ella se afloja el árbol y suelta la roca

@@ -98,7 +98,7 @@ func _physics_process(delta: float) -> void:
 				_pasar("sube")
 		"sube":                              # sale de un salto de lo hondo y la tierra tiembla
 			var f := minf(1.0, _t / 0.85)
-			var piso := escena.terreno.altura_en(_borde_x + 130.0, nino.global_position.y - 420.0) + 6.0
+			var piso := escena.terreno.apoyo(_kurupi.animado, _borde_x + 130.0, nino.global_position.y - 420.0)
 			_kurupi.position = Vector2(_borde_x - 150.0, piso + 560.0).lerp(Vector2(_borde_x + 130.0, piso), f) - Vector2(0, sin(f * PI) * 230.0)
 			_kurupi.animado.poner("salto_corriendo", int(f * (_kurupi.animado.cantidad("salto_corriendo") - 1)))
 			if f >= 1.0:
