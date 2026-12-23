@@ -226,6 +226,13 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
   que hay algún truco, y en realidad es ser muy rápido nomás.
 - Al armarlo: medir la bajada perfecta con el niño real, dar un margen chico y fijo sobre ese tiempo, y probar que se gana siempre igual, sin azar.
 
+**Dictado de Oscar, parte 11 (24/12) · La última piedra**
+
+- Al salir de la grieta y tocar el suelo firme, el jugador cree que zafó. **La piedra que lo seguía cae justo ahí:** si no sale de esa zona, lo aplasta.
+- Tiene que haber un tiempito para escapar, calculado: nunca le cae encima apenas toca el suelo, por más justo que haya llegado.
+- Todo lo que alcanza o no alcanza al niño en este mundo se calcula con números, no a ojo.
+- El mundo sigue: Oscar lo quiere más largo. Falta pensar qué viene después de la piedra.
+
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
 ### Mundo 6 · Ao Ao · El árbol que resiste (hecho; cambia el final)
