@@ -104,6 +104,7 @@ Cruzan el lago quieto. En el agua se ve todo reflejado, menos el niño. Dura poc
 5. **Obstáculos nuevos**, pensados para este lugar. Falta que Oscar cuente cómo.
 6. **El fondo también cambia: deforestación.** De acá en adelante pocos árboles y muchos troncos y árboles caídos; el bosque ya está casi vacío.
    Se arma en capas como siempre, con láminas nuevas de Oscar (prompt pasado el 23/12).
+   Los troncos del fondo tienen que ser grandes y notarse. **La transición es de a poco**: nunca un corte de golpe ni nada que termine cortado.
 
 Final ya dicho por Oscar: el Ao Ao, caníbal, lo persigue y el niño se salva trepando un pindó.
 
