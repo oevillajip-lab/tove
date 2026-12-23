@@ -39,7 +39,7 @@ func soltar_en(x: float) -> void:
 func perseguir() -> void:
 	modo = Modo.PERSIGUE
 	corriendo = true
-	animado.mirando = 1.0
+	animado.mirando = sentido
 
 
 ## Va hasta x, al trote o caminando según la velocidad, y al llegar hace "luego" (en bucle si lo es).
@@ -102,7 +102,7 @@ func _physics_process(delta: float) -> void:
 	_hace += delta
 	match modo:
 		Modo.PERSIGUE:
-			if position.x > limite - 60.0:           # el barranco no se salta: frena en el borde
+			if (limite - position.x) * sentido < 60.0:           # el barranco no se salta: frena en el borde
 				gesto("escarbar")
 				return
 			super(delta)
@@ -139,7 +139,7 @@ func _ir(delta: float) -> void:
 		gesto(_luego)
 		return
 	_vel = move_toward(_vel, _paso_vel, 700.0 * delta)
-	if falta > 0.0 and _paso_vel > 200.0:
+	if falta * sentido > 0.0 and _paso_vel > 200.0:
 		_avanzar(delta)
 		return
 	position.x += signf(falta) * _vel * delta

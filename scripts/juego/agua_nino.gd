@@ -30,7 +30,7 @@ func iniciar(n: Nino, e: Escena, fx: Efectos) -> void:
 
 func _physics_process(delta: float) -> void:
 	var p := nino.global_position
-	var agua := escena.agua_en(p.x)         # solo si los pies la tocan (no desde una rama)
+	var agua := escena.agua_en(p.x, p.y)         # solo si los pies la tocan (no desde una rama)
 	if agua and p.y <= agua.superficie - 6.0:
 		agua = null
 	nino.en_agua = agua != null
@@ -93,7 +93,7 @@ func _avanzar(agua: Agua, p: Vector2, delta: float) -> void:
 
 ## Cada paso dentro del agua.
 func _paso(p: Vector2, fuerte: bool) -> void:
-	var agua := escena.agua_en(p.x)
+	var agua := escena.agua_en(p.x, p.y)
 	if agua == null:
 		return
 	Ambiente.tocar(self, "paso_agua", -14.0 if fuerte else -24.0)

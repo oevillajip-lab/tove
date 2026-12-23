@@ -3,7 +3,7 @@
 	"nombre": "Mundo 5: La tierra del Ao Ao",
 	"corrida_y": -2514,
 	"nota_corrida_y": "el suelo de este mundo va en y 900; así empalma con la orilla donde deja Mbói Tu'ĩ (final del mundo 4)",
-	"largo": 46400,
+	"largo": 49000,
 	"talado": [
 		300,
 		6200
@@ -76,10 +76,6 @@
 			[
 				6420,
 				28400
-			],
-			[
-				44180,
-				46400
 			]
 		]
 	},
@@ -87,12 +83,14 @@
 		{
 			"x0": 44270,
 			"x1": 44785,
-			"y": 1118
+			"y": 1118,
+			"hondo": 120
 		},
 		{
 			"x0": 44985,
 			"x1": 45435,
-			"y": 1117
+			"y": 1117,
+			"hondo": 120
 		}
 	],
 	"objetos": [
@@ -490,6 +488,20 @@
 				"fin_x": 45440
 			},
 			"nota": "con la leña en la mano no atacan; la última tierra es el cerco y el incendio"
+		},
+		{
+			"tipo": "grieta",
+			"disparo_x": 40300,
+			"x": 0,
+			"y": 0,
+			"frente_x": 46150,
+			"tamanos": [
+				1.1,
+				0.95,
+				1.25,
+				0.85,
+				1.0
+			]
 		}
 	],
 	"hondo": [
@@ -504,6 +516,10 @@
 		[
 			27700,
 			1330
+		],
+		[
+			41690,
+			10450
 		]
 	],
 	"matas_zonas": [

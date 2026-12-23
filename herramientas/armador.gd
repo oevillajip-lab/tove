@@ -96,6 +96,18 @@ func suelo(nombre: String, arriba: Array, fondo: float, onda := 9.0, opciones :=
 	_poner("Suelo", s, nombre)
 
 
+## Un pedazo de tierra de cualquier forma (un cerro, un techo, las paredes de una grieta).
+func roca(nombre: String, puntos: Array, pasto := true) -> void:
+	var s := Polygon2D.new()
+	s.set_script(SUELO)
+	s.polygon = PackedVector2Array(puntos.map(func(p): return Vector2(p[0], p[1])))
+	s.pasto = pasto
+	if Geometry2D.triangulate_polygon(s.polygon).is_empty():
+		push_error("%s se cruza consigo misma" % nombre)
+	_pisos.append(s.polygon)
+	_poner("Suelo", s, nombre)
+
+
 ## La superficie en x (la más alta de las que pasan por ahí, por debajo de "desde").
 func piso(x: float, desde := -INF) -> float:
 	var y := INF

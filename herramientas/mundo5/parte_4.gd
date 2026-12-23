@@ -7,6 +7,7 @@ extends "res://herramientas/armador.gd"
 
 const RUTA := "res://escenas/mundo_05/mundo.tscn"
 const FONDO := 2250.0
+const BAJO := 1240.0           # debajo ya es la tierra maciza de la grieta (parte 5)
 
 
 func _init() -> void:
@@ -21,7 +22,7 @@ func _armar() -> void:
 	_cueva()
 	_monte()
 	_charcos()
-	for x in [29650, 32440, 34020, 35340, 36560, 38600, 39900, 41430, 42380, 45700]:
+	for x in [29650, 32440, 34020, 35340, 36560, 38600, 39900, 41430, 42380]:
 		control(x)
 	guardar(RUTA)
 	quit(0)
@@ -44,17 +45,9 @@ func _corrida() -> void:
 ## Un cerro que sigue hasta arriba; por abajo pasa la cueva.
 func _cueva() -> void:
 	suelo("piso_cueva", [[35410, 1212], [35800, 1206], [36200, 1212], [36560, 1206], [36900, 1214]], FONDO, 5.0, {"gastado": false})
-	_roca("cerro", [[35452, 1010], [35432, 930], [35470, 830], [35446, 730], [35492, 640], [35530, 520], [35610, 430], [35700, 330],
+	roca("cerro", [[35452, 1010], [35432, 930], [35470, 830], [35446, 730], [35492, 640], [35530, 520], [35610, 430], [35700, 330],
 		[35830, 270], [35960, 292], [36060, 380], [36150, 420], [36230, 540], [36290, 650], [36330, 770], [36372, 880], [36362, 985],
 		[36330, 1010], [36260, 1000], [36180, 1022], [36090, 1004], [35990, 1016], [35900, 996], [35800, 1018], [35700, 1002], [35610, 1020], [35520, 1004]])
-
-
-func _roca(nombre: String, puntos: Array) -> void:
-	var s := Polygon2D.new()
-	s.set_script(SUELO)
-	s.polygon = PackedVector2Array(puntos.map(func(p): return Vector2(p[0], p[1])))
-	_pisos.append(s.polygon)
-	_poner("Suelo", s, nombre)
 
 
 func _monte() -> void:
@@ -65,14 +58,16 @@ func _monte() -> void:
 	liana(38362, 1204 - 85, 560, false)
 	suelo("monte_c", [[39790, 1078], [39900, 1074], [40400, 1086], [41000, 1078]], FONDO)
 	liana(41162, 1078 - 85, 560, false)
-	suelo("monte_d", [[41330, 1090], [41800, 1078], [42500, 1092], [43100, 1080], [43700, 1094], [44200, 1100]], FONDO)
+	suelo("monte_d", [[41330, 1090], [41720, 1078]], FONDO)
+	suelo("monte_e", [[41700, 1079], [42100, 1084], [42500, 1092], [42800, 1082], [43100, 1080]], BAJO, 7.0, {"gastado": false})
+	suelo("monte_f", [[43330, 1082], [43700, 1094], [44200, 1100]], 1168.0, 7.0, {"gastado": false})   # entre las dos: la tapa de Grieta
 	var h := arbol("gigante_ramas", 41720, 1500)
 	h.z_index = 0
-	for t in [[43290, 58], [43820, 64]]:              # corriendo del fuego: hay que saltarlos
+	for t in [[42860, 58], [44010, 52]]:              # corriendo del fuego: hay que saltarlos
 		planta("objetos/tronco_chico.png", t[0], t[1], 0.22, {"solido": true})
 
 
 func _charcos() -> void:
 	suelo("charco_1", [[44190, 1101], [44260, 1112], [44330, 1142], [44560, 1150], [44720, 1138], [44790, 1106], [44900, 1098], [44980, 1110],
-		[45050, 1142], [45260, 1148], [45380, 1136], [45440, 1108], [45520, 1100]], FONDO, 3.0, {"gastado": false})
-	suelo("llano", [[45510, 1101], [45900, 1092], [46400, 1104]], FONDO, 7.0, {"gastado": false})
+		[45050, 1142], [45260, 1148], [45380, 1136], [45440, 1108], [45520, 1100]], BAJO, 3.0, {"gastado": false, "pasto": false})
+	suelo("llano", [[45510, 1101], [45900, 1092], [46400, 1104], [48000, 1096], [49400, 1108]], BAJO, 7.0, {"gastado": false, "pasto": false})

@@ -147,9 +147,9 @@ func _apoyo(x: float, ancho: float, desde := -500.0) -> float:
 	return y
 
 
-func agua_en(x: float) -> Agua:
+func agua_en(x: float, y := NAN) -> Agua:   # con y: solo si no quedó muy arriba (una cueva por debajo)
 	for a in aguas:
-		if a.contiene(x):
+		if a.contiene(x) and not y > a.superficie + 900.0:
 			return a
 	return null
 

@@ -18,6 +18,7 @@ var velocidad := 400.0        # a esta velocidad su animación de correr no pati
 var alto_salto := 80.0
 var salta := "saltar"         # animación de salto
 var corriendo := false
+var sentido := 1.0            # hacia dónde persigue: 1 a la derecha, -1 a la izquierda
 var _t := randf() * TAU
 var _vel := 0.0
 var _salto := {}              # {a, b, t, dur}
@@ -56,11 +57,11 @@ func _physics_process(delta: float) -> void:
 	if not corriendo:
 		return
 	_t += delta * ritmo
-	var gap := nino.global_position.x - position.x
+	var gap := (nino.global_position.x - position.x) * sentido
 	if nino.activo:
 		var quiere := deja + sin(_t) * vaiven
-		_vel = clampf(maxf(nino.velocity.x, 0.0) + (gap - quiere) * 1.6, 0.0, 560.0)
-		if nino.velocity.x < 120.0:          # se frenó o vuelve: va derecho a agarrarlo
+		_vel = clampf(maxf(nino.velocity.x * sentido, 0.0) + (gap - quiere) * 1.6, 0.0, 560.0)
+		if nino.velocity.x * sentido < 120.0:          # se frenó o vuelve: va derecho a agarrarlo
 			_vel = 500.0
 		if gap < TOCA and absf(nino.global_position.y - position.y) < 130.0:
 			corriendo = false
@@ -76,15 +77,15 @@ func _avanzar(delta: float) -> void:
 	if not _salto.is_empty():
 		_en_el_aire(delta)
 		return
-	var x := position.x + _vel * delta
+	var x := position.x + _vel * delta * sentido
 	var arriba := position.y - 200.0
-	if is_nan(terreno.altura_en(x + 45.0, arriba)):
-		var b := otro_lado(terreno, position.x, 1.0, arriba)
+	if is_nan(terreno.altura_en(x + 45.0 * sentido, arriba)):
+		var b := otro_lado(terreno, position.x, sentido, arriba)
 		if is_nan(b):                        # no hay otra orilla (el lago): llega hasta acá
 			_vel = 0.0
 		else:
 			_salto = {"a": position, "b": Vector2(b, terreno.apoyo(animado, b, arriba)), "t": 0.0,
-				"dur": clampf((b - position.x) / maxf(_vel, 380.0), 0.35, 0.9)}
+				"dur": clampf(absf(b - position.x) / maxf(_vel, 380.0), 0.35, 0.9)}
 			return
 	else:
 		position.x = x

@@ -75,7 +75,7 @@ func _prender_lena() -> bool:
 
 
 func _monte(x: float) -> YvyMonte:
-	await _evento5(["yvy_monte"], x)
+	await _evento5(["yvy_monte", "grieta"], x)
 	n.lena.dar()
 	await _cuadros(5)
 	return _nodo(YvyMonte)
@@ -153,7 +153,7 @@ func _cerco() -> void:
 		if m.cerco.fase == "fuego" or not n.activo:
 			break
 	comprobar(n.activo and m.cerco.fase == "fuego", "sacudiendo la leña aguanta hasta el viento (%.1f s)" % (seg / 60.0))
-	comprobar(await _corre(45600, [43215, 43745]), "corre del incendio y pasa los charcos caminando " + _donde())
+	comprobar(await _corre(45600, [42790, 43940]), "corre del incendio y pasa los charcos caminando " + _donde())
 	await _cuadros(300)
 	comprobar(m.cerco.bichos.all(func(b): return b.estado == YvyPora.Estado.CAE), "los Yvy Póra caen y se consumen")
 	comprobar(not n.lena.tiene and n.activo, "la leña se consumió " + _donde())
@@ -194,5 +194,5 @@ func _incendio() -> void:                    # solo el viento y la corrida del f
 		await _cuadros(1)
 		if m.cerco.fase == "fuego":
 			break
-	comprobar(await _corre(45600, [43215, 43745]), "corre del incendio " + _donde())
+	comprobar(await _corre(45600, [42790, 43940]), "corre del incendio " + _donde())
 	await _cuadros(120)

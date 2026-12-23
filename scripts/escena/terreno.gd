@@ -182,7 +182,7 @@ func es_cuesta(x: float, desde: float) -> bool:
 
 
 func _suelo_en(x: float, desde: float) -> Dictionary:
-	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, 6000))
+	var q := PhysicsRayQueryParameters2D.create(Vector2(x, desde), Vector2(x, maxf(6000.0, desde + 2500.0)))
 	var hit := get_world_2d().direct_space_state.intersect_ray(q)
 	while hit and hit.collider != cuerpo and not (hit.collider as Node).is_in_group("empinado"):   # solo el suelo (las cuestas también), no el niño ni animales
 		q.exclude = q.exclude + [hit.rid]

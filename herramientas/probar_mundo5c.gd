@@ -1,0 +1,208 @@
+extends "res://herramientas/probar_mundo5b.gd"
+## Mundo 5, parte 5: la grieta. --solo=medir mide la bajada con el niño real y guarda los tiempos en grieta.json.
+
+const DATOS := "res://escenas/mundo_05/grieta.json"
+
+var g: Grieta
+var tr: Array
+var salidas: Array = []
+
+
+func _grieta(x: float, y := INF) -> void:
+	if is_instance_valid(g):
+		g.free()
+	_con5(["grieta"])
+	await _poner(x, (j.escena.terreno.altura_en(x0 + x, dy + 500) if y == INF else y + dy) - 12.0)
+	await _cuadros(20)
+	g = _nodo(Grieta)
+	tr = g._datos["tramos"]
+
+
+## Baja corriendo: cambia de lado "tarda" cuadros después de tocar cada descanso. Anota cuándo pasa cada punta.
+func _zigzag(desde: int, hasta: int, tarda: int) -> bool:
+	var reloj := 0
+	var i := desde
+	var dir := signf(tr[i][1] - tr[i][0])
+	salidas.resize(tr.size())
+	Input.action_press("derecha" if dir > 0 else "izquierda")
+	var toca := -1
+	var cambia := 0
+	var quieto := 0
+	for k in 60 * 100:
+		await _cuadros(1)
+		reloj += 1
+		quieto += 1
+		if quieto > 180:
+			print("trabado en ", i, " ", _donde())
+			break
+		if not n.activo:
+			break
+		var x := mio(n.global_position.x)
+		if is_nan(salidas[i] if salidas[i] != null else NAN) and (x - tr[i][1]) * dir > 0.0:
+			salidas[i] = reloj / 60.0
+		if n.is_on_floor():
+			var e: int = g.bajada._escalon()
+			if e > i:
+				if e != i + 1:
+					print("salteó del ", i, " al ", e)
+				i = e
+				quieto = 0
+				if i >= hasta:
+					break
+				var d := signf(tr[i][1] - tr[i][0])
+				if d != dir:
+					dir = d
+					cambia = tarda + 1
+		if cambia > 0:
+			cambia -= 1
+			if cambia == 0:
+				Input.action_release("derecha")
+				Input.action_release("izquierda")
+				Input.action_press("derecha" if dir > 0 else "izquierda")
+	return n.activo and i >= hasta
+
+
+func _soltar_teclas() -> void:
+	Input.action_release("derecha")
+	Input.action_release("izquierda")
+
+
+func _medir() -> void:
+	await _grieta(tr_medio(0)[0], tr_medio(0)[1])
+	g.bajada.tiempos = []
+	comprobar(await _zigzag(0, tr.size() - 1, 7), "baja hasta el fondo " + _donde())
+	_soltar_teclas()
+	if errores > 0:
+		return
+	salidas[tr.size() - 1] = salidas[tr.size() - 2] + 1.0
+	var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATOS))
+	d["tiempos"] = salidas.map(func(s): return snappedf(s, 0.001))
+	var f := FileAccess.open(DATOS, FileAccess.WRITE)
+	f.store_string(JSON.stringify(d, "\t", false))
+	print("bajada en %.1f s" % salidas[tr.size() - 2])
+
+
+func tr_medio(i: int) -> Array:
+	if tr.is_empty():
+		tr = JSON.parse_string(FileAccess.get_file_as_string(DATOS))["tramos"]
+	return [(tr[i][0] + tr[i][1]) / 2.0, tr[i][2]]
+
+
+## Un pedazo de la bajada, desde un descanso donde se guarda, con la piedra atrás.
+func _pedazo(desde: int, hasta: int, tarda: int, pasa := true) -> void:
+	var m := tr_medio(desde)
+	await _grieta(m[0], m[1])
+	var ok := await _zigzag(desde, hasta, tarda)
+	var ventaja: float = g.bajada.paso(hasta - 1) - g.bajada._reloj + BajadaGrieta.CAE
+	if not ok:
+		_soltar_teclas()
+		await _cuadros(170)
+	comprobar(ok == pasa, "del %d al %d cambiando %d cuadros tarde: %s (la piedra venía a %.2f s) " % [desde, hasta, tarda, "llega" if ok else "lo aplasta", ventaja] + _donde())
+	_soltar_teclas()
+
+
+func _bajar_1() -> void:                     # con reflejos justos y con reflejos de persona
+	await _pedazo(6, 19, 7)
+	await _pedazo(6, 19, 14)
+
+
+func _bajar_2() -> void:
+	await _pedazo(18, 32, 7)
+	await _pedazo(18, 32, 14)
+
+
+func _bajar_3() -> void:
+	await _pedazo(31, 44, 7)
+	await _pedazo(31, 44, 14)
+
+
+func _bajar_4() -> void:
+	await _pedazo(43, 53, 14)
+	await _pedazo(43, 53, 7)
+	await _abajo()
+
+
+func _lento() -> void:
+	await _pedazo(31, 44, 30, false)
+	await _cuadros(30)
+	for k in 200:
+		await _cuadros(1)
+		if n.activo:
+			break
+	await _cuadros(5)
+	comprobar(n.activo and g.bajada._escalon() == 31, "reaparece en el descanso " + _donde())
+
+
+## Tocó el fondo: sale, la piedra cae atrás; tiembla otra vez, rueda, liana, y la piedra es el paso.
+func _abajo() -> void:
+	Input.action_press("derecha")
+	await _cuadros(110)
+	comprobar(n.activo and g.final.estado == PiedraFinal.Estado.QUIETA, "zafa de la piedra que cae " + _donde())
+	await _final()
+
+
+func _final() -> void:
+	if g == null:
+		var d: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATOS))
+		await _grieta(d["fondo_x"] + 640, d["fondo_y"] + 20)
+	var borde := float(g._datos["borde_x"])
+	Input.action_press("derecha")
+	for k in 600:
+		await _cuadros(1)
+		if mio(n.global_position.x) > borde - 18.0 or not n.activo:
+			break
+	print("llega al borde ", _donde(), " la piedra a ", n.global_position.x - g.bajada.roca.position.x, " ", g.final._t)
+	await _deslizar(Vector2(0, -120))
+	var seg := 0
+	for k in 300:
+		await _cuadros(1)
+		seg += 1
+		if g.final.estado == PiedraFinal.Estado.TRABADA or not n.activo:
+			break
+	comprobar(n.activo and n.en_liana(), "se cuelga, sube y la piedra pasa por abajo " + _donde())
+	await _cuadros(60)
+	await _soltar_al_otro_lado()
+	for k in 90:
+		await _cuadros(1)
+		if n.is_on_floor():
+			break
+	comprobar(n.activo and n.is_on_floor(), "se suelta sobre la piedra trabada " + _donde())
+	await _trepar_ya()
+	await _ir(float(g._datos["otro_x"]) + 100.0)
+	comprobar(n.activo and mio(n.global_position.x) > float(g._datos["otro_x"]) + 60.0, "pasa al otro lado " + _donde())
+	_soltar_teclas()
+
+
+func _frente() -> void:
+	await _grieta(45300)
+	comprobar(await _ir(46200), "pasa los charcos " + _donde())
+	for k in 200:
+		await _cuadros(1)
+		if g.fase == "frente":
+			break
+	comprobar(g.fase == "frente", "los Ao Ao vienen de frente")
+	Input.action_release("derecha")
+	Input.action_press("izquierda")
+	for k in 900:
+		await _cuadros(1)
+		if absf(mio(n.global_position.x) - 44105.0) < 4.0 and n.is_on_floor():
+			await _saltar()
+		if g.fase == "sismo" or not n.activo:
+			break
+	comprobar(n.activo and g.fase == "sismo", "vuelve corriendo hasta que tiembla " + _donde())
+	for k in 500:
+		await _cuadros(1)
+		if g.fase == "vuelven":
+			break
+	comprobar(g.abierta and not n.congelado, "se abre la grieta y vuelve el control " + _donde())
+	await _cuadros(24)                       # lo que tarda en entender
+	Input.action_press("izquierda")
+	for k in 200:
+		await _cuadros(1)
+		if g.bajada._en >= 0 or not n.activo:
+			break
+	comprobar(n.activo and g.fase == "baja", "salta adentro antes de que lleguen " + _donde())
+	_soltar_teclas()
+	comprobar(await _zigzag(g.bajada._en, 18, 9), "baja hasta el segundo descanso con la piedra atrás " + _donde())
+	_soltar_teclas()
+
