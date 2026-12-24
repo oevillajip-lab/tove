@@ -165,7 +165,7 @@ func _salen(x: float) -> void:
 	manada.deja(330.0)
 	for a in manada.todos:
 		a.limite = -INF
-		manada.sumar(a, 1150.0, 1.0)
+		manada.sumar(a, 1.0)
 	_cam.encuadrar(self, 40.0, 0.86)
 	manada.ruge(0.0)
 

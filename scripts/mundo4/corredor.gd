@@ -59,10 +59,7 @@ func _physics_process(delta: float) -> void:
 	_t += delta * ritmo
 	var gap := (nino.global_position.x - position.x) * sentido
 	if nino.activo:
-		var quiere := deja + sin(_t) * vaiven
-		_vel = clampf(maxf(nino.velocity.x * sentido, 0.0) + (gap - quiere) * 1.6, 0.0, 560.0)
-		if nino.velocity.x * sentido < 120.0:          # se frenó o vuelve: va derecho a agarrarlo
-			_vel = 500.0
+		_vel = _rapidez(gap, delta)
 		if _agarra(gap):
 			corriendo = false
 			alcanzo.emit(self)
@@ -71,6 +68,12 @@ func _physics_process(delta: float) -> void:
 		_vel = move_toward(_vel, 0.0, 500.0 * delta)
 	_vel = _tope(_vel)
 	_avanzar(delta)
+
+
+func _rapidez(gap: float, _delta: float) -> float:
+	if nino.velocity.x * sentido < 120.0:              # se frenó o vuelve: va derecho a agarrarlo
+		return 500.0
+	return clampf(maxf(nino.velocity.x * sentido, 0.0) + (gap - deja - sin(_t) * vaiven) * 1.6, 0.0, 560.0)
 
 
 func _agarra(gap: float) -> bool:

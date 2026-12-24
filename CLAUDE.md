@@ -216,7 +216,7 @@ C. Cómo se ve
 ## Ao Ao (23/12/2026, pedido de Oscar)
 
 - Si toca al niño lo mata, en cualquier momento (corriendo, caminando o parado).
-- **Todo árbol al que suba lo embisten hasta tumbarlo**, también los gigantes. Solo la palmera no la atacan: la rondan y se van; al
+- **Todo árbol al que suba lo embisten hasta tumbarlo**, también los gigantes. Solo la palmera no la atacan (si trepó hasta donde no alcanzan): la rondan y se van; al
   avanzar vuelven, hasta cruzar el barranco del árbol grande. Todo árbol nuevo de ese tramo va en `arboles` del evento.
 - Nunca se enciman (`ManadaAoAo`): ataca uno; los demás esperan atrás zapateando. A un lugar chico pasa uno solo, saltando.
 

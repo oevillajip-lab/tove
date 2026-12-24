@@ -9,6 +9,10 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - Subiendo, agarrando algo o sacudiendo la leña ya no se es intocable (`Alcance`). Agarrar 0,25 s hasta tenerlo, subir ~0,9 s, sacudir 0,33 s sin frenar.
 - Cerco (E43): 11 s sacudiendo sin moverse; arrimarse mata; uno lo agarra, llega el viento y la llama lo toca. Corre a la derecha, los de ahí corren
   a la izquierda y se prende el resto. Quemados, o ya con los Ao Ao, no vuelven aunque muera (`probar_mundo5b.gd --solo=no_vuelven`). Los que arden y cruzan a ciegas no matan; los que lo siguen, sí.
+- **Persecución de los Ao Ao (E16–E28; Oscar, 24/12):** corren más que el niño (`CAZA` 450 contra 330): corriendo no se salva nadie. Hay que llegar a
+  la palmera siguiente y trepar hasta donde no alcanzan (más abajo también matan). La rondan, se van, y vuelven al avanzar 350 px; queda guardado al pie.
+  Los árboles los embisten siempre de frente. Todos entran desde afuera de la pantalla (`ManadaAoAo.sumar`, `afuera`). Al mover una palmera, medir con
+  `probar_mundo5.gd --solo=huida_1..7,arbol_1,arbol_2,barrancos_5,de_frente`. PENDIENTE: los de la derecha (E46, esperan y hay que provocarlos) y la cueva del Pombero.
 - **Un solo tramo:** desde el cerco (E43) hasta tirarse a la grieta no se guarda nada; el que muere vuelve a 42380 con la tierra entera. Si los Yvy Póra
   ya se habían quemado no salen, pero los Ao Ao sí. Ya adentro del barranco, muere y aparece al borde, sin Ao Ao.
   En el barranco se guarda solo en la entrada, en el medio (43545, 6195) y después de pasar la piedra (45827, 9770) (Oscar, 23/12).

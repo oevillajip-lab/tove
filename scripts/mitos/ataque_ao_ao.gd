@@ -15,10 +15,10 @@ func _init(a: AoAo) -> void:
 	_a = a
 
 
-## Esté corriendo, caminando o parado. Solo se salva abrazado a una palmera o más arriba de donde llega.
+## Esté corriendo, caminando o parado. Solo se salva más arriba de donde llega, también en una palmera.
 func toca() -> bool:
 	var n := _a.nino
-	if not _a.visible or not n.activo or n.congelado or n.en_palmera() or absf(_a.position.y - n.pies_y()) > AoAo.LEJOS_ALTO:
+	if not _a.visible or not n.activo or n.congelado or absf(_a.position.y - n.pies_y()) > AoAo.LEJOS_ALTO:
 		return false
 	var d := (n.global_position.x - _a.position.x) * _a.animado.mirando
 	return d < ADELANTE * _a.animado.tam + NINO and d > -ATRAS * _a.animado.tam - NINO

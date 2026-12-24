@@ -12,14 +12,14 @@ enum Modo { QUIETO, PERSIGUE, ESPERA, VA, GESTO, GIRA }
 const LUGAR := 265.0               # px que ocupa uno, de hocico a cola
 const SUELTO := 1.3                # corriendo van más abiertos
 const LEJOS_ALTO := 115.0          # más arriba que esto el niño está fuera de su alcance
-const NO_ENCIMA := 400.0            # no salta un barranco si va a caer a menos de esto del niño...
-const DUDA := 2.2                  # ... salvo que se quede ahí parado estos segundos
+const APURO := 600.0               # px/s cuando viene de lejos
 const IMPACIENTE := ["escarbar", "encabritarse", "escarbar", "encabritarse", "oler", "quieto"]
 
 var modo := Modo.QUIETO
 var limite := INF                  # más allá no pasa (un barranco que no puede saltar)
 var rumbo := 1.0                   # de qué lado queda ese límite
-var cerca := 330.0                 # lo que le deja al niño el que va primero
+var cerca := 330.0                 # lo que le deja al niño el que va primero (sin "caza")
+var caza := 0.0                    # px/s con que lo corre: más que el niño, así que corriendo no se salva nadie
 var manada: Array[AoAo] = []
 var _meta := 0.0
 var _paso_vel := 400.0
@@ -32,8 +32,8 @@ var _mira := 0.0                   # s hasta volver a fijarse si puede seguir
 var _iba := false                  # esperando para seguir hacia su lugar (no para perseguir)
 var _tras_giro := Callable()
 var _reloj := 0.0
-var _desde := INF                  # desde cuándo duda en saltar
 var ataque := AtaqueAoAo.new(self)
+var salto := SaltoAoAo.new(self)
 
 
 func armar(n: Nino, t: Terreno, tamano: float, todos: Array[AoAo]) -> void:
@@ -73,7 +73,7 @@ func esperar() -> void:
 	corriendo = false
 	_iba = false
 	_vel = 0.0
-	_mira = randf_range(0.25, 0.5)
+	_mira = randf_range(0.25, 0.5) if caza <= 0.0 else 0.05
 	_otro_gesto()
 	_pasar(Modo.ESPERA)
 
@@ -177,6 +177,11 @@ func _physics_process(delta: float) -> void:
 					animado.play(_luego)
 
 
+## De lejos viene a toda; ya cerca, siempre más rápido que él.
+func _rapidez(gap: float, delta: float) -> float:
+	return super(gap, delta) if caza <= 0.0 else move_toward(_vel, maxf(caza, APURO if gap > 800.0 else 0.0), 900.0 * delta)
+
+
 func _agarra(_gap: float) -> bool:      # ya lo mira AtaqueAoAo
 	return false
 
@@ -252,31 +257,8 @@ func _se_puede_pasar() -> bool:
 	return is_nan(b) or _puede_saltar(b)
 
 
-## En un pedazo de tierra chico entra uno solo; en los grandes, los que quepan con lugar de sobra.
 func _puede_saltar(b: float) -> bool:
-	if nino.en_liana() and (b - nino.global_position.x) * animado.mirando > -60.0:      # cuelga sobre el barranco: no le ganan de mano
-		return false
-	if not nino.activo or absf(b - nino.global_position.x) > NO_ENCIMA:
-		_desde = INF
-	else:                                              # recién cruzó: no le cae encima, le deja arrancar
-		_desde = minf(_desde, _reloj)
-		if _reloj - _desde < DUDA:
-			return false
-	var lados := [b, b]
-	for k in 2:
-		var dir := -1.0 if k == 0 else 1.0
-		while absf(lados[k] - b) < 1500.0 and not is_nan(terreno.altura_en(lados[k] + 60.0 * dir, position.y - 260.0)):
-			lados[k] += 60.0 * dir
-	var hay := 0
-	for a in manada:
-		if a == self or not a.visible:
-			continue
-		var x: float = a.position.x if a._salto.is_empty() else a._salto["b"].x
-		if absf(x - b) < LUGAR * 0.9:                     # justo donde caería
-			return false
-		if x > lados[0] - 30.0 and x < lados[1] + 30.0:
-			hay += 1
-	return modo == Modo.VA or _iba or hay < maxi(1, int((lados[1] - lados[0]) / (LUGAR * 1.9)))
+	return salto.puede(b)
 
 
 func _no_salta() -> void:

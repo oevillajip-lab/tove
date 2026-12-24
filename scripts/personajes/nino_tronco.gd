@@ -9,7 +9,8 @@ extends Node
 
 const ANIM := "trepar_tronco"
 const PIES := 100.0            # de las manos a los pies
-const VELOCIDAD := 1.0         # del ritmo natural de la animación, subiendo...
+const VELOCIDAD := 1.25        # del ritmo natural de la animación, subiendo...
+const PAUSA := 2.0             # entre brazada y brazada no se queda esperando: esos cuadros pasan rápido
 const BAJANDO := 1.5           # ... y bajando
 const MANTENER := 0.2          # s apretado para que "abajo" sea bajar y no soltarse
 const HUNDE_MANO := 5.0        # px que las manos entran en el dibujo del tronco
@@ -93,7 +94,9 @@ func _physics_process(delta: float) -> void:
 
 func _mover(cuanto: float) -> void:
 	var antes := [_cuadro, _base]
-	_cuadro += cuanto * nino.animado.fps(ANIM)
+	var i := int(_cuadro)
+	var quieto := cuanto > 0.0 and i + 1 < _sube.size() and _sube[i + 1] - _sube[i] < 1.5
+	_cuadro += cuanto * nino.animado.fps(ANIM) * (PAUSA / VELOCIDAD if quieto else 1.0)
 	if _cuadro >= _sube.size():
 		_cuadro -= _sube.size()
 		_base -= _brazada

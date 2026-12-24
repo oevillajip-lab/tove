@@ -125,7 +125,7 @@ func _solos() -> void:
 func _subirse(r: int) -> bool:
 	match r:
 		9330: return await _ir(9435) and await _colgarse_y_subir()
-		9709, 11988, 14029: return await _ir(r - 3) and await _palmera(190)
+		9709, 11988, 14029: return await _ir(r - 3) and await _palmera(110)
 		10640: return await _ir(10665) and await _colgarse_y_subir()
 	Input.action_press("derecha")                     # la liana del árbol grande
 	for k in 600:
@@ -332,9 +332,8 @@ func _arbol_1() -> void:
 	await _cuadros(30)
 	comprobar(n.activo and n.is_on_floor(), "salta de la rama al otro lado " + _donde())
 	comprobar(not p.arboles[0].caido, "llegó con el árbol todavía en pie (golpes: %d)" % p.arboles[0].recibidos)
-	comprobar(await _corre(19400), "se cae a la ladera, se desliza y sigue por el llano " + _donde())
-	await _cuadros(60)
-	comprobar(p.manada.todos[0].position.x > x0 + 17700, "el Ao Ao cruzó atrás de él")
+	comprobar(await _huir_a(p, 17900), "llega a la palmera de la cornisa " + _donde())
+	comprobar(await _espera_que_se_vayan(p), "la rondan y se van")
 
 
 func _se_cae_con_el_arbol() -> void:
@@ -352,7 +351,7 @@ func _se_cae_con_el_arbol() -> void:
 		if n.activo:
 			break
 	await _cuadros(40)
-	comprobar(n.activo and mio(n.global_position.x) > 16900 and p.arboles[0].recibidos == 0, "reaparece antes del árbol, otra vez en pie " + _donde())
+	comprobar(n.activo and mio(n.global_position.x) > 15400 and p.arboles[0].recibidos == 0, "reaparece antes del árbol, otra vez en pie " + _donde())
 
 
 func _arbol_2() -> void:
@@ -375,6 +374,7 @@ func _arbol_2() -> void:
 	await _soltar_al_otro_lado()
 	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > 20560, "cae del otro lado " + _donde())
 	comprobar(not p.arboles[1].caido, "con el árbol todavía en pie (golpes: %d)" % p.arboles[1].recibidos)
+	comprobar(await _huir_a(p, 21380), "y llega a la palmera " + _donde())
 
 
 ## Colgado, espera el vaivén hacia la derecha y salta.
@@ -403,7 +403,7 @@ func _pindo() -> void:
 			await _foto("ronda")
 		if p.fase == "calma" or not n.activo:
 			break
-	comprobar(n.activo and rondaron >= 5, "lo rodean %d y no le hacen nada" % rondaron)
+	comprobar(n.activo and rondaron >= 4, "lo rodean %d y no le hacen nada" % rondaron)
 	comprobar(p.fase == "calma", "se cansan y se van")
 	await _deslizar(Vector2(0, 120))
 	await _cuadros(200)
@@ -415,9 +415,10 @@ const SALTOS := [22950, 23510, 23950, 24610, 25000, 25590]
 
 
 func _barrancos_5() -> void:
-	var p := await _ao_ao(22300)
-	p._pasar("calma")
-	comprobar(await _corre(26000, SALTOS), "salta los seis barrancos con la manada atrás " + _donde())
+	var p := await _ao_ao(25330)
+	p._todos = true
+	p._calma()
+	comprobar(await _corre(26000, [25590]), "de la última palmera al barranco de la liana " + _donde())
 	comprobar(p.fase == "corre", "la manada ya venía corriendo")
 	Input.action_press("derecha")
 	for k in 60:
@@ -432,6 +433,7 @@ func _barrancos_5() -> void:
 	comprobar(n.en_liana(), "se agarra de la liana " + _donde())
 	await _soltar_al_otro_lado()
 	comprobar(n.activo and n.is_on_floor() and mio(n.global_position.x) > 26440, "cruza con la liana %s (activo %s, el más cercano a %d px)" % [_donde(), n.activo, p.manada.por_cercania(n.global_position.x).map(func(a): return absf(a.position.x - n.global_position.x)).front()])
+	comprobar(await _huir_a(p, 26890), "y llega a la palmera " + _donde())
 
 
 func _arbol_grande() -> void:
@@ -463,7 +465,7 @@ func _gigante() -> void:
 	for g in [[21015.0, 3, 1], [26770.0, 4, 1]]:
 		var p := await _ao_ao(float(g[0]) - 300.0)
 		p._todos = true
-		p._largar(400.0)
+		p._salen()
 		await _cuadros(30)
 		var t: ArbolTumbado = p.arboles[g[1]]
 		var rama: CollisionShape2D = t.arbol.get_children().filter(func(c): return c is StaticBody2D)[g[2]].get_child(1)
@@ -497,7 +499,8 @@ func _manada() -> void:
 	for x in [16600.0, 23300.0, 24350.0, 25350.0]:
 		var p := await _ao_ao(x)
 		p._pasar("espera")
-		p._segunda()
+		p._todos = true
+		p._salen()
 		var junta := INF
 		var muerto := -1
 		var gestos := {}
@@ -532,3 +535,159 @@ func _caza() -> void:
 	n.activo = false
 	await _cuadros(600)
 	comprobar(e._cazas >= 1, "cacerías en el fondo: %d" % e._cazas)
+
+
+# ---------- corriendo no alcanza: de palmera en palmera ----------
+var _vistos := {}
+var _magia := 0
+
+
+## Nadie aparece ni desaparece a la vista. Va en cada cuadro.
+func _mirar_bordes(p: PersecucionAoAo) -> void:
+	for a in p.manada.todos:
+		if n.activo and _vistos.get(a, false) != a.visible and not Vista.fuera(p, a.position.x, 172.0 * a.animado.tam):
+			_magia += 1
+			print("   a la vista: ", p.fase, " visible ", a.visible, " a ", int(a.position.x - n.global_position.x))
+		_vistos[a] = a.visible
+
+
+## Corre hasta la palmera que está en px, se abraza ("tarda" cuadros después de llegar) y sube hasta "alto" (px).
+func _huir_a(p: PersecucionAoAo, px: float, saltos := [], tarda := 10, alto := 135.0) -> bool:
+	var t: TroncoTrepable
+	for c: TroncoTrepable in n.get_tree().get_nodes_in_group("troncos"):
+		if t == null or absf(c.global_position.x - x0 - px) < absf(t.global_position.x - x0 - px):
+			t = c
+	var pie: float = t.en(t.abajo() - 60.0)[0]
+	saltos = saltos.duplicate()
+	Input.action_press("derecha")
+	for k in 1500:
+		await _cuadros(1)
+		_mirar_bordes(p)
+		if not saltos.is_empty() and mio(n.global_position.x) > saltos[0]:
+			saltos.pop_front()
+			await _saltar()
+		if not n.activo or n.global_position.x > pie - 24.0:
+			break
+	Input.action_release("derecha")
+	var cerca := func(): return p.manada.visibles().map(func(a): return int(n.global_position.x - a.position.x))
+	var llega: Array = cerca.call()
+	await _cuadros(tarda)
+	await _doble()
+	await _deslizar(Vector2(0, -120))
+	var ok := false
+	for k in 150:
+		await _cuadros(1)
+		_mirar_bordes(p)
+		if not n.activo or p.escena.terreno.altura_en(n.global_position.x, n.pies_y() - 10.0) - n.pies_y() > alto:
+			ok = n.activo and n._tronco.activo
+			break
+	await _soltar_dedo()
+	print("   palmera %d: al llegar %s, arriba %s %s" % [px, llega, cerca.call(), _donde()])
+	return ok
+
+
+func _espera_que_se_vayan(p: PersecucionAoAo) -> bool:
+	for k in 1800:
+		await _cuadros(1)
+		_mirar_bordes(p)
+		if p.fase == "calma" or not n.activo:
+			print("   se fueron a los %.1f s" % (k / 60.0))
+			break
+	await _deslizar(Vector2(0, 120))
+	for k in 240:
+		await _cuadros(1)
+		if n.is_on_floor():
+			break
+	await _soltar_dedo()
+	return n.activo and p.fase == "calma"
+
+
+## La primera, desde la escena; y corriendo sin subirse, o quedándose a medio camino, lo matan.
+func _huida_1() -> void:
+	var p := await _ao_ao(15480, false)
+	comprobar(await _huir_a(p, 16110), "llega a la primera palmera " + _donde())
+	comprobar(await _espera_que_se_vayan(p), "la rondan y se van")
+	comprobar(absf(j.punto_control.x - n.global_position.x) < 60.0, "queda guardado al pie")
+	comprobar(_magia == 0, "todos entran y salen de la pantalla")
+
+
+func _huida_2() -> void:
+	var p := await _ao_ao(15480, false)
+	p._vista = true
+	comprobar(not await _huir_a(p, 16110, [], 10, 70.0) or not await _aguanta(150), "a medio camino de la palmera lo agarran " + _donde())
+	for x in [18330.0, 21150.0, 22400.0, 24190.0]:
+		for k in 300:
+			if n.activo:
+				break
+			await _cuadros(1)
+		p = await _ao_ao(x)
+		p._todos = true
+		Input.action_press("derecha")
+		var k := 0
+		var saltos := [19612] + SALTOS
+		while n.activo and k < 1500:
+			await _cuadros(1)
+			k += 1
+			_mirar_bordes(p)
+			if not saltos.is_empty() and mio(n.global_position.x) > saltos[0]:
+				saltos.pop_front()
+				await _saltar()
+		Input.action_release("derecha")
+		var cerca: float = p.manada.por_cercania(n.global_position.x).map(func(a): return absf(a.position.x - n.global_position.x)).front()
+		comprobar(not n.activo and cerca < 420.0, "de corrida desde %d lo agarran: %.1f s, a %d px " % [x, k / 60.0, cerca] + _donde())
+	comprobar(_magia == 0, "todos entran y salen de la pantalla")
+
+
+func _aguanta(cuadros: int) -> bool:
+	for k in cuadros:
+		await _cuadros(1)
+		if not n.activo:
+			return false
+	return true
+
+
+## Se pasó de largo y el niño subió al árbol: vuelve, se da vuelta y recién ahí pega. Siempre con la cabeza.
+func _de_frente() -> void:
+	for x in [17230.0, 20200.0, 27470.0]:
+		var p := await _ao_ao(x - 700.0)
+		p._salen()
+		var a := p.manada.todos[0]
+		var t := p.arboles.filter(func(b): return absf(b.x - x0 - x) < 5.0 or absf(b.x - x) < 5.0)[0] as ArbolTumbado
+		var rama: CollisionShape2D = t.arbol.get_children().filter(func(c): return c is StaticBody2D)[0].get_child(1)
+		n.global_position = rama.global_position + (rama.shape as SegmentShape2D).a.lerp((rama.shape as SegmentShape2D).b, 0.5) + Vector2(0, -14)
+		n.velocity = Vector2.ZERO
+		a.poner_en(x0 + x + 90.0)
+		var mal := 0
+		var bien := 0
+		var primero := 0
+		for k in 700:
+			await _cuadros(1)
+			if a.animado.animation == "embestir" and a.modo == AoAo.Modo.GESTO:
+				if (t.arbol.global_position.x - a.position.x) * a.animado.mirando > 0.0:
+					bien += 1
+					primero = k if primero == 0 else primero
+				else:
+					mal += 1
+			if t.caido or not n.activo:
+				break
+		comprobar(mal == 0 and bien > 0, "en el árbol de %d pega siempre de frente (primer golpe a los %.1f s, golpes %d)" % [x, primero / 60.0, t.recibidos])
+		for k in 300:
+			if n.activo:
+				break
+			await _cuadros(1)
+
+
+func _de_a_palmera(desde: float, hasta: float, saltos := []) -> void:
+	var p := await _ao_ao(desde)
+	p._todos = true
+	p._calma()
+	comprobar(await _huir_a(p, hasta, saltos), "de %d llega a la palmera de %d " % [desde, hasta] + _donde())
+	comprobar(await _espera_que_se_vayan(p), "la rondan y se van")
+	comprobar(_magia == 0, "todos entran y salen de la pantalla")
+
+
+func _huida_3() -> void: await _de_a_palmera(18330, 19330)
+func _huida_4() -> void: await _de_a_palmera(21380, 22071)
+func _huida_5() -> void: await _de_a_palmera(22071, 22801)
+func _huida_6() -> void: await _de_a_palmera(22801, 24190, SALTOS)
+func _huida_7() -> void: await _de_a_palmera(24190, 25330, [24610, 25000])

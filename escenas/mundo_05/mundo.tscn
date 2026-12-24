@@ -624,6 +624,76 @@ offset = Vector2(-696, -1256)
 script = ExtResource("4_ff5pf")
 alto = 1500.0
 
+[node name="P3_pindo_2_31" type="Sprite2D" parent="Arboles" unique_id=771300100]
+position = Vector2(16110, 946.2104)
+scale = Vector2(0.770010, 0.770010)
+texture = ExtResource("9_nnacr")
+offset = Vector2(-272, -987)
+script = ExtResource("4_ff5pf")
+alto = 760.0
+
+[node name="P3_pindo_3_32" type="Sprite2D" parent="Arboles" unique_id=771300101]
+position = Vector2(17900, 956.2955)
+scale = Vector2(0.742972, 0.742972)
+texture = ExtResource("8_vjqbp")
+offset = Vector2(-273, -996)
+flip_h = true
+script = ExtResource("4_ff5pf")
+alto = 740.0
+espejo = true
+
+[node name="P3_pindo_1_38" type="Sprite2D" parent="Arboles" unique_id=771300110]
+position = Vector2(18330, 961.5829)
+scale = Vector2(0.797607, 0.797607)
+texture = ExtResource("7_twbwm")
+offset = Vector2(-275.5, -1003)
+script = ExtResource("4_ff5pf")
+alto = 800.0
+
+[node name="P3_pindo_1_33" type="Sprite2D" parent="Arboles" unique_id=771300102]
+position = Vector2(19330, 1277.0781)
+scale = Vector2(0.797607, 0.797607)
+texture = ExtResource("7_twbwm")
+offset = Vector2(-275.5, -1003)
+script = ExtResource("4_ff5pf")
+alto = 800.0
+
+[node name="P3_pindo_2_34" type="Sprite2D" parent="Arboles" unique_id=771300103]
+position = Vector2(21380, 1279.0346)
+scale = Vector2(0.729483, 0.729483)
+texture = ExtResource("9_nnacr")
+offset = Vector2(-272, -987)
+flip_h = true
+script = ExtResource("4_ff5pf")
+alto = 720.0
+espejo = true
+
+[node name="P3_pindo_3_35" type="Sprite2D" parent="Arboles" unique_id=771300104]
+position = Vector2(24190, 1255.6170)
+scale = Vector2(0.732932, 0.732932)
+texture = ExtResource("8_vjqbp")
+offset = Vector2(-273, -996)
+script = ExtResource("4_ff5pf")
+alto = 730.0
+
+[node name="P3_pindo_1_36" type="Sprite2D" parent="Arboles" unique_id=771300105]
+position = Vector2(25330, 1258.7253)
+scale = Vector2(0.777667, 0.777667)
+texture = ExtResource("7_twbwm")
+offset = Vector2(-275.5, -1003)
+flip_h = true
+script = ExtResource("4_ff5pf")
+alto = 780.0
+espejo = true
+
+[node name="P3_pindo_2_37" type="Sprite2D" parent="Arboles" unique_id=771300106]
+position = Vector2(26890, 1267.0025)
+scale = Vector2(0.759878, 0.759878)
+texture = ExtResource("9_nnacr")
+offset = Vector2(-272, -987)
+script = ExtResource("4_ff5pf")
+alto = 750.0
+
 [node name="P3_pindo_1_11" type="Sprite2D" parent="Arboles" unique_id=894771202]
 position = Vector2(21648.773, 1278.3989)
 scale = Vector2(0.8175474, 0.8175474)
