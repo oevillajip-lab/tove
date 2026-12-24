@@ -115,9 +115,9 @@ viento = 0.0
 solido = true
 
 [node name="Liana_zanja" type="Node2D" parent="Lianas"]
-position = Vector2(7510, -4572)
+position = Vector2(7510, -3297)
 script = ExtResource("20_6b1av")
-largo = 1795.0
+largo = 520.0
 
 [node name="Suelo1" type="Polygon2D" parent="Suelo"]
 polygon = PackedVector2Array(7756, 2600, 7742, -1900, 7730, -1948, 7777, -1996, 7787, -2044, 7755, -2091, 7728, -2139, 7711, -2187, 7725, -2235, 7714, -2283, 7692, -2331, 7687, -2379, 7711, -2426, 7744, -2474, 7745, -2522, 7724, -2604, 7722, -2621, 7728, -2626, 8080, -2620, 8300, -2600, 8370, -2621, 8439, -2619, 8508, -2610, 8578, -2607, 8648, -2601, 8717, -2597, 8786, -2606, 8856, -2612, 8926, -2617, 8995, -2618, 9064, -2621, 9134, -2622, 9204, -2616, 9273, -2611, 9342, -2603, 9412, -2604, 9482, -2600, 9551, -2603, 9620, -2608, 9690, -2600, 9700, -2595, 9697, -2576, 9683, -2522, 9680, -2474, 9675, -2426, 9670, -2379, 9703, -2331, 9732, -2283, 9744, -2235, 9701, -2187, 9676, -2139, 9677, -2091, 9680, -2044, 9662, -1996, 9647, -1948, 9670, 2600)
@@ -280,6 +280,13 @@ position = Vector2(4440, -2546)
 texture = ExtResource("18_p5c0l")
 script = ExtResource("16_175vr")
 alto = 760.0
+
+[node name="Gigante_zanja" type="Sprite2D" parent="Arboles"]
+position = Vector2(7800, -2470)
+texture = ExtResource("baja_1")
+script = ExtResource("16_175vr")
+alto = 1443.0
+ramas = false
 
 [node name="Arbol_pecaries" type="Sprite2D" parent="Arboles"]
 position = Vector2(8130, -2572)
