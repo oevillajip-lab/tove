@@ -214,7 +214,7 @@ alto = 530.0
 [node name="Mata_F20_1" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19364, -5133.4)
-scale = Vector2(0.256881, 0.256881)
+scale = Vector2(0.2129278, 0.2129278)
 texture = ExtResource("cu_1")
 offset = Vector2(-222, -239)
 script = ExtResource("17_o04ku")
@@ -223,7 +223,7 @@ alto = 56.0
 [node name="Mata_F20_2" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19401, -5132.8)
-scale = Vector2(0.160287, 0.160287)
+scale = Vector2(0.1447084, 0.1447084)
 texture = ExtResource("cu_2")
 offset = Vector2(-125, -439)
 script = ExtResource("17_o04ku")
@@ -232,7 +232,7 @@ alto = 67.0
 [node name="Mata_F20_3" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19438, -5132.3)
-scale = Vector2(0.128205, 0.128205)
+scale = Vector2(0.1133501, 0.1133501)
 texture = ExtResource("cu_3")
 offset = Vector2(-279, -374)
 flip_h = true
@@ -242,7 +242,7 @@ alto = 45.0
 [node name="Mata_F20_4" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19467, -5131.9)
-scale = Vector2(0.244980, 0.244980)
+scale = Vector2(0.207483, 0.207483)
 texture = ExtResource("cu_4")
 offset = Vector2(-200, -271)
 script = ExtResource("17_o04ku")
@@ -251,7 +251,7 @@ alto = 61.0
 [node name="Mata_F20_5" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19510, -5131.2)
-scale = Vector2(0.169444, 0.169444)
+scale = Vector2(0.1506173, 0.1506173)
 texture = ExtResource("cu_5")
 offset = Vector2(-155, -381)
 flip_h = true
@@ -261,7 +261,7 @@ alto = 61.0
 [node name="Mata_F20_6" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19545, -5131.1)
-scale = Vector2(0.197248, 0.197248)
+scale = Vector2(0.1634981, 0.1634981)
 texture = ExtResource("cu_1")
 offset = Vector2(-268, -239)
 flip_h = true
@@ -271,7 +271,7 @@ alto = 43.0
 [node name="Mata_F20_7" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19576, -5131.3)
-scale = Vector2(0.197015, 0.197015)
+scale = Vector2(0.1736842, 0.1736842)
 texture = ExtResource("cu_6")
 offset = Vector2(-149, -357)
 flip_h = true
@@ -281,7 +281,7 @@ alto = 66.0
 [node name="Mata_F20_8" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19610, -5131.4)
-scale = Vector2(0.138756, 0.138756)
+scale = Vector2(0.12527, 0.12527)
 texture = ExtResource("cu_2")
 offset = Vector2(-447, -439)
 flip_h = true
@@ -291,7 +291,7 @@ alto = 58.0
 [node name="Mata_F20_9" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19641, -5131.6)
-scale = Vector2(0.179487, 0.179487)
+scale = Vector2(0.1586902, 0.1586902)
 texture = ExtResource("cu_3")
 offset = Vector2(-279, -374)
 flip_h = true
@@ -301,7 +301,7 @@ alto = 63.0
 [node name="Mata_F20_10" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19679, -5131.8)
-scale = Vector2(0.168091, 0.168091)
+scale = Vector2(0.1486146, 0.1486146)
 texture = ExtResource("cu_3")
 offset = Vector2(-282, -374)
 script = ExtResource("17_o04ku")
@@ -310,7 +310,7 @@ alto = 59.0
 [node name="Mata_F20_11" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19720, -5132.0)
-scale = Vector2(0.208835, 0.208835)
+scale = Vector2(0.1768707, 0.1768707)
 texture = ExtResource("cu_4")
 offset = Vector2(-200, -271)
 script = ExtResource("17_o04ku")
@@ -319,7 +319,7 @@ alto = 52.0
 [node name="Mata_F20_12" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19755, -5127.3)
-scale = Vector2(0.201835, 0.201835)
+scale = Vector2(0.1673004, 0.1673004)
 texture = ExtResource("cu_1")
 offset = Vector2(-222, -239)
 script = ExtResource("17_o04ku")
@@ -328,7 +328,7 @@ alto = 44.0
 [node name="Mata_F20_13" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19821, -5081.4)
-scale = Vector2(0.205970, 0.205970)
+scale = Vector2(0.1815789, 0.1815789)
 texture = ExtResource("cu_6")
 offset = Vector2(-149, -357)
 flip_h = true
@@ -338,7 +338,7 @@ alto = 69.0
 [node name="Mata_F20_14" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19885, -5046.6)
-scale = Vector2(0.165072, 0.165072)
+scale = Vector2(0.1490281, 0.1490281)
 texture = ExtResource("cu_2")
 offset = Vector2(-125, -439)
 script = ExtResource("17_o04ku")
@@ -347,7 +347,7 @@ alto = 69.0
 [node name="Mata_F20_15" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(19957, -5001.7)
-scale = Vector2(0.162393, 0.162393)
+scale = Vector2(0.1435768, 0.1435768)
 texture = ExtResource("cu_3")
 offset = Vector2(-279, -374)
 flip_h = true
@@ -357,7 +357,7 @@ alto = 57.0
 [node name="Mata_F20_16" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20056, -4934.2)
-scale = Vector2(0.125356, 0.125356)
+scale = Vector2(0.1108312, 0.1108312)
 texture = ExtResource("cu_3")
 offset = Vector2(-282, -374)
 script = ExtResource("17_o04ku")
@@ -366,7 +366,7 @@ alto = 44.0
 [node name="Mata_F20_17" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20126, -4886.7)
-scale = Vector2(0.208835, 0.208835)
+scale = Vector2(0.1768707, 0.1768707)
 texture = ExtResource("cu_4")
 offset = Vector2(-202, -271)
 flip_h = true
@@ -376,7 +376,7 @@ alto = 52.0
 [node name="Mata_F20_18" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20205, -4835.1)
-scale = Vector2(0.183333, 0.183333)
+scale = Vector2(0.162963, 0.162963)
 texture = ExtResource("cu_5")
 offset = Vector2(-216, -381)
 script = ExtResource("17_o04ku")
@@ -385,7 +385,7 @@ alto = 66.0
 [node name="Mata_F20_19" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20272, -4803.2)
-scale = Vector2(0.125373, 0.125373)
+scale = Vector2(0.1105263, 0.1105263)
 texture = ExtResource("cu_6")
 offset = Vector2(-149, -357)
 flip_h = true
@@ -395,7 +395,7 @@ alto = 42.0
 [node name="Mata_F20_20" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20376, -4732.9)
-scale = Vector2(0.150718, 0.150718)
+scale = Vector2(0.1360691, 0.1360691)
 texture = ExtResource("cu_2")
 offset = Vector2(-125, -439)
 script = ExtResource("17_o04ku")
@@ -404,7 +404,7 @@ alto = 63.0
 [node name="Mata_F20_21" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20461, -4671.7)
-scale = Vector2(0.185185, 0.185185)
+scale = Vector2(0.163728, 0.163728)
 texture = ExtResource("cu_3")
 offset = Vector2(-282, -374)
 script = ExtResource("17_o04ku")
@@ -413,7 +413,7 @@ alto = 65.0
 [node name="Mata_F20_22" type="Sprite2D" parent="Plantas"]
 z_index = 7
 position = Vector2(20544, -4619.5)
-scale = Vector2(0.128205, 0.128205)
+scale = Vector2(0.1133501, 0.1133501)
 texture = ExtResource("cu_3")
 offset = Vector2(-279, -374)
 flip_h = true

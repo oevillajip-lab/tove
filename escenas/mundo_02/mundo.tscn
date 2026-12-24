@@ -2908,7 +2908,7 @@ alto = 623.33044
 
 [node name="Arbol_35480" type="Sprite2D" parent="Arboles" unique_id=1700000103]
 position = Vector2(35480, 931.599975585938)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.5156538, 0.5156538)
 texture = ExtResource("35_giy27")
 offset = Vector2(-426.5, -1086)
 script = ExtResource("36_2nh2n")
