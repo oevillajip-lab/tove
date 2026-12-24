@@ -8,7 +8,7 @@ extends Node2D
 const PASO := 130.0            # de una mata a la otra
 const VEL := 286.0             # el niño corre a 330: tropezar o frenar un rato se paga
 const LEJOS := 640.0           # más atrás que esto el fuego se apura
-const CRECE := 4.0             # s que tarda una llama en ser grande
+const CRECE := 5.5             # s que tarda una llama en ser grande
 const QUEMA := 2.3             # s desde que nace hasta que lo puede matar
 const ARRANCA := 6.0           # s hasta que el fuego toma velocidad
 const ATRAS := 1250.0          # lo que ya quedó tan atrás se apaga (no se ve)
@@ -94,7 +94,7 @@ func _physics_process(delta: float) -> void:
 	var x := _nino.global_position.x
 	for f: Fuego in _edad.keys():
 		_edad[f] += delta
-		f.scale = Vector2(1.35, 1.0) * lerpf(0.1, 1.0, smoothstep(0.0, CRECE, _edad[f]))
+		f.scale = Vector2(1.35, 1.0) * lerpf(0.07, 1.0, smoothstep(0.0, CRECE, _edad[f]))
 		if f.position.x < x - ATRAS and _edad.size() > 1:
 			f.encender(false)
 			f.scale = Vector2.ZERO

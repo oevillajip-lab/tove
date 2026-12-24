@@ -9,7 +9,8 @@ extends Node2D
 ## grieta la pared baja hasta ese tanto (la grieta no deja ver el cielo de atrás).
 ## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color, oscura, hondo,
 ## radio (hasta dónde alumbra el fuego), grabados (paneles rupestres, solo en las oscuras; "luna": ese lo muestra la luz que
-## entra por la boca, no el fuego), luna (px que entra la luz de afuera por la entrada, 480), luna_sale (por la salida; lo mismo)}
+## entra por la boca, no el fuego), luna (px que entra la luz de afuera por la entrada, 480), luna_sale (por la salida; lo mismo), hueco (en vez de la luna,
+## la entrada es una abertura lisa: HuecoDeBoca)}
 
 const PASO := 30.0
 const MAX_ARRIBA := 900.0
@@ -61,6 +62,12 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		var sale := float(cfg.get("luna_sale", entra))
 		for lado in [1.0, -1.0]:                        # las dos bocas
 			var p := linea[0] if lado > 0.0 else linea[-1]
+			if cfg.has("hueco"):                       # sin luna: solo la abertura
+				if lado > 0.0:
+					var h := HuecoDeBoca.new()
+					pared.add_child(h)
+					h.iniciar(escena, p.x, lado, _hasta(p + Vector2(60.0 * lado, 0), _abajo))
+				continue
 			var l := LuzDeBoca.new()
 			pared.add_child(l)
 			l.iniciar(escena, p.x, lado, _hasta(p + Vector2(60.0 * lado, 0), _abajo), entra if lado > 0.0 else sale)

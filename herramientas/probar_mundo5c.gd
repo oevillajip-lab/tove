@@ -167,7 +167,12 @@ func _final() -> void:
 		if n.is_on_floor():
 			break
 	comprobar(n.activo and n.is_on_floor(), "se suelta sobre la piedra trabada " + _donde())
-	await _trepar_ya()
+	for k in 3:                          # si el primer salto no agarró el borde, prueba otra vez
+		if await _trepar_ya():
+			break
+		if mio(n.global_position.x) > float(g._datos["otro_x"]) or not n.activo:
+			break
+		print("   otro salto ", _donde())
 	await _ir(float(g._datos["otro_x"]) + 100.0)
 	comprobar(n.activo and mio(n.global_position.x) > float(g._datos["otro_x"]) + 60.0, "pasa al otro lado " + _donde())
 	_soltar_teclas()

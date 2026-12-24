@@ -141,7 +141,7 @@ func _cruces() -> void:
 	await _por_la_liana(40100, 40425)
 	comprobar(await _recoger(), "cruza y agarra la leña antes de que lleguen " + _donde())
 	await _cuadros(90)
-	comprobar(m.tierras[1]["bichos"].all(func(b): return b.es_arbusto()) and n.activo, "se acuestan todos")
+	comprobar(n.activo and not m.tierras[1]["bichos"].any(func(b): return b.estado == YvyPora.Estado.ESCONDE or b.animado.animation == "correr"), "con la leña no se esconden ni atacan")
 	comprobar(await _corre(41635), "llega al escalón " + _donde())
 	await _tirar_lena()
 	print("leña en ", mio(n.lena._suelta.global_position.x) if n.lena._suelta else NAN)

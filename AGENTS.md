@@ -109,7 +109,7 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - **Cuevas (Oscar, 23/12).** Una cueva va dentro de un cerro que sale de cuadro: nunca se ve el cielo por detrás ni la entrada y la
   salida a la vez. Toda cueva, sin excepción, lleva en la pared del fondo grabados reales del Paraguay, como raspados
   (`grabados`). No inventar signos: salen de `crear_grabados.py`, que cita los estudios. Distintos en cada cueva. Desde afuera se tiene que
-  entender que es una cueva: por la boca entra apenas la luz de afuera. La oscura es la cueva, nunca la pantalla entera.
+  entender que es una cueva: por la boca entra apenas la luz de afuera (en la del Pombero, mundo 5, no: es un hueco sin luna; Oscar, 24/12). La oscura es la cueva, nunca la pantalla entera.
 - **Color de la luz (Oscar, 24/12).** Lo que toca el fuego se ve amarillento (`Nino.FUEGO`); lo que toca la luna, blanquecino (`Nino.LUNA`).
   Ningún degradé muestra rayas: los de textura van con `Tramado.poner` y los de shader con `tramar()` (`shaders/tramado.gdshaderinc`).
 - **Pollitos = Pombero (Oscar, 24/12).** Antes de verlo se oye piar pollitos, despacito (`Pollitos`). No usar ese sonido para otra cosa.

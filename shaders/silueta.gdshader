@@ -23,6 +23,7 @@ uniform float luz = 0.0;           // una linterna lo alumbra: se ilumina el bor
 uniform vec2 luz_dir = vec2(1.0, 0.0);   // hacia dónde está la luz (en la imagen)
 uniform vec4 luz_color : source_color = vec4(1.0, 0.93, 0.75, 1.0);
 uniform float hunde = 0.0;         // px de la imagen: se hunde de a poco entre hunde_en.x y hunde_en.y (FondoTalado)
+uniform float consume = 0.0;       // se quema: 0 entero, 1 no queda nada (YvyArde)
 uniform vec2 hunde_en = vec2(0.0, 1.0);
 global uniform float rafaga;      // viento de todo el mundo: 0 calma, 1 ráfaga fuerte (Viento)
 
@@ -39,6 +40,13 @@ void vertex() {
 		VERTEX.x += (1.0 - UV.y) * min((rafaga - 1.0) * viento * 5.0, 0.4 / TEXTURE_PIXEL_SIZE.y) * (0.8 + 0.2 * sin(TIME * 3.4 + fase + MODEL_MATRIX[3].x * 0.01));
 	}
 	baja = (VERTEX.x - hunde_en.x) / (hunde_en.y - hunde_en.x);
+}
+
+float manchas(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = smoothstep(0.0, 1.0, fract(p));
+	vec4 h = fract(sin(vec4(dot(i, vec2(127.1, 311.7)), dot(i + vec2(1.0, 0.0), vec2(127.1, 311.7)), dot(i + vec2(0.0, 1.0), vec2(127.1, 311.7)), dot(i + vec2(1.0), vec2(127.1, 311.7)))) * 43758.5453);
+	return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
 }
 
 float cobertura(float a) {
@@ -109,6 +117,12 @@ void fragment() {
 		}
 		float borde = clamp(afuera / 3.0, 0.0, 1.0) * a;
 		col = mix(col, luz_color.rgb, borde * luz);
+	}
+	if (consume > 0.0) {   // se come de a pedazos, con el borde en brasa
+		vec2 p = uv / TEXTURE_PIXEL_SIZE;
+		float queda = manchas(p * 0.035) * 0.6 + manchas(p * 0.11) * 0.4 - consume * 1.1 + 0.08;
+		a *= smoothstep(0.0, 0.03, queda);
+		col = mix(vec3(1.0, 0.36, 0.05), col, smoothstep(0.0, 0.07, queda));
 	}
 	COLOR = vec4(col, a * color.a * (arbol ? opacidad : COLOR.a));
 }

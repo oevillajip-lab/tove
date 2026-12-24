@@ -34,7 +34,7 @@ func _init(bichos: Array[YvyPora], n: Nino, incendio: Incendio, agua_x: float) -
 				"meta": agua_x + 30.0 + fposmod(i * 57.0, 190.0)}
 
 
-func prender(b: YvyPora) -> void:
+func prender(b: YvyPora, donde: Vector2) -> void:
 	var d: Dictionary = _de[b]
 	if d["arde"] >= 0.0:
 		return
@@ -44,7 +44,7 @@ func prender(b: YvyPora) -> void:
 		d["rumbo"] = 1.0 if _bichos.any(func(o): return o != b and o.position.x > b.position.x) else -1.0
 	else:
 		d["rumbo"] = -1.0
-	b.arder()
+	b.arder(donde)
 	Ambiente.tocar(b, "fuego", -8.0, randf_range(1.1, 1.35))
 
 
@@ -98,6 +98,6 @@ func _asustado(b: YvyPora, d: Dictionary, delta: float) -> void:
 			and o.estado == YvyPora.Estado.CORRE and absf(o.position.x - b.position.x) < TOCA)
 	d["cerca"] = d["cerca"] + delta if lo_toca else 0.0
 	if d["cerca"] > TARDA:
-		prender(b)
+		prender(b, b.global_position + Vector2(-20.0 * d["rumbo"], -75.0))      # del lado del que lo tocó
 		return
 	b.correr(d["rumbo"], ASUSTADO[d["rumbo"]], _nino.global_position.x - 900.0, _agua_x - 60.0, delta)

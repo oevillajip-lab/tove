@@ -117,7 +117,7 @@
 			"nota": "la cueva del Pombero",
 			"arriba": 480,
 			"radio": 780,
-			"luna": 350, "luna_sale": 1, "grabados": [{"panel": 8, "dx": 100, "dy": -112, "escala": 0.42, "luna": true}, {"panel": 12, "dx": 950, "dy": -130, "escala": 0.8}, {"panel": 5, "dx": 1830, "dy": -120, "escala": 0.8}, {"panel": 7, "dx": 2330, "dy": -125, "escala": 0.85}, {"panel": 11, "dx": 2870, "dy": -120, "escala": 0.8}, {"panel": 6, "dx": 3320, "dy": -62, "escala": 0.5}]
+			"hueco": true, "grabados": [{"panel": 8, "dx": 480, "dy": -112, "escala": 0.5}, {"panel": 12, "dx": 950, "dy": -130, "escala": 0.8}, {"panel": 5, "dx": 1830, "dy": -120, "escala": 0.8}, {"panel": 7, "dx": 2330, "dy": -125, "escala": 0.85}, {"panel": 11, "dx": 2870, "dy": -120, "escala": 0.8}, {"panel": 6, "dx": 3320, "dy": -62, "escala": 0.5}]
 		}
 	],
 	"eventos": [

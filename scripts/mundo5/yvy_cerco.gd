@@ -262,7 +262,7 @@ func _quemar(b: YvyPora) -> void:
 	add_child(incendio)
 	incendio.iniciar(_nino, _esc, float(_cfg["agua_x"]) - 40.0)
 	_contagio = YvyContagio.new(bichos, _nino, incendio, float(_cfg["agua_x"]))
-	_contagio.prender(b)
+	_contagio.prender(b, _nino.lena.llama())
 	_cam.encuadrar(self, 90.0, 0.9)
 	_preso = null
 	_quemo = true

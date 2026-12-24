@@ -46,6 +46,8 @@ func _guardar_copia(i: int) -> bool:
 		for pieza in padre.get_children():
 			if not pieza.has_method("datos"):
 				continue
+			if pieza.has_method("_preparar"):      # el tamaño que se ve en el editor
+				pieza._preparar()
 			pieza.position += Vector2(37.5, -121.25)
 			var tam := Vector2.ZERO
 			if pieza is Sprite2D:
