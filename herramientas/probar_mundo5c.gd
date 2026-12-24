@@ -175,7 +175,7 @@ func _final() -> void:
 
 func _frente() -> void:
 	await _grieta(45300)
-	comprobar(await _ir(46200), "pasa los charcos " + _donde())
+	comprobar(await _ir(46160), "pasa los charcos " + _donde())
 	for k in 200:
 		await _cuadros(1)
 		if g.fase == "frente":
@@ -194,6 +194,7 @@ func _frente() -> void:
 		await _cuadros(1)
 		if g.fase == "vuelven":
 			break
+	print("   el primero, al volver el control, a ", int(g.manada.por_cercania(n.global_position.x)[0].position.x - n.global_position.x))
 	comprobar(g.abierta and not n.congelado, "se abre la grieta y vuelve el control " + _donde())
 	await _cuadros(24)                       # lo que tarda en entender
 	Input.action_press("izquierda")
@@ -218,7 +219,7 @@ func _revive() -> void:
 
 ## Corre de los Ao Ao hasta que se parte la tierra (fase "vuelven").
 func _hasta_que_se_abre() -> void:
-	await _ir(46200)
+	await _ir(46160)
 	Input.action_release("derecha")
 	Input.action_press("izquierda")
 	for k in 1400:
@@ -278,3 +279,70 @@ func _al_medio() -> void:
 		comprobar(n.activo and g.bajada._escalon() == 31 and g.final.estado == PiedraFinal.Estado.NADA and not g.bajada.roca.visible, "con la piedra %s vuelve al medio " % paso + _donde())
 		comprobar(await _zigzag(31, 40, 10), "y baja de nuevo con la piedra atrás " + _donde())
 		_soltar_teclas()
+
+
+## Están plantados: si no se los provoca no vienen ni pasa nada, y se puede volver. Acercándose, rugen y salen.
+func _provocar() -> void:
+	await _grieta(44800)
+	var a := g.manada.todos[0]
+	var lugar := a.position.x
+	comprobar(a.visible and Vista.fuera(g, a.position.x, 172.0), "ya están ahí antes de verse")
+	await _ir(45900)
+	comprobar(not Vista.fuera(g, a.position.x, -100.0), "avanzando se los ve " + _donde())
+	for k in 900:
+		await _cuadros(1)
+	comprobar(n.activo and g.fase == "espera" and absf(a.position.x - lugar) < 80.0, "quince segundos mirándose: no vienen")
+	Input.action_press("izquierda")
+	for k in 900:
+		await _cuadros(1)
+		if absf(mio(n.global_position.x) - 44105.0) < 4.0 and n.is_on_floor():
+			await _saltar()
+		if mio(n.global_position.x) < 43200.0 or not n.activo:
+			break
+	_soltar_teclas()
+	comprobar(n.activo and g.fase == "espera" and not g.abierta, "se vuelve y la tierra no se abre " + _donde())
+	await _poner(45900, j.escena.terreno.altura_en(x0 + 45900, dy + 500) - 12.0)
+	await _ir(46160)
+	comprobar(g.fase == "ruge" or g.fase == "frente", "acercándose, rugen y salen")
+	await _cuadros(400)
+	comprobar(not n.activo or g.fase == "espera", "si se queda, lo agarran " + _donde())
+
+
+## Los del principio: donde lo dejaron de seguir, si vuelve están ahí otra vez.
+func _del_otro_lado() -> void:
+	_con5(["ao_ao_persigue"])
+	await _poner(30900, j.escena.terreno.altura_en(x0 + 30900, dy + 500) - 12.0)
+	await _cuadros(20)
+	var p: PersecucionAoAo = _nodo(PersecucionAoAo)
+	comprobar(p.fase == "vigilan" and p.manada.visibles().size() == 6, "lo esperan del otro lado del barranco")
+	await _poner(27950, j.escena.terreno.altura_en(x0 + 27950, dy + 300) - 12.0)
+	await _cuadros(300)
+	comprobar(n.activo and p.fase == "vigilan", "de este lado no le hacen nada " + _donde())
+	await _poner(27560, j.escena.terreno.altura_en(x0 + 27560, dy + 500) - 12.0)
+	for k in 200:
+		await _cuadros(1)
+		if not n.activo:
+			break
+	comprobar(not n.activo, "si cruza, lo agarran " + _donde())
+
+
+## Y tardando en reaccionar: s quieto (o avanzando un poco más) antes de girar.
+func _tarda() -> void:
+	for cuadros in [30, 55]:
+		await _grieta(45700)
+		await _ir(46160)
+		if cuadros == 30:
+			Input.action_press("derecha")
+		await _cuadros(cuadros)
+		Input.action_release("derecha")
+		Input.action_press("izquierda")
+		var menos := INF
+		for k in 1000:
+			await _cuadros(1)
+			menos = minf(menos, g.manada.por_cercania(n.global_position.x)[0].position.x - n.global_position.x)
+			if absf(mio(n.global_position.x) - 44105.0) < 4.0 and n.is_on_floor() and g.fase == "frente":
+				await _saltar()
+			if g.fase == "sismo" or not n.activo:
+				break
+		_soltar_teclas()
+		comprobar(n.activo and g.fase == "sismo", "girando %d cuadros tarde llega igual; el más cercano estuvo a %d " % [cuadros, menos] + _donde())

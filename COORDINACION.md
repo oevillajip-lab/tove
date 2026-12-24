@@ -12,7 +12,10 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - **Persecución de los Ao Ao (E16–E28; Oscar, 24/12):** corren más que el niño (`CAZA` 450 contra 330): corriendo no se salva nadie. Hay que llegar a
   la palmera siguiente y trepar hasta donde no alcanzan (más abajo también matan). La rondan, se van, y vuelven al avanzar 350 px; queda guardado al pie.
   Los árboles los embisten siempre de frente. Todos entran desde afuera de la pantalla (`ManadaAoAo.sumar`, `afuera`). Al mover una palmera, medir con
-  `probar_mundo5.gd --solo=huida_1..7,arbol_1,arbol_2,barrancos_5,de_frente`. PENDIENTE: los de la derecha (E46, esperan y hay que provocarlos) y la cueva del Pombero.
+  `probar_mundo5.gd --solo=huida_1..7,arbol_1,arbol_2,barrancos_5,de_frente`.
+- **Los Ao Ao de la derecha (E47):** están plantados y no vienen; mientras no se los provoque no pasa nada y se puede volver hasta E28, donde esperan
+  los del principio (fase "vigilan"). Acercándose (`PROVOCA`) rugen y salen; la tierra se abre cuando ya lo alcanzan (`Grieta._apurar`).
+  Pruebas: `probar_mundo5c.gd --solo=provocar,tarda,del_otro_lado,frente,un_tramo`. PENDIENTE: la cueva del Pombero.
 - **Un solo tramo:** desde el cerco (E43) hasta tirarse a la grieta no se guarda nada; el que muere vuelve a 42380 con la tierra entera. Si los Yvy Póra
   ya se habían quemado no salen, pero los Ao Ao sí. Ya adentro del barranco, muere y aparece al borde, sin Ao Ao.
   En el barranco se guarda solo en la entrada, en el medio (43545, 6195) y después de pasar la piedra (45827, 9770) (Oscar, 23/12).

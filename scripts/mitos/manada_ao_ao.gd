@@ -170,16 +170,44 @@ func rondar(delta: float) -> void:
 				a.set_meta("se_va", true)
 				a.ir(palmera - 3400.0, 330.0 * a.animado.tam)
 		elif a.llego() and a.hace > 2.0 + 0.4 * i:
-			var hacia := signf(palmera - a.position.x)
-			if hacia != a.animado.mirando:                        # siempre pendientes de la palmera
-				a.encarar(hacia)
-			elif randf() < 0.5:
-				a.gesto(["mirar_arriba", "oler", "encabritarse", "escarbar", "mirar_arriba"][randi() % 5])
-			else:                                                 # unos pasos, sin salirse de su lugar
-				a.ir(float(a.get_meta("lugar")) + randf_range(-60.0, 60.0), 118.0 * a.animado.tam, ["mirar_arriba", "oler", "encabritarse"][randi() % 3])
+			_inquieto(a, signf(palmera - a.position.x), "mirar_arriba")
 	if fila.is_empty():
 		remove_meta("turno")
 		se_fueron.emit()
+
+
+## Uno que no se queda quieto: siempre mirando para ese lado, hace un gesto o da unos pasos sin salirse de su lugar.
+func _inquieto(a: AoAo, hacia: float, mas: String) -> void:
+	if hacia != a.animado.mirando:
+		a.encarar(hacia)
+	elif randf() < 0.5:
+		a.gesto([mas, "oler", "encabritarse", "escarbar", mas][randi() % 5])
+	else:
+		a.ir(float(a.get_meta("lugar")) + randf_range(-60.0, 60.0), 118.0 * a.animado.tam, [mas, "oler", "encabritarse"][randi() % 3])
+
+
+## Se plantan desde x para atrás, mirando hacia "dir". Solo se los llama con ese lugar fuera de la pantalla.
+func apostar(x: float, dir: float) -> void:
+	for a in todos:
+		x = con_suelo(x, -dir)
+		a.poner_en(x)
+		a.animado.mirando = dir
+		a.sentido = dir
+		a.set_meta("lugar", x)
+		a.visible = true
+		a.gesto(["escarbar", "oler", "encabritarse"][randi() % 3])
+		x -= dir * AoAo.LUGAR * 1.15
+
+
+## Esperan plantados: resoplan, escarban y dan pasitos, sin venir.
+func vigilar(delta: float, hacia: float) -> void:
+	_t += delta
+	var fila := visibles()
+	for i in fila.size():
+		if fila[i].llego() and fila[i].hace > 1.8 + 0.5 * i:
+			_inquieto(fila[i], hacia, "escarbar")
+	if int(_t * 60.0) % 200 == 40 and fila.any(func(a): return not Vista.fuera(self, a.position.x, 0.0)):
+		Ambiente.tocar(self, "pecari_grunido", -10.0, 0.6)
 
 
 ## El niño bajó de la palmera con ellos ahí.

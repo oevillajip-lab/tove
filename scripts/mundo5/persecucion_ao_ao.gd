@@ -16,7 +16,7 @@ var nino: Nino
 var escena: Escena
 var manada: ManadaAoAo
 var arboles: Array[ArbolTumbado] = []
-var fase := "espera"           # espera, entra, gestos, ruge, corre, pindo, calma, fin, atrapado
+var fase := "espera"           # espera, entra, gestos, ruge, corre, pindo, calma, fin, vigilan, atrapado
 var _cfg := {}
 var _cam: Camara
 var _t := 0.0
@@ -53,7 +53,10 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 		arboles.append(t)
 	if n.global_position.x > float(cfg["x"]) + 100.0:      # se entró más adelante (pruebas, mundos.html)
 		_vista = true
-		_calma()
+		if n.global_position.x > float(cfg["fin_x"]):
+			_pasar("fin")
+		else:
+			_calma()
 
 
 func acecha() -> bool:
@@ -104,6 +107,16 @@ func _physics_process(delta: float) -> void:
 			for i in fila.size():
 				if _t > 2.5 + 1.0 * i and not fila[i].modo in [AoAo.Modo.VA, AoAo.Modo.GIRA]:
 					fila[i].ir(fila[i].position.x - 2600.0, 300.0)
+			if x > float(_cfg["fin_x"]) + 3000.0 and nino.activo:      # ya no se ven: si vuelve, están ahí otra vez
+				manada.apostar(float(_cfg["fin_x"]) - 260.0, 1.0)
+				_pasar("vigilan")
+		"vigilan":
+			manada.vigilar(delta, 1.0)
+			if x < float(_cfg["fin_x"]) + 40.0 and nino.activo:        # cruzó para su lado
+				_todos = true
+				manada.ruge(0.0)
+				_largar()
+				manada.perseguir()
 		"atrapado":
 			if _t > 0.5 and nino.activo:
 				_reponer()
