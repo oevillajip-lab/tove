@@ -7,6 +7,7 @@ extends Node2D
 
 const LARGO := 520.0
 const ABERTURA := 0.34               # medio ángulo del cono (radianes)
+const CLARA := Color(1.0, 0.95, 0.82)      # el borde del niño que toca: más blanca que el fuego
 const RAYOS := 28
 const COLOR := Color(1.0, 0.95, 0.82)
 
@@ -74,3 +75,4 @@ func _tocar_nino(nino: Node2D, desde: Vector2, eje: Vector2) -> void:
 	if f > float(nino.get("luz")):
 		nino.set("luz", clampf(f * 1.6, 0.0, 1.0))
 		nino.set("luz_desde", desde)
+		nino.set("luz_color", CLARA)

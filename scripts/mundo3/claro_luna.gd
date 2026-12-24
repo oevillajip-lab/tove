@@ -59,9 +59,9 @@ func iniciar(cfg: Dictionary, juego: Node2D) -> void:
 ## La claridad alrededor de la luna: aclara el cielo y la bruma entre los árboles.
 func _resplandor() -> Sprite2D:
 	var g := Gradient.new()
-	g.set_color(0, Color(0.62, 0.74, 0.95, 0.55))
-	g.set_color(1, Color(0.62, 0.74, 0.95, 0.0))
-	g.add_point(0.35, Color(0.55, 0.68, 0.92, 0.26))
+	g.set_color(0, Color(0.78, 0.84, 0.94, 0.5))
+	g.set_color(1, Color(0.78, 0.84, 0.94, 0.0))
+	g.add_point(0.35, Color(0.72, 0.79, 0.91, 0.23))
 	var tex := GradientTexture2D.new()
 	tex.gradient = g
 	tex.fill = GradientTexture2D.FILL_RADIAL
@@ -73,9 +73,7 @@ func _resplandor() -> Sprite2D:
 	s.texture = tex
 	s.scale = Vector2(9.0, 7.0)
 	s.z_index = -2                     # delante del monte del fondo: la luz se cuela entre los árboles
-	var m := CanvasItemMaterial.new()
-	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	s.material = m
+	Tramado.poner(s, tex, true)
 	add_child(s)
 	return s
 

@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://shaders/tramado.gdshaderinc"
 // Niebla que se desplaza lentamente. "fuerza" = opacidad máxima.
 // Con "banda" > 0 es niebla baja: una franja pegada al suelo, centrada en "centro" (0 a 1).
 
@@ -38,5 +39,5 @@ void fragment() {
 	if (banda <= 0.0) {
 		a = max(a, arriba * (0.55 + 0.25 * fbm(p * 0.7)) * smoothstep(0.62, 0.05, suv.y));
 	}
-	COLOR = vec4(color_niebla, a);
+	COLOR = vec4(tramar(color_niebla, a, FRAGCOORD.xy), a);
 }

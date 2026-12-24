@@ -29,6 +29,7 @@ func _ready() -> void:
 	tex.width = 256
 	tex.height = 256
 	texture = tex
+	Tramado.poner(self, tex)
 	scale = Vector2.ONE * radio * 2.0 / 256.0
 	visible = false
 

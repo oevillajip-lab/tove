@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://shaders/tramado.gdshaderinc"
 // Fondo total: la imagen en grises se usa como forma. Lo claro es cielo (degradé
 // de arriba hacia abajo de la pantalla) y lo oscuro es monte, con los colores de la hora.
 
@@ -18,5 +19,5 @@ void fragment() {
 	vec3 col = mix(cielo, monte.rgb, forma * 0.85 * (1.0 - vacio));
 	// el borde de arriba de la imagen se funde con el cielo de arriba (el color del vacío): sin corte
 	col = mix(cielo_arriba.rgb, col, smoothstep(0.0, 0.18, UV.y));
-	COLOR = vec4(col, 1.0);
+	COLOR = vec4(tramar(col, 1.0, FRAGCOORD.xy), 1.0);
 }

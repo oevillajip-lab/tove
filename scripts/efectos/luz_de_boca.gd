@@ -1,8 +1,10 @@
 class_name LuzDeBoca
 extends Polygon2D
 ## La luna que entra por la boca de una cueva: la pared del fondo se ve apenas y se pierde hacia adentro hasta el negro. Así,
-## desde afuera se entiende que hay un hueco y que se puede entrar. No es una luz prendida: tiene el color de la noche.
+## desde afuera se entiende que hay un hueco y que se puede entrar. No es una luz prendida.
 ## Va dentro de la pared de la gruta (que la recorta).
+
+const BLANCO := Color(0.43, 0.45, 0.48)     # la luna es blanquecina; el fuego, amarillo
 
 var _escena: Escena
 
@@ -21,4 +23,4 @@ func iniciar(esc: Escena, x: float, dir: float, piso: float, largo: float) -> vo
 
 
 func _process(_delta: float) -> void:
-	material.set_shader_parameter("tono", (Paleta.en(_escena.hora)["niebla"] as Color) * 0.85)
+	material.set_shader_parameter("tono", (Paleta.en(_escena.hora)["niebla"] as Color).lerp(BLANCO, 0.6) * 0.85)

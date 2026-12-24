@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://shaders/tramado.gdshaderinc"
 // El fondo de adentro de la montaña: galerías de roca una detrás de otra (techo con puntas que cuelgan y piso de piedras),
 // cada plano a su ritmo y con bruma entre ellos. Aparece de a poco por debajo de la superficie ("sup", y del mundo).
 varying vec2 lugar;                      // px desde el centro de la pantalla
@@ -43,5 +44,5 @@ void fragment() {
 		vec3 bruma = mix(c, claro, 0.25 * smoothstep(alto * 0.45, alto, y));
 		c = mix(bruma, mix(claro, oscuro, 0.2 + 0.17 * cerca), roca);
 	}
-	COLOR = vec4(c, smoothstep(sup + 30.0, sup + 210.0, cam.y + lugar.y));
+	COLOR = vec4(tramar(c, 1.0, FRAGCOORD.xy), smoothstep(sup + 30.0, sup + 210.0, cam.y + lugar.y));
 }

@@ -1,11 +1,12 @@
 shader_type canvas_item;
-// Luna con halo cálido. "visible" de 0 a 1 la hace aparecer al anochecer.
+#include "res://shaders/tramado.gdshaderinc"
+// Luna blanquecina con su halo. "visible" de 0 a 1 la hace aparecer al anochecer.
 // El rectángulo mide 10 radios de lado: el disco al centro y el halo se apaga
 // del todo antes del borde (nunca se ve un corte cuadrado).
 
 uniform float visible = 1.0;
-uniform vec4 disco : source_color = vec4(0.93, 0.89, 0.75, 1.0);
-uniform vec4 halo : source_color = vec4(0.47, 0.39, 0.27, 1.0);
+uniform vec4 disco : source_color = vec4(0.94, 0.95, 0.93, 1.0);
+uniform vec4 halo : source_color = vec4(0.50, 0.53, 0.57, 1.0);
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 
@@ -25,5 +26,6 @@ void fragment() {
 	float a_halo = exp(-pow(d / 2.0, 2.0)) * 0.6 + exp(-d * 0.9) * 0.25;
 	a_halo *= smoothstep(5.0, 3.2, d);          // se apaga antes del borde
 	vec3 col = mix(halo.rgb, disco.rgb * manchas, a_disco);
-	COLOR = vec4(col, max(a_disco, a_halo) * visible);
+	float a = max(a_disco, a_halo) * visible;
+	COLOR = vec4(tramar(col, a, FRAGCOORD.xy), a);
 }

@@ -122,6 +122,7 @@ func _claro(centro: Vector2, base: Color) -> void:
 	tex.height = 256
 	var s := Sprite2D.new()
 	s.texture = tex
+	Tramado.poner(s, tex)
 	s.scale = Vector2(2.6, 1.8)
 	s.position = centro
 	add_child(s)

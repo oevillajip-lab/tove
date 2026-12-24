@@ -1,4 +1,5 @@
 shader_type canvas_item;
+#include "res://shaders/tramado.gdshaderinc"
 // Agua vista de perfil, llenando el charco o el pozo. La superficie se mueve de verdad: un vaivén
 // manso siempre, y olas que se abren desde donde algo la toca (una pisada, un chapuzón, un yacaré).
 // Refleja lo que está arriba (la luz de la luna o del sol, las copas) temblando, brilla en las
@@ -64,5 +65,5 @@ void fragment() {
 	// las crestas atrapan la luz; el lomo de la ola la va perdiendo hacia abajo
 	float cresta = clamp(golpe / 6.0, 0.0, 1.0);
 	luz += cresta * (0.6 * (1.0 - smoothstep(0.0, 4.0, prof)) + 0.28 * (1.0 - smoothstep(0.0, 18.0, prof)));
-	COLOR = vec4(mix(col, claro.rgb, clamp(luz, 0.0, 1.0)), 1.0);
+	COLOR = vec4(tramar(mix(col, claro.rgb, clamp(luz, 0.0, 1.0)), 1.0, FRAGCOORD.xy), 1.0);
 }

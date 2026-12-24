@@ -11,7 +11,7 @@ signal piso_agua(pos: Vector2, fuerte: bool)    # cada paso dentro del agua
 
 const CORRER := 330.0
 const SIGILO := 110.0
-const FUEGO := Color(1.0, 0.93, 0.75)
+const FUEGO := Color(1.0, 0.70, 0.26)
 const LUNA := Color(0.95, 0.97, 1.0)
 const EN_AGUA := 0.6             # el agua frena
 const ACELERACION := 1100.0      # suave, sin arranques bruscos

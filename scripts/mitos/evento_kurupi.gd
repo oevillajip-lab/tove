@@ -44,6 +44,7 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 	halo.gradient = Gradient.new()
 	halo.gradient.colors = PackedColorArray([Color(0.69, 0.81, 1, 0.55), Color(0.49, 0.68, 0.9, 0)])
 	_luz.texture = halo
+	Tramado.poner(_luz, halo)
 	_luz.scale = Vector2(18, 13)
 	_luz.position = Vector2(-55, -165)
 	_luz.z_index = -5

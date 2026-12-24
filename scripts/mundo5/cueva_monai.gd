@@ -81,6 +81,7 @@ func _poner_luz() -> void:
 	g.gradient.colors = PackedColorArray([Color(0.6, 0.68, 0.8, 0.0), Color(0.68, 0.75, 0.86, 0.42), Color(0.88, 0.92, 0.97, 1.0), Color(0.95, 0.97, 1.0, 1.0)])
 	g.gradient.offsets = PackedFloat32Array([0.0, 0.27, 0.5, 1.0])
 	_luz.texture = g
+	Tramado.poner(_luz, g)
 	_luz.centered = false
 	_luz.scale = Vector2(TUNEL * 2.1 / 256.0, 1500.0 / 4.0)
 	_luz.position = Vector2(_pared + 60.0, _o.y - 1400.0)

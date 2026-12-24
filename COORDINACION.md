@@ -16,6 +16,8 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
 - **Los Ao Ao de la derecha (E47):** están plantados y no vienen; mientras no se los provoque no pasa nada y se puede volver hasta E28, donde esperan
   los del principio (fase "vigilan"). Acercándose (`PROVOCA`) rugen y salen; la tierra se abre cuando ya lo alcanzan (`Grieta._apurar`).
   Pruebas: `probar_mundo5c.gd --solo=provocar,tarda,del_otro_lado,frente,un_tramo`.
+- **Luz y fondo (Oscar, 24/12):** contraluz del fuego más amarillo, luna y su halo blanquecinos, degradés con tramado (sin escalones) y sin la raya vertical
+  del fondo del mundo 5 (era el borde del bosque pintado que se hunde, `silueta.gdshader`).
 - **Cuevas y pollitos (Oscar, 24/12):** lo oscuro es la cueva, nunca un fundido de la pantalla. Por la boca entra un poco de luna (`LuzDeBoca`, sola en toda
   `gruta` oscura: `luna`, `luna_sale`) y se ve la silueta entrar. Adentro la cámara se acerca y no se ve ninguna boca. Cada cueva tiene sus propios grabados
   (mundo 3: 1–4; Pombero: 5–8; Moñái: 9 y 10). El piar de pollitos (`Pollitos`) avisa que el Pombero está cerca, antes de verlo: mundo 2 (B16–B18) y su cueva

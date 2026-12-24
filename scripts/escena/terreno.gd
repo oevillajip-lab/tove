@@ -65,6 +65,7 @@ func _profundidad(x0: float, x1: float, y: float) -> void:
 	tex.fill_to = Vector2(0, 1)
 	var r := TextureRect.new()
 	r.texture = tex
+	Tramado.poner(r, tex)
 	r.position = Vector2(x0, y)
 	r.size = Vector2(x1 - x0, 90)
 	r.z_as_relative = false

@@ -39,7 +39,7 @@ func _ready() -> void:
 
 	_halo = Sprite2D.new()
 	_halo.texture = _resplandor
-	_halo.material = suma
+	Tramado.poner(_halo, _resplandor as GradientTexture2D, true)
 	_halo.position = Vector2(0, -alto * 0.35)
 	_halo.scale = Vector2.ONE * alto * 4.2 / _resplandor.get_width()
 	add_child(_halo)

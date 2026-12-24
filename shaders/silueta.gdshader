@@ -45,7 +45,12 @@ float cobertura(float a) {
 	return arbol ? smoothstep(0.40, 0.56, a) : a;
 }
 
-#define alfa(t, uv) cobertura(texture(t, uv).a)
+// Hundida, por encima del borde de la imagen no hay nada (si no, se repite su última fila: una raya vertical en el cielo).
+float dentro(float y) {
+	return hunde > 0.0 && y < 0.0 ? 0.0 : 1.0;
+}
+
+#define alfa(t, uv) (cobertura(texture(t, uv).a) * dentro((uv).y))
 
 void fragment() {
 	vec2 uv = UV;
