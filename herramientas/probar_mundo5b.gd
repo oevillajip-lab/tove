@@ -51,10 +51,10 @@ func _estacas_matan() -> void:
 func _cueva() -> void:
 	await _evento5(["cueva_pombero"], 34760)
 	var c: CuevaPombero = _nodo(CuevaPombero)
-	await _corre(35530)
+	await _corre(36760)
 	comprobar(n.congelado, "en la cueva se corta el control " + _donde())
 	var camina := 0
-	for k in 2400:
+	for k in 3000:
 		await _cuadros(1)
 		if c.fase == "camina":
 			camina += 1
@@ -133,30 +133,30 @@ func _recoger() -> bool:
 
 
 func _cruces() -> void:
-	var m := await _monte(37000)
-	comprobar(await _corre(38150), "con la leña pasa entre todos sin que lo toquen " + _donde())
+	var m := await _monte(38900)
+	comprobar(await _corre(40050), "con la leña pasa entre todos sin que lo toquen " + _donde())
 	comprobar(m.tierras[0]["bichos"].all(func(b): return b.es_arbusto()), "siguen siendo matas")
 	await _tirar_lena()
 	print("leña en ", mio(n.lena._suelta.global_position.x) if n.lena._suelta else NAN)
-	await _por_la_liana(38200, 38525)
+	await _por_la_liana(40100, 40425)
 	comprobar(await _recoger(), "cruza y agarra la leña antes de que lleguen " + _donde())
 	await _cuadros(90)
 	comprobar(m.tierras[1]["bichos"].all(func(b): return b.es_arbusto()) and n.activo, "se acuestan todos")
-	comprobar(await _corre(39735), "llega al escalón " + _donde())
+	comprobar(await _corre(41635), "llega al escalón " + _donde())
 	await _tirar_lena()
 	print("leña en ", mio(n.lena._suelta.global_position.x) if n.lena._suelta else NAN)
 	comprobar(await _trepar_ya(), "trepa el escalón " + _donde())
 	comprobar(await _recoger(), "la agarra arriba " + _donde())
-	comprobar(await _corre(40920), "sigue " + _donde())
+	comprobar(await _corre(42820), "sigue " + _donde())
 	await _tirar_lena()
-	await _por_la_liana(41000, 41325)
+	await _por_la_liana(42900, 43225)
 	comprobar(await _recoger(), "segunda liana y otra vez la leña " + _donde())
 
 
 func _sin_lena() -> void:
-	var m := await _monte(37000)
+	var m := await _monte(38900)
 	n.lena.tiene = false
-	await _corre(37500)
+	await _corre(39400)
 	for k in 200:
 		await _cuadros(1)
 		if not n.activo:
@@ -166,7 +166,7 @@ func _sin_lena() -> void:
 
 ## Parado en su lugar, sacude la leña cada tanto: aguanta hasta que uno lo agarra, viene el viento y la llama lo toca.
 func _hasta_el_fuego(m: YvyMonte) -> void:
-	await _corre(42570)
+	await _corre(44470)
 	comprobar(m.cerco.fase == "cerco", "se paran todos " + _donde())
 	var vistas := []
 	var dura := 0
@@ -192,12 +192,12 @@ func _ardiendo(m: YvyMonte) -> int:
 
 
 func _cerco() -> void:
-	var m := await _monte(42300)
+	var m := await _monte(44200)
 	await _hasta_el_fuego(m)
 	comprobar(_ardiendo(m) == 1 and not m.cerco.incendio.arde(), "se prende uno, y solo ese")
 	await _cuadros(150)
 	comprobar(_ardiendo(m) > 3, "corre y prende a los otros (%d)" % _ardiendo(m))
-	comprobar(await _corre(45600, [42790, 43940]), "corre del incendio y pasa los charcos " + _donde())
+	comprobar(await _corre(47500, [44690, 45840]), "corre del incendio y pasa los charcos " + _donde())
 	comprobar(_ardiendo(m) > 4, "se pasaron el fuego (%d)" % _ardiendo(m))
 	await _cuadros(200)
 	comprobar(not n.lena.tiene and n.activo, "la leña se consumió " + _donde())
@@ -205,7 +205,7 @@ func _cerco() -> void:
 
 ## Se queda parado en medio del incendio y muere: los Yvy Póra ya se quemaron, no salen más.
 func _incendio() -> void:
-	var m := await _monte(42300)
+	var m := await _monte(44200)
 	await _hasta_el_fuego(m)
 	for k in 1500:
 		await _cuadros(1)
@@ -215,13 +215,13 @@ func _incendio() -> void:
 	print("   se prendieron ", _ardiendo(m), " de ", m.cerco.bichos.size())
 	await _cuadros(400)
 	comprobar(n.activo and m.cerco.fase == "fin" and m.cerco.bichos.all(func(b): return not b.visible), "vuelve a salvo y ya no están " + _donde())
-	comprobar(await _corre(45600, [42790, 43940]), "sigue solo " + _donde())
+	comprobar(await _corre(47500, [44690, 45840]), "sigue solo " + _donde())
 
 
 ## Rodeado, si se arrima a uno lo mata, aunque esté sacudiendo la leña.
 func _arrimarse() -> void:
-	var m := await _monte(42300)
-	await _corre(42570)
+	var m := await _monte(44200)
+	await _corre(44470)
 	await _cuadros(200)
 	Input.action_press("derecha")
 	for k in 200:
@@ -235,8 +235,8 @@ func _arrimarse() -> void:
 
 
 func _quieto() -> void:                      # el que no sacude la leña, o no corre del fuego, muere
-	var m := await _monte(42300)
-	await _corre(42570)
+	var m := await _monte(44200)
+	await _corre(44470)
 	for k in 700:
 		await _cuadros(1)
 		if not n.activo:
@@ -263,15 +263,15 @@ func _trepar_ya() -> bool:
 
 ## Ya llegó a los Ao Ao: muera donde muera, los Yvy Póra no vuelven, ni los del cerco ni los de atrás.
 func _no_vuelven() -> void:
-	var m := await _monte(45900)
+	var m := await _monte(47800)
 	n.lena.tiene = false
-	for donde in [45900.0, 42380.0, 38600.0]:
+	for donde in [47800.0, 44280.0, 40500.0]:
 		j.punto_control = Vector2(x0 + donde, j.escena.terreno.altura_en(x0 + donde, dy + 500) - 10.0)
 		n.morir()
 		await _cuadros(200)
 		comprobar(n.activo and not n.lena.tiene, "reaparece " + _donde())
 		await _corre(donde + 300.0)
 		await _cuadros(150)
-		if donde > 45000.0:                  # ahí ya lo pueden estar agarrando los Ao Ao: eso es otra cosa
+		if donde > 46900.0:                  # ahí ya lo pueden estar agarrando los Ao Ao: eso es otra cosa
 			print("   vivo ", n.activo, ", cerco ", m.cerco.fase)
-		comprobar((n.activo or donde > 45000.0) and m.cerco.fase == "fin" and m.tierras.all(func(t): return t["bichos"].all(func(b): return b.es_arbusto() or not b.visible)), "no sale ninguno " + _donde())
+		comprobar((n.activo or donde > 46900.0) and m.cerco.fase == "fin" and m.tierras.all(func(t): return t["bichos"].all(func(b): return b.es_arbusto() or not b.visible)), "no sale ninguno " + _donde())

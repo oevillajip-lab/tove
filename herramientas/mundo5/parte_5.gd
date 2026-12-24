@@ -11,13 +11,13 @@ const DATOS := "res://escenas/mundo_05/grieta.json"
 ## [para qué lado, cuántos escalones] (la primera entrada es la caída derecha del dibujo)
 const PATAS := [[1, 2], [-1, 3], [1, 3], [-1, 3], [1, 2], [-1, 2], [1, 3], [-1, 3], [1, 6], [-1, 4], [1, 2], [-1, 4], [1, 3],
 	[-1, 2], [1, 5], [-1, 5]]
-const BOCA := [43100.0, 43330.0]          # el tajo en la superficie
+const BOCA := [45000.0, 45230.0]          # el tajo en la superficie
 const ANCHO := 235.0                      # lo que queda para caer en cada vuelta
 const ALTO := 240.0                       # lugar libre sobre los escalones
 const SALVA := [6, 18, 31, 43]            # descansos: la piedra vuelve a venir con todo su margen
 const MATAS := ["vegetacion/plantas/arbusto.png", "vegetacion/plantas/helecho_bajo.png", "vegetacion/plantas/hierbas.png", "vegetacion/plantas/arbusto_espinoso.png"]
-const IZQ := 39000.0
-const DER := 57600.0
+const IZQ := 40900.0
+const DER := 59500.0
 
 var tramos: Array = []                    # [desde_x, hasta_x (la punta), y]
 var _rng := RandomNumberGenerator.new()
@@ -79,8 +79,8 @@ func _recorrido() -> void:
 
 
 func _macizos(x_l: float, y_b: float) -> void:
-	var izq: Array = [[41690, 1225], [BOCA[0] - 4, 1225]]
-	var der: Array = [[44240, 1225], [44186, 1152], [BOCA[1] + 4, 1152]]
+	var izq: Array = [[43590, 1225], [BOCA[0] - 4, 1225]]
+	var der: Array = [[46140, 1225], [46086, 1152], [BOCA[1] + 4, 1152]]
 	var i := 0
 	for p in PATAS:
 		var piso_de := izq if p[0] > 0 else der
@@ -105,7 +105,7 @@ func _macizos(x_l: float, y_b: float) -> void:
 	_piso(izq, d0, 1.0)
 	izq.append([x_l, y_b])
 	izq.append_array([[x_l + 1800, y_b + 150], [x_l + 1840, y_b + 600], [x_l + 1800, y_b + 1100]])
-	izq.append_array([[IZQ, y_b + 1100], [IZQ, 2300], [41690, 2300]])
+	izq.append_array([[IZQ, y_b + 1100], [IZQ, 2300], [43590, 2300]])
 	roca("izquierda", _quebrar(izq), false)
 	# por debajo de los últimos escalones: el techo de la salida, de roca hasta el final
 	var e: Array = tramos[-3]

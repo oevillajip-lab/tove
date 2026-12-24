@@ -12,7 +12,7 @@ const ANTES := [["quieto_lena", -1.0, 2.0], ["girar_lena", -1.0, 0.0], ["quieto_
 ## Y al llegar a la fogata.
 const LUEGO := [["quieto_lena", 1.0, 0.6], ["mostrar_lena", 1.0, 0.0], ["quieto", 1.0, 0.8]]
 
-const SE_VE := 1130.0          # px de cueva que se ven adentro: menos que lo que hay entre boca y boca
+const SE_VE := 1500.0          # px de cueva que se ven adentro: menos que lo que hay entre boca y boca
 
 var nino: Nino
 var animado: Animado

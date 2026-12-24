@@ -177,8 +177,8 @@ func _liana() -> void:
 
 ## Rodeado y con la leña: el dedo que estaba quieto, si desliza, corre; no tira la leña.
 func _con_lena() -> void:
-	var m := await _monte(42300)
-	await _corre(42570)
+	var m := await _monte(44200)
+	await _corre(44470)
 	_dedo(true, Vector2(500, 500))
 	await _cuadros(30)
 	var x := n.global_position.x

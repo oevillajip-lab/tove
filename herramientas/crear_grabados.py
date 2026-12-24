@@ -255,9 +255,23 @@ def panel_10(p):                                  # ciervos cruzando
     p.libre(540, 70, 42); cruzadas(p, (540, 70), 74)
 
 
+def panel_11(p):                                  # un jaguar tras el rastro de un ciervo
+    for x, y in ((90, 170), (165, 130), (240, 165)):
+        p.ocupado.append((x, y, 36)); jaguar(p, (x, y), 60)
+    for x in (340, 430, 520):
+        p.ocupado.append((x, 145 - (x - 340) * .1, 50))
+    ciervo(p, (440, 135), 34, 7, -6)
+
+
+def panel_12(p):                                  # estrellas y rejas
+    for x, y in ((130, 90), (320, 150), (510, 95)):
+        p.ocupado.append((x, y, 58)); cruzadas(p, (x, y), 104)
+    p.ocupado.append((225, 210, 34)); humana(p, (225, 210), 62, 10)
+
+
 def main():
     SALE.mkdir(parents=True, exist_ok=True)
-    for i, f in enumerate((panel_1, panel_2, panel_3, panel_4, panel_5, panel_6, panel_7, panel_8, panel_9, panel_10)):
+    for i, f in enumerate((panel_1, panel_2, panel_3, panel_4, panel_5, panel_6, panel_7, panel_8, panel_9, panel_10, panel_11, panel_12)):
         p = Panel(40 + i)
         f(p)
         llenar(p, len(p.ocupado) + 44)

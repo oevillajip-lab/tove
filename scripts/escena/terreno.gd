@@ -40,7 +40,7 @@ func armar(ruta_svg: String, pasto: Dictionary, largo: float, piezas := [], hond
 ## (También lo usa el editor, para mostrar el suelo igual que en el juego.)
 static func dibujar(en: Node, p: Dictionary, pasto: Dictionary) -> void:
 	var relleno := Polygon2D.new()
-	relleno.polygon = _rugoso(p["puntos"])
+	relleno.polygon = _borde(p["puntos"])
 	relleno.color = Color.BLACK
 	relleno.z_index = 4
 	en.add_child(relleno)
@@ -103,10 +103,20 @@ static func _tramos_de_arriba(puntos: PackedVector2Array) -> Array[PackedVector2
 	return res
 
 
+## El borde rugoso, siempre dibujable: si en una punta fina se cruza consigo mismo (no se vería nada), se prueba con otro
+## azar y, si no hay caso, va el contorno tal cual.
+static func _borde(puntos: PackedVector2Array) -> PackedVector2Array:
+	for otra in 4:
+		var r := _rugoso(puntos, otra)
+		if not Geometry2D.triangulate_polygon(r).is_empty():
+			return r
+	return puntos
+
+
 ## Paredes y bordes de abismo irregulares y porosos: solo el dibujo, la colisión sigue recta.
 ## Un desvío que deambula, más muescas sueltas; cerca del borde de arriba se achica
 ## para que el niño no parezca flotar.
-static func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
+static func _rugoso(puntos: PackedVector2Array, otra := 0) -> PackedVector2Array:
 	var rng := RandomNumberGenerator.new()
 	var res := PackedVector2Array()
 	for i in puntos.size():
@@ -119,7 +129,7 @@ static func _rugoso(puntos: PackedVector2Array) -> PackedVector2Array:
 		var medio := (a + b) / 2.0
 		var afuera := -1.0 if Geometry2D.is_point_in_polygon(medio + Vector2(6, 0), puntos) else 1.0
 		var arriba := minf(a.y, b.y)
-		rng.seed = int(a.x * 13.0 + a.y * 7.0)
+		rng.seed = int(a.x * 13.0 + a.y * 7.0) + otra * 101
 		# ondas lentas de distinto largo: tierra que se desmorona, nunca dientes parejos
 		var f1 := rng.randf_range(0.018, 0.03)
 		var f2 := rng.randf_range(0.05, 0.08)
