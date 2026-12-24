@@ -18,6 +18,13 @@ Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas ind
   Pruebas: `probar_mundo5c.gd --solo=provocar,tarda,del_otro_lado,frente,un_tramo`.
 - **Luz y fondo (Oscar, 24/12):** contraluz del fuego más amarillo, luna y su halo blanquecinos, degradés con tramado (sin escalones) y sin la raya vertical
   del fondo del mundo 5 (era el borde del bosque pintado que se hunde, `silueta.gdshader`).
+- **ANOTADO, SIN HACER (Oscar, 24/12) · Yvy Póra y cueva del Pombero, mundo 5:**
+  - Yvy Póra: el que ya se levantó no se esconde nunca más. Si el niño vuelve para atrás, lo esperan parados, de frente y cerrándole el paso.
+    Sin la leña lo matan. Con la leña, sacudirla los frena un rato, pero la leña se termina apagando y ahí lo matan: atrás no hay viento.
+    Hacia adelante la leña también se apaga, y lo que lo salva es el viento. Volver no es una salida: el camino es hacia adelante.
+  - Cueva: sacar el reflejo de la luna de la boca, no queda bien. Solo una abertura, un hueco en el cerro, como una cuevita. El niño entra por
+    el sonido de los pollitos. Adentro se oscurece todo porque entró en una cueva oscura, nunca por un fundido. Ahí aparece el Pombero.
+  - La cueva 1900 px más larga está en la rama de desarrollo, sin publicar: fallan `probar_mundo5c` tarda, bajar_4 y abajo.
 - **Liana de la zanja (D8; Oscar, 24/12):** colgaba de la nada. Ahora sale de la rama de `Gigante_zanja`, en la orilla derecha. Al mover el árbol se mueve
   también la liana. Prueba: `probar_mundo4.gd --solo=yvy`.
 - **Cuevas y pollitos (Oscar, 24/12):** lo oscuro es la cueva, nunca un fundido de la pantalla. Por la boca entra un poco de luna (`LuzDeBoca`, sola en toda
