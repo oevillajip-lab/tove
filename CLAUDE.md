@@ -4,6 +4,7 @@
 
 Leé primero [la guía común](AGENTS.md) y [el estado del equipo](COORDINACION.md).
 Trabajá en `main`. La posición guardada en Godot manda. No regeneres escenas editadas.
+Oscar (19/12): lo que se ve en el editor de Godot es exactamente el juego, toque quien toque el mundo. El tamaño dado con las manijas también se guarda (`PiezaPlanta`/`PiezaArbol._preparar`).
 
 ## Con quién trabajás y cómo
 

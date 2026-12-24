@@ -32,12 +32,21 @@ extends Sprite2D
 		queue_redraw()
 
 
+var _listo := false   # antes de _ready, poner "alto" no toca la escala: si no, pisaba el tamaño dado con las manijas
+
+
 func _ready() -> void:
-	centered = false
-	_desde_escala()
-	_ajustar()
+	_preparar()
 	if not Engine.is_editor_hint():
 		visible = false
+
+
+## Lo mismo que ve el editor al abrir la escena (también lo usa el juego, que lee la escena sin abrirla).
+func _preparar() -> void:
+	centered = false
+	_listo = true
+	_desde_escala()
+	_ajustar()
 
 
 ## Si en el editor la agrandaste con las manijas, ese tamaño manda: alto y ancho
@@ -52,7 +61,7 @@ func _desde_escala() -> void:
 
 
 func _ajustar() -> void:
-	if texture == null:
+	if texture == null or not _listo:   # al cargar la escena, la escala guardada manda (ver _ready)
 		return
 	var k := alto / texture.get_height()
 	var signo := -1.0 if scale.x < 0.0 else 1.0   # dada vuelta (espejo) se mantiene
@@ -74,6 +83,8 @@ func _draw() -> void:
 
 
 func datos() -> Dictionary:
+	if not _listo:
+		_preparar()
 	# el tamaño real es el que se ve (por si se agrandó con las manijas)
 	var sx := absf(scale.x)
 	var sy := absf(scale.y)
