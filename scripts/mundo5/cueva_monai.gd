@@ -15,7 +15,7 @@ const RUGE := 2.6                 # s de mirarlo de cerca hasta que le ruge en l
 const DURA_RUGIDO := 2.3          # ... y lo que dura
 const ESTIRA := 5.0
 const TUNEL := 1500.0             # largo del pasadizo
-const GRABADOS := [{"panel": 3, "dx": 400, "dy": -152, "escala": 0.74}, {"panel": 2, "dx": 905, "dy": -150, "escala": 0.74, "espejo": true}]
+const GRABADOS := [{"panel": 9, "dx": 400, "dy": -152, "escala": 0.74}, {"panel": 10, "dx": 905, "dy": -150, "escala": 0.74}]
 const SUBE := 1150.0              # px/s por la pared
 
 var nino: Nino

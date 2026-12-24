@@ -212,9 +212,52 @@ def panel_3(p):
     p.libre(470, 80, 40); cruzadas(p, (470, 80), 66)
 
 
+def panel_4(p):                                   # la entrada de los murciélagos: un jaguar que va para adentro
+    for i in range(7):
+        x, y = 70 + i * 82, 150 + (-1) ** i * 24 - i * 5
+        p.libre(x, y, 36); jaguar(p, (x, y), 62)
+
+
+def panel_5(p):                                   # gente caminando
+    for i in range(6):
+        x, y = 80 + i * 92, 120 + (-1) ** i * 30
+        p.libre(x, y, 36); humana(p, (x, y), 78, 82 + 5 * (-1) ** i)
+
+
+def panel_6(p):                                   # el rastro largo de un ñandú, entre series de rayas
+    p.ocupado += [(200, 170, 62), (330, 140, 62), (450, 105, 62)]; rastro(p, (130, 195), (540, 80), 44)
+    for x, y in ((90, 80), (560, 205)):
+        p.libre(x, y, 48); paralelas(p, (x, y), 88)
+
+
+def panel_7(p):                                   # tres figuras juntas
+    for x, y, t in ((210, 145, 170), (325, 130, 215), (440, 148, 160)):
+        p.ocupado += [(x, y - 45, 62), (x, y + 40, 60)]; persona(p, (x, y), t)
+
+
+def panel_8(p):                                   # la entrada del Pombero: hojas de tabaco
+    for x, y, l, g in ((150, 90, 170, 20), (320, 160, 210, -10), (500, 95, 170, 14)):
+        p.libre(x, y, 74); rama(p, (x, y), l, g, 9)
+
+
+def panel_9(p):                                   # cúpulas en ronda
+    p.libre(320, 135, 112)
+    for i in range(14):
+        a = i * 2 * math.pi / 14
+        p.ovalo(np.array([320 + 98 * math.cos(a), 135 + 92 * math.sin(a)]), p.r.uniform(9, 13), p.r.uniform(8, 12), 0)
+    jaguar(p, (320, 140), 96)
+
+
+def panel_10(p):                                  # ciervos cruzando
+    for x, y, g in ((190, 70, 8), (330, 135, 8), (460, 205, 8)):
+        p.ocupado += [(x - 40, y - 6, 42), (x + 20, y, 42), (x + 90, y + 8, 42)]; ciervo(p, (x + 20, y), 32, 6, g)
+    p.libre(110, 190, 42); cruzadas(p, (110, 190), 74)
+    p.libre(540, 70, 42); cruzadas(p, (540, 70), 74)
+
+
 def main():
     SALE.mkdir(parents=True, exist_ok=True)
-    for i, f in enumerate((panel_1, panel_2, panel_3)):
+    for i, f in enumerate((panel_1, panel_2, panel_3, panel_4, panel_5, panel_6, panel_7, panel_8, panel_9, panel_10)):
         p = Panel(40 + i)
         f(p)
         llenar(p, len(p.ocupado) + 44)

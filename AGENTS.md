@@ -108,7 +108,9 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 
 - **Cuevas (Oscar, 23/12).** Una cueva va dentro de un cerro que sale de cuadro: nunca se ve el cielo por detrás ni la entrada y la
   salida a la vez. Toda cueva, sin excepción, lleva en la pared del fondo grabados reales del Paraguay, como raspados
-  (`grabados`). No inventar signos: salen de `crear_grabados.py`, que cita los estudios.
+  (`grabados`). No inventar signos: salen de `crear_grabados.py`, que cita los estudios. Distintos en cada cueva. Desde afuera se tiene que
+  entender que es una cueva: por la boca entra apenas la luz de afuera. La oscura es la cueva, nunca la pantalla entera.
+- **Pollitos = Pombero (Oscar, 24/12).** Antes de verlo se oye piar pollitos, despacito (`Pollitos`). No usar ese sonido para otra cosa.
 
 - **Revivir a salvo (Oscar, 23/12).** Al morir se vuelve a un lugar fijo donde se pueda seguir jugando, nunca en medio de lo que mató.
   Lo que persigue o arrasa va en el grupo `peligros` y contesta `acecha()`: mientras tanto no se guarda el punto de control ni

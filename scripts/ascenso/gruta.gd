@@ -8,7 +8,8 @@ extends Node2D
 ## (las siluetas del piso, las grietas y el niño se ven contra esa luz). "hondo": sobre una
 ## grieta la pared baja hasta ese tanto (la grieta no deja ver el cielo de atrás).
 ## cfg: {tipo: "gruta", x, camino: [[dx, y], ...], luz: [dx, y] (opcional), color, oscura, hondo,
-## radio (hasta dónde alumbra el fuego), grabados (paneles rupestres, solo en las oscuras)}
+## radio (hasta dónde alumbra el fuego), grabados (paneles rupestres, solo en las oscuras; "luna": ese lo muestra la luz que
+## entra por la boca, no el fuego), luna (px que entra la luz de afuera por la entrada, 480), luna_sale (por la salida; lo mismo)}
 
 const PASO := 30.0
 const MAX_ARRIBA := 900.0
@@ -56,11 +57,22 @@ func armar(cfg: Dictionary, escena: Escena) -> void:
 		var luz := LuzDeLena.new()
 		luz.radio = float(cfg.get("radio", luz.radio))
 		pared.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW   # la luz solo pinta la pared de la gruta
+		var entra := float(cfg.get("luna", 480.0))
+		var sale := float(cfg.get("luna_sale", entra))
+		for lado in [1.0, -1.0]:                        # las dos bocas
+			var p := linea[0] if lado > 0.0 else linea[-1]
+			var l := LuzDeBoca.new()
+			pared.add_child(l)
+			l.iniciar(escena, p.x, lado, _hasta(p + Vector2(60.0 * lado, 0), _abajo), entra if lado > 0.0 else sale)
 		pared.add_child(luz)
 		for g in cfg.get("grabados", []):
 			var grabado := Grabado.crear(g, Vector2(x0, linea[0].y))
 			pared.add_child(grabado)
-			luz.alumbrar(grabado)
+			if g.get("luna", false):
+				grabado.material.set_shader_parameter("brillo", Vector3(0.6, 0.7, 0.86))
+				grabado.alumbrar(linea[0] + Vector2(-40.0, -160.0), entra * 1.25)
+			else:
+				luz.alumbrar(grabado)
 
 
 ## Las bocas de la gruta no son un corte recto: en los primeros y últimos tramos la pared del

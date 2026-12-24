@@ -1,9 +1,9 @@
 class_name CuevaPombero
 extends Node2D
-## La cueva a oscuras: el niño entra, no se ve nada y se cortan los controles. Se oye un fuego que prende: es el Pombero,
+## La cueva a oscuras: el niño entra (la luna alumbra apenas la boca, LuzDeBoca), se pierde en lo negro y se cortan los controles. Se oye un fuego que prende: es el Pombero,
 ## con una leña encendida en la mano. Se da vuelta y camina; el niño lo sigue solo. Afuera prende la fogata con su leña y se
 ## sienta al lado, como la primera vez. Ahí vuelve el control. Pasa una sola vez.
-## cfg: {disparo_x, x (donde el niño se frena), boca_x y sale_x (dónde se entra y se sale de lo oscuro), pombero_x, fogata_x, siguiente_x (hasta dónde camina el niño)}
+## cfg: {disparo_x, x (donde el niño se frena), boca_x (dónde empieza la cueva), pombero_x, fogata_x, siguiente_x (hasta dónde camina el niño)}
 
 const CAMINA := 100.0
 ## Con la leña en la mano usa sus movimientos "_lena": va dibujada en el puño y la llama sigue su punta.
@@ -12,7 +12,7 @@ const ANTES := [["quieto_lena", -1.0, 2.0], ["girar_lena", -1.0, 0.0], ["quieto_
 ## Y al llegar a la fogata.
 const LUEGO := [["quieto_lena", 1.0, 0.6], ["mostrar_lena", 1.0, 0.0], ["quieto", 1.0, 0.8]]
 
-const NEGRO := preload("res://shaders/oscuridad_cueva.gdshader")
+const SE_VE := 1130.0          # px de cueva que se ven adentro: menos que lo que hay entre boca y boca
 
 var nino: Nino
 var animado: Animado
@@ -24,8 +24,6 @@ var _t := 0.0
 var _i := 0
 var _vel := 0.0
 var _crepita: AudioStreamPlayer
-var _negro: ColorRect          # adentro no se ve nada: solo alrededor del fuego
-var _hueco := 0.0
 
 
 func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
@@ -51,14 +49,6 @@ func iniciar(cfg: Dictionary, n: Nino, esc: Escena) -> void:
 		return
 	_poner_en(float(cfg["pombero_x"]))
 	visible = false
-	_negro = ColorRect.new()
-	_negro.size = Vector2(8000, 8000)
-	_negro.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_negro.material = ShaderMaterial.new()
-	_negro.material.shader = NEGRO
-	_negro.z_index = 60
-	_negro.top_level = true
-	n.get_parent().add_child(_negro)
 
 
 func _poner_en(x: float) -> void:
@@ -73,20 +63,13 @@ func _sentar_ya() -> void:
 	fase = "fin"
 
 
-## Entrando se cierra el negro; el fuego abre un hueco; y afuera se va.
-func _oscurecer(delta: float) -> void:
-	var x := nino.global_position.x
-	var cuanto := smoothstep(float(_cfg["boca_x"]), float(_cfg["x"]) - 60.0, x)
-	if fase == "camina":
-		cuanto = 1.0 - smoothstep(float(_cfg["sale_x"]) - 160.0, float(_cfg["sale_x"]) + 120.0, position.x)
-	elif fase in ["prende", "rodea", "mira", "sienta", "fin"]:
-		_negro.queue_free()
-		_negro = null
-		return
-	_hueco = move_toward(_hueco, 1.0 if _fuego.encendido else 0.0, delta * 0.8)
-	_negro.position = to_global(_fuego.position) - Vector2(4000, 4000)
-	_negro.material.set_shader_parameter("cuanto", cuanto)
-	_negro.material.set_shader_parameter("hueco", _hueco)
+## La oscura es la cueva, no la pantalla: adentro la cámara se acerca y las dos bocas quedan fuera de cuadro.
+func _acercar() -> void:
+	var cam := get_viewport().get_camera_2d() as Camara
+	if nino.global_position.x > float(_cfg["boca_x"]) + 20.0:
+		cam.encuadrar(self, 180.0, get_viewport_rect().size.x / SE_VE)
+	else:
+		cam.soltar(self)
 
 
 func _fogata() -> Fogata:
@@ -107,8 +90,8 @@ func _physics_process(delta: float) -> void:
 	_t += delta
 	if _fuego.visible:
 		_fuego.position = animado.punta()
-	if _negro:
-		_oscurecer(delta)
+	if fase == "espera" or fase == "oscuro" or fase == "antes":
+		_acercar()
 	match fase:
 		"espera":
 			if nino.global_position.x > float(_cfg["x"]) and nino.is_on_floor() and nino.activo:
@@ -122,7 +105,6 @@ func _physics_process(delta: float) -> void:
 				_fuego.avivar(1.0)
 				_fuego.add_to_group("luz_de_cueva")
 				_crepita = Ambiente.tocar(self, "fuego", -5.0)
-				(get_viewport().get_camera_2d() as Camara).encuadrar(self, 120.0, 1.12)
 				_pasar("antes")
 				_gesto(ANTES[0])
 		"antes":
@@ -131,6 +113,7 @@ func _physics_process(delta: float) -> void:
 		"camina":
 			_caminar(delta, float(_cfg["fogata_x"]) - 62.0)
 			if absf(position.x - float(_cfg["fogata_x"]) + 62.0) < 3.0:
+				(get_viewport().get_camera_2d() as Camara).encuadrar(self, 120.0, 1.12)
 				_pasar("prende")
 				_gesto(LUEGO[0])
 		"prende":

@@ -51,7 +51,7 @@ func _estacas_matan() -> void:
 func _cueva() -> void:
 	await _evento5(["cueva_pombero"], 34760)
 	var c: CuevaPombero = _nodo(CuevaPombero)
-	await _corre(35410)
+	await _corre(35530)
 	comprobar(n.congelado, "en la cueva se corta el control " + _donde())
 	var camina := 0
 	for k in 2400:
@@ -63,6 +63,30 @@ func _cueva() -> void:
 	comprobar(c.fase == "fin" and not n.congelado and n.is_on_floor(), "lo sigue y vuelve el control (caminó %.1f s) " % (camina / 60.0) + _donde())
 	comprobar(c._fogata().encendida, "la fogata quedó prendida")
 	comprobar(await _prender_lena(), "agarra la leña " + _donde())
+
+
+## Los pollitos se oyen antes de ver al Pombero, y callan al verlo: en el mundo 2 y en la cueva.
+func _pollitos() -> void:
+	for d in [[1, 15600, 17000, 17600, -200.0], [4, 34600, 35100, 0, 0.0]]:
+		x0 = j.escena.inicios[d[0]]
+		dy = j.escena.alturas[d[0]]
+		j.eventos.pendientes = _todos.filter(func(e): return e.get("tipo") == "pollitos" and float(e["disparo_x"]) > x0 and float(e["disparo_x"]) < x0 + 40000.0)
+		await _poner(d[1], j.escena.terreno.altura_en(x0 + d[1], dy + d[4]) - 12.0)
+		await _poner(d[2], j.escena.terreno.altura_en(x0 + d[2], dy + d[4]) - 12.0)
+		var p: Pollitos = null
+		var pios := 0
+		var antes := 0
+		for k in 400:
+			await _cuadros(1)
+			p = _nodo(Pollitos)
+			if p and p._faltan != antes:
+				antes = p._faltan
+				pios += 1
+		comprobar(pios >= 4, "pían los pollitos en el mundo %d (%d)" % [d[0] + 1, pios])
+		if d[3]:
+			await _poner(d[3], j.escena.terreno.altura_en(x0 + d[3], dy + d[4]) - 12.0)
+			await _cuadros(5)
+			comprobar(_nodo(Pollitos) == null, "callan cuando ya se lo ve " + _donde())
 
 
 func _prender_lena() -> bool:

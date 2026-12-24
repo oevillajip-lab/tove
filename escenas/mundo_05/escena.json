@@ -117,7 +117,7 @@
 			"nota": "la cueva del Pombero",
 			"arriba": 480,
 			"radio": 780,
-			"grabados": [{"panel": 2, "dx": 375, "dy": -108, "escala": 0.85}, {"panel": 1, "dx": 935, "dy": -145, "escala": 0.95}, {"panel": 3, "dx": 1385, "dy": -62, "escala": 0.62}]
+			"luna": 350, "luna_sale": 1, "grabados": [{"panel": 8, "dx": 100, "dy": -112, "escala": 0.42, "luna": true}, {"panel": 5, "dx": 610, "dy": -120, "escala": 0.8}, {"panel": 7, "dx": 1080, "dy": -120, "escala": 0.8}, {"panel": 6, "dx": 1420, "dy": -62, "escala": 0.5}]
 		}
 	],
 	"eventos": [
@@ -263,14 +263,19 @@
 			]
 		},
 		{
+			"tipo": "pollitos",
+			"disparo_x": 33300,
+			"x": 35840,
+			"hasta_x": 36000
+		},
+		{
 			"tipo": "cueva_pombero",
 			"disparo_x": 33500,
-			"x": 35400,
-			"pombero_x": 35720,
+			"x": 35520,
+			"pombero_x": 35840,
 			"fogata_x": 36760,
 			"siguiente_x": 36600,
-			"boca_x": 34940,
-			"sale_x": 36520
+			"boca_x": 34940
 		},
 		{
 			"tipo": "yvy_monte",
