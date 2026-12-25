@@ -831,9 +831,9 @@ ramas = false
 [node name="Lianas" type="Node2D" parent="." unique_id=433451523]
 
 [node name="P2_liana_9" type="Node2D" parent="Lianas" unique_id=988349020]
-position = Vector2(13522, 380.02505)
+position = Vector2(13522, 262.025)
 script = ExtResource("13_vjqbp")
-largo = 430.0
+largo = 548.0
 trepable = true
 
 [node name="P2_liana_10" type="Node2D" parent="Lianas" unique_id=1060700821]
@@ -849,14 +849,14 @@ largo = 385.0
 trepable = true
 
 [node name="P3_liana_21" type="Node2D" parent="Lianas" unique_id=199496785]
-position = Vector2(26235, 555)
+position = Vector2(26235, 305)
 script = ExtResource("13_vjqbp")
-largo = 560.0
+largo = 810.0
 
 [node name="P4_liana_5" type="Node2D" parent="Lianas" unique_id=2061626813]
-position = Vector2(32140, 305)
+position = Vector2(32140, 170)
 script = ExtResource("13_vjqbp")
-largo = 560.0
+largo = 695.0
 
 [node name="P4_liana_15" type="Node2D" parent="Lianas" unique_id=831989247]
 position = Vector2(40262, 559)
@@ -864,9 +864,9 @@ script = ExtResource("13_vjqbp")
 largo = 560.0
 
 [node name="P4_liana_17" type="Node2D" parent="Lianas" unique_id=1744944874]
-position = Vector2(43062, 433)
+position = Vector2(43062, 258)
 script = ExtResource("13_vjqbp")
-largo = 560.0
+largo = 735.0
 
 [node name="P5_liana_17" type="Node2D" parent="Lianas" unique_id=1650128020]
 position = Vector2(47257, 9212)

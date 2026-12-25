@@ -103,6 +103,10 @@ Ejemplo de secuencia posible, sin imponer un orden fijo:
 - Integrá cada obstáculo al paisaje. Nada de piedras cuadradas, rectangulares
   o triangulares, plataformas de palos, ramas equidistantes ni laderas en escalera.
 
+- **Ninguna liana cuelga de la nada (Oscar, 25/12).** Su punta de arriba va metida en una rama o roca dibujada, o queda siempre fuera de
+  cuadro. Comprobar con `herramientas/probar_colgadas.gd`.
+- **Los animales saltan los pozos (Oscar, 25/12).** Ninguno sigue corriendo por el aire: despega en el borde, vuela estirado y cae en tierra
+  (`AnimalHuye`).
 - **Nada cortado arriba.** Todo cerro, techo o terreno superior sigue hasta salir de cuadro o termina en un borde natural
   apoyado. Mirá cada tramo también desde abajo: si se ve un pedazo suelto o recto en el aire, está mal.
 

@@ -4,6 +4,13 @@ Antes de editar, leé [AGENTS.md](AGENTS.md) y las reglas de [CLAUDE.md](CLAUDE.
 Trabajamos en `main`. Cada archivo tiene un solo responsable a la vez.
 Si ya está ocupado, dejá el pedido al responsable y avanzá con las tareas independientes.
 
+### 25/12 · Don Claudio · Lianas y estampida
+
+- Para seguir en otra sesión: [documentacion/continuar.md](documentacion/continuar.md).
+- Lianas del mundo 5 que colgaban de la nada (E14, E27, E33, E44): subidas hasta la rama de su árbol, con la punta de abajo en el mismo lugar.
+  En los demás mundos, medidas todas: ninguna suelta a la vista (`probar_colgadas.gd`).
+- Estampida: los animales saltan los pozos (`AnimalHuye`).
+
 ### 23/12 · Don Claudio · Nadie es intocable, cerco nuevo de los Yvy Póra y fuego que mata
 
 - Subiendo, agarrando algo o sacudiendo la leña ya no se es intocable (`Alcance`). Agarrar 0,25 s hasta tenerlo, subir ~0,9 s, sacudir 0,33 s sin frenar.
